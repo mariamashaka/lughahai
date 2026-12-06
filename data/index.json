@@ -39,5 +39,14 @@
       "sw": "Maneno ya Anna katika mchezo",
       "en": "Anna's game phrases"
     }
+  },
+  {
+    "id": "game-mzee",
+    "role": "mzee",
+    "path": "data/topics/a1/game/mzee.json",
+    "name": {
+      "sw": "Maneno ya Mzee katika mchezo",
+      "en": "The Elder's game phrases"
+    }
   }
 ]
