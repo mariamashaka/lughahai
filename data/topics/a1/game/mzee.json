@@ -1,0 +1,171 @@
+{
+  "id": "game-mzee",
+  "type": "game",
+  "level": "A1",
+  "order": 101,
+  "payment_tzs": 0,
+  "name": {
+    "sw": "Maneno ya Mzee katika mchezo",
+    "en": "The Elder's game phrases"
+  },
+  "description": {
+    "sw": "Maneno ambayo Mzee anasema katika masomo ya mchezo (Siku ya 2 na ya 5).",
+    "en": "Phrases the Elder says in the game lessons (Days 2 and 5)."
+  },
+  "scale": "Tanzania",
+  "blocks": [
+    {
+      "id": "day2_l1",
+      "label": {
+        "sw": "Siku ya 2, somo la 1: Mzee (salamu)",
+        "en": "Day 2, lesson 1: The elder (greetings)"
+      },
+      "phrases": [
+        {
+          "id": "mz_marahaba",
+          "sw": "Marahaba!",
+          "en": "Marahaba! (reply to an elder's greeting)",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "mz_habari_yako",
+          "sw": "Habari yako?",
+          "en": "How are you?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "mz_nzuri",
+          "sw": "Nzuri.",
+          "en": "Good.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "day2_l2",
+      "label": {
+        "sw": "Siku ya 2, somo la 2: Unakaa nasi (mzee anakukaribisha)",
+        "en": "Day 2, lesson 2: You stay with us (the elder welcomes you)"
+      },
+      "phrases": [
+        {
+          "id": "mz_uko_hapa",
+          "sw": "Uko hapa kwetu.",
+          "en": "You are here with us.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "mz_tunafurahi",
+          "sw": "Tunafurahi kuwa nawe.",
+          "en": "We are glad you are with us.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "mz_mtu_mzuri",
+          "sw": "Wewe ni mtu mzuri.",
+          "en": "You are a good person.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "mz_sisi_kabila",
+          "sw": "Sisi ni kabila la Wakurya.",
+          "en": "We are the Kurya tribe.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "mz_tunaishi_zamani",
+          "sw": "Tunaishi hapa tangu zamani.",
+          "en": "We have lived here for a long time.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "mz_kaa_nasi",
+          "sw": "Kaa nasi.",
+          "en": "Stay with us.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "mz_ardhi_nzuri",
+          "sw": "Tuna ardhi nzuri.",
+          "en": "We have good land.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "mz_watu_wazuri",
+          "sw": "Tuna watu wazuri.",
+          "en": "We have good people.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "mz_tunaishi_pamoja",
+          "sw": "Tunaishi pamoja.",
+          "en": "We live together.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "mz_tunasaidiana",
+          "sw": "Tunasaidiana.",
+          "en": "We help each other.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "mz_karibu",
+          "sw": "Karibu!",
+          "en": "Welcome!",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "mz_tunakukaribisha",
+          "sw": "Tunakukaribisha kama ndugu yetu.",
+          "en": "We welcome you like one of our own.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "mz_kwaheri",
+          "sw": "Kwaheri.",
+          "en": "Goodbye.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "day5_l1",
+      "label": {
+        "sw": "Siku ya 5: Wakazi wote wanakusanyika",
+        "en": "Day 5: All the villagers gather"
+      },
+      "phrases": [
+        {
+          "id": "mz_tuko_pamoja",
+          "sw": "Tuko pamoja.",
+          "en": "We are together.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "mz_chagua_kazi",
+          "sw": "Chagua kazi.",
+          "en": "Choose a job.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    }
+  ]
+}
