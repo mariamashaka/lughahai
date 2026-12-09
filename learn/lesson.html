@@ -270,6 +270,7 @@
   const $ = id => document.getElementById(id)
   const params = new URLSearchParams(location.search)
   const langId = params.get('id') || 'kikurya'
+  window.LH_DEBUG = params.get('debug') === '1'
   let lang = localStorage.getItem('lh_lang') || 'sw'
   if (!i18n[lang]) lang = 'sw'
   let P = null                // профиль ученика
@@ -284,17 +285,27 @@
 
   // ---------- база ----------
   async function resolvePhrases(language, topic, ids, hero) {
-    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 6000)
-    try {
-      const res = await fetch(SB_URL + '/rest/v1/rpc/resolve_phrases', {
-        method: 'POST', signal: ctl.signal,
-        headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ p_language: language, p_topic: topic, p_phrase_ids: ids, p_hero: hero || null })
-      })
-      if (!res.ok) return []
-      const out = await res.json()
-      return Array.isArray(out) ? out : []
-    } catch (e) { return [] } finally { clearTimeout(timer) }
+    // До 3 попыток: медленная сеть или сбой базы не должны молча убирать язык из урока
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), attempt === 0 ? 8000 : 15000)
+      try {
+        const res = await fetch(SB_URL + '/rest/v1/rpc/resolve_phrases', {
+          method: 'POST', signal: ctl.signal,
+          headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_language: language, p_topic: topic, p_phrase_ids: ids, p_hero: hero || null })
+        })
+        if (res.ok) {
+          const out = await res.json()
+          const arr = Array.isArray(out) ? out : []
+          if (window.LH_DEBUG) console.log('[lh] resolve', topic, hero || '-', ids.length, '->', arr.length, 'try', attempt + 1)
+          return arr
+        }
+        console.warn('[lh] resolve_phrases HTTP', res.status, topic, 'try', attempt + 1)
+      } catch (e) { console.warn('[lh] resolve_phrases failed', topic, 'try', attempt + 1, e && e.name) }
+      finally { clearTimeout(timer) }
+      await new Promise(r => setTimeout(r, 600 * (attempt + 1)))
+    }
+    return []
   }
   function collectTexts(o, tp) {
     if (Array.isArray(o)) o.forEach(x => collectTexts(x, tp))
@@ -331,6 +342,7 @@
       resolveMany([...new Set([...ids('you'), ...choiceIds])], null),
       resolveMany(poolIds, null)
     ])
+    if (!rp.length && poolIds.length) { console.warn('[lh] pool empty, retrying'); (await resolveMany(poolIds, null)).forEach(r => rows['pool|' + r.phrase_id] = r) }
     rp.forEach(r => rows['pool|' + r.phrase_id] = r)
     ra.forEach(r => rows['anna|' + r.phrase_id] = r)
     ry.forEach(r => rows['you|' + r.phrase_id] = r)
@@ -957,7 +969,7 @@
 
   // Данные фразы. Нет записи в базе: слово на языке заменяет заглушка (тот же текст на языке интерфейса) с пометкой «образец».
   function info(id) {
-    const r = rows['pool|' + id], tx = texts[id] || { sw: id, en: id }
+    const r = rows['pool|' + id] || rows['you|' + id] || rows['anna|' + id], tx = texts[id] || { sw: id, en: id }
     const gloss = tx[lang]
     return { id, gloss, tribal: (r && r.text_value) || gloss, stub: !(r && r.text_value), audio: (r && r.audio_url) || null }
   }
