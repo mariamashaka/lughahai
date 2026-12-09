@@ -1,0 +1,161 @@
+{
+  "id": "village-9",
+  "topic": "communication",
+  "topic_json": "data/topics/a1/vocabulary/communication.json",
+  "write": [
+    "hr_ninakaa_hapa",
+    "po11"
+  ],
+  "extra_topics": [
+    {
+      "topic": "game-anna",
+      "json": "data/topics/a1/game/anna.json"
+    },
+    {
+      "topic": "game-john",
+      "json": "data/topics/a1/game/john.json"
+    },
+    {
+      "topic": "game-mzee",
+      "json": "data/topics/a1/game/mzee.json"
+    },
+    {
+      "topic": "game-grace",
+      "json": "data/topics/a1/game/grace.json"
+    },
+    {
+      "topic": "game-hero",
+      "json": "data/topics/a1/game/hero.json"
+    }
+  ],
+  "scenes": {
+    "baobab": {
+      "bg": "assets/scene/baobab.png",
+      "color": "#85b04f",
+      "place": "baobab"
+    }
+  },
+  "practice": [
+    "hr_ninakaa_hapa",
+    "hr_kwaheri",
+    "po11"
+  ],
+  "answer_of": {
+    "hr_ninakaa_hapa": "mz_karibu",
+    "hr_kwaheri": "mz_kwaheri",
+    "po11": "mz_karibu"
+  },
+  "dialogue": [
+    {
+      "who": "anna",
+      "id": "mz_uko_hapa",
+      "npc": "mzee",
+      "scene": "baobab"
+    },
+    {
+      "who": "anna",
+      "id": "mz_tunafurahi",
+      "npc": "mzee"
+    },
+    {
+      "who": "anna",
+      "id": "mz_mtu_mzuri",
+      "npc": "mzee"
+    },
+    {
+      "who": "anna",
+      "id": "mz_sisi_kabila",
+      "npc": "mzee"
+    },
+    {
+      "who": "anna",
+      "id": "mz_tunaishi_zamani",
+      "npc": "mzee"
+    },
+    {
+      "who": "anna",
+      "id": "mz_kaa_nasi",
+      "npc": "mzee"
+    },
+    {
+      "who": "anna",
+      "id": "mz_ardhi_nzuri",
+      "npc": "mzee"
+    },
+    {
+      "who": "anna",
+      "id": "mz_watu_wazuri",
+      "npc": "mzee"
+    },
+    {
+      "who": "anna",
+      "id": "mz_tunaishi_pamoja",
+      "npc": "mzee"
+    },
+    {
+      "who": "anna",
+      "id": "mz_tunasaidiana",
+      "npc": "mzee"
+    },
+    {
+      "who": "anna",
+      "id": "mz_karibu",
+      "npc": "mzee"
+    },
+    {
+      "who": "anna",
+      "id": "mz_tunakukaribisha",
+      "npc": "mzee"
+    },
+    {
+      "who": "you",
+      "id": "po11"
+    },
+    {
+      "who": "you",
+      "id": "hr_ninakaa_hapa"
+    },
+    {
+      "who": "anna",
+      "id": "mz_kwaheri",
+      "npc": "mzee"
+    },
+    {
+      "who": "you",
+      "id": "hr_kwaheri"
+    },
+    {
+      "who": "anna",
+      "npc": "anna",
+      "gender": "f",
+      "say": {
+        "sw": "Vizuri sana! Unakaa nasi! Sasa nitakueleza jinsi mambo yatakavyokuwa hapa.",
+        "en": "Great, you are staying with us! Now let me explain how things will work here."
+      }
+    },
+    {
+      "who": "anna",
+      "npc": "john",
+      "gender": "m",
+      "say": {
+        "sw": "Vizuri sana! Unakaa nasi! Sasa nitakueleza jinsi mambo yatakavyokuwa hapa.",
+        "en": "Great, you are staying with us! Now let me explain how things will work here."
+      }
+    },
+    {
+      "hud": "reveal"
+    },
+    {
+      "who": "anna",
+      "id": "d2_twende_dukani",
+      "npc": "anna",
+      "gender": "f"
+    },
+    {
+      "who": "anna",
+      "id": "jn_twende_dukani",
+      "npc": "john",
+      "gender": "m"
+    }
+  ]
+}

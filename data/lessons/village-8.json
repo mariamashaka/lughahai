@@ -1,0 +1,137 @@
+{
+  "id": "village-8",
+  "topic": "communication",
+  "topic_json": "data/topics/a1/vocabulary/communication.json",
+  "write": [
+    "in1",
+    "mz_marahaba"
+  ],
+  "extra_topics": [
+    {
+      "topic": "game-anna",
+      "json": "data/topics/a1/game/anna.json"
+    },
+    {
+      "topic": "game-john",
+      "json": "data/topics/a1/game/john.json"
+    },
+    {
+      "topic": "game-mzee",
+      "json": "data/topics/a1/game/mzee.json"
+    },
+    {
+      "topic": "game-grace",
+      "json": "data/topics/a1/game/grace.json"
+    },
+    {
+      "topic": "game-hero",
+      "json": "data/topics/a1/game/hero.json"
+    }
+  ],
+  "scenes": {
+    "yard": {
+      "bg": "assets/scene/yard.png",
+      "color": "#a8d5fc"
+    },
+    "baobab": {
+      "bg": "assets/scene/baobab.png",
+      "color": "#85b04f",
+      "place": "baobab"
+    }
+  },
+  "practice": [
+    "d2_huyu_mzee",
+    "in1",
+    "mz_marahaba"
+  ],
+  "answer_of": {
+    "in1": "d2_huyu_mzee"
+  },
+  "dialogue": [
+    {
+      "who": "anna",
+      "id": "gr1",
+      "npc": "anna",
+      "gender": "f",
+      "scene": "yard",
+      "anim": "wave"
+    },
+    {
+      "who": "anna",
+      "id": "gr1",
+      "npc": "john",
+      "gender": "m",
+      "scene": "yard",
+      "anim": "wave"
+    },
+    {
+      "who": "you",
+      "id": "gr1"
+    },
+    {
+      "who": "anna",
+      "id": "d2_twende_mzee",
+      "npc": "anna",
+      "gender": "f"
+    },
+    {
+      "who": "anna",
+      "id": "jn_twende_mzee",
+      "npc": "john",
+      "gender": "m"
+    },
+    {
+      "who": "anna",
+      "id": "d2_huyu_mzee",
+      "npc": "anna",
+      "gender": "f",
+      "pose": {
+        "anna": "point"
+      },
+      "scene": "baobab"
+    },
+    {
+      "who": "anna",
+      "id": "jn_huyu_mzee",
+      "npc": "john",
+      "gender": "m",
+      "pose": {
+        "anna": "show"
+      },
+      "scene": "baobab"
+    },
+    {
+      "who": "you",
+      "id": "in1",
+      "cultForce": "shikamoo",
+      "npc": "mzee",
+      "pose": {
+        "anna": null
+      }
+    },
+    {
+      "who": "anna",
+      "id": "mz_marahaba",
+      "npc": "mzee",
+      "anim": "wave"
+    },
+    {
+      "who": "anna",
+      "id": "mz_habari_yako",
+      "npc": "mzee"
+    },
+    {
+      "who": "you",
+      "id": "in4"
+    },
+    {
+      "who": "you",
+      "id": "in3"
+    },
+    {
+      "who": "anna",
+      "id": "mz_nzuri",
+      "npc": "mzee"
+    }
+  ]
+}

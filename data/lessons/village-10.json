@@ -1,0 +1,804 @@
+{
+  "id": "village-10",
+  "topic": "communication",
+  "topic_json": "data/topics/a1/vocabulary/communication.json",
+  "write": [
+    "hr_nipe_mkate",
+    "hr_hii_hapa"
+  ],
+  "extra_topics": [
+    {
+      "topic": "game-anna",
+      "json": "data/topics/a1/game/anna.json"
+    },
+    {
+      "topic": "game-john",
+      "json": "data/topics/a1/game/john.json"
+    },
+    {
+      "topic": "game-mzee",
+      "json": "data/topics/a1/game/mzee.json"
+    },
+    {
+      "topic": "game-grace",
+      "json": "data/topics/a1/game/grace.json"
+    },
+    {
+      "topic": "game-hero",
+      "json": "data/topics/a1/game/hero.json"
+    }
+  ],
+  "scenes": {
+    "shop": {
+      "bg": "assets/scene/shop.png",
+      "color": "#f7cb99",
+      "place": "shop_door"
+    }
+  },
+  "practice": [
+    "hr_nipe_mkate",
+    "hr_mbili",
+    "hr_hii_hapa"
+  ],
+  "answer_of": {
+    "hr_shikamoo_bibi": "d2_bibi_grace",
+    "hr_mbili": "gc_ngapi",
+    "hr_nipe_mkate": "gc_unataka_nini",
+    "hr_hii_hapa": "d2_unalipa"
+  },
+  "dialogue": [
+    {
+      "who": "anna",
+      "id": "d2_bibi_grace",
+      "npc": "anna",
+      "gender": "f",
+      "pose": {
+        "anna": "point"
+      },
+      "scene": "shop",
+      "props": [
+        {
+          "img": "assets/scene/shop_goods/boxes.png",
+          "x": -95,
+          "y": 148,
+          "w": 38,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/soap.png",
+          "x": -55,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/oil_bottles.png",
+          "x": -15,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -105,
+          "y": 112,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/tomatoes.png",
+          "x": -65,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": -25,
+          "y": 112,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_sliced.png",
+          "x": 10,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -108,
+          "y": 76,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": 22,
+          "y": 76,
+          "w": 22,
+          "back": true
+        }
+      ]
+    },
+    {
+      "who": "anna",
+      "id": "jn_huyu_bibi_grace",
+      "npc": "john",
+      "gender": "m",
+      "pose": {
+        "anna": "show"
+      },
+      "scene": "shop",
+      "props": [
+        {
+          "img": "assets/scene/shop_goods/boxes.png",
+          "x": -95,
+          "y": 148,
+          "w": 38,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/soap.png",
+          "x": -55,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/oil_bottles.png",
+          "x": -15,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -105,
+          "y": 112,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/tomatoes.png",
+          "x": -65,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": -25,
+          "y": 112,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_sliced.png",
+          "x": 10,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -108,
+          "y": 76,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": 22,
+          "y": 76,
+          "w": 22,
+          "back": true
+        }
+      ]
+    },
+    {
+      "hud": "hint",
+      "target": "wallet"
+    },
+    {
+      "who": "you",
+      "id": "hr_shikamoo_bibi",
+      "npc": "grace",
+      "props": [
+        {
+          "img": "assets/scene/shop_goods/boxes.png",
+          "x": -95,
+          "y": 148,
+          "w": 38,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/soap.png",
+          "x": -55,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/oil_bottles.png",
+          "x": -15,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -105,
+          "y": 112,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/tomatoes.png",
+          "x": -65,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": -25,
+          "y": 112,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_sliced.png",
+          "x": 10,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -108,
+          "y": 76,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": 22,
+          "y": 76,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_counter.png",
+          "x": -50,
+          "y": -2,
+          "w": 123
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_tray.png",
+          "x": -70,
+          "y": 41,
+          "w": 37
+        }
+      ],
+      "pose": {
+        "anna": null
+      }
+    },
+    {
+      "who": "anna",
+      "id": "gc_marahaba",
+      "npc": "grace",
+      "anim": "wave"
+    },
+    {
+      "who": "anna",
+      "id": "gc_unataka_nini",
+      "npc": "grace"
+    },
+    {
+      "who": "you",
+      "id": "hr_nipe_mkate"
+    },
+    {
+      "who": "anna",
+      "id": "gc_ngapi",
+      "npc": "grace"
+    },
+    {
+      "who": "you",
+      "id": "hr_mbili"
+    },
+    {
+      "who": "anna",
+      "id": "gc_mikate_miwili",
+      "npc": "grace",
+      "pose": {
+        "anna": "give"
+      }
+    },
+    {
+      "who": "anna",
+      "id": "d2_unalipa",
+      "npc": "anna",
+      "gender": "f",
+      "props": [
+        {
+          "img": "assets/scene/shop_goods/boxes.png",
+          "x": -95,
+          "y": 148,
+          "w": 38,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/soap.png",
+          "x": -55,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/oil_bottles.png",
+          "x": -15,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -105,
+          "y": 112,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/tomatoes.png",
+          "x": -65,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": -25,
+          "y": 112,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_sliced.png",
+          "x": 10,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -108,
+          "y": 76,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": 22,
+          "y": 76,
+          "w": 22,
+          "back": true
+        }
+      ],
+      "pose": {
+        "anna": null
+      }
+    },
+    {
+      "who": "anna",
+      "id": "jn_unalipa",
+      "npc": "john",
+      "gender": "m",
+      "props": [
+        {
+          "img": "assets/scene/shop_goods/boxes.png",
+          "x": -95,
+          "y": 148,
+          "w": 38,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/soap.png",
+          "x": -55,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/oil_bottles.png",
+          "x": -15,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -105,
+          "y": 112,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/tomatoes.png",
+          "x": -65,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": -25,
+          "y": 112,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_sliced.png",
+          "x": 10,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -108,
+          "y": 76,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": 22,
+          "y": 76,
+          "w": 22,
+          "back": true
+        }
+      ],
+      "pose": {
+        "anna": null
+      }
+    },
+    {
+      "who": "you",
+      "id": "hr_hii_hapa",
+      "npc": "grace",
+      "pose": {
+        "anna": null
+      },
+      "props": [
+        {
+          "img": "assets/scene/shop_goods/boxes.png",
+          "x": -95,
+          "y": 148,
+          "w": 38,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/soap.png",
+          "x": -55,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/oil_bottles.png",
+          "x": -15,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -105,
+          "y": 112,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/tomatoes.png",
+          "x": -65,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": -25,
+          "y": 112,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_sliced.png",
+          "x": 10,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -108,
+          "y": 76,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": 22,
+          "y": 76,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_counter.png",
+          "x": -50,
+          "y": -2,
+          "w": 123
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_tray.png",
+          "x": -70,
+          "y": 41,
+          "w": 37
+        }
+      ]
+    },
+    {
+      "hud": "spend",
+      "amount": 200
+    },
+    {
+      "hud": "hint",
+      "target": "wallet"
+    },
+    {
+      "who": "anna",
+      "id": "gc_asante",
+      "npc": "grace",
+      "props": [
+        {
+          "img": "assets/scene/shop_goods/boxes.png",
+          "x": -95,
+          "y": 148,
+          "w": 38,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/soap.png",
+          "x": -55,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/oil_bottles.png",
+          "x": -15,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -105,
+          "y": 112,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/tomatoes.png",
+          "x": -65,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": -25,
+          "y": 112,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_sliced.png",
+          "x": 10,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -108,
+          "y": 76,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": 22,
+          "y": 76,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_counter.png",
+          "x": -50,
+          "y": -2,
+          "w": 123
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_tray.png",
+          "x": -70,
+          "y": 41,
+          "w": 37
+        }
+      ],
+      "pose": {
+        "anna": null
+      }
+    },
+    {
+      "who": "you",
+      "id": "hr_asante_bibi"
+    },
+    {
+      "who": "you",
+      "id": "hr_kwaheri"
+    },
+    {
+      "who": "anna",
+      "npc": "anna",
+      "gender": "f",
+      "say": {
+        "sw": "Twende kwangu. Utakaa kwangu siku chache bila kulipa. Ukipata kazi, tutaongea tena.",
+        "en": "Come to my place. You will stay with me for a few days for free. When you find a job, we will talk again."
+      },
+      "props": [
+        {
+          "img": "assets/scene/shop_goods/boxes.png",
+          "x": -95,
+          "y": 148,
+          "w": 38,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/soap.png",
+          "x": -55,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/oil_bottles.png",
+          "x": -15,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -105,
+          "y": 112,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/tomatoes.png",
+          "x": -65,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": -25,
+          "y": 112,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_sliced.png",
+          "x": 10,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -108,
+          "y": 76,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": 22,
+          "y": 76,
+          "w": 22,
+          "back": true
+        }
+      ]
+    },
+    {
+      "who": "anna",
+      "npc": "john",
+      "gender": "m",
+      "say": {
+        "sw": "Twende kwangu. Utakaa kwangu siku chache bila kulipa. Ukipata kazi, tutaongea tena.",
+        "en": "Come to my place. You will stay with me for a few days for free. When you find a job, we will talk again."
+      },
+      "props": [
+        {
+          "img": "assets/scene/shop_goods/boxes.png",
+          "x": -95,
+          "y": 148,
+          "w": 38,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/soap.png",
+          "x": -55,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/oil_bottles.png",
+          "x": -15,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -105,
+          "y": 112,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/tomatoes.png",
+          "x": -65,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": -25,
+          "y": 112,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_sliced.png",
+          "x": 10,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -108,
+          "y": 76,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": 22,
+          "y": 76,
+          "w": 22,
+          "back": true
+        }
+      ]
+    }
+  ]
+}
