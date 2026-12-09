@@ -1,0 +1,49 @@
+{
+  "id": "shikamoo",
+  "title": {
+    "sw": "Shikamoo",
+    "en": "Shikamoo"
+  },
+  "sections": [
+    {
+      "label": {
+        "sw": "Ni nini",
+        "en": "What it is"
+      },
+      "text": {
+        "sw": "Salamu ya heshima kwa mtu mzima kuliko wewe: mzee, babu, bibi, mzazi, mwalimu. Ni neno la kwanza unalosema unapokutana naye.",
+        "en": "A respectful greeting for someone older than you: an elder, a grandparent, a parent, a teacher. It is the first word you say when you meet them."
+      }
+    },
+    {
+      "label": {
+        "sw": "Jibu",
+        "en": "The reply"
+      },
+      "text": {
+        "sw": "Mtu mzima anajibu «Marahaba». Hilo ni jibu la kawaida kwa Shikamoo. Hakuna anayejibu «Shikamoo» kwa mtoto au kwa mtu mdogo.",
+        "en": "The older person answers «Marahaba». That is the standard reply to Shikamoo. You do not say Shikamoo to a child or to someone younger."
+      }
+    },
+    {
+      "label": {
+        "sw": "Kwa nini",
+        "en": "Why it matters"
+      },
+      "text": {
+        "sw": "Kuanza na Shikamoo ni ishara ya heshima. Kuruka salamu hii kwa mzee ni kukosa adabu. Mara nyingi watu hunyenyekea kidogo wanaposema.",
+        "en": "Starting with Shikamoo shows respect. Skipping it with an elder is rude. People often bow their head slightly as they say it."
+      }
+    },
+    {
+      "label": {
+        "sw": "Kisha",
+        "en": "Then"
+      },
+      "text": {
+        "sw": "Baada ya Marahaba, mnaendelea na salamu za kawaida: Habari yako? Nzuri.",
+        "en": "After Marahaba you go on with the usual greetings: How are you? Fine."
+      }
+    }
+  ]
+}
