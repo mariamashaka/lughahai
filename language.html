@@ -93,6 +93,13 @@
     .level-tab.locked{opacity:0.4;cursor:not-allowed;}
     @media(max-width:1100px){.three-col{grid-template-columns:1fr 240px;}.three-col>:last-child{grid-column:1/-1;}}
     @media(max-width:700px){.three-col{grid-template-columns:1fr;}.learn-block{padding:var(--space-lg);}.hero-img{width:100px;height:100px;}.hero-flag{width:124px;height:84px;}}
+      .game-group { border: 1px solid var(--cream-border); border-radius: var(--radius-md); background: var(--white); padding: 0 var(--space-md) var(--space-sm); }
+    .game-group__head { cursor: pointer; padding: var(--space-md) 0; font-weight: 600; display: flex; justify-content: space-between; align-items: center; list-style: none; }
+    .game-group__head::-webkit-details-marker { display: none; }
+    .game-group__head::before { content: '›'; display: inline-block; margin-right: 8px; transition: transform .15s; }
+    .game-group[open] > .game-group__head::before { transform: rotate(90deg); }
+    .game-group__head > span:first-child { flex: 1; }
+    .game-group__count { font-size: 0.75rem; color: var(--text-muted); font-weight: 400; }
   </style>
 </head>
 <body>
@@ -330,6 +337,18 @@
       render()
     }
 
+    // Игровые темы собираем под именем персонажа: у каждой темы поле role, ступень (stage) задаёт порядок
+    const GAME_ROLE_LABEL = { anna: 'Anna', john: 'John', grace: 'Grace', daniel: 'Daniel', mzee: 'Mzee' }
+    function gameGroups() {
+      const by = {}
+      gameTopics.forEach(g => { (by[g.role] = by[g.role] || []).push(g) })
+      const order = Object.keys(GAME_ROLE_LABEL)
+      return Object.keys(by)
+        .sort((a, b) => (order.indexOf(a) < 0 ? 99 : order.indexOf(a)) - (order.indexOf(b) < 0 ? 99 : order.indexOf(b)))
+        .map(role => ({ role, label: GAME_ROLE_LABEL[role] || role,
+          topics: by[role].slice().sort((a, b) => (a.stage || 1) - (b.stage || 1)) }))
+    }
+
     // Темы игры: персонаж виден тому, у кого его роль (hero_voices); модератор и админ видят всех
     async function loadGameTopics() {
       gameTopics = []
@@ -471,10 +490,13 @@
           <div class="section-label" style="margin-top:var(--space-xl);">${t.topics_vocab}</div>
           ${topicCards(lvl.vocabulary)}
           ${gameTopics.length ? `<div class="section-label" style="margin-top:var(--space-xl);">🎮 ${t.topics_game}</div>
-          ${gameTopics.map(g => `<a href="contributor/topic.html?id=${g.id}&lang=${langData.id}" class="topic-card">
-            <div class="topic-card__name">${g.name ? g.name[nk] : g.id}</div>
-            <div class="topic-card__right"><span class="badge badge--not-started" style="font-size:0.7rem;">${t.badge_pending}</span><span style="color:var(--text-muted);">›</span></div>
-          </a>`).join('')}` : ''}
+          ${gameGroups().map(gr => `<details class="game-group" ${gameGroups().length === 1 ? 'open' : ''} style="margin-bottom:var(--space-sm);">
+            <summary class="game-group__head"><span>${gr.label}</span><span class="game-group__count">${gr.topics.length}</span></summary>
+            ${gr.topics.map(g => `<a href="contributor/topic.html?id=${g.id}&lang=${langData.id}" class="topic-card">
+              <div class="topic-card__name">${g.stage_label ? g.stage_label[nk] : (g.name ? g.name[nk] : g.id)}</div>
+              <div class="topic-card__right"><span class="badge badge--not-started" style="font-size:0.7rem;">${t.badge_pending}</span><span style="color:var(--text-muted);">›</span></div>
+            </a>`).join('')}
+          </details>`).join('')}` : ''}
         ` : ''}
         ${isContributor ? '' : `
           <div class="locked-zone">
