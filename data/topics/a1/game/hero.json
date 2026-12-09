@@ -1,0 +1,85 @@
+{
+  "id": "game-hero",
+  "type": "game",
+  "level": "A1",
+  "order": 105,
+  "payment_tzs": 0,
+  "name": {
+    "sw": "Maneno ya shujaa (mwanafunzi) katika mchezo",
+    "en": "The hero's (learner's) game phrases"
+  },
+  "description": {
+    "sw": "Maneno ambayo shujaa, yaani mwanafunzi, anasema katika masomo ya mchezo (Siku 2–5). Fomu ya kiume na ya kike ni sawa.",
+    "en": "Phrases the hero (the learner) says in the game lessons (Days 2–5). Same form for male and female hero."
+  },
+  "scale": "Tanzania",
+  "blocks": [
+    {
+      "id": "day2_l2",
+      "label": {
+        "sw": "Siku ya 2, somo la 2: Unakaa nasi",
+        "en": "Day 2, lesson 2: You stay with us"
+      },
+      "phrases": [
+        {
+          "id": "hr_ninakaa_hapa",
+          "sw": "Ninakaa hapa.",
+          "en": "I am staying here.",
+          "ctx_sw": "",
+          "ctx_en": "Said to the elder after his welcome."
+        },
+        {
+          "id": "hr_kwaheri",
+          "sw": "Kwaheri.",
+          "en": "Goodbye.",
+          "ctx_sw": "",
+          "ctx_en": "Said to the elder (Day 2) and to Grace (Day 2); a polite goodbye."
+        }
+      ]
+    },
+    {
+      "id": "day2_l3",
+      "label": {
+        "sw": "Siku ya 2, somo la 3: Mkate (dukani kwa Grace)",
+        "en": "Day 2, lesson 3: Bread (at Grace's shop)"
+      },
+      "phrases": [
+        {
+          "id": "hr_shikamoo_bibi",
+          "sw": "Shikamoo, Bibi!",
+          "en": "Shikamoo, Grandmother!",
+          "ctx_sw": "",
+          "ctx_en": "Greeting an older woman. Check the form with a native speaker."
+        },
+        {
+          "id": "hr_nipe_mkate",
+          "sw": "Nipe mkate, tafadhali.",
+          "en": "Give me bread, please.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "hr_mbili",
+          "sw": "Mbili.",
+          "en": "Two.",
+          "ctx_sw": "",
+          "ctx_en": "Answer to \"How many?\" (two loaves)."
+        },
+        {
+          "id": "hr_hii_hapa",
+          "sw": "Hii hapa.",
+          "en": "Here you are.",
+          "ctx_sw": "",
+          "ctx_en": "Handing over the money."
+        },
+        {
+          "id": "hr_asante_bibi",
+          "sw": "Asante, Bibi.",
+          "en": "Thank you, Grandmother.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    }
+  ]
+}
