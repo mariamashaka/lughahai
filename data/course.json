@@ -36,7 +36,7 @@
           "ready": true,
           "title": {
             "sw": "Nataka kuoga",
-            "en": "I want to wash"
+            "en": "I want to take a bath"
           }
         },
         {
@@ -61,6 +61,30 @@
           "title": {
             "sw": "Tukumbuke siku yetu",
             "en": "Remember our day"
+          }
+        },
+        {
+          "id": "village-8",
+          "ready": true,
+          "title": {
+            "sw": "Mzee",
+            "en": "The elder"
+          }
+        },
+        {
+          "id": "village-9",
+          "ready": true,
+          "title": {
+            "sw": "Unakaa nasi",
+            "en": "You stay with us"
+          }
+        },
+        {
+          "id": "village-10",
+          "ready": true,
+          "title": {
+            "sw": "Mkate",
+            "en": "Bread"
           }
         }
       ]

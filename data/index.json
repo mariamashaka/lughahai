@@ -100,5 +100,19 @@
       "sw": "Siku 1–5",
       "en": "Days 1–5"
     }
+  },
+  {
+    "id": "game-hero",
+    "role": "hero",
+    "path": "data/topics/a1/game/hero.json",
+    "name": {
+      "sw": "Maneno ya shujaa (mwanafunzi) katika mchezo",
+      "en": "The hero's (learner's) game phrases"
+    },
+    "stage": 1,
+    "stage_label": {
+      "sw": "Siku 1–5",
+      "en": "Days 1–5"
+    }
   }
 ]
