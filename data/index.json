@@ -58,5 +58,47 @@
       "sw": "Siku 1–5",
       "en": "Days 1–5"
     }
+  },
+  {
+    "id": "game-grace",
+    "role": "grace",
+    "path": "data/topics/a1/game/grace.json",
+    "name": {
+      "sw": "Maneno ya Grace katika mchezo",
+      "en": "Grace's game phrases"
+    },
+    "stage": 1,
+    "stage_label": {
+      "sw": "Siku 1–5",
+      "en": "Days 1–5"
+    }
+  },
+  {
+    "id": "game-john",
+    "role": "john",
+    "path": "data/topics/a1/game/john.json",
+    "name": {
+      "sw": "Maneno ya Johni katika mchezo",
+      "en": "John's game phrases"
+    },
+    "stage": 1,
+    "stage_label": {
+      "sw": "Siku 1–5",
+      "en": "Days 1–5"
+    }
+  },
+  {
+    "id": "game-daniel",
+    "role": "daniel",
+    "path": "data/topics/a1/game/daniel.json",
+    "name": {
+      "sw": "Maneno ya Daniel katika mchezo",
+      "en": "Daniel's game phrases"
+    },
+    "stage": 1,
+    "stage_label": {
+      "sw": "Siku 1–5",
+      "en": "Days 1–5"
+    }
   }
 ]
