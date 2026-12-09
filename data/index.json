@@ -38,6 +38,11 @@
     "name": {
       "sw": "Maneno ya Anna katika mchezo",
       "en": "Anna's game phrases"
+    },
+    "stage": 1,
+    "stage_label": {
+      "sw": "Siku 1–5",
+      "en": "Days 1–5"
     }
   },
   {
@@ -47,6 +52,11 @@
     "name": {
       "sw": "Maneno ya Mzee katika mchezo",
       "en": "The Elder's game phrases"
+    },
+    "stage": 1,
+    "stage_label": {
+      "sw": "Siku 1–5",
+      "en": "Days 1–5"
     }
   }
 ]
