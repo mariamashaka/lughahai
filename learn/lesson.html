@@ -255,7 +255,7 @@
           choose: 'Chagua jibu lako', c_close: 'Funga', c_miss: 'Maelezo bado hayapatikani', soon: 'Somo hili linakuja hivi karibuni', locked: 'Maliza somo la awali kwanza', e_title: 'Hongera!', e_text: 'Umefanya vizuri! Sasa uko tayari kuingia kijijini.', e_village: 'Ingia kijijini', e_soon: 'Kijiji kinakuja hivi karibuni.', e_text_day: 'Siku ya kwanza imekwisha. Umefanya vizuri!', e_text_mid: 'Umefanya vizuri! Tuendelee!', e_next: 'Somo linalofuata', e_next_day: 'Siku ya pili', e_soon_day: 'Siku ya pili inakuja hivi karibuni.', e_again: 'Anza somo upya', listen: 'Sikiliza',
           x_listen: 'Sikiliza na uchague maana', x_read: 'Soma na uchague maana', x_pick: 'Chagua neno sahihi kwa maana hii', x_reply: 'Anna anasema hivi. Chagua jibu sahihi.', x_match: 'Unganisha kila neno na maana yake',
           good: 'Sahihi!', redo: 'Jaribu tena!', bad: 'Jibu sahihi ni:', redobtn: 'Rudia', sounds: '🔊 Sauti', sample: 'mfano', cont: 'Endelea', noaudio: 'Bado hakuna sauti',
-          x_buildA: 'Sikiliza na ukusanye sentensi', x_buildB: 'Kusanya sentensi kwa lugha ya kabila', ready: 'Tayari', again2: 'Bado si sawa. Jaribu tena!', ksoon: 'Maneno ya kabila yanakuja hivi karibuni', skip: 'Ruka' },
+          x_write: 'Kumbuka na uandike kwa lugha ya kabila', almost: 'Karibu! Angalia herufi.', x_buildA: 'Sikiliza na ukusanye sentensi', x_buildB: 'Kusanya sentensi kwa lugha ya kabila', ready: 'Tayari', again2: 'Bado si sawa. Jaribu tena!', ksoon: 'Maneno ya kabila yanakuja hivi karibuni', skip: 'Ruka' },
     en: { back: '← Back', restart: 'Start over', you: 'You', next: 'Continue', said: 'I said it',
           instr: 'Your turn: say it, record yourself, then compare with the example. Did you say it right?',
           priv: 'Your recording stays on your device only.', rec: 'Record yourself', stop: 'Stop', mine: 'Play your recording',
@@ -263,7 +263,7 @@
           choose: 'Choose your answer', c_close: 'Close', c_miss: 'This note is not available yet', soon: 'This lesson is coming soon', locked: 'Finish the previous lesson first', e_title: 'Well done!', e_text: 'You did great! Now you are ready to enter the village.', e_village: 'Enter the village', e_soon: 'The village is coming soon.', e_text_day: 'Day 1 is over. You did great!', e_text_mid: "You did great! Let's go on!", e_next: 'Next lesson', e_next_day: 'Day 2', e_soon_day: 'Day 2 is coming soon.', e_again: 'Start the lesson again', listen: 'Listen',
           x_listen: 'Listen and choose the meaning', x_read: 'Read and choose the meaning', x_pick: 'Choose the right word for this meaning', x_reply: 'Anna says this. Choose the right reply.', x_match: 'Match each word with its meaning',
           good: 'Correct!', redo: 'Try again!', bad: 'The right answer is:', redobtn: 'Redo', sounds: '🔊 Sounds', sample: 'sample', cont: 'Continue', noaudio: 'No audio yet',
-          x_buildA: 'Listen and build the phrase', x_buildB: 'Build the phrase in the tribal language', ready: 'Done', again2: 'Not quite. Try again!', ksoon: 'The tribal words are coming soon', skip: 'Skip' }
+          x_write: 'Remember it and write it in the tribal language', almost: 'Almost! Check the letters.', x_buildA: 'Listen and build the phrase', x_buildB: 'Build the phrase in the tribal language', ready: 'Done', again2: 'Not quite. Try again!', ksoon: 'The tribal words are coming soon', skip: 'Skip' }
   }
 
   // ---------- состояние ----------
@@ -369,10 +369,16 @@
 
   // Анимация героев: дыхание и моргание; «wave» по команде
   const folders = { anna: 'assets/anna/', hero: null }
-  // Второй NPC (Джон) играет через тот же актёр: npc:'john' в строке. Нет картинок Джона: временно рисуем Анну.
-  let NPC = 'anna', JOHN_OK = { sprite: false, face: false }
-  const npcBase = () => (NPC === 'john' && JOHN_OK.sprite) ? 'assets/john/' : 'assets/anna/'
-  const npcFaceBase = () => (NPC === 'john' && JOHN_OK.face) ? 'assets/john_face/' : 'assets/anna_face/'
+  // Собеседник (NPC-слот) меняется строкой урока: npc:'anna' | 'john' | 'mzee' | 'grace'. Картинки: assets/<имя>/ и assets/<имя>_face/.
+  // Нет картинок персонажа: временно рисуем Анну. На сцене всегда двое: герой и тот, кто сейчас говорит.
+  let NPC = 'anna'
+  const NPC_OK = {}, NPC_NAME = { anna: 'Anna', john: 'John', mzee: 'Mzee', grace: 'Grace' }
+  const npcBase = () => (NPC !== 'anna' && NPC_OK[NPC] && NPC_OK[NPC].sprite) ? 'assets/' + NPC + '/' : 'assets/anna/'
+  const npcFaceBase = () => (NPC !== 'anna' && NPC_OK[NPC] && NPC_OK[NPC].face) ? 'assets/' + NPC + '_face/' : 'assets/anna_face/'
+  const npcName = n => NPC_NAME[n || nearest('npc') || 'anna'] || 'Anna'
+  // ведущий ученика: Анна героине, Джон герою (Мзее и Грейс ведущими не бывают)
+  const guideNpc = () => (P && P.gender === 'm') ? 'john' : 'anna'
+  const mapWho = () => { const n = nearest('npc') || 'anna'; return NPC_NAME[(n === 'mzee' || n === 'grace') ? guideNpc() : n] }
   function setSprite(who, frame) { const el = $(who); el.src = (who === 'anna' ? npcBase() : 'assets/' + (P && P.gender === 'm' ? 'hero_m/' : 'hero_f/')) + frame + '.png' }
   let waving = {}
   function wave(who, ms = 1800) {
@@ -466,12 +472,12 @@
       r1: [172, 147], r2: [225, 150], r3: [272, 150], r4: [305, 143], r5: [340, 135], r6: [380, 128], hj: [395, 118], r7: [430, 132], r8: [457, 132],
       t0: [350, 5], t1: [315, 45], t2: [298, 80], t3: [298, 115], t4: [302, 135],
       hosp_door: [395, 68], h1: [400, 95], shop_door: [320, 186], s1: [300, 175], s2: [285, 161],
-      y1: [130, 142], john_door: [92, 152], y2: [150, 170], y3: [145, 190], daniel_door: [122, 199]
+      baobab: [240, 118], y1: [130, 142], john_door: [92, 152], y2: [150, 170], y3: [145, 190], daniel_door: [122, 199]
     },
     edges: [
       ['anna_door', 'a1'], ['a1', 'a2'], ['a2', 'gate'], ['a2', 'well'], ['a1', 'outb'], ['gate', 'r1'], ['r1', 'r2'], ['r2', 'r3'], ['r3', 'r4'], ['r4', 'r5'], ['r5', 'r6'], ['r6', 'hj'], ['hj', 'r7'], ['r7', 'r8'],
       ['t0', 't1'], ['t1', 't2'], ['t2', 't3'], ['t3', 't4'], ['t4', 'r4'], ['hosp_door', 'h1'], ['h1', 'hj'], ['shop_door', 's1'], ['s1', 's2'], ['s2', 'r3'],
-      ['gate', 'y1'], ['y1', 'john_door'], ['gate', 'y2'], ['y2', 'y3'], ['y3', 'daniel_door']
+      ['r2', 'baobab'], ['gate', 'y1'], ['y1', 'john_door'], ['gate', 'y2'], ['y2', 'y3'], ['y3', 'daniel_door']
     ],
     // pin: значок на карте; go: что говорит Анна, если ученик пошёл не туда («сейчас идём…»)
     places: {
@@ -480,6 +486,7 @@
       outb:        { pin: '🚽', name: { sw: 'Choo na bafu', en: 'Toilet and shower' }, go: { sw: 'Sasa twende kwenye choo na bafu!', en: "Now let's go to the toilet and shower!" } },
       john_door:   { name: { sw: 'Nyumba ya John', en: "John's house" },          go: { sw: 'Sasa twende nyumbani kwa John!', en: "Now let's go to John's house!" } },
       daniel_door: { name: { sw: 'Nyumba ya Daniel', en: "Daniel's house" } },
+      baobab:      { pin: '🌳', name: { sw: 'Mbuyu', en: 'Baobab' },              go: { sw: 'Sasa twende kwenye mbuyu!', en: "Now let's go to the baobab!" } },
       shop_door:   { name: { sw: 'Duka', en: 'Shop' },          closed: { sw: 'Samahani, duka limefungwa sasa. Njoo siku nyingine.', en: 'Sorry, the shop is closed right now. Come back another day.' } },
       hosp_door:   { name: { sw: 'Hospitali', en: 'Hospital' }, closed: { sw: 'Samahani, hospitali imefungwa sasa. Njoo siku nyingine.', en: 'Sorry, the hospital is closed right now. Come back another day.' } }
     },
@@ -555,7 +562,7 @@
   function mWalk(p, placeId) { $('mmsg').classList.remove('show'); M.pan = null; M.path = mRoute(M.pos, p); M.moving = { placeId: placeId || null } }
   function mArrived(id) {
     if (id === M.target) { mMsg('✓', MAPD.places[id].name[lang]); setTimeout(() => { if (M && M.target === id) mFinish() }, 650); return }
-    const pl = MAPD.places[id], who = ((nearest('npc') || 'anna') === 'john') ? 'John' : 'Anna'
+    const pl = MAPD.places[id], who = mapWho()
     if (pl.closed) { mMsg(who === 'John' ? 'Duka' : pl.name[lang], pl.closed[lang]); return }
     mMsg(who, MAPD.later[lang] + (MAPD.places[M.target].go ? MAPD.places[M.target].go[lang] : ''))
   }
@@ -767,7 +774,7 @@
     const t = line.choice ? { main: '', gloss: '', audio: null, recorded: true } : currentText(line)
     $('bubble').classList.toggle('you', you)
     if (you) setHeroFace(); else setFace('smile')
-    $('who').textContent = you ? (P ? P.name : L.you) : (((nearest('npc') || 'anna') === 'john') ? 'John' : 'Anna')
+    $('who').textContent = you ? (P ? P.name : L.you) : npcName()
     renderCult(line, t.main)
     $('main').hidden = !!line.choice
     $('main').classList.toggle('plain', !t.recorded)
@@ -788,7 +795,10 @@
     if (!you && t.audio) setTimeout(() => { if (LESSON[idx] === line) play(t.audio, true) }, 350)
     try { localStorage.setItem(progressKey(), String(idx)) } catch (e) {}
     applyVisuals()
+    // справка по культуре, которую нельзя пропустить: открывается сама, один раз за прохождение (line.cultForce: ключ из data/culture/)
+    if (line.cultForce && !forcedCult.has(idx)) { forcedCult.add(idx); setTimeout(() => { if (LESSON[idx] === line && !ended) openCult(line.cultForce) }, 700) }
   }
+  const forcedCult = new Set()
 
   // ---------- сердечки и кошелёк (hud.js) ----------
   // Команды в диалоге: { hud:'reveal' } | { hud:'hint', target:'wallet'|'hearts', say:{sw,en} } | { hud:'spend', amount:200 }
@@ -959,7 +969,10 @@
 
   // ---------- упражнения ----------
   // PRACTICE (что учим) и ANSWER_OF (на какую фразу Анны это ответ) берутся из файла урока
-  const NEED = 2                                                           // сколько раз подряд верно
+  // Сколько раз подряд верно: 2 для каждой фразы; фразы из write (файл урока) проходят 3 шага, последний — «напиши». steps в файле урока может задать своё число.
+  const NEED = 2; let WRITE_IDS = new Set(), STEPS = {}
+  const needOf = id => STEPS[id] || (WRITE_IDS.has(id) ? NEED + 1 : NEED)
+  const needSum = () => PRACTICE.reduce((a, i) => a + needOf(i), 0)
   let streak = {}, lastTypes = [], matchDone = false, exState = null, practicing = false, redoId = null
   function exFace(name, anim) { const f = $('ex-face'); f.src = 'assets/anna_face/' + name + '.png'; f.className = ''; if (anim) { void f.offsetWidth; f.classList.add(anim) } }
   const practiceKey = () => 'lh_practice_' + LESSON_ID + '_' + langId
@@ -975,8 +988,8 @@
   }
   function loadStreak() { try { streak = JSON.parse(localStorage.getItem(practiceKey()) || '{}') || {} } catch (e) { streak = {} } PRACTICE.forEach(i => { if (typeof streak[i] !== 'number') streak[i] = 0 }) }
   function saveStreak() { try { localStorage.setItem(practiceKey(), JSON.stringify(streak)) } catch (e) {} }
-  const score = () => PRACTICE.reduce((a, i) => a + Math.min(streak[i], NEED), 0)
-  const allDone = () => PRACTICE.every(i => streak[i] >= NEED)
+  const score = () => PRACTICE.reduce((a, i) => a + Math.min(streak[i], needOf(i)), 0)
+  const allDone = () => PRACTICE.every(i => streak[i] >= needOf(i))
 
   function miniBtn(d, small) {
     const b = el('button', small ? 'mini' : 'speak'); b.type = 'button'; b.innerHTML = ICON
@@ -1001,6 +1014,7 @@
   const skipBuild = new Set()
   function chooseType(id) {
     const d = info(id), n = words(d.tribal).length
+    if (WRITE_IDS.has(id) && streak[id] === needOf(id) - 1) return 'write'      // последняя ступень: написать с подсказкой
     const buildOk = streak[id] >= 1 && n >= 2 && !skipBuild.has(id)
     const base = streak[id] === 0 ? ['listen', 'read'] : ['pick', 'reply', 'read', 'listen']
     if (buildOk) { base.push('buildB', 'buildB'); if (!d.stub && d.audio) base.push('buildA', 'buildA') }
@@ -1054,18 +1068,61 @@
   }
   function nextExercise() {
     if (allDone()) return finishPractice()
-    $('bar').style.width = (score() / (PRACTICE.length * NEED) * 100) + '%'
-    if (!redoId && !matchDone && score() >= PRACTICE.length * NEED / 2 && PRACTICE.length >= 4) { matchDone = true; return renderMatch() }
-    const open = PRACTICE.filter(i => streak[i] < NEED)
+    $('bar').style.width = (score() / needSum() * 100) + '%'
+    if (!redoId && !matchDone && score() >= needSum() / 2 && PRACTICE.length >= 4) { matchDone = true; return renderMatch() }
+    const open = PRACTICE.filter(i => streak[i] < needOf(i))
     const min = Math.min(...open.map(i => streak[i]))
     let cands = open.filter(i => streak[i] === min && i !== (exState && exState.id))
     if (!cands.length) cands = open
     let id = cands[Math.floor(Math.random() * cands.length)]
-    if (redoId && streak[redoId] < NEED) id = redoId
+    if (redoId && streak[redoId] < needOf(redoId)) id = redoId
     redoId = null
     const type = chooseType(id)
     lastTypes.push(type)
-    if (type === 'buildA' || type === 'buildB') renderBuild(id, type); else renderChoice(id, type)
+    if (type === 'buildA' || type === 'buildB') renderBuild(id, type); else if (type === 'write') renderWrite(id); else renderChoice(id, type)
+  }
+
+  // «Вспомни и напиши» (ступень Л5): подсказка — первые буквы слов; сравнение строгое (одна буква меняет смысл),
+  // без AI. Регистр, знаки препинания, апострофы и значки тона не считаются. Нет текста на языке: берём образец (mfano), как везде.
+  const wnorm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[‘’`´ʼ]/g, "'").replace(/[.,!?¡¿;:…"“”()\-]/g, ' ').replace(/\s+/g, ' ').trim()
+  const hintOf = txt => txt.split(/(\s+)/).map(w => { const m = w.match(/^([^\p{L}]*)(\p{L})(.*)$/u); return m ? m[1] + m[2] + m[3].replace(/\p{L}/gu, '_') : w }).join('')
+  function renderWrite(id) {
+    const L = i18n[lang], t = info(id)
+    exState = { id, type: 'write' }
+    shell('x_write')
+    $('ex-opts').classList.remove('two')
+    const prompt = $('ex-prompt'), opts = $('ex-opts')
+    prompt.appendChild(el('span', 'big', t.gloss))
+    if (t.audio) prompt.appendChild(miniBtn(t, false))
+    if (t.stub) prompt.appendChild(el('span', 'tag', L.sample))
+    $('ex-next').onclick = nextExercise
+    const target = wnorm(t.tribal)
+    const hint = el('p', 'skipnote', hintOf(t.tribal)); hint.style.fontFamily = 'monospace'; hint.style.letterSpacing = '.08em'
+    const inp = el('input'); inp.type = 'text'; inp.autocomplete = 'off'; inp.autocapitalize = 'none'; inp.spellcheck = false; inp.setAttribute('autocorrect', 'off')
+    inp.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;font-size:1.1rem;border-radius:10px;border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:inherit;margin:6px 0'
+    const marks = el('div', 'skipnote')
+    const specials = [...new Set(t.tribal.match(/[^\p{L}\s.,!?¡¿;:…"“”()\-]/gu) || [])]      // буквы вроде ' (ng', gh…) кнопками, если нет на клавиатуре
+    const sp = el('div', 'row')
+    specials.forEach(ch => { const b = el('button', 'chip', ch); b.type = 'button'; b.onclick = () => { inp.value += ch; inp.focus() }; sp.appendChild(b) })
+    const ready = el('button', 'btn'); ready.type = 'button'; ready.textContent = L.ready
+    let tries = 0, locked = false
+    const submit = () => {
+      if (locked || !inp.value.trim()) return
+      const got = wnorm(inp.value)
+      if (got === target) { locked = true; ready.hidden = true; inp.disabled = true; inp.style.borderColor = '#6fcf97'; return answer(id, true, t.tribal, t.audio) }
+      if (tries >= 1) { locked = true; ready.hidden = true; inp.disabled = true; inp.style.borderColor = '#eb5757'; return answer(id, false, t.tribal, t.audio) }
+      tries++
+      // первая ошибка без штрафа: показываем, где буквы расходятся, образец не открываем
+      marks.innerHTML = ''
+      const a = inp.value.trim(), nb = wnorm(a)
+      for (let k = 0; k < nb.length; k++) { const c = el('span', '', nb[k]); c.style.color = nb[k] === target[k] ? '#6fcf97' : '#ffb4a8'; c.style.fontWeight = '700'; marks.appendChild(c) }
+      $('ex-fb').className = 'bad'; $('ex-fb').textContent = L.almost
+      inp.focus(); sfx.bad()
+    }
+    ready.onclick = submit
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') submit() })
+    opts.appendChild(hint); opts.appendChild(inp); if (specials.length) opts.appendChild(sp); opts.appendChild(marks); opts.appendChild(ready)
+    setTimeout(() => { try { inp.focus() } catch (e) {} }, 150)
   }
 
   function shell(titleKey) {
@@ -1076,10 +1133,10 @@
   }
   function answer(id, ok, correctText, correctAudio) {
     const L = i18n[lang]
-    streak[id] = ok ? streak[id] + 1 : 0; saveStreak(); if (!ok) noteMiss(id)
+    streak[id] = ok ? streak[id] + 1 : (exState && exState.type === 'write' ? Math.max(0, streak[id] - 1) : 0); saveStreak(); if (!ok) noteMiss(id)
     $('ex-fb').className = ok ? 'good' : 'bad'
     $('ex-fb').textContent = ok ? L.good : L.redo + '\n' + L.bad + ' ' + correctText
-    $('bar').style.width = (score() / (PRACTICE.length * NEED) * 100) + '%'
+    $('bar').style.width = (score() / needSum() * 100) + '%'
     $('ex-next').hidden = false
     if (ok) { exFace('joy', 'bounce'); sfx.good(); wave('anna', 900) }
     else { exFace('stern', 'wag'); sfx.bad(); redoId = id; $('ex-next').textContent = L.redobtn; if (correctAudio) setTimeout(() => play(correctAudio, false), 500) }
@@ -1142,7 +1199,7 @@
           if (solved === items.length) {
             items.forEach(x => { streak[x.id] = missed[x.id] ? 0 : streak[x.id] + 1 })
             saveStreak(); $('ex-fb').className = 'good'; $('ex-fb').textContent = L.good; $('ex-next').hidden = false; exFace('joy', 'bounce'); sfx.good()
-            $('bar').style.width = (score() / (PRACTICE.length * NEED) * 100) + '%'; wave('anna', 900)
+            $('bar').style.width = (score() / needSum() * 100) + '%'; wave('anna', 900)
           }
         } else { missed[sel.d.id] = true; noteMiss(sel.d.id); b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 500); exFace('stern', 'wag'); sfx.bad(); setTimeout(() => { if (solved < items.length) exFace('smile') }, 1300) }
       }
@@ -1154,7 +1211,9 @@
   }
 
   function startPractice() {
-    $('bubble').style.display = 'none'; practicing = true; loadStreak(); matchDone = score() >= PRACTICE.length * NEED / 2
+    // упражнения ведёт ведущий (Анна/Джон): убираем со сцены Мзее/Грейс, прилавок и позы
+    NPC = guideNpc(); posed.anna = null; posed.hero = null; clearInterval(poseTimer.anna); clearInterval(poseTimer.hero); $('anna').style.visibility = ''; $('hero').style.visibility = ''
+    setSprite('anna', 'idle0'); setSprite('hero', 'idle0'); setProps([]); $('bubble').style.display = 'none'; practicing = true; loadStreak(); matchDone = score() >= needSum() / 2
     if (allDone()) return finishPractice()
     nextExercise()
   }
@@ -1242,7 +1301,7 @@
     if (!P) { location.replace('index.html?id=' + encodeURIComponent(langId)); return }
     $('backLink').href = '../language.html?id=' + encodeURIComponent(langId)
     initHud()
-    JOHN_OK.sprite = await imgOk('assets/john/idle0.png'); JOHN_OK.face = await imgOk('assets/john_face/smile.png')
+    for (const n of ['john', 'mzee', 'grace']) NPC_OK[n] = { sprite: await imgOk('assets/' + n + '/idle0.png'), face: await imgOk('assets/' + n + '_face/smile.png') }
     setSprite('anna', 'idle0'); setSprite('hero', 'idle0')
     layout(); idleLoop('anna', 0); idleLoop('hero', 130)
     fetch('../data/languages.json').then(r => r.json()).then(j => {
@@ -1256,7 +1315,7 @@
       const lj = await (await fetch('../data/lessons/' + encodeURIComponent(LESSON_ID) + '.json')).json()
       LESSON = lj.dialogue || []; PRACTICE = lj.practice || []; ANSWER_OF = lj.answer_of || {}
       TOPIC = lj.topic; TOPIC_JSON = '../' + lj.topic_json; EXTRA_TOPICS = lj.extra_topics || []; SCENES = lj.scenes || {}
-      REVIEW = lj.review || null
+      REVIEW = lj.review || null; WRITE_IDS = new Set(lj.write || []); STEPS = lj.steps || {}
       if (REVIEW) await buildReview(REVIEW)
       initChoices()
     } catch (e) { toast('Somo halipatikani / Lesson not found'); $('bubble').style.display = 'none'; renderTrail(); return }
