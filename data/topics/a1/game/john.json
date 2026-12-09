@@ -1,0 +1,469 @@
+{
+  "id": "game-john",
+  "type": "game",
+  "level": "A1",
+  "order": 103,
+  "payment_tzs": 0,
+  "name": {
+    "sw": "Maneno ya Johni katika mchezo",
+    "en": "John's game phrases"
+  },
+  "description": {
+    "sw": "Maneno ambayo Johni (mwalimu, mwenyeji wa shujaa wa kiume) anasema katika masomo ya mchezo (Siku 1–5).",
+    "en": "Phrases John (the teacher, host of the male hero) says in the game lessons (Days 1–5). He says the same things as Anna, in a man's voice."
+  },
+  "scale": "Tanzania",
+  "blocks": [
+    {
+      "id": "day1_l6",
+      "label": {
+        "sw": "Siku ya 1, somo la 6: Nyumbani kwa Johni",
+        "en": "Day 1, lesson 6: John's home"
+      },
+      "phrases": [
+        {
+          "id": "jn_karibu_nyumbani",
+          "sw": "Karibu nyumbani kwangu!",
+          "en": "Welcome to my home!",
+          "ctx_sw": "",
+          "ctx_en": "You are the host who guides the male hero (the female hero is guided by Anna). John welcomes him into his house in the evening."
+        }
+      ]
+    },
+    {
+      "id": "day2_l1",
+      "label": {
+        "sw": "Siku ya 2, somo la 1: Mzee (salamu)",
+        "en": "Day 2, lesson 1: The elder (greetings)"
+      },
+      "phrases": [
+        {
+          "id": "jn_habari_za_asubuhi",
+          "sw": "Habari za asubuhi!",
+          "en": "Good morning!",
+          "ctx_sw": "",
+          "ctx_en": "Morning greeting. Also used in Day 5, lesson 1."
+        },
+        {
+          "id": "jn_twende_mzee",
+          "sw": "Twende! Mzee anatusubiri.",
+          "en": "Let's go! The elder is waiting for us.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_huyu_mzee",
+          "sw": "Huyu ni mzee.",
+          "en": "This is the elder.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "day2_l2",
+      "label": {
+        "sw": "Siku ya 2, somo la 2: Twende dukani",
+        "en": "Day 2, lesson 2: Let's go to the shop"
+      },
+      "phrases": [
+        {
+          "id": "jn_twende_dukani",
+          "sw": "Twende dukani.",
+          "en": "Let's go to the shop.",
+          "ctx_sw": "",
+          "ctx_en": "Also used in Day 3, lesson 2."
+        }
+      ]
+    },
+    {
+      "id": "day2_l3",
+      "label": {
+        "sw": "Siku ya 2, somo la 3: Mkate",
+        "en": "Day 2, lesson 3: Bread"
+      },
+      "phrases": [
+        {
+          "id": "jn_huyu_bibi_grace",
+          "sw": "Huyu ni Bibi Grace.",
+          "en": "This is Grandmother Grace.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_unalipa",
+          "sw": "Wewe unalipa?",
+          "en": "Are you paying?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "day3_l1",
+      "label": {
+        "sw": "Siku ya 3, somo la 1: Nguo zetu",
+        "en": "Day 3, lesson 1: Our clothes"
+      },
+      "phrases": [
+        {
+          "id": "jn_tisheti_yangu",
+          "sw": "Hii ni tisheti yangu.",
+          "en": "This is my T-shirt.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_tisheti_yako",
+          "sw": "Hii ni tisheti yako.",
+          "en": "This is your T-shirt.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_shati_yangu",
+          "sw": "Hii ni shati yangu.",
+          "en": "This is my shirt.",
+          "ctx_sw": "Badala ya sketi (kwa shujaa wa kiume).",
+          "ctx_en": "Replaces 'This is my skirt' for the male branch. Tell us the word your people use for a man's shirt or trousers."
+        },
+        {
+          "id": "jn_kaptula_yako",
+          "sw": "Hii ni kaptula yako.",
+          "en": "These are your shorts.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_ni_yako",
+          "sw": "Ni yako?",
+          "en": "Is it yours?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_ni_yangu",
+          "sw": "Ni yangu.",
+          "en": "It's mine.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "day3_l2",
+      "label": {
+        "sw": "Siku ya 3, somo la 2: Kikombe",
+        "en": "Day 3, lesson 2: The cup"
+      },
+      "phrases": [
+        {
+          "id": "jn_kikombe_changu",
+          "sw": "Hiki ni kikombe changu.",
+          "en": "This is my cup.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_kikombe_chake",
+          "sw": "Hiki ni kikombe chake.",
+          "en": "This is his/her cup.",
+          "ctx_sw": "",
+          "ctx_en": "Said about Daniel's cup."
+        },
+        {
+          "id": "jn_kikombe_chako",
+          "sw": "Hiki ni kikombe chako.",
+          "en": "This is your cup.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_ndiyo",
+          "sw": "Ndiyo.",
+          "en": "Yes.",
+          "ctx_sw": "",
+          "ctx_en": "Also used in Day 4."
+        }
+      ]
+    },
+    {
+      "id": "day4_l1",
+      "label": {
+        "sw": "Siku ya 4, somo la 1: Matembezi",
+        "en": "Day 4, lesson 1: A walk"
+      },
+      "phrases": [
+        {
+          "id": "jn_tutembee",
+          "sw": "Twende, tutembee kijijini.",
+          "en": "Let's go for a walk in the village.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_tazama",
+          "sw": "Tazama!",
+          "en": "Look!",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_huu_mbuyu",
+          "sw": "Huu ni mbuyu.",
+          "en": "This is the baobab.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_hii_njia",
+          "sw": "Hii ni njia.",
+          "en": "This is the path.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_njia_dukani",
+          "sw": "Njia inaenda dukani.",
+          "en": "The path goes to the shop.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_hii_nyumba_yangu",
+          "sw": "Hii ni nyumba yangu.",
+          "en": "This is my house.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_kijiji_kikubwa",
+          "sw": "Kijiji ni kikubwa.",
+          "en": "The village is big.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_sehemu_nyingine",
+          "sw": "Kuna sehemu nyingine za kijiji.",
+          "en": "There are other parts of the village.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_unaona",
+          "sw": "Unaona?",
+          "en": "Do you see?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "day4_l2",
+      "label": {
+        "sw": "Siku ya 4, somo la 2: Duka na hospitali",
+        "en": "Day 4, lesson 2: The shop and the hospital"
+      },
+      "phrases": [
+        {
+          "id": "jn_pale_duka",
+          "sw": "Pale kuna duka.",
+          "en": "There is a shop over there.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_duka_karibu",
+          "sw": "Duka liko karibu.",
+          "en": "The shop is near.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_kule_hospitali",
+          "sw": "Kule kuna hospitali.",
+          "en": "There is a hospital over there.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_hospitali_mbali",
+          "sw": "Hospitali iko mbali.",
+          "en": "The hospital is far.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_pale_kisima",
+          "sw": "Pale kuna kisima.",
+          "en": "There is a well over there.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_kule_shamba",
+          "sw": "Kule kuna shamba.",
+          "en": "There is a field over there.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_unaona_duka",
+          "sw": "Unaona duka?",
+          "en": "Do you see the shop?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_ndiyo_pale",
+          "sw": "Ndiyo, pale.",
+          "en": "Yes, over there.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_twende_pale",
+          "sw": "Twende pale.",
+          "en": "Let's go there.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "day4_l4",
+      "label": {
+        "sw": "Siku ya 4, somo la 4: Nyumba za majirani na msitu",
+        "en": "Day 4, lesson 4: The neighbours' houses and the forest"
+      },
+      "phrases": [
+        {
+          "id": "jn_nyumba_daniel",
+          "sw": "Ile ni nyumba ya Daniel.",
+          "en": "That is Daniel's house.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_ninakaa_hapa",
+          "sw": "Ninakaa hapa.",
+          "en": "I live here.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_daniel_pale",
+          "sw": "Daniel anakaa pale.",
+          "en": "Daniel lives there.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_daniel_jirani",
+          "sw": "Daniel ni jirani yangu.",
+          "en": "Daniel is my neighbour.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_ule_msitu",
+          "sw": "Ule ni msitu.",
+          "en": "That is the forest.",
+          "ctx_sw": "",
+          "ctx_en": "Tell us the word for 'forest' in your language."
+        },
+        {
+          "id": "jn_hapa_ardhi",
+          "sw": "Hapa kuna ardhi.",
+          "en": "There is land here.",
+          "ctx_sw": "",
+          "ctx_en": "Also used in Day 5, lesson 2."
+        },
+        {
+          "id": "jn_kujenga",
+          "sw": "Hapa unaweza kujenga nyumba.",
+          "en": "Here you can build a house.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_unapenda_hapa",
+          "sw": "Unapenda hapa?",
+          "en": "Do you like it here?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_sawa",
+          "sw": "Sawa!",
+          "en": "OK!",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "day5_l1",
+      "label": {
+        "sw": "Siku ya 5, somo la 1: Wote wamekusanyika",
+        "en": "Day 5, lesson 1: Everyone gathers"
+      },
+      "phrases": [
+        {
+          "id": "jn_mimi_ni_johni",
+          "sw": "Mimi ni Johni.",
+          "en": "I am John.",
+          "ctx_sw": "",
+          "ctx_en": "In Day 5 he first says 'Habari za asubuhi!' (same phrase as in Day 2)."
+        }
+      ]
+    },
+    {
+      "id": "day5_l2",
+      "label": {
+        "sw": "Siku ya 5, somo la 2: Nyumba",
+        "en": "Day 5, lesson 2: The house"
+      },
+      "phrases": [
+        {
+          "id": "jn_unaweza_kujenga",
+          "sw": "Unaweza kujenga nyumba.",
+          "en": "You can build a house.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_tunajenga_pamoja",
+          "sw": "Tunajenga pamoja.",
+          "en": "We build together.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "day5_l3",
+      "label": {
+        "sw": "Siku ya 5, somo la 3: Kazi",
+        "en": "Day 5, lesson 3: Work"
+      },
+      "phrases": [
+        {
+          "id": "jn_kuna_kazi_nyingi",
+          "sw": "Kuna kazi nyingi.",
+          "en": "There is a lot of work.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_kuna_kazi_shuleni",
+          "sw": "Kuna kazi shuleni.",
+          "en": "There is work at the school.",
+          "ctx_sw": "",
+          "ctx_en": "John is a teacher."
+        }
+      ]
+    }
+  ]
+}

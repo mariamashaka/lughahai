@@ -1,0 +1,73 @@
+{
+  "id": "game-daniel",
+  "type": "game",
+  "level": "A1",
+  "order": 104,
+  "payment_tzs": 0,
+  "name": {
+    "sw": "Maneno ya Daniel katika mchezo",
+    "en": "Daniel's game phrases"
+  },
+  "description": {
+    "sw": "Maneno ambayo Daniel (kijana jirani, anayelima shamba) anasema katika masomo ya mchezo (Siku ya 5).",
+    "en": "Phrases Daniel (the young neighbour who works in the field) says in the game lessons (Day 5)."
+  },
+  "scale": "Tanzania",
+  "blocks": [
+    {
+      "id": "day5_l1",
+      "label": {
+        "sw": "Siku ya 5, somo la 1: Wote wamekusanyika",
+        "en": "Day 5, lesson 1: Everyone gathers"
+      },
+      "phrases": [
+        {
+          "id": "dn_habari_jina",
+          "sw": "Habari! Jina langu ni Daniel.",
+          "en": "Hello! My name is Daniel.",
+          "ctx_sw": "Kijana anajitambulisha kwa shujaa.",
+          "ctx_en": "A young man introduces himself to the hero. Say your own name, Daniel."
+        }
+      ]
+    },
+    {
+      "id": "day5_l2",
+      "label": {
+        "sw": "Siku ya 5, somo la 2: Nyumba",
+        "en": "Day 5, lesson 2: The house"
+      },
+      "phrases": [
+        {
+          "id": "dn_unakaa_hapa",
+          "sw": "Unakaa hapa?",
+          "en": "Are you staying here?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "dn_mimi_nasaidia",
+          "sw": "Mimi nasaidia!",
+          "en": "I help!",
+          "ctx_sw": "",
+          "ctx_en": "He offers to help build the house."
+        }
+      ]
+    },
+    {
+      "id": "day5_l3",
+      "label": {
+        "sw": "Siku ya 5, somo la 3: Kazi",
+        "en": "Day 5, lesson 3: Work"
+      },
+      "phrases": [
+        {
+          "id": "dn_kazi_shambani",
+          "sw": "Kuna kazi shambani.",
+          "en": "There is work in the field.",
+          "ctx_sw": "Daniel analima shamba.",
+          "ctx_en": "Daniel works in the field."
+        }
+      ]
+    }
+  ]
+}

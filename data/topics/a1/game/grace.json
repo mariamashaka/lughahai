@@ -1,0 +1,184 @@
+{
+  "id": "game-grace",
+  "type": "game",
+  "level": "A1",
+  "order": 102,
+  "payment_tzs": 0,
+  "name": {
+    "sw": "Maneno ya Grace katika mchezo",
+    "en": "Grace's game phrases"
+  },
+  "description": {
+    "sw": "Maneno ambayo Bibi Grace (muuza duka) anasema katika masomo ya mchezo (Siku 2–5).",
+    "en": "Phrases Grandmother Grace (the shopkeeper) says in the game lessons (Days 2–5)."
+  },
+  "scale": "Tanzania",
+  "blocks": [
+    {
+      "id": "day2_l3",
+      "label": {
+        "sw": "Siku ya 2, somo la 3: Mkate (dukani kwa Grace)",
+        "en": "Day 2, lesson 3: Bread (at Grace's shop)"
+      },
+      "phrases": [
+        {
+          "id": "gc_marahaba",
+          "sw": "Marahaba!",
+          "en": "Marahaba! (reply to a greeting, said by an older woman)",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "gc_unataka_nini",
+          "sw": "Unataka nini?",
+          "en": "What do you want?",
+          "ctx_sw": "Unauliza mteja anataka nini.",
+          "ctx_en": "Asking a customer what they want."
+        },
+        {
+          "id": "gc_ngapi",
+          "sw": "Ngapi?",
+          "en": "How many?",
+          "ctx_sw": "",
+          "ctx_en": "Also used again in Day 4, lesson 3 (ice cream)."
+        },
+        {
+          "id": "gc_mikate_miwili",
+          "sw": "Mikate miwili, shilingi mia mbili.",
+          "en": "Two loaves, two hundred shillings.",
+          "ctx_sw": "Mkate mmoja ni shilingi mia moja.",
+          "ctx_en": "Say the price in the way people really say it in your language: 2 loaves, 200 shillings."
+        },
+        {
+          "id": "gc_asante",
+          "sw": "Asante!",
+          "en": "Thank you!",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "day3_l2",
+      "label": {
+        "sw": "Siku ya 3, somo la 2: Kikombe (dukani)",
+        "en": "Day 3, lesson 2: The cup (at the shop)"
+      },
+      "phrases": [
+        {
+          "id": "gc_kikombe_chako",
+          "sw": "Hiki ni kikombe chako.",
+          "en": "This is your cup.",
+          "ctx_sw": "Unampa mteja kikombe.",
+          "ctx_en": "You hand a cup to the customer. The same sentence is already recorded by Anna; record it in your own voice."
+        }
+      ]
+    },
+    {
+      "id": "day4_l3",
+      "label": {
+        "sw": "Siku ya 4, somo la 3: Aiskrimu (dukani)",
+        "en": "Day 4, lesson 3: Ice cream (at the shop)"
+      },
+      "phrases": [
+        {
+          "id": "gc_ni_joto",
+          "sw": "Leo ni joto sana!",
+          "en": "It is very hot today!",
+          "ctx_sw": "Unasema kuwa hali ya hewa ni ya joto.",
+          "ctx_en": "Say it is hot weather (not that someone is hot)."
+        },
+        {
+          "id": "gc_unataka_aiskrimu",
+          "sw": "Unataka aiskrimu?",
+          "en": "Do you want ice cream?",
+          "ctx_sw": "",
+          "ctx_en": "If there is a local word for ice cream, tell us in the note."
+        },
+        {
+          "id": "gc_aiskrimu_mia_tano",
+          "sw": "Aiskrimu hii ni shilingi mia tano.",
+          "en": "This ice cream is five hundred shillings.",
+          "ctx_sw": "Aiskrimu ya bei nafuu (juisi iliyoganda).",
+          "ctx_en": "The cheap one: frozen juice on a stick. Tell us the local name for it."
+        },
+        {
+          "id": "gc_aiskrimu_elfu_moja",
+          "sw": "Hii ni shilingi elfu moja.",
+          "en": "This one is one thousand shillings.",
+          "ctx_sw": "",
+          "ctx_en": "Tell us what costs 1000 and how people say 1000 and 500 in everyday life (slang?)."
+        },
+        {
+          "id": "gc_aiskrimu_elfu_mbili",
+          "sw": "Aiskrimu ya maziwa ni shilingi elfu mbili.",
+          "en": "The milk ice cream is two thousand shillings.",
+          "ctx_sw": "Aiskrimu ya maziwa, ya kawaida.",
+          "ctx_en": "The normal creamy milk ice cream."
+        },
+        {
+          "id": "gc_karibu_tena",
+          "sw": "Asante! Karibu tena!",
+          "en": "Thank you! Come again!",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "day5_l1",
+      "label": {
+        "sw": "Siku ya 5, somo la 1: Wote wamekusanyika",
+        "en": "Day 5, lesson 1: Everyone gathers"
+      },
+      "phrases": [
+        {
+          "id": "gc_karibu_mwanangu",
+          "sw": "Karibu, mwanangu!",
+          "en": "Welcome, my child!",
+          "ctx_sw": "Bibi anamkaribisha kijana.",
+          "ctx_en": "An older woman welcomes a young person."
+        }
+      ]
+    },
+    {
+      "id": "day5_l2",
+      "label": {
+        "sw": "Siku ya 5, somo la 2: Nyumba",
+        "en": "Day 5, lesson 2: The house"
+      },
+      "phrases": [
+        {
+          "id": "gc_nyumba_muhimu",
+          "sw": "Nyumba ni muhimu.",
+          "en": "A house is important.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "day5_l3",
+      "label": {
+        "sw": "Siku ya 5, somo la 3: Kazi",
+        "en": "Day 5, lesson 3: Work"
+      },
+      "phrases": [
+        {
+          "id": "gc_unahitaji_kazi",
+          "sw": "Unahitaji kazi?",
+          "en": "Do you need work?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "gc_kuna_kazi_dukani",
+          "sw": "Kuna kazi dukani.",
+          "en": "There is work at the shop.",
+          "ctx_sw": "Hapa dukani kwangu.",
+          "ctx_en": "Here in my shop."
+        }
+      ]
+    }
+  ]
+}
