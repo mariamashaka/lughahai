@@ -7,12 +7,22 @@
   "sections": [
     {
       "label": {
+        "sw": "Jinsi wazazi wanavyoitwa",
+        "en": "How parents are named"
+      },
+      "text": {
+        "sw": "Nchini Tanzania wazazi huitwa kwa jina la mtoto wao mkubwa, yaani aliyezaliwa kwanza. Mfano: Mama Juma, Baba Juma. Familia ni kubwa, watoto sita, saba au nane ni jambo la kawaida. Mara chache sana wazazi huitwa kwa jina la mtoto mwingine, kwa mfano mtoto anayependwa sana, mdogo, au pekee aliyebaki nyumbani.",
+        "en": "In Tanzania, parents are usually called by the name of their eldest child, the one born first. For example: Mama Juma, Baba Juma. Families are big: six, seven or eight children are normal. Only rarely is a parent called by another child's name, for example a much-loved child, the youngest, or the only one still at home."
+      }
+    },
+    {
+      "label": {
         "sw": "Mzee",
         "en": "An older man"
       },
       "text": {
-        "sw": "Kwa mzee wa kiume unasema: Tata Isakoro, kisha jina la mtoto wake wa kwanza. Mfano: Tata Isakoro Chacha.",
-        "en": "To an older man you say: Tata Isakoro, then the name of his first child. For example: Tata Isakoro Chacha."
+        "sw": "Kwa mzee wa kiume unasema: Tata Isakoro, kisha jina la mtoto wake mkubwa. Mfano: Tata Isakoro Chacha.",
+        "en": "To an older man you say: Tata Isakoro, then the name of his eldest child. For example: Tata Isakoro Chacha."
       }
     },
     {
@@ -21,18 +31,18 @@
         "en": "An older woman"
       },
       "text": {
-        "sw": "Kwa mama mzee unasema: Mama Nyakoro, kisha jina la mtoto wake wa kwanza.",
-        "en": "To an older woman you say: Mama Nyakoro, then the name of her first child."
+        "sw": "Kwa mama mzee unasema: Mama Nyakoro, kisha jina la mtoto wake mkubwa.",
+        "en": "To an older woman you say: Mama Nyakoro, then the name of her eldest child."
       }
     },
     {
       "label": {
-        "sw": "Usipojua jina la mtoto wa kwanza",
-        "en": "If you do not know the first child"
+        "sw": "Usipojua jina la mtoto mkubwa",
+        "en": "If you do not know the eldest child's name"
       },
       "text": {
-        "sw": "Kama humjui mtoto wa kwanza wa mzee, sema Marwa. Salamu kamili ni: Tata Isakoro Marwa, au Mama Nyakoro Marwa. Marwa ni jina la kawaida la mvulana wa kwanza.",
-        "en": "If you do not know the first child's name, say Marwa. The full greeting is: Tata Isakoro Marwa, or Mama Nyakoro Marwa. Marwa is a typical name for a first-born boy. It is the child's name, not the elder's."
+        "sw": "Kama humjui mtoto mkubwa wa mzee, sema Marwa. Salamu kamili ni: Tata Isakoro Marwa, au Mama Nyakoro Marwa. Marwa ni jina la kawaida sana la mvulana aliyezaliwa kwanza katika familia ya Wakurya.",
+        "en": "If you do not know the elder's eldest child, say Marwa. The full greeting is: Tata Isakoro Marwa, or Mama Nyakoro Marwa. Marwa is a very typical Kurya name for the first boy born in a family."
       }
     },
     {
