@@ -13,7 +13,8 @@
           "title": {
             "sw": "Kutana na Anna",
             "en": "Meet Anna"
-          }
+          },
+          "day": 1
         },
         {
           "id": "village-2",
@@ -21,7 +22,8 @@
           "title": {
             "sw": "Nina kiu",
             "en": "I'm thirsty"
-          }
+          },
+          "day": 1
         },
         {
           "id": "village-3",
@@ -29,7 +31,8 @@
           "title": {
             "sw": "Nina njaa!",
             "en": "I'm hungry!"
-          }
+          },
+          "day": 1
         },
         {
           "id": "village-4",
@@ -37,7 +40,8 @@
           "title": {
             "sw": "Nataka kuoga",
             "en": "I want to take a bath"
-          }
+          },
+          "day": 1
         },
         {
           "id": "village-5",
@@ -45,7 +49,8 @@
           "title": {
             "sw": "Choo kiko wapi?",
             "en": "Where is the toilet?"
-          }
+          },
+          "day": 1
         },
         {
           "id": "village-6",
@@ -53,7 +58,8 @@
           "title": {
             "sw": "Nitalala wapi leo?",
             "en": "Where will I sleep today?"
-          }
+          },
+          "day": 1
         },
         {
           "id": "village-7",
@@ -61,7 +67,8 @@
           "title": {
             "sw": "Tukumbuke siku yetu",
             "en": "Remember our day"
-          }
+          },
+          "day": 1
         },
         {
           "id": "village-8",
@@ -69,7 +76,8 @@
           "title": {
             "sw": "Mzee",
             "en": "The elder"
-          }
+          },
+          "day": 2
         },
         {
           "id": "village-9",
@@ -77,7 +85,8 @@
           "title": {
             "sw": "Unakaa nasi",
             "en": "You stay with us"
-          }
+          },
+          "day": 2
         },
         {
           "id": "village-10",
@@ -85,6 +94,44 @@
           "title": {
             "sw": "Mkate",
             "en": "Bread"
+          },
+          "day": 2
+        }
+      ],
+      "days": [
+        {
+          "n": 1,
+          "title": {
+            "sw": "Siku ya 1",
+            "en": "Day 1"
+          }
+        },
+        {
+          "n": 2,
+          "title": {
+            "sw": "Siku ya 2",
+            "en": "Day 2"
+          }
+        },
+        {
+          "n": 3,
+          "title": {
+            "sw": "Siku ya 3",
+            "en": "Day 3"
+          }
+        },
+        {
+          "n": 4,
+          "title": {
+            "sw": "Siku ya 4",
+            "en": "Day 4"
+          }
+        },
+        {
+          "n": 5,
+          "title": {
+            "sw": "Siku ya 5",
+            "en": "Day 5"
           }
         }
       ]
