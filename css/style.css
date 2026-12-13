@@ -861,3 +861,12 @@ tbody td         { padding: 0.75rem 1rem; color: var(--text-mid); }
 .lang-card__hero { left: 6.7%; bottom: 7.7%; height: 83.6%; }
 .lang-card__scene .lang-card__minimap { right: 2.2%; top: 3.8%; width: 31.5%; border: 2px solid #FFF8EA; }
 .lang-card__meta { font-size: 0.95rem; color: var(--text-soft); }
+
+/* Даниэль с книгой в плашке «Jifunze»: спина у правого края, ступни на нижнем */
+.site .learn-block { position: relative; min-height: calc(var(--daniel-s, 1.5px) * 88 + 16px); padding-right: calc(var(--daniel-s, 1.5px) * 56); }
+.site .daniel { position: absolute; right: calc(var(--daniel-s, 1.5px) * -6); bottom: calc(var(--daniel-drop, 6px) * -1); padding: 0; border: 0; background: none; cursor: pointer; line-height: 0; -webkit-tap-highlight-color: transparent; }
+.site .daniel img { display: block; max-width: none; image-rendering: pixelated; pointer-events: none; }
+@media (max-width: 700px) {
+  .site .learn-block { padding-right: var(--space-lg); padding-bottom: var(--space-lg); gap: 0; }
+  .site .learn-block .learn-btn { margin-top: calc(var(--daniel-s, 1.5px) * 34); padding: 0.85rem 1.6rem; }
+}
