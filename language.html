@@ -83,7 +83,7 @@
     .progress-stat__value{color:var(--cream);font-weight:500;}
     .culture-card{background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-md);padding:var(--space-md);display:flex;align-items:center;gap:var(--space-md);cursor:pointer;transition:all var(--transition);text-decoration:none;margin-bottom:var(--space-sm);}
     .culture-card:hover{border-color:var(--green-pale);box-shadow:0 4px 12px var(--shadow-warm);transform:translateX(3px);}
-    .culture-card__icon{font-size:1.4rem;width:40px;height:40px;border-radius:var(--radius-sm);background:var(--cream);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .culture-card__icon{font-size:1.4rem;width:48px;height:48px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
     .culture-card__name{font-size:0.95rem;font-weight:500;color:var(--text-dark);}
     .culture-card__count{font-size:0.875rem;color:var(--text-muted);margin-top:2px;}
     .level-tabs{display:flex;gap:var(--space-sm);margin-bottom:var(--space-lg);flex-wrap:wrap;}
@@ -150,13 +150,13 @@
           <p id="learn-desc">...</p>
         </div>
         <a href="#" class="learn-btn" id="learnBtn">
-          📖 <span data-i18n="learn_btn">Jifunze</span>
+          <img src="assets/icons/learn.png" class="ico" alt=""> <span data-i18n="learn_btn">Jifunze</span>
         </a>
       </div>
       <div class="level-tabs" id="levelTabs"></div>
       <div class="three-col">
         <div id="leftCol">
-          <div style="text-align:center;padding:var(--space-xl);color:var(--text-muted);">⏳</div>
+          <div style="text-align:center;padding:var(--space-xl);color:var(--text-muted);"><img src="assets/icons/review.png" class="ico ico--lg" alt=""></div>
         </div>
         <div>
           <div class="progress-card">
@@ -164,9 +164,9 @@
             <div class="progress-card__pct" id="prog-pct">0%</div>
             <div class="progress-card__sub" id="prog-sub">0 / 0</div>
             <div class="progress-bar-dark"><div class="progress-bar-dark__fill" id="prog-bar" style="width:0%;"></div></div>
-            <div class="progress-stat"><span class="progress-stat__label" data-i18n="stat_approved">✅ Zilizokubaliwa</span><span class="progress-stat__value" id="prog-approved">0</span></div>
-            <div class="progress-stat"><span class="progress-stat__label" data-i18n="stat_review">🔵 Ukaguzi</span><span class="progress-stat__value" id="prog-review">0</span></div>
-            <div class="progress-stat"><span class="progress-stat__label" data-i18n="stat_pending">🔘 Bado</span><span class="progress-stat__value" id="prog-pending">0</span></div>
+            <div class="progress-stat"><span class="progress-stat__label"><img src="assets/icons/approved.png" class="ico" alt=""> <span data-i18n="stat_approved">Zilizokubaliwa</span></span><span class="progress-stat__value" id="prog-approved">0</span></div>
+            <div class="progress-stat"><span class="progress-stat__label"><img src="assets/icons/review.png" class="ico" alt=""> <span data-i18n="stat_review">Ukaguzi</span></span><span class="progress-stat__value" id="prog-review">0</span></div>
+            <div class="progress-stat"><span class="progress-stat__label"><img src="assets/icons/pending.png" class="ico" alt=""> <span data-i18n="stat_pending">Bado</span></span><span class="progress-stat__value" id="prog-pending">0</span></div>
           </div>
           <div class="info-card"><div class="info-card__title" data-i18n="info_title">HABARI ZA LUGHA</div><div id="infoRows"></div></div>
           <a href="auth/register.html" class="info-card" style="display:block;text-decoration:none;background:var(--green-mist);border-color:var(--green-pale);">
@@ -203,7 +203,7 @@
         nav_home:"Nyumbani", nav_signin:"Ingia", nav_join:"Jiunge",
         label_speakers:"Wazungumzaji", label_topics_done:"Mada zilizokamilika", label_contributors:"Wachangiaji",
         progress_title:"MAENDELEO YA A1",
-        stat_approved:"✅ Zilizokubaliwa", stat_review:"🔵 Ukaguzi", stat_pending:"🔘 Bado",
+        stat_approved:"Zilizokubaliwa", stat_review:"Ukaguzi", stat_pending:"Bado",
         info_title:"HABARI ZA LUGHA",
         info_family:"Familia", info_country:"Nchi", info_region:"Mkoa",
         info_speakers:"Wazungumzaji", info_started:"Ilianza",
@@ -228,25 +228,25 @@
         footer_tagline:"Lugha hai, zilizohifadhiwa kwa vizazi.",
         tribe_text:"{lang} ni lugha ya {tribe}. Mtu mmoja anaitwa {singular}, watu wanaitwa {plural}.",
         culture_items:{
-          geography:{icon:"📍",name:"Jiografia",desc:"Mahali wanapoishi"},
-          history:{icon:"📜",name:"Historia ya kabila",desc:"Asili na historia"},
-          lang_history:{icon:"🗣️",name:"Historia ya lugha",desc:"Asili ya lugha"},
-          food:{icon:"🍲",name:"Chakula cha jadi",desc:"Mapishi na vyakula"},
-          dances:{icon:"💃",name:"Ngoma za jadi",desc:"Michezo na ngoma"},
-          songs:{icon:"🎵",name:"Nyimbo za jadi",desc:"Nyimbo na mashairi"},
-          housing:{icon:"🏠",name:"Makazi",desc:"Aina za makazi"},
-          lifestyle:{icon:"🌱",name:"Mfumo wa maisha",desc:"Desturi za kila siku"},
-          tales:{icon:"📖",name:"Hadithi na misemo",desc:"Ngano na methali"},
-          rituals:{icon:"🔮",name:"Mila na desturi",desc:"Matambiko na sherehe"},
-          beliefs:{icon:"🙏",name:"Imani",desc:"Dini na mila za kale"},
-          clans:{icon:"👥",name:"Makoo na ukoo",desc:"Familia na mfumo wa jamii"}
+          geography:{name:"Jiografia",desc:"Mahali wanapoishi"},
+          history:{name:"Historia ya kabila",desc:"Asili na historia"},
+          lang_history:{name:"Historia ya lugha",desc:"Asili ya lugha"},
+          food:{name:"Chakula cha jadi",desc:"Mapishi na vyakula"},
+          dances:{name:"Ngoma za jadi",desc:"Michezo na ngoma"},
+          songs:{name:"Nyimbo za jadi",desc:"Nyimbo na mashairi"},
+          housing:{name:"Makazi",desc:"Aina za makazi"},
+          lifestyle:{name:"Mfumo wa maisha",desc:"Desturi za kila siku"},
+          tales:{name:"Hadithi na misemo",desc:"Ngano na methali"},
+          rituals:{name:"Mila na desturi",desc:"Matambiko na sherehe"},
+          beliefs:{name:"Imani",desc:"Dini na mila za kale"},
+          clans:{name:"Makoo na ukoo",desc:"Familia na mfumo wa jamii"}
         }
       },
       en: {
         nav_home:"Home", nav_signin:"Sign in", nav_join:"Join",
         label_speakers:"Speakers", label_topics_done:"Topics completed", label_contributors:"Contributors",
         progress_title:"A1 PROGRESS",
-        stat_approved:"✅ Approved", stat_review:"🔵 In review", stat_pending:"🔘 Pending",
+        stat_approved:"Approved", stat_review:"In review", stat_pending:"Pending",
         info_title:"LANGUAGE INFO",
         info_family:"Family", info_country:"Country", info_region:"Region",
         info_speakers:"Speakers", info_started:"Started",
@@ -271,18 +271,18 @@
         footer_tagline:"Living languages, preserved for generations.",
         tribe_text:"{lang} is the language of the {tribe} people. A single member is called {singular}, the people are called {plural}.",
         culture_items:{
-          geography:{icon:"📍",name:"Geography",desc:"Where they live"},
-          history:{icon:"📜",name:"Tribe history",desc:"Origins and history"},
-          lang_history:{icon:"🗣️",name:"Language history",desc:"Origins of the language"},
-          food:{icon:"🍲",name:"Traditional food",desc:"Recipes and dishes"},
-          dances:{icon:"💃",name:"Traditional dances",desc:"Dances and performances"},
-          songs:{icon:"🎵",name:"Traditional songs",desc:"Songs and poetry"},
-          housing:{icon:"🏠",name:"Housing",desc:"Types of dwellings"},
-          lifestyle:{icon:"🌱",name:"Way of life",desc:"Daily customs"},
-          tales:{icon:"📖",name:"Tales & proverbs",desc:"Folk tales and sayings"},
-          rituals:{icon:"🔮",name:"Rituals",desc:"Ceremonies and celebrations"},
-          beliefs:{icon:"🙏",name:"Beliefs",desc:"Religion and ancient traditions"},
-          clans:{icon:"👥",name:"Clans & lineage",desc:"Family and social structure"}
+          geography:{name:"Geography",desc:"Where they live"},
+          history:{name:"Tribe history",desc:"Origins and history"},
+          lang_history:{name:"Language history",desc:"Origins of the language"},
+          food:{name:"Traditional food",desc:"Recipes and dishes"},
+          dances:{name:"Traditional dances",desc:"Dances and performances"},
+          songs:{name:"Traditional songs",desc:"Songs and poetry"},
+          housing:{name:"Housing",desc:"Types of dwellings"},
+          lifestyle:{name:"Way of life",desc:"Daily customs"},
+          tales:{name:"Tales & proverbs",desc:"Folk tales and sayings"},
+          rituals:{name:"Rituals",desc:"Ceremonies and celebrations"},
+          beliefs:{name:"Beliefs",desc:"Religion and ancient traditions"},
+          clans:{name:"Clans & lineage",desc:"Family and social structure"}
         }
       }
     }
@@ -430,7 +430,7 @@
           class="level-tab ${active?'active':''} ${locked?'locked':''}"
           onclick="${locked?'':` selectLevel('${lvl}')`}"
           ${locked?`title="${t.level_locked}"`:''}>
-          ${lvl}${locked?' 🔒':''}
+          ${lvl}${locked?' <img src="assets/icons/locked.png" class="ico" alt="">':''}
         </button>`
       }).join('')
     }
@@ -489,7 +489,7 @@
           ${topicCards(lvl.grammar)}
           <div class="section-label" style="margin-top:var(--space-xl);">${t.topics_vocab}</div>
           ${topicCards(lvl.vocabulary)}
-          ${gameTopics.length ? `<div class="section-label" style="margin-top:var(--space-xl);">🎮 ${t.topics_game}</div>
+          ${gameTopics.length ? `<div class="section-label" style="margin-top:var(--space-xl);"><img src="assets/icons/game.png" class="ico" alt=""> ${t.topics_game}</div>
           ${gameGroups().map(gr => `<details class="game-group" ${gameGroups().length === 1 ? 'open' : ''} style="margin-bottom:var(--space-sm);">
             <summary class="game-group__head"><span>${gr.label}</span><span class="game-group__count">${gr.topics.length}</span></summary>
             ${gr.topics.map(g => `<a href="contributor/topic.html?id=${g.id}&lang=${langData.id}" class="topic-card">
@@ -502,7 +502,7 @@
           <div class="locked-zone">
             <div class="locked-zone__content">${fakeCards}${fakeCards}</div>
             <div class="locked-zone__overlay">
-              <div class="locked-zone__icon">🗣️</div>
+              <div class="locked-zone__icon"><img src="assets/icons/contributor.png" class="ico ico--lg" alt=""></div>
               <div class="locked-zone__title">${t.contrib_zone_title}</div>
               <div class="locked-zone__desc">${t.contrib_zone_desc}</div>
               <a href="profile/index.html" class="btn btn--primary btn--sm">${t.contrib_zone_btn}</a>
@@ -510,7 +510,7 @@
           </div>
         `}
         ${isModerator ? `
-          <div class="section-label" style="margin-top:var(--space-xl);">🔵 ${currentLang==='sw'?'Ukanda wa Wasimamizi':'Moderators Zone'}</div>
+          <div class="section-label" style="margin-top:var(--space-xl);"><img src="assets/icons/moderator.png" class="ico" alt=""> ${currentLang==='sw'?'Ukanda wa Wasimamizi':'Moderators Zone'}</div>
           <a href="moderator/index.html" class="btn btn--secondary w-full" style="justify-content:center;display:flex;">
             ${currentLang==='sw'?'Dashibodi ya Msimamizi':'Moderator Dashboard'}
           </a>
@@ -518,7 +518,7 @@
           <div class="locked-zone" style="margin-top:var(--space-lg);">
             <div class="locked-zone__content">${fakeCards}</div>
             <div class="locked-zone__overlay">
-              <div class="locked-zone__icon">✅</div>
+              <div class="locked-zone__icon"><img src="assets/icons/moderator.png" class="ico ico--lg" alt=""></div>
               <div class="locked-zone__title">${t.mod_zone_title}</div>
               <div class="locked-zone__desc">${t.mod_zone_desc}</div>
               <a href="profile/index.html" class="btn btn--secondary btn--sm">${t.mod_zone_btn}</a>
@@ -563,7 +563,7 @@
       const items = t.culture_items
       document.getElementById('cultureCards').innerHTML = Object.entries(items).map(([key, item]) =>
         `<a href="#" class="culture-card" onclick="return false;">
-          <div class="culture-card__icon">${item.icon}</div>
+          <div class="culture-card__icon"><img src="assets/icons/${key}.png" class="ico ico--lg" alt=""></div>
           <div>
             <div class="culture-card__name">${item.name}</div>
             <div class="culture-card__count">${t.culture_empty}</div>
