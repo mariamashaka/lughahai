@@ -96,7 +96,19 @@
   "answer_of": {
     "wy2": "gm3_sawa",
     "gm5_maji_kunawa": "gm3_nawa_mikono",
-    "po11": "gm2_chukua",
-    "gm3_nawa_mikono": "gm5_choo_pale"
-  }
+    "po11": "gm2_chukua"
+  },
+  "fit_groups": [
+    [
+      "wy2",
+      "gm5_nataka_chooni",
+      "gm5_maji_kunawa",
+      "gm4_bafu_wapi",
+      "gm4_nataka_kuoga"
+    ],
+    [
+      "po11",
+      "po10"
+    ]
+  ]
 }

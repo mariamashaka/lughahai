@@ -249,7 +249,7 @@
   // Содержание урока приходит из data/lessons/<id>.json, структура курса — из data/course.json.
   let TOPIC = '', TOPIC_JSON = ''
   let EXTRA = []                // дополнительные фразы темы: варианты-обманки
-  let LESSON = [], PRACTICE = [], ANSWER_OF = {}
+  let LESSON = [], PRACTICE = [], ANSWER_OF = {}, FIT_GROUPS = []
   let EXTRA_TOPICS = [], topicOf = {}, CHOICES = {}, CHOICE_DEFAULT = {}
   let SCENES = {}, SCENE_BG = null, curScene = null, curProps = '', posed = {}, poseTimer = {}, poseTok = {}
   let LESSON_ID = ''
@@ -938,11 +938,11 @@
   async function buildReview(r) {
     let saved = null
     try { saved = JSON.parse(localStorage.getItem(reviewKey()) || 'null') } catch (e) {}
-    const per = [], answer = {}
+    const per = [], answer = {}, fit = []
     for (const id of r.of) {
-      try { const j = await (await fetch('../data/lessons/' + encodeURIComponent(id) + '.json')).json(); per.push(j.practice || []); Object.assign(answer, j.answer_of || {}) } catch (e) { per.push([]) }
+      try { const j = await (await fetch('../data/lessons/' + encodeURIComponent(id) + '.json')).json(); per.push(j.practice || []); Object.assign(answer, j.answer_of || {}); fit.push(...(j.fit_groups || [])) } catch (e) { per.push([]) }
     }
-    ANSWER_OF = answer
+    ANSWER_OF = answer; FIT_GROUPS = fit
     if (saved && saved.length) { PRACTICE = saved; return }
     const all = [...new Set(per.flat())], errs = loadErrs(), n = r.count || 10, pick = []
     all.filter(i => errs[i] > 0).sort((a, b) => errs[b] - errs[a]).forEach(i => { if (pick.length < n) pick.push(i) })
@@ -1014,8 +1014,16 @@
     if (d.stub) w.appendChild(el('span', 'tag', i18n[lang].sample))
     return w
   }
-  function distractors(id, n, sameStub) {
-    const t = info(id), pool = [...new Set([...PRACTICE, ...EXTRA])].filter(x => x !== id)
+  // для «продолжи диалог»: все фразы, которые тоже подходят к той же реплике Анны, нельзя ставить в обманки
+  function fitsSame(id) {
+    const q = ANSWER_OF[id], ok = new Set([id])
+    Object.keys(ANSWER_OF).forEach(k => { if (ANSWER_OF[k] === q) ok.add(k) })
+    FIT_GROUPS.forEach(g => { if (g.some(x => ok.has(x))) g.forEach(x => ok.add(x)) })
+    return ok
+  }
+  function distractors(id, n, sameStub, reply) {
+    const t = info(id), bad = reply ? fitsSame(id) : null
+    const pool = [...new Set([...PRACTICE, ...EXTRA])].filter(x => x !== id && !(bad && bad.has(x)))
     const ok = pool.map(info).filter(d => d.gloss !== t.gloss && d.tribal !== t.tribal && (sameStub === undefined || d.stub === sameStub))
     // обманки похожей длины, чтобы по длине ответ не угадывался
     ok.sort((a, b) => Math.abs(a.gloss.length - t.gloss.length) - Math.abs(b.gloss.length - t.gloss.length))
@@ -1172,7 +1180,7 @@
     } else {                                          // reply: Анна говорит вопрос, ученик выбирает ответ
       const q = info(ANSWER_OF[id]); prompt.appendChild(tribalNode(q)); prompt.appendChild(miniBtn(q, false)); kind = 'tribal'
     }
-    options = shuffle([t, ...distractors(id, 3, kind === 'tribal' ? t.stub : undefined)])
+    options = shuffle([t, ...distractors(id, 3, kind === 'tribal' ? t.stub : undefined, type === 'reply')])
     if (type === 'listen' && !t.stub && t.audio) setTimeout(() => { if (exState && exState.id === id) play(t.audio, false) }, 350)
     options.forEach(d => {
       const b = el('button', 'opt'); b.type = 'button'
@@ -1359,7 +1367,7 @@
     }
     try {
       const lj = await (await fetch('../data/lessons/' + encodeURIComponent(LESSON_ID) + '.json')).json()
-      LESSON = lj.dialogue || []; PRACTICE = lj.practice || []; ANSWER_OF = lj.answer_of || {}
+      LESSON = lj.dialogue || []; PRACTICE = lj.practice || []; ANSWER_OF = lj.answer_of || {}; FIT_GROUPS = lj.fit_groups || []
       TOPIC = lj.topic; TOPIC_JSON = '../' + lj.topic_json; EXTRA_TOPICS = lj.extra_topics || []; SCENES = lj.scenes || {}
       REVIEW = lj.review || null; WRITE_IDS = new Set(lj.write || []); STEPS = lj.steps || {}
       if (REVIEW) await buildReview(REVIEW)

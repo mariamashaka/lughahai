@@ -292,14 +292,10 @@
     "wa2"
   ],
   "answer_of": {
-    "wa3": "gm3_karibu_ndani",
     "po11": "gm3_nawa_mikono",
     "gm3_hii_ni_nini": "gm3_karibu_chakula",
     "gm3_ni_moto": "gm3_hii_ugali",
-    "gm3_ni_tamu": "gm3_pole_pole",
-    "po3": "gm3_kula_kula",
-    "po10": "gm3_unataka_tena",
-    "wa2": "gm3_karibu_ndani"
+    "po10": "gm3_unataka_tena"
   },
   "scenes": {
     "room": {
@@ -307,5 +303,20 @@
       "color": "#6b4a35",
       "place": "anna_door"
     }
-  }
+  },
+  "fit_groups": [
+    [
+      "gm3_ni_moto",
+      "gm3_ni_tamu"
+    ],
+    [
+      "po11",
+      "po10"
+    ],
+    [
+      "po3",
+      "gm2_nataka_maji",
+      "gm2_ninahitaji_maji"
+    ]
+  ]
 }

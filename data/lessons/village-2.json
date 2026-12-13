@@ -127,10 +127,20 @@
     "wy6"
   ],
   "answer_of": {
-    "wa2": "gr8",
     "po3": "gm2_kisima_pale",
     "po11": "gm2_maji_baridi",
     "gm2_nataka_maji": "gm2_kitu_kingine",
     "po4": "po11"
-  }
+  },
+  "fit_groups": [
+    [
+      "po3",
+      "gm2_nataka_maji",
+      "gm2_ninahitaji_maji"
+    ],
+    [
+      "po11",
+      "po10"
+    ]
+  ]
 }

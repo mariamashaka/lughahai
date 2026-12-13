@@ -41,7 +41,6 @@
     "po11"
   ],
   "answer_of": {
-    "hr_ninakaa_hapa": "mz_karibu",
     "hr_kwaheri": "mz_kwaheri",
     "po11": "mz_karibu"
   },
@@ -157,5 +156,11 @@
       "npc": "john",
       "gender": "m"
     }
+  ],
+  "fit_groups": [
+    [
+      "po11",
+      "po10"
+    ]
   ]
 }

@@ -143,8 +143,19 @@
   "answer_of": {
     "gm4_bafu_wapi": "gr8",
     "gm4_nipe_sabuni": "gm3_sawa",
-    "gm4_nimemaliza": "gm2_chukua",
-    "gm4_nipe_taulo": "gm2_chukua",
     "po11": "gm2_chukua"
-  }
+  },
+  "fit_groups": [
+    [
+      "gm4_nipe_sabuni",
+      "gm4_nipe_taulo",
+      "gm4_bafu_wapi",
+      "gm5_maji_kunawa",
+      "gm4_nataka_kuoga"
+    ],
+    [
+      "po11",
+      "po10"
+    ]
+  ]
 }
