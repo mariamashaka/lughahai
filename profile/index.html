@@ -7,25 +7,25 @@
   <link rel="stylesheet" href="../css/style.css" />
   <style>
     .lang-switcher{display:flex;align-items:center;background:var(--cream-dark);border-radius:var(--radius-xl);padding:3px;gap:2px;}
-    .lang-switcher__btn{padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.8rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition);}
+    .lang-switcher__btn{padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.9rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition);}
     .lang-switcher__btn.active{background:var(--white);color:var(--green-deep);box-shadow:0 1px 4px var(--shadow-warm);}
     .avatar{width:64px;height:64px;border-radius:50%;background:var(--green-deep);color:var(--cream);display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:600;flex-shrink:0;}
     .profile-header{background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-lg);padding:var(--space-xl);box-shadow:0 2px 12px var(--shadow-warm);display:flex;align-items:flex-start;gap:var(--space-lg);margin-bottom:var(--space-xl);}
     .profile-header__name{font-size:1.3rem;font-weight:600;color:var(--green-deep);margin-bottom:4px;}
-    .profile-header__email{font-size:0.875rem;color:var(--text-soft);margin-bottom:var(--space-md);}
+    .profile-header__email{font-size:0.95rem;color:var(--text-soft);margin-bottom:var(--space-md);}
     .card{background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-lg);padding:var(--space-lg);box-shadow:0 2px 8px var(--shadow-warm);margin-bottom:var(--space-md);}
-    .card__title{font-size:0.72rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:var(--space-md);padding-bottom:var(--space-sm);border-bottom:1px solid var(--cream-border);}
-    .role-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 12px;border-radius:var(--radius-xl);font-size:0.78rem;font-weight:500;background:var(--cream-dark);color:var(--text-mid);}
+    .card__title{font-size:0.875rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:var(--space-md);padding-bottom:var(--space-sm);border-bottom:1px solid var(--cream-border);}
+    .role-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 12px;border-radius:var(--radius-xl);font-size:0.9rem;font-weight:500;background:var(--cream-dark);color:var(--text-mid);}
     .request-role-card{background:var(--green-mist);border:1px solid var(--green-pale);border-radius:var(--radius-lg);padding:var(--space-lg);margin-bottom:var(--space-md);}
     .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-md);}
     .stat-item{text-align:center;}
     .stat-item__value{font-size:1.4rem;font-weight:600;color:var(--green-deep);}
-    .stat-item__label{font-size:0.72rem;color:var(--text-muted);}
+    .stat-item__label{font-size:0.875rem;color:var(--text-muted);}
     .loading{text-align:center;padding:var(--space-2xl);color:var(--text-muted);}
     @media(max-width:800px){.two-col{grid-template-columns:1fr !important;}}
   </style>
 </head>
-<body>
+<body class="site">
 
   <nav class="nav">
     <div class="container">
@@ -54,7 +54,7 @@
       <p class="footer__tagline" data-i18n="footer_tagline">Lugha hai, zilizohifadhiwa kwa vizazi.</p>
       <div class="footer__bottom">
         <span>© 2026 Lugha Hai.</span>
-        <span style="color:var(--green-pale);font-size:0.8rem;">Created by Mariia Rukavishnikova · Built with ♥ in Tanzania</span>
+        <span style="color:var(--green-pale);font-size:0.9rem;">Created by Mariia Rukavishnikova · Built with ♥ in Tanzania</span>
       </div>
     </div>
   </footer>
@@ -214,11 +214,11 @@
             <div class="card">
               <div class="card__title">${t.roles_title}</div>
               ${nonLearner.length === 0
-                ? `<p style="font-size:0.85rem;color:var(--text-soft);">${t.no_roles}</p>`
+                ? `<p style="font-size:0.9rem;color:var(--text-soft);">${t.no_roles}</p>`
                 : nonLearner.map(r => `
                     <div style="display:flex;align-items:center;justify-content:space-between;padding:var(--space-sm) 0;border-bottom:1px solid var(--cream-border);">
                       <span>${roleIcon[r.role]||'👤'} ${roleLabel[r.role]||r.role}</span>
-                      <span class="badge badge--approved" style="font-size:0.72rem;">${r.language_id}</span>
+                      <span class="badge badge--approved" style="font-size:0.875rem;">${r.language_id}</span>
                     </div>`
                   ).join('')
               }
@@ -227,7 +227,7 @@
             <!-- Request role -->
             <div class="request-role-card">
               <div style="font-size:0.9rem;font-weight:600;color:var(--green-deep);margin-bottom:var(--space-sm);">${t.request_title}</div>
-              <p style="font-size:0.82rem;color:var(--text-mid);line-height:1.6;margin-bottom:var(--space-md);">${t.request_text}</p>
+              <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.6;margin-bottom:var(--space-md);">${t.request_text}</p>
               <div id="requestForm" style="display:flex;flex-direction:column;gap:var(--space-md);">
                 <div class="form-group">
                   <label class="form-label">${t.request_role_label}</label>

@@ -13,7 +13,7 @@
     }
     .lang-switcher__btn {
       padding:4px 12px; border-radius:var(--radius-xl); border:none;
-      background:transparent; font-size:0.8rem; font-weight:500;
+      background:transparent; font-size:0.9rem; font-weight:500;
       color:var(--text-soft); cursor:pointer; transition:all var(--transition);
     }
     .lang-switcher__btn.active {
@@ -38,7 +38,7 @@
     }
     .admin-sidebar__section {
       padding:var(--space-sm) var(--space-lg);
-      font-size:0.68rem;
+      font-size:0.875rem;
       font-weight:500;
       letter-spacing:0.1em;
       text-transform:uppercase;
@@ -50,7 +50,7 @@
       align-items:center;
       gap:var(--space-md);
       padding:var(--space-sm) var(--space-lg);
-      font-size:0.88rem;
+      font-size:0.95rem;
       color:var(--green-pale);
       transition:all var(--transition);
       cursor:pointer;
@@ -73,7 +73,7 @@
       color:var(--white);
       border-radius:99px;
       padding:1px 7px;
-      font-size:0.68rem;
+      font-size:0.875rem;
       font-weight:600;
     }
 
@@ -110,11 +110,11 @@
       margin-bottom:4px;
     }
     .stat-card__label {
-      font-size:0.78rem;
+      font-size:0.9rem;
       color:var(--text-muted);
     }
     .stat-card__delta {
-      font-size:0.75rem;
+      font-size:0.875rem;
       color:var(--green-soft);
       margin-top:4px;
     }
@@ -142,12 +142,12 @@
       font-weight:600;
       color:var(--green-deep);
     }
-    table { width:100%; border-collapse:collapse; font-size:0.875rem; }
+    table { width:100%; border-collapse:collapse; font-size:0.95rem; }
     thead { background:var(--cream); }
     thead th {
       padding:10px var(--space-lg);
       text-align:left;
-      font-size:0.72rem;
+      font-size:0.875rem;
       font-weight:500;
       letter-spacing:0.06em;
       text-transform:uppercase;
@@ -178,7 +178,7 @@
     }
     .alert-card__icon { font-size:1.2rem; flex-shrink:0; }
     .alert-card__title { font-weight:500; color:var(--text-dark); margin-bottom:4px; }
-    .alert-card__sub   { font-size:0.78rem; color:var(--text-muted); }
+    .alert-card__sub   { font-size:0.9rem; color:var(--text-muted); }
     .alert-card__actions { margin-left:auto; display:flex; gap:var(--space-sm); flex-shrink:0; }
 
     /* Section panel */
@@ -216,7 +216,7 @@
     }
   </style>
 </head>
-<body>
+<body class="site">
 
   <!-- NAV -->
   <nav class="nav">
@@ -224,7 +224,7 @@
       <div class="nav__inner">
         <a href="../index.html" class="nav__logo">Lugha <span>Hai</span></a>
         <div style="display:flex; align-items:center; gap:var(--space-md);">
-          <span style="font-size:0.78rem; color:var(--text-muted);" data-i18n="admin_label">Msimamizi Mkuu</span>
+          <span style="font-size:0.9rem; color:var(--text-muted);" data-i18n="admin_label">Msimamizi Mkuu</span>
           <div class="lang-switcher">
             <button class="lang-switcher__btn active" onclick="setLang('sw')" id="btn-sw">SW</button>
             <button class="lang-switcher__btn" onclick="setLang('en')" id="btn-en">EN</button>
@@ -275,7 +275,7 @@
       </a>
 
       <div style="padding:var(--space-lg); margin-top:auto;">
-        <a href="../index.html" style="font-size:0.78rem; color:var(--green-pale);" data-i18n="nav_view_site">← Angalia tovuti</a>
+        <a href="../index.html" style="font-size:0.9rem; color:var(--green-pale);" data-i18n="nav_view_site">← Angalia tovuti</a>
       </div>
     </div>
 
@@ -370,15 +370,15 @@
           <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-lg); text-align:center;">
             <div>
               <div style="font-size:1.4rem; font-weight:600; color:var(--green-deep);">5,000</div>
-              <div style="font-size:0.78rem; color:var(--text-muted);" data-i18n="pay_paid">TZS iliyolipwa</div>
+              <div style="font-size:0.9rem; color:var(--text-muted);" data-i18n="pay_paid">TZS iliyolipwa</div>
             </div>
             <div>
               <div style="font-size:1.4rem; font-weight:600; color:var(--gold);">0</div>
-              <div style="font-size:0.78rem; color:var(--text-muted);" data-i18n="pay_pending">TZS inayosubiri</div>
+              <div style="font-size:0.9rem; color:var(--text-muted);" data-i18n="pay_pending">TZS inayosubiri</div>
             </div>
             <div>
               <div style="font-size:1.4rem; font-weight:600; color:var(--text-muted);">5,000</div>
-              <div style="font-size:0.78rem; color:var(--text-muted);" data-i18n="pay_total">TZS jumla</div>
+              <div style="font-size:0.9rem; color:var(--text-muted);" data-i18n="pay_total">TZS jumla</div>
             </div>
           </div>
         </div>
@@ -466,18 +466,18 @@
         const pct = Math.round(l.topics_done / l.topics_total * 100);
         return `<tr>
           <td class="td-name">${l.name}</td>
-          <td><span class="badge badge--approved" style="font-size:0.72rem;">${l.level}</span></td>
+          <td><span class="badge badge--approved" style="font-size:0.875rem;">${l.level}</span></td>
           <td>
             <div style="display:flex; align-items:center; gap:var(--space-sm);">
               <div class="progress" style="width:80px; flex-shrink:0;">
                 <div class="progress__fill" style="width:${pct}%;"></div>
               </div>
-              <span style="font-size:0.78rem; color:var(--text-soft);">${l.topics_done}/${l.topics_total}</span>
+              <span style="font-size:0.9rem; color:var(--text-soft);">${l.topics_done}/${l.topics_total}</span>
             </div>
           </td>
           <td>${l.contributors}</td>
           <td>${l.moderator}</td>
-          <td><span class="badge badge--approved" style="font-size:0.72rem;">${t.status_active}</span></td>
+          <td><span class="badge badge--approved" style="font-size:0.875rem;">${t.status_active}</span></td>
         </tr>`;
       }).join('');
 
@@ -487,7 +487,7 @@
         const roleBadge = u.role === 'contributor' ? 'badge--approved' : 'badge--review';
         return `<tr>
           <td class="td-name">${u.name}</td>
-          <td><span class="badge ${roleBadge}" style="font-size:0.72rem;">${roleLabel}</span></td>
+          <td><span class="badge ${roleBadge}" style="font-size:0.875rem;">${roleLabel}</span></td>
           <td>${u.lang}</td>
           <td>${u.topics}</td>
           <td style="color:var(--green-soft); font-weight:500;">${u.quality}</td>

@@ -7,19 +7,19 @@
   <link rel="stylesheet" href="../css/style.css" />
   <style>
     .lang-switcher { display:flex;align-items:center;background:var(--cream-dark);border-radius:var(--radius-xl);padding:3px;gap:2px; }
-    .lang-switcher__btn { padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.8rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition); }
+    .lang-switcher__btn { padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.9rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition); }
     .lang-switcher__btn.active { background:var(--white);color:var(--green-deep);box-shadow:0 1px 4px var(--shadow-warm); }
 
     .admin-layout { display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 65px); }
     .admin-sidebar { background:var(--green-deep);padding:var(--space-lg) 0;position:sticky;top:65px;height:calc(100vh - 65px);overflow-y:auto; }
-    .admin-sidebar__section { padding:var(--space-sm) var(--space-lg);font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-pale);margin-top:var(--space-md); }
-    .admin-nav-link { display:flex;align-items:center;gap:var(--space-md);padding:var(--space-sm) var(--space-lg);font-size:0.88rem;color:var(--green-pale);transition:all var(--transition);cursor:pointer;border-left:3px solid transparent;text-decoration:none; }
+    .admin-sidebar__section { padding:var(--space-sm) var(--space-lg);font-size:0.875rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-pale);margin-top:var(--space-md); }
+    .admin-nav-link { display:flex;align-items:center;gap:var(--space-md);padding:var(--space-sm) var(--space-lg);font-size:0.95rem;color:var(--green-pale);transition:all var(--transition);cursor:pointer;border-left:3px solid transparent;text-decoration:none; }
     .admin-nav-link:hover { background:rgba(255,255,255,0.06);color:var(--cream); }
     .admin-nav-link.active { background:rgba(255,255,255,0.10);color:var(--cream);border-left-color:var(--terracotta); }
     .admin-nav-link__icon { font-size:1rem;width:20px;text-align:center; }
     .admin-content { padding:var(--space-xl);background:var(--cream); }
     .admin-page-title { font-size:1.4rem;font-weight:600;color:var(--green-deep);margin-bottom:4px; }
-    .admin-page-sub { font-size:0.85rem;color:var(--text-muted);margin-bottom:var(--space-xl); }
+    .admin-page-sub { font-size:0.9rem;color:var(--text-muted);margin-bottom:var(--space-xl); }
 
     /* Section header */
     .section-header {
@@ -29,11 +29,11 @@
       border-bottom:2px solid var(--green-mist);
     }
     .section-header__title {
-      font-size:0.78rem;font-weight:600;letter-spacing:0.08em;
+      font-size:0.9rem;font-weight:600;letter-spacing:0.08em;
       text-transform:uppercase;color:var(--green-deep);
     }
     .section-header__badge {
-      font-size:0.7rem;padding:2px 10px;border-radius:99px;
+      font-size:0.875rem;padding:2px 10px;border-radius:99px;
       background:var(--green-mist);color:var(--green-deep);font-weight:500;
     }
 
@@ -55,7 +55,7 @@
     .topic-row.saving { opacity:0.6; pointer-events:none; }
 
     .topic-name { font-weight:500;color:var(--text-dark);font-size:0.9rem; }
-    .topic-name span { display:block;font-size:0.75rem;color:var(--text-muted);font-weight:400;margin-top:2px; }
+    .topic-name span { display:block;font-size:0.875rem;color:var(--text-muted);font-weight:400;margin-top:2px; }
 
     /* Price input */
     .price-wrap { position:relative; }
@@ -72,12 +72,12 @@
     .price-input.changed { border-color:var(--gold); }
     .price-suffix {
       position:absolute;right:10px;top:50%;transform:translateY(-50%);
-      font-size:0.72rem;color:var(--text-muted);pointer-events:none;
+      font-size:0.875rem;color:var(--text-muted);pointer-events:none;
     }
 
     /* Toggle switch */
     .toggle-wrap { display:flex;align-items:center;gap:var(--space-sm); }
-    .toggle-label { font-size:0.78rem;color:var(--text-soft); }
+    .toggle-label { font-size:0.9rem;color:var(--text-soft); }
     .toggle {
       position:relative;width:44px;height:24px;flex-shrink:0;
     }
@@ -99,7 +99,7 @@
     .save-row-btn {
       padding:6px 16px;border-radius:var(--radius-md);border:none;
       background:var(--green-deep);color:var(--cream);
-      font-size:0.78rem;font-weight:500;cursor:pointer;
+      font-size:0.9rem;font-weight:500;cursor:pointer;
       transition:all var(--transition);white-space:nowrap;
       font-family:var(--font-body);
     }
@@ -113,7 +113,7 @@
       border-radius:var(--radius-md);padding:var(--space-md) var(--space-lg);
       margin-bottom:var(--space-xl);
       display:flex;align-items:flex-start;gap:var(--space-md);
-      font-size:0.85rem;color:var(--green-deep);
+      font-size:0.9rem;color:var(--green-deep);
     }
 
     /* Toast */
@@ -121,7 +121,7 @@
       position:fixed;bottom:24px;right:24px;
       background:var(--green-deep);color:var(--cream);
       padding:12px 20px;border-radius:12px;
-      font-size:0.875rem;font-weight:500;
+      font-size:0.95rem;font-weight:500;
       box-shadow:0 4px 16px rgba(0,0,0,0.18);
       z-index:9999;opacity:0;transform:translateY(8px);
       transition:all 0.25s ease;pointer-events:none;
@@ -141,14 +141,14 @@
     }
   </style>
 </head>
-<body>
+<body class="site">
 
   <nav class="nav">
     <div class="container" style="max-width:100%;padding:0 var(--space-lg);">
       <div class="nav__inner">
         <a href="../index.html" class="nav__logo">Lugha <span>Hai</span></a>
         <div style="display:flex;align-items:center;gap:var(--space-md);">
-          <span style="font-size:0.78rem;color:var(--text-muted);" data-i18n="admin_label">Msimamizi Mkuu</span>
+          <span style="font-size:0.9rem;color:var(--text-muted);" data-i18n="admin_label">Msimamizi Mkuu</span>
           <div class="lang-switcher">
             <button class="lang-switcher__btn active" id="btn-sw">SW</button>
             <button class="lang-switcher__btn" id="btn-en">EN</button>
@@ -172,7 +172,7 @@
       <div class="admin-sidebar__section">FEDHA</div>
       <a href="#" class="admin-nav-link"><span class="admin-nav-link__icon">💰</span><span>Malipo</span></a>
       <div style="padding:var(--space-lg);">
-        <a href="../index.html" style="font-size:0.78rem;color:var(--green-pale);">← Angalia tovuti</a>
+        <a href="../index.html" style="font-size:0.9rem;color:var(--green-pale);">← Angalia tovuti</a>
       </div>
     </div>
 

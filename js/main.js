@@ -226,7 +226,7 @@ LH.statusBadge = function(status, lang) {
     revision:    { cls: 'badge--revision',    sw: '❌ Marekebisho',  en: '❌ Needs revision' }
   };
   const s = map[status] || map.pending;
-  return `<span class="badge ${s.cls}" style="font-size:0.72rem;">${s[lang]}</span>`;
+  return `<span class="badge ${s.cls}" style="font-size:0.875rem;">${s[lang]}</span>`;
 };
 
 // ─────────────────────────────────────────────

@@ -7,15 +7,15 @@
   <link rel="stylesheet" href="css/style.css" />
   <style>
     .lang-switcher{display:flex;align-items:center;background:var(--cream-dark);border-radius:var(--radius-xl);padding:3px;gap:2px;}
-    .lang-switcher__btn{padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.8rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition);}
+    .lang-switcher__btn{padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.9rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition);}
     .lang-switcher__btn.active{background:var(--white);color:var(--green-deep);box-shadow:0 1px 4px var(--shadow-warm);}
     .lang-hero{background:var(--green-deep);padding:var(--space-xl) 0;}
     .lang-hero__name{font-family:var(--font-display);font-size:clamp(2rem,5vw,3rem);font-weight:600;color:var(--cream);margin-bottom:var(--space-sm);}
     .lang-hero__tribe{font-size:0.9rem;color:var(--green-pale);margin-bottom:var(--space-lg);line-height:1.7;}
     .lang-hero__stats{display:flex;gap:var(--space-xl);flex-wrap:wrap;}
     .lang-hero__stat-value{font-size:1.6rem;font-weight:600;color:var(--cream);}
-    .lang-hero__stat-label{font-size:0.72rem;color:var(--green-pale);margin-top:2px;}
-    .lang-hero__breadcrumb{font-size:0.78rem;color:var(--green-pale);opacity:0.7;margin-bottom:var(--space-md);}
+    .lang-hero__stat-label{font-size:0.875rem;color:var(--green-pale);margin-top:2px;}
+    .lang-hero__breadcrumb{font-size:0.9rem;color:var(--green-pale);opacity:0.7;margin-bottom:var(--space-md);}
     .lang-hero__breadcrumb a{color:var(--green-pale);opacity:0.7;}
     .hero-images{display:flex;gap:var(--space-md);align-items:center;flex-shrink:0;flex-wrap:wrap;}
     .hero-flags{display:flex;gap:var(--space-md);flex-wrap:wrap;margin:var(--space-md) 0 var(--space-lg);}
@@ -36,7 +36,7 @@
     .lmap__label.is-water{color:#1f5f56;font-style:italic;}
     .lmap__conn{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:2;}
     .lmap__conn line{stroke:#FFF8EA;stroke-width:2;stroke-dasharray:6 5;filter:drop-shadow(0 0 1.5px #1b140d);}
-    .lmap__legend{display:flex;gap:var(--space-lg);flex-wrap:wrap;margin-top:var(--space-md);font-size:0.82rem;color:var(--green-pale);}
+    .lmap__legend{display:flex;gap:var(--space-lg);flex-wrap:wrap;margin-top:var(--space-md);font-size:0.9rem;color:var(--green-pale);}
     .lmap__lg{display:inline-flex;align-items:center;gap:8px;}
     .lmap__lg i{width:14px;height:14px;display:inline-block;border:1px solid rgba(255,255,255,0.5);}
     @media(max-width:900px){
@@ -53,7 +53,7 @@
     .learn-btn{background:var(--terracotta);color:var(--white);padding:1rem 2.5rem;border-radius:var(--radius-xl);font-size:1.1rem;font-weight:600;border:none;cursor:pointer;transition:all var(--transition);white-space:nowrap;font-family:var(--font-body);text-decoration:none;display:inline-flex;align-items:center;gap:var(--space-sm);}
     .learn-btn:hover{background:#b05e38;transform:translateY(-2px);box-shadow:0 6px 20px rgba(196,113,74,0.4);}
     .three-col{display:grid;grid-template-columns:1fr 260px 280px;gap:var(--space-lg);align-items:start;}
-    .section-label{font-size:0.72rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:var(--space-md);margin-top:var(--space-xl);padding-bottom:var(--space-sm);border-bottom:1px solid var(--cream-border);}
+    .section-label{font-size:0.875rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:var(--space-md);margin-top:var(--space-xl);padding-bottom:var(--space-sm);border-bottom:1px solid var(--cream-border);}
     .section-label:first-child{margin-top:0;}
     .topic-card{background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-md);padding:var(--space-md) var(--space-lg);display:flex;align-items:center;justify-content:space-between;gap:var(--space-md);transition:all var(--transition);cursor:pointer;text-decoration:none;margin-bottom:var(--space-sm);}
     .topic-card:hover{border-color:var(--green-pale);box-shadow:0 4px 16px var(--shadow-warm);transform:translateX(3px);}
@@ -65,29 +65,29 @@
     .locked-zone__overlay{position:absolute;inset:0;background:rgba(247,243,236,0.85);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--space-xl);text-align:center;backdrop-filter:blur(2px);}
     .locked-zone__icon{font-size:2rem;margin-bottom:var(--space-md);}
     .locked-zone__title{font-size:1rem;font-weight:600;color:var(--green-deep);margin-bottom:var(--space-sm);}
-    .locked-zone__desc{font-size:0.85rem;color:var(--text-mid);line-height:1.6;margin-bottom:var(--space-lg);max-width:340px;}
+    .locked-zone__desc{font-size:0.9rem;color:var(--text-mid);line-height:1.6;margin-bottom:var(--space-lg);max-width:340px;}
     .info-card{background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-lg);padding:var(--space-lg);box-shadow:0 2px 8px var(--shadow-warm);margin-bottom:var(--space-md);}
-    .info-card__title{font-size:0.72rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:var(--space-md);padding-bottom:var(--space-sm);border-bottom:1px solid var(--cream-border);}
-    .info-row{display:flex;justify-content:space-between;align-items:flex-start;padding:var(--space-sm) 0;border-bottom:1px solid var(--cream-border);font-size:0.85rem;gap:var(--space-md);}
+    .info-card__title{font-size:0.875rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:var(--space-md);padding-bottom:var(--space-sm);border-bottom:1px solid var(--cream-border);}
+    .info-row{display:flex;justify-content:space-between;align-items:flex-start;padding:var(--space-sm) 0;border-bottom:1px solid var(--cream-border);font-size:0.9rem;gap:var(--space-md);}
     .info-row:last-child{border-bottom:none;}
     .info-row__label{color:var(--text-soft);flex-shrink:0;}
     .info-row__value{color:var(--text-dark);font-weight:500;text-align:right;}
     .progress-card{background:var(--green-deep);border-radius:var(--radius-lg);padding:var(--space-lg);margin-bottom:var(--space-md);}
-    .progress-card__title{font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--green-pale);margin-bottom:var(--space-md);}
+    .progress-card__title{font-size:0.875rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--green-pale);margin-bottom:var(--space-md);}
     .progress-card__pct{font-size:2rem;font-weight:600;color:var(--cream);margin-bottom:4px;}
-    .progress-card__sub{font-size:0.78rem;color:var(--green-pale);margin-bottom:var(--space-md);}
+    .progress-card__sub{font-size:0.9rem;color:var(--green-pale);margin-bottom:var(--space-md);}
     .progress-bar-dark{height:6px;background:rgba(255,255,255,0.15);border-radius:99px;overflow:hidden;margin-bottom:var(--space-md);}
     .progress-bar-dark__fill{height:100%;background:var(--green-soft);border-radius:99px;}
-    .progress-stat{display:flex;justify-content:space-between;font-size:0.8rem;padding:4px 0;}
+    .progress-stat{display:flex;justify-content:space-between;font-size:0.9rem;padding:4px 0;}
     .progress-stat__label{color:var(--green-pale);}
     .progress-stat__value{color:var(--cream);font-weight:500;}
     .culture-card{background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-md);padding:var(--space-md);display:flex;align-items:center;gap:var(--space-md);cursor:pointer;transition:all var(--transition);text-decoration:none;margin-bottom:var(--space-sm);}
     .culture-card:hover{border-color:var(--green-pale);box-shadow:0 4px 12px var(--shadow-warm);transform:translateX(3px);}
     .culture-card__icon{font-size:1.4rem;width:40px;height:40px;border-radius:var(--radius-sm);background:var(--cream);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-    .culture-card__name{font-size:0.88rem;font-weight:500;color:var(--text-dark);}
-    .culture-card__count{font-size:0.72rem;color:var(--text-muted);margin-top:2px;}
+    .culture-card__name{font-size:0.95rem;font-weight:500;color:var(--text-dark);}
+    .culture-card__count{font-size:0.875rem;color:var(--text-muted);margin-top:2px;}
     .level-tabs{display:flex;gap:var(--space-sm);margin-bottom:var(--space-lg);flex-wrap:wrap;}
-    .level-tab{padding:5px 16px;border-radius:var(--radius-xl);border:1.5px solid var(--cream-border);background:var(--white);font-size:0.82rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition);}
+    .level-tab{padding:5px 16px;border-radius:var(--radius-xl);border:1.5px solid var(--cream-border);background:var(--white);font-size:0.9rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition);}
     .level-tab:hover{border-color:var(--green-soft);color:var(--green-deep);}
     .level-tab.active{background:var(--green-deep);border-color:var(--green-deep);color:var(--cream);}
     .level-tab.locked{opacity:0.4;cursor:not-allowed;}
@@ -99,10 +99,10 @@
     .game-group__head::before { content: '›'; display: inline-block; margin-right: 8px; transition: transform .15s; }
     .game-group[open] > .game-group__head::before { transform: rotate(90deg); }
     .game-group__head > span:first-child { flex: 1; }
-    .game-group__count { font-size: 0.75rem; color: var(--text-muted); font-weight: 400; }
+    .game-group__count { font-size: 0.875rem; color: var(--text-muted); font-weight: 400; }
   </style>
 </head>
-<body>
+<body class="site">
 
   <nav class="nav">
     <div class="container">
@@ -171,12 +171,12 @@
           <div class="info-card"><div class="info-card__title" data-i18n="info_title">HABARI ZA LUGHA</div><div id="infoRows"></div></div>
           <a href="auth/register.html" class="info-card" style="display:block;text-decoration:none;background:var(--green-mist);border-color:var(--green-pale);">
             <div class="info-card__title" style="color:var(--green-deep);" data-i18n="contrib_title">UNAZUNGUA LUGHA HII?</div>
-            <p style="font-size:0.82rem;color:var(--text-mid);line-height:1.6;margin-bottom:var(--space-md);" data-i18n="contrib_text">Jiunge kama mchangiaji na usaidie kuhifadhi lugha yako ya asili.</p>
+            <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.6;margin-bottom:var(--space-md);" data-i18n="contrib_text">Jiunge kama mchangiaji na usaidie kuhifadhi lugha yako ya asili.</p>
             <span class="btn btn--primary btn--sm" data-i18n="contrib_btn">Jiunge sasa</span>
           </a>
         </div>
         <div>
-          <div style="font-size:0.72rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:var(--space-md);" data-i18n="culture_label">HAZINA YA UTAMADUNI</div>
+          <div style="font-size:0.875rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:var(--space-md);" data-i18n="culture_label">HAZINA YA UTAMADUNI</div>
           <div id="cultureCards"></div>
         </div>
       </div>
@@ -189,7 +189,7 @@
       <p class="footer__tagline" data-i18n="footer_tagline">Lugha hai, zilizohifadhiwa kwa vizazi.</p>
       <div class="footer__bottom">
         <span>© 2026 Lugha Hai.</span>
-        <span style="color:var(--green-pale);font-size:0.8rem;">Created by Mariia Rukavishnikova · Built with ♥ in Tanzania</span>
+        <span style="color:var(--green-pale);font-size:0.9rem;">Created by Mariia Rukavishnikova · Built with ♥ in Tanzania</span>
       </div>
     </div>
   </footer>
@@ -471,7 +471,7 @@
           return `<a href="contributor/topic.html?id=${ref.id}&lang=${langData.id}" class="topic-card ${status==='approved'?'approved':''}">
             <div class="topic-card__name">${name}</div>
             <div class="topic-card__right">
-              <span class="badge ${badge}" style="font-size:0.7rem;">${label}</span>
+              <span class="badge ${badge}" style="font-size:0.875rem;">${label}</span>
               <span style="color:var(--text-muted);">›</span>
             </div>
           </a>`
@@ -494,7 +494,7 @@
             <summary class="game-group__head"><span>${gr.label}</span><span class="game-group__count">${gr.topics.length}</span></summary>
             ${gr.topics.map(g => `<a href="contributor/topic.html?id=${g.id}&lang=${langData.id}" class="topic-card">
               <div class="topic-card__name">${g.stage_label ? g.stage_label[nk] : (g.name ? g.name[nk] : g.id)}</div>
-              <div class="topic-card__right"><span class="badge badge--not-started" style="font-size:0.7rem;">${t.badge_pending}</span><span style="color:var(--text-muted);">›</span></div>
+              <div class="topic-card__right"><span class="badge badge--not-started" style="font-size:0.875rem;">${t.badge_pending}</span><span style="color:var(--text-muted);">›</span></div>
             </a>`).join('')}
           </details>`).join('')}` : ''}
         ` : ''}

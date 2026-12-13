@@ -7,12 +7,12 @@
   <link rel="stylesheet" href="../css/style.css" />
   <style>
     .lang-switcher { display:flex;align-items:center;background:var(--cream-dark);border-radius:var(--radius-xl);padding:3px;gap:2px; }
-    .lang-switcher__btn { padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.8rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition); }
+    .lang-switcher__btn { padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.9rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition); }
     .lang-switcher__btn.active { background:var(--white);color:var(--green-deep);box-shadow:0 1px 4px var(--shadow-warm); }
     .admin-layout { display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 65px); }
     .admin-sidebar { background:var(--green-deep);padding:var(--space-lg) 0;position:sticky;top:65px;height:calc(100vh - 65px);overflow-y:auto; }
-    .admin-sidebar__section { padding:var(--space-sm) var(--space-lg);font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-pale);margin-top:var(--space-md); }
-    .admin-nav-link { display:flex;align-items:center;gap:var(--space-md);padding:var(--space-sm) var(--space-lg);font-size:0.88rem;color:var(--green-pale);transition:all var(--transition);cursor:pointer;border-left:3px solid transparent;text-decoration:none; }
+    .admin-sidebar__section { padding:var(--space-sm) var(--space-lg);font-size:0.875rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-pale);margin-top:var(--space-md); }
+    .admin-nav-link { display:flex;align-items:center;gap:var(--space-md);padding:var(--space-sm) var(--space-lg);font-size:0.95rem;color:var(--green-pale);transition:all var(--transition);cursor:pointer;border-left:3px solid transparent;text-decoration:none; }
     .admin-nav-link:hover { background:rgba(255,255,255,0.06);color:var(--cream); }
     .admin-nav-link.active { background:rgba(255,255,255,0.10);color:var(--cream);border-left-color:var(--terracotta); }
     .admin-nav-link__icon { font-size:1rem;width:20px;text-align:center; }
@@ -40,7 +40,7 @@
     }
     .user-card__info { flex:1; min-width:200px; }
     .user-card__name { font-weight:600; color:var(--green-deep); margin-bottom:4px; font-size:1rem; }
-    .user-card__email { font-size:0.8rem; color:var(--text-muted); margin-bottom:var(--space-sm); }
+    .user-card__email { font-size:0.9rem; color:var(--text-muted); margin-bottom:var(--space-sm); }
     .user-card__tags { display:flex; gap:var(--space-sm); flex-wrap:wrap; }
     .user-card__stats {
       display:flex; gap:var(--space-xl); flex-shrink:0;
@@ -48,7 +48,7 @@
     }
     .user-stat { text-align:center; }
     .user-stat__value { font-size:1.1rem; font-weight:600; color:var(--green-deep); }
-    .user-stat__label { font-size:0.7rem; color:var(--text-muted); }
+    .user-stat__label { font-size:0.875rem; color:var(--text-muted); }
     .user-card__actions { display:flex; gap:var(--space-sm); align-items:center; flex-shrink:0; }
 
     /* Quality indicator */
@@ -68,14 +68,14 @@
     }
   </style>
 </head>
-<body>
+<body class="site">
 
   <nav class="nav">
     <div class="container" style="max-width:100%; padding:0 var(--space-lg);">
       <div class="nav__inner">
         <a href="../index.html" class="nav__logo">Lugha <span>Hai</span></a>
         <div style="display:flex;align-items:center;gap:var(--space-md);">
-          <span style="font-size:0.78rem;color:var(--text-muted);" data-i18n="admin_label">Msimamizi Mkuu</span>
+          <span style="font-size:0.9rem;color:var(--text-muted);" data-i18n="admin_label">Msimamizi Mkuu</span>
           <div class="lang-switcher">
             <button class="lang-switcher__btn active" onclick="setLang('sw')" id="btn-sw">SW</button>
             <button class="lang-switcher__btn" onclick="setLang('en')" id="btn-en">EN</button>
@@ -97,7 +97,7 @@
       <a href="disputes.html" class="admin-nav-link"><span class="admin-nav-link__icon">⚠️</span><span data-i18n="nav_disputes">Pingamizi</span></a>
       <div class="admin-sidebar__section" data-i18n="sidebar_finance">FEDHA</div>
       <a href="#" class="admin-nav-link"><span class="admin-nav-link__icon">💰</span><span data-i18n="nav_payments">Malipo</span></a>
-      <div style="padding:var(--space-lg);"><a href="../index.html" style="font-size:0.78rem;color:var(--green-pale);" data-i18n="nav_view_site">← Angalia tovuti</a></div>
+      <div style="padding:var(--space-lg);"><a href="../index.html" style="font-size:0.9rem;color:var(--green-pale);" data-i18n="nav_view_site">← Angalia tovuti</a></div>
     </div>
 
     <div class="admin-content">
@@ -176,12 +176,12 @@
               <div class="user-card__name">${u.name}</div>
               <div class="user-card__email">${u.email}</div>
               <div class="user-card__tags">
-                <span class="badge ${roleClass[u.role]||'badge--not-started'}" style="font-size:0.72rem;">
+                <span class="badge ${roleClass[u.role]||'badge--not-started'}" style="font-size:0.875rem;">
                   ${t['role_'+u.role]||u.role}
                 </span>
-                <span class="badge badge--not-started" style="font-size:0.72rem;">${u.lang}</span>
+                <span class="badge badge--not-started" style="font-size:0.875rem;">${u.lang}</span>
               </div>
-              <div style="font-size:0.75rem;color:var(--text-muted);margin-top:var(--space-sm);">
+              <div style="font-size:0.875rem;color:var(--text-muted);margin-top:var(--space-sm);">
                 ${t.joined} ${u.joined}
               </div>
             </div>

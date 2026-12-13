@@ -19,7 +19,7 @@
       border-radius: var(--radius-xl);
       border: none;
       background: transparent;
-      font-size: 0.8rem;
+      font-size: 0.9rem;
       font-weight: 500;
       color: var(--text-soft);
       cursor: pointer;
@@ -32,7 +32,7 @@
     }
   </style>
 </head>
-<body>
+<body class="site">
 
   <!-- NAV -->
   <nav class="nav">
@@ -79,19 +79,19 @@
       <div class="grid grid--4" style="text-align:center;">
         <div>
           <div style="font-family:var(--font-body); font-size:2rem; color:var(--cream); font-weight:600;">1</div>
-          <div style="font-size:0.8rem; color:var(--green-pale); margin-top:4px;" data-i18n="stat1">Lugha inayoendelea</div>
+          <div style="font-size:0.9rem; color:var(--green-pale); margin-top:4px;" data-i18n="stat1">Lugha inayoendelea</div>
         </div>
         <div>
           <div style="font-family:var(--font-body); font-size:2rem; color:var(--cream); font-weight:600;">41</div>
-          <div style="font-size:0.8rem; color:var(--green-pale); margin-top:4px;" data-i18n="stat2">Mada zilizopangwa (A1)</div>
+          <div style="font-size:0.9rem; color:var(--green-pale); margin-top:4px;" data-i18n="stat2">Mada zilizopangwa (A1)</div>
         </div>
         <div>
           <div style="font-family:var(--font-body); font-size:2rem; color:var(--cream); font-weight:600;">3</div>
-          <div style="font-size:0.8rem; color:var(--green-pale); margin-top:4px;" data-i18n="stat3">Wachangiaji</div>
+          <div style="font-size:0.9rem; color:var(--green-pale); margin-top:4px;" data-i18n="stat3">Wachangiaji</div>
         </div>
         <div>
           <div style="font-family:var(--font-body); font-size:2rem; color:var(--cream); font-weight:600;">∞</div>
-          <div style="font-size:0.8rem; color:var(--green-pale); margin-top:4px;" data-i18n="stat4">Lugha za kuhifadhi</div>
+          <div style="font-size:0.9rem; color:var(--green-pale); margin-top:4px;" data-i18n="stat4">Lugha za kuhifadhi</div>
         </div>
       </div>
     </div>
@@ -165,7 +165,7 @@
       <p class="footer__tagline" data-i18n="footer_tagline">Lugha hai, zilizohifadhiwa kwa vizazi.</p>
       <div class="footer__bottom">
         <span>© 2026 Lugha Hai.</span>
-        <span style="color:var(--green-pale); font-size:0.8rem;">Created by Mariia Rukavishnikova · Built with ♥ in Tanzania</span>
+        <span style="color:var(--green-pale); font-size:0.9rem;">Created by Mariia Rukavishnikova · Built with ♥ in Tanzania</span>
       </div>
     </div>
   </footer>
@@ -303,25 +303,25 @@
       grid.innerHTML = data.map(lang => {
         const progress = lang.topics_total > 0 ? Math.round((lang.topics_done / lang.topics_total) * 100) : 0;
         const badges = lang.levels.map(l =>
-          `<span class="badge badge--approved" style="font-size:0.7rem;">${l}</span>`
+          `<span class="badge badge--approved" style="font-size:0.875rem;">${l}</span>`
         ).join('');
 
         return `
           <a href="language.html?id=${lang.id}" class="lang-card">
             <div class="lang-card__map" style="background:linear-gradient(135deg,var(--green-mist),var(--green-pale));display:flex;align-items:center;justify-content:center;">
-              <div style="font-size:0.75rem;color:var(--green-deep);opacity:0.5;letter-spacing:0.05em;">${lang.country} · ${lang.subregion}</div>
+              <div style="font-size:0.875rem;color:var(--green-deep);opacity:0.5;letter-spacing:0.05em;">${lang.country} · ${lang.subregion}</div>
             </div>
             <div class="lang-card__body">
               <div class="flex-between flex-gap-sm">
                 <div class="lang-card__name">${lang.name}</div>
-                ${lang.status === 'active' ? `<span class="badge badge--approved" style="font-size:0.7rem;">${t.card_active}</span>` : ''}
+                ${lang.status === 'active' ? `<span class="badge badge--approved" style="font-size:0.875rem;">${t.card_active}</span>` : ''}
               </div>
               <div class="lang-card__region">📍 ${lang.region} · ${lang.country}</div>
               <div style="margin-top:var(--space-sm);">${badges}</div>
               <div style="margin-top:var(--space-md);">
                 <div class="flex-between" style="margin-bottom:6px;">
-                  <span style="font-size:0.75rem;color:var(--text-soft);">${t.card_content}</span>
-                  <span style="font-size:0.75rem;color:var(--text-soft);">${progress}%</span>
+                  <span style="font-size:0.875rem;color:var(--text-soft);">${t.card_content}</span>
+                  <span style="font-size:0.875rem;color:var(--text-soft);">${progress}%</span>
                 </div>
                 <div class="progress"><div class="progress__fill" style="width:${progress}%;"></div></div>
               </div>

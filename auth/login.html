@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="../css/style.css" />
   <style>
     .lang-switcher{display:flex;align-items:center;background:var(--cream-dark);border-radius:var(--radius-xl);padding:3px;gap:2px;}
-    .lang-switcher__btn{padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.8rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition);}
+    .lang-switcher__btn{padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.9rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition);}
     .lang-switcher__btn.active{background:var(--white);color:var(--green-deep);box-shadow:0 1px 4px var(--shadow-warm);}
     .auth-page{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;}
     .auth-panel{background:var(--green-deep);display:flex;flex-direction:column;justify-content:space-between;padding:var(--space-xl);position:relative;overflow:hidden;}
@@ -16,29 +16,29 @@
     .auth-panel__logo{font-family:var(--font-display);font-size:1.6rem;font-weight:600;color:var(--cream);}
     .auth-panel__logo span{color:var(--terracotta-light);font-style:italic;}
     .auth-panel__quote{position:relative;z-index:1;}
-    .auth-panel__quote-text{font-family:var(--font-display);font-size:1.6rem;color:var(--cream);line-height:1.4;margin-bottom:var(--space-md);font-style:italic;font-weight:300;}
-    .auth-panel__quote-sub{font-size:0.85rem;color:var(--green-pale);}
+    .auth-panel__quote-text{font-family:var(--font-display);font-size:1.6rem;color:var(--cream);line-height:1.4;margin-bottom:var(--space-md);font-style:italic;font-weight:500;}
+    .auth-panel__quote-sub{font-size:0.9rem;color:var(--green-pale);}
     .auth-panel__langs{display:flex;gap:var(--space-sm);flex-wrap:wrap;position:relative;z-index:1;}
-    .auth-panel__lang-chip{padding:4px 12px;border-radius:var(--radius-xl);background:rgba(255,255,255,0.08);font-size:0.75rem;color:var(--green-pale);}
+    .auth-panel__lang-chip{padding:4px 12px;border-radius:var(--radius-xl);background:rgba(255,255,255,0.08);font-size:0.875rem;color:var(--green-pale);}
     .auth-form-wrap{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:var(--space-2xl) var(--space-xl);background:var(--cream);}
     .auth-form-box{width:100%;max-width:400px;}
     .auth-form-box h2{margin-bottom:var(--space-sm);}
     .auth-form-box>p{margin-bottom:var(--space-xl);color:var(--text-soft);font-size:0.95rem;}
     .auth-form{display:flex;flex-direction:column;gap:var(--space-md);}
-    .auth-footer-link{text-align:center;margin-top:var(--space-lg);font-size:0.875rem;color:var(--text-soft);}
+    .auth-footer-link{text-align:center;margin-top:var(--space-lg);font-size:0.95rem;color:var(--text-soft);}
     .auth-footer-link a{color:var(--green-mid);font-weight:500;text-decoration:underline;}
     .auth-nav{position:absolute;top:var(--space-lg);right:var(--space-lg);}
-    .error-msg{background:#fdecea;color:#922b21;padding:var(--space-md);border-radius:var(--radius-md);font-size:0.85rem;display:none;margin-bottom:var(--space-md);}
+    .error-msg{background:#fdecea;color:#922b21;padding:var(--space-md);border-radius:var(--radius-md);font-size:0.9rem;display:none;margin-bottom:var(--space-md);}
     .error-msg.visible{display:block;}
     .divider{display:flex;align-items:center;gap:var(--space-md);margin:var(--space-md) 0;}
     .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--cream-border);}
-    .divider span{font-size:0.78rem;color:var(--text-muted);}
+    .divider span{font-size:0.9rem;color:var(--text-muted);}
     .google-btn{width:100%;padding:0.75rem 1rem;border:1.5px solid var(--cream-border);border-radius:var(--radius-xl);background:var(--white);cursor:pointer;font-family:var(--font-body);font-size:0.9rem;font-weight:500;color:var(--text-dark);display:flex;align-items:center;justify-content:center;gap:var(--space-md);transition:all var(--transition);}
     .google-btn:hover{border-color:var(--green-soft);}
     @media(max-width:700px){.auth-page{grid-template-columns:1fr;}.auth-panel{display:none;}}
   </style>
 </head>
-<body>
+<body class="site">
   <div class="auth-nav">
     <div class="lang-switcher">
       <button class="lang-switcher__btn active" onclick="setLang('sw')" id="btn-sw">SW</button>
@@ -88,7 +88,7 @@
             <label class="form-label" data-i18n="password_label">Nywila</label>
             <input type="password" class="form-input" id="password" />
             <div style="text-align:right;margin-top:4px;">
-              <a href="#" style="font-size:0.78rem;color:var(--green-mid);" data-i18n="forgot">Umesahau nywila?</a>
+              <a href="#" style="font-size:0.9rem;color:var(--green-mid);" data-i18n="forgot">Umesahau nywila?</a>
             </div>
           </div>
           <button class="btn btn--primary w-full btn--lg" style="justify-content:center;" id="submitBtn" onclick="handleLogin()" data-i18n="submit">Ingia</button>

@@ -3,7 +3,7 @@
    Warm, inviting, organic. Like coming home.
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300&family=DM+Sans:wght@300;400;500;600&display=swap');
 
 /* ============================================
    CSS VARIABLES
@@ -786,4 +786,62 @@ tbody td         { padding: 0.75rem 1rem; color: var(--text-mid); }
   .grid--4    { grid-template-columns: 1fr; }
   .hero__actions { flex-direction: column; }
   .container  { padding: 0 var(--space-md); }
+}
+
+/* ============================================
+   READABILITY — вся часть сайта, кроме игры.
+   Страницы игры (learn/) не имеют класса .site.
+   ============================================ */
+.site {
+  --text-mid:   #34493F;
+  --text-soft:  #526860;
+  --text-muted: #63776E;
+  font-weight: 500;
+}
+.site p,
+.site .hero__subtitle { font-weight: 500; }
+.site p { font-size: 1.05rem; }
+
+.site .nav__link,
+.site .btn,
+.site .tab,
+.site .topic-tile__name,
+.site .form-label,
+.site .lang-switcher__btn { font-weight: 600; }
+
+.site .text-muted,
+.site .form-hint,
+.site .badge,
+.site .btn--sm,
+.site .hero__eyebrow,
+.site .section-header__label,
+.site .topic-tile__meta,
+.site .lang-card__region,
+.site .lang-stat__label,
+.site .sidebar__title,
+.site .footer__tagline,
+.site .footer__bottom { font-size: 0.9rem; }
+
+/* светлый текст на тёмно-зелёном */
+.site .footer,
+.site .footer__tagline,
+.site .footer__bottom,
+.site .lang-hero__tribe,
+.site .lang-hero__stat-label,
+.site .lang-hero__breadcrumb,
+.site .lang-hero__breadcrumb a,
+.site .lmap__legend,
+.site .learn-block__text p,
+.site .progress-card__title,
+.site .progress-card__sub,
+.site .progress-stat__label { color: #DCEBE2; opacity: 1; }
+.site .lang-hero__tribe { font-size: 1.05rem; }
+
+/* на телефоне шапка должна помещаться в экран */
+@media (max-width: 600px) {
+  .site .nav__inner, .site .nav__actions { gap: 6px; }
+  .site .nav__logo { font-size: 1.25rem; white-space: nowrap; }
+  .site .nav__actions .btn { padding: 0.4rem 0.7rem; }
+  .site .lang-switcher__btn { padding: 4px 8px; }
+  .site .footer__bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
 }

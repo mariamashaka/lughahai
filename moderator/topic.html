@@ -13,7 +13,7 @@
     }
     .lang-switcher__btn {
       padding:4px 12px; border-radius:var(--radius-xl); border:none;
-      background:transparent; font-size:0.8rem; font-weight:500;
+      background:transparent; font-size:0.9rem; font-weight:500;
       color:var(--text-soft); cursor:pointer; transition:all var(--transition);
     }
     .lang-switcher__btn.active {
@@ -29,7 +29,7 @@
       display:flex; align-items:center;
       justify-content:space-between; gap:var(--space-lg); flex-wrap:wrap;
     }
-    .topic-header__breadcrumb { font-size:0.78rem; color:var(--text-muted); margin-bottom:var(--space-xs); }
+    .topic-header__breadcrumb { font-size:0.9rem; color:var(--text-muted); margin-bottom:var(--space-xs); }
     .topic-header__breadcrumb a { color:var(--text-muted); }
     .topic-header__title { font-size:1.3rem; font-weight:600; color:var(--green-deep); }
 
@@ -56,12 +56,12 @@
       width:28px; height:28px; border-radius:50%;
       background:var(--green-deep); color:var(--cream);
       display:flex; align-items:center; justify-content:center;
-      font-size:0.75rem; font-weight:600; flex-shrink:0;
+      font-size:0.875rem; font-weight:600; flex-shrink:0;
     }
     .review-num.accepted { background:var(--green-soft); }
     .review-num.rejected { background:var(--terracotta); }
     .review-source { flex:1; font-size:0.9rem; color:var(--text-dark); font-weight:500; }
-    .review-source span { display:block; font-size:0.75rem; color:var(--text-muted); font-weight:400; margin-top:2px; }
+    .review-source span { display:block; font-size:0.875rem; color:var(--text-muted); font-weight:400; margin-top:2px; }
     .review-chevron { color:var(--text-muted); transition:transform var(--transition); }
     .review-chevron.open { transform:rotate(90deg); }
 
@@ -87,7 +87,7 @@
     .contrib-box__header {
       padding:8px 12px;
       background:var(--cream); border-bottom:1px solid var(--cream-border);
-      font-size:0.75rem; font-weight:500; color:var(--text-soft);
+      font-size:0.875rem; font-weight:500; color:var(--text-soft);
       display:flex; justify-content:space-between; align-items:center;
     }
     .contrib-box__body { padding:var(--space-md); }
@@ -103,12 +103,12 @@
       width:32px; height:32px; border-radius:50%; border:none;
       background:var(--green-mid); color:var(--white);
       display:flex; align-items:center; justify-content:center;
-      font-size:0.85rem; cursor:pointer; transition:all var(--transition);
+      font-size:0.9rem; cursor:pointer; transition:all var(--transition);
       flex-shrink:0;
     }
     .play-btn:hover { background:var(--green-deep); transform:scale(1.05); }
     .play-btn:disabled { opacity:0.3; cursor:not-allowed; transform:none; }
-    .audio-label { font-size:0.78rem; color:var(--text-soft); }
+    .audio-label { font-size:0.9rem; color:var(--text-soft); }
 
     /* Verdict buttons */
     .verdict-row {
@@ -117,7 +117,7 @@
     .verdict-btn {
       padding:5px 14px; border-radius:var(--radius-xl);
       border:1.5px solid var(--cream-border);
-      background:var(--white); font-size:0.8rem; font-weight:500;
+      background:var(--white); font-size:0.9rem; font-weight:500;
       color:var(--text-soft); cursor:pointer; transition:all var(--transition);
     }
     .verdict-btn:hover { border-color:var(--green-soft); color:var(--green-deep); }
@@ -139,7 +139,7 @@
     .error-note textarea {
       border:1px solid var(--terracotta-light);
       border-radius:var(--radius-sm);
-      padding:8px; font-size:0.85rem;
+      padding:8px; font-size:0.9rem;
       font-family:var(--font-body); resize:vertical; min-height:60px;
       background:var(--white); outline:none;
     }
@@ -172,7 +172,7 @@
       box-shadow:0 2px 8px var(--shadow-warm); margin-bottom:var(--space-md);
     }
     .sidebar-card__title {
-      font-size:0.72rem; font-weight:500; letter-spacing:0.08em;
+      font-size:0.875rem; font-weight:500; letter-spacing:0.08em;
       text-transform:uppercase; color:var(--text-muted);
       margin-bottom:var(--space-md); padding-bottom:var(--space-sm);
       border-bottom:1px solid var(--cream-border);
@@ -181,7 +181,7 @@
       width:18px; height:18px; border-radius:50%;
       border:1.5px solid var(--cream-border);
       display:flex; align-items:center; justify-content:center;
-      font-size:0.65rem; flex-shrink:0; color:transparent;
+      font-size:0.875rem; flex-shrink:0; color:transparent;
     }
     .mini-check.done { background:var(--green-soft); border-color:var(--green-soft); color:var(--white); }
 
@@ -191,7 +191,7 @@
     }
   </style>
 </head>
-<body>
+<body class="site">
 
   <!-- NAV -->
   <nav class="nav">
@@ -222,7 +222,7 @@
             Kikurya A1 · <span data-i18n="type_label">Sarufi</span>
           </div>
           <div class="topic-header__title" data-i18n="topic_title">Viwakilishi vya nafsi</div>
-          <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;" data-i18n="contributors_line">
+          <div style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;" data-i18n="contributors_line">
             Wachangiaji: Priska M. · Chaha G.
           </div>
         </div>
@@ -250,7 +250,7 @@
 
         <div class="sidebar-card">
           <div class="sidebar-card__title" data-i18n="guide_title">Mwongozo</div>
-          <div style="font-size:0.8rem; color:var(--text-mid); line-height:1.75;">
+          <div style="font-size:0.9rem; color:var(--text-mid); line-height:1.75;">
             <p data-i18n="guide_1">✅ Sahihi — kubali</p>
             <p data-i18n="guide_2">❌ Makosa — kataa na eleza</p>
             <p data-i18n="guide_3">🎙 Sauti mbaya zote — rekodi yako</p>
@@ -278,7 +278,7 @@
       <p class="footer__tagline" data-i18n="footer_tagline">Lugha hai, zilizohifadhiwa kwa vizazi.</p>
       <div class="footer__bottom">
         <span>© 2026 Lugha Hai.</span>
-        <span style="color:var(--green-pale); font-size:0.8rem;">Created by Mariia Rukavishnikova · Built with ♥ in Tanzania</span>
+        <span style="color:var(--green-pale); font-size:0.9rem;">Created by Mariia Rukavishnikova · Built with ♥ in Tanzania</span>
       </div>
     </div>
   
@@ -414,7 +414,7 @@
         if (!list || !list.length) return;
 
         html += `<div style="margin-bottom:var(--space-xl);">
-          <div style="font-size:0.72rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;
+          <div style="font-size:0.875rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;
             color:var(--text-muted);margin-bottom:var(--space-md);padding-bottom:var(--space-sm);
             border-bottom:1px solid var(--cream-border);">${t[block]||block}</div>`;
 
@@ -445,7 +445,7 @@
 
                 <!-- Translation comparison -->
                 <div>
-                  <div style="font-size:0.75rem;font-weight:500;text-transform:uppercase;
+                  <div style="font-size:0.875rem;font-weight:500;text-transform:uppercase;
                     letter-spacing:0.06em;color:var(--text-muted);margin-bottom:var(--space-sm);">
                     ${currentLang==='sw'?'Tafsiri':'Translations'}
                     ${translationsMatch ? '<span style="color:var(--green-soft);margin-left:8px;">✓ '+
@@ -456,7 +456,7 @@
                       <div class="contrib-box__header">
                         <span>${t.contrib_label} 1 — ${phrase.c1.name}</span>
                         <span class="badge ${v.audio1==='accept'?'badge--approved':v.audio1==='reject'?'badge--revision':'badge--not-started'}"
-                          style="font-size:0.65rem;">
+                          style="font-size:0.875rem;">
                           ${v.audio1==='accept'?'✓':v.audio1==='reject'?'✗':'—'}
                         </span>
                       </div>
@@ -473,7 +473,7 @@
                       <div class="contrib-box__header">
                         <span>${t.contrib_label} 2 — ${phrase.c2.name}</span>
                         <span class="badge ${v.audio2==='accept'?'badge--approved':v.audio2==='reject'?'badge--revision':'badge--not-started'}"
-                          style="font-size:0.65rem;">
+                          style="font-size:0.875rem;">
                           ${v.audio2==='accept'?'✓':v.audio2==='reject'?'✗':'—'}
                         </span>
                       </div>
@@ -491,7 +491,7 @@
 
                 <!-- Verdict buttons -->
                 <div>
-                  <div style="font-size:0.75rem;font-weight:500;text-transform:uppercase;
+                  <div style="font-size:0.875rem;font-weight:500;text-transform:uppercase;
                     letter-spacing:0.06em;color:var(--text-muted);margin-bottom:var(--space-sm);">
                     ${currentLang==='sw'?'Uamuzi':'Verdict'}
                   </div>
@@ -509,7 +509,7 @@
 
                 <!-- Error note (shown when rejecting) -->
                 <div class="error-note ${(v.audio1==='reject'||v.audio2==='reject')?'visible':''}" id="enote-${phrase.id}">
-                  <div style="font-size:0.78rem;font-weight:500;color:#922b21;">
+                  <div style="font-size:0.9rem;font-weight:500;color:#922b21;">
                     ${currentLang==='sw'?'Eleza kosa:':'Describe the error:'}
                   </div>
                   <textarea placeholder="${t.error_placeholder}"
@@ -519,13 +519,13 @@
 
                 <!-- Own recording (if both bad) -->
                 <div class="own-audio ${v.audio1==='reject'&&v.audio2==='reject'?'visible':''}" id="ownrec-${phrase.id}">
-                  <div style="font-size:0.78rem;font-weight:500;color:var(--text-dark);">${t.own_audio_label}</div>
+                  <div style="font-size:0.9rem;font-weight:500;color:var(--text-dark);">${t.own_audio_label}</div>
                   <div style="display:flex;align-items:center;gap:var(--space-md);">
                     <button class="rec-btn rec-btn--record ${ownRecordingActive[phrase.id]?'recording':''}"
                       onclick="toggleOwnRecord('${phrase.id}')">
                       ${ownRecordingActive[phrase.id]?'⏹':'🎙'}
                     </button>
-                    <span style="font-size:0.82rem;color:var(--text-soft);">
+                    <span style="font-size:0.9rem;color:var(--text-soft);">
                       ${v.ownRecording ? (currentLang==='sw'?'✓ Sauti imehifadhiwa':'✓ Audio saved') : t.own_audio_tip}
                     </span>
                   </div>
@@ -559,12 +559,12 @@
       document.getElementById('checklistItems').innerHTML = `
         <div style="display:flex;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-md);">
           <div class="mini-check ${done===total?'done':''}">✓</div>
-          <span style="font-size:0.82rem;color:var(--text-mid);">${t.checked_label}: ${done}/${total}</span>
+          <span style="font-size:0.9rem;color:var(--text-mid);">${t.checked_label}: ${done}/${total}</span>
         </div>
         <div>
           <div class="flex-between" style="margin-bottom:6px;">
-            <span style="font-size:0.78rem;color:var(--text-soft);">${done}/${total}</span>
-            <span style="font-size:0.78rem;font-weight:500;color:var(--green-deep);">${pct}%</span>
+            <span style="font-size:0.9rem;color:var(--text-soft);">${done}/${total}</span>
+            <span style="font-size:0.9rem;font-weight:500;color:var(--green-deep);">${pct}%</span>
           </div>
           <div class="progress"><div class="progress__fill" style="width:${pct}%;"></div></div>
         </div>`;

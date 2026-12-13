@@ -7,12 +7,12 @@
   <link rel="stylesheet" href="../css/style.css" />
   <style>
     .lang-switcher{display:flex;align-items:center;background:var(--cream-dark);border-radius:var(--radius-xl);padding:3px;gap:2px}
-    .lang-switcher__btn{padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.8rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition)}
+    .lang-switcher__btn{padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.9rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition)}
     .lang-switcher__btn.active{background:var(--white);color:var(--green-deep);box-shadow:0 1px 4px var(--shadow-warm)}
     .admin-layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 65px)}
     .admin-sidebar{background:var(--green-deep);padding:var(--space-lg) 0;position:sticky;top:65px;height:calc(100vh - 65px);overflow-y:auto}
-    .admin-sidebar__section{padding:var(--space-sm) var(--space-lg);font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-pale);margin-top:var(--space-md)}
-    .admin-nav-link{display:flex;align-items:center;gap:var(--space-md);padding:var(--space-sm) var(--space-lg);font-size:0.88rem;color:var(--green-pale);transition:all var(--transition);cursor:pointer;border-left:3px solid transparent;text-decoration:none}
+    .admin-sidebar__section{padding:var(--space-sm) var(--space-lg);font-size:0.875rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-pale);margin-top:var(--space-md)}
+    .admin-nav-link{display:flex;align-items:center;gap:var(--space-md);padding:var(--space-sm) var(--space-lg);font-size:0.95rem;color:var(--green-pale);transition:all var(--transition);cursor:pointer;border-left:3px solid transparent;text-decoration:none}
     .admin-nav-link:hover{background:rgba(255,255,255,0.06);color:var(--cream)}
     .admin-nav-link.active{background:rgba(255,255,255,0.10);color:var(--cream);border-left-color:var(--terracotta)}
     .admin-nav-link__icon{font-size:1rem;width:20px;text-align:center}
@@ -23,7 +23,7 @@
 
     /* language buttons */
     .lang-bar{display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-bottom:var(--space-lg)}
-    .lang-pick{padding:6px 16px;border-radius:99px;border:1px solid var(--cream-border);background:var(--white);color:var(--green-deep);font-size:0.88rem;cursor:pointer}
+    .lang-pick{padding:6px 16px;border-radius:99px;border:1px solid var(--cream-border);background:var(--white);color:var(--green-deep);font-size:0.95rem;cursor:pointer}
     .lang-pick:hover{border-color:var(--green-soft)}
     .lang-pick.active{background:var(--green-deep);color:var(--cream);border-color:var(--green-deep)}
 
@@ -31,14 +31,14 @@
     .matrix-block{margin-bottom:var(--space-2xl)}
     .matrix-title{font-size:1.15rem;font-weight:600;color:var(--green-deep);margin-bottom:var(--space-sm)}
     .matrix-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-lg);box-shadow:0 2px 8px var(--shadow-warm)}
-    table.matrix{border-collapse:separate;border-spacing:0;font-size:0.78rem;min-width:100%}
+    table.matrix{border-collapse:separate;border-spacing:0;font-size:0.9rem;min-width:100%}
     table.matrix th,table.matrix td{border-right:1px solid var(--cream-border);border-bottom:1px solid var(--cream-border);padding:6px 8px;vertical-align:top;text-align:left;min-width:128px}
     table.matrix thead th{background:var(--cream-dark);color:var(--green-deep);font-weight:600;vertical-align:middle}
-    table.matrix thead tr.group th{text-align:center;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase}
+    table.matrix thead tr.group th{text-align:center;font-size:0.875rem;letter-spacing:0.08em;text-transform:uppercase}
     table.matrix th.nocontent{opacity:0.45;font-weight:400}
     table.matrix .first{position:sticky;left:0;z-index:2;min-width:150px;max-width:190px;background:var(--white);font-weight:600;color:var(--green-deep)}
     table.matrix thead .first{background:var(--cream-dark);z-index:3}
-    table.matrix tr.sect td{background:var(--cream);font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);font-weight:600;padding:4px 8px}
+    table.matrix tr.sect td{background:var(--cream);font-size:0.875rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);font-weight:600;padding:4px 8px}
     table.matrix tr.sect td.first{background:var(--cream)}
     table.matrix td.vacant{background:#e57373;color:#fff}
     table.matrix td.cell{cursor:default}
@@ -48,28 +48,28 @@
     .ln{line-height:1.45;white-space:nowrap;color:#111}
     .ln.ok{color:#1b5e20;font-weight:600}
     .ln.bad{color:#c62828;font-weight:600}
-    .orphans{margin-top:var(--space-sm);font-size:0.78rem;color:#c62828}
-    .legend{font-size:0.78rem;color:var(--text-muted);margin-bottom:var(--space-lg);line-height:1.6}
+    .orphans{margin-top:var(--space-sm);font-size:0.9rem;color:#c62828}
+    .legend{font-size:0.9rem;color:var(--text-muted);margin-bottom:var(--space-lg);line-height:1.6}
 
     /* payment dialog */
     .modal-back{position:fixed;inset:0;background:rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center;z-index:100;padding:var(--space-md)}
     .modal{background:var(--white);border-radius:var(--radius-lg);padding:var(--space-lg);width:100%;max-width:380px;box-shadow:0 12px 40px rgba(0,0,0,0.25)}
     .modal h3{margin:0 0 var(--space-xs);color:var(--green-deep);font-size:1.05rem}
-    .modal .sub{font-size:0.8rem;color:var(--text-muted);margin-bottom:var(--space-md)}
-    .modal label{display:block;font-size:0.78rem;color:var(--text-muted);margin:var(--space-sm) 0 2px}
+    .modal .sub{font-size:0.9rem;color:var(--text-muted);margin-bottom:var(--space-md)}
+    .modal label{display:block;font-size:0.9rem;color:var(--text-muted);margin:var(--space-sm) 0 2px}
     .modal input,.modal select,.modal textarea{width:100%;padding:8px;border:1px solid var(--cream-border);border-radius:var(--radius-sm,6px);font:inherit;font-size:0.9rem;box-sizing:border-box}
     .modal .row{display:flex;gap:var(--space-sm);justify-content:flex-end;margin-top:var(--space-md)}
     @media(max-width:900px){.admin-layout{grid-template-columns:1fr}.admin-sidebar{position:static;height:auto}}
   </style>
 </head>
-<body>
+<body class="site">
 
 <nav class="nav">
   <div class="container" style="max-width:100%;padding:0 var(--space-lg);">
     <div class="nav__inner">
       <a href="../index.html" class="nav__logo">Lugha <span>Hai</span></a>
       <div style="display:flex;align-items:center;gap:var(--space-md);">
-        <span style="font-size:0.78rem;color:var(--text-muted);">Msimamizi Mkuu</span>
+        <span style="font-size:0.9rem;color:var(--text-muted);">Msimamizi Mkuu</span>
         <div class="lang-switcher">
           <button class="lang-switcher__btn" id="btn-sw">SW</button>
           <button class="lang-switcher__btn" id="btn-en">EN</button>
@@ -93,7 +93,7 @@
     <a href="disputes.html" class="admin-nav-link"><span class="admin-nav-link__icon">⚠️</span><span>Pingamizi</span></a>
     <div class="admin-sidebar__section">DATA</div>
     <a href="export.html" class="admin-nav-link"><span class="admin-nav-link__icon">⬇️</span><span>Hamisha data</span></a>
-    <div style="padding:var(--space-lg);"><a href="../index.html" style="font-size:0.78rem;color:var(--green-pale);">← Angalia tovuti</a></div>
+    <div style="padding:var(--space-lg);"><a href="../index.html" style="font-size:0.9rem;color:var(--green-pale);">← Angalia tovuti</a></div>
   </div>
 
   <div class="admin-content">

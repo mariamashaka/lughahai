@@ -7,12 +7,12 @@
   <link rel="stylesheet" href="../css/style.css" />
   <style>
     .lang-switcher{display:flex;align-items:center;background:var(--cream-dark);border-radius:var(--radius-xl);padding:3px;gap:2px}
-    .lang-switcher__btn{padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.8rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition)}
+    .lang-switcher__btn{padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.9rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition)}
     .lang-switcher__btn.active{background:var(--white);color:var(--green-deep);box-shadow:0 1px 4px var(--shadow-warm)}
     .admin-layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 65px)}
     .admin-sidebar{background:var(--green-deep);padding:var(--space-lg) 0;position:sticky;top:65px;height:calc(100vh - 65px);overflow-y:auto}
-    .admin-sidebar__section{padding:var(--space-sm) var(--space-lg);font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-pale);margin-top:var(--space-md)}
-    .admin-nav-link{display:flex;align-items:center;gap:var(--space-md);padding:var(--space-sm) var(--space-lg);font-size:0.88rem;color:var(--green-pale);transition:all var(--transition);cursor:pointer;border-left:3px solid transparent;text-decoration:none}
+    .admin-sidebar__section{padding:var(--space-sm) var(--space-lg);font-size:0.875rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-pale);margin-top:var(--space-md)}
+    .admin-nav-link{display:flex;align-items:center;gap:var(--space-md);padding:var(--space-sm) var(--space-lg);font-size:0.95rem;color:var(--green-pale);transition:all var(--transition);cursor:pointer;border-left:3px solid transparent;text-decoration:none}
     .admin-nav-link:hover{background:rgba(255,255,255,0.06);color:var(--cream)}
     .admin-nav-link.active{background:rgba(255,255,255,0.10);color:var(--cream);border-left-color:var(--terracotta)}
     .admin-nav-link__icon{font-size:1rem;width:20px;text-align:center}
@@ -24,39 +24,39 @@
     .speaker-avatar{width:52px;height:52px;border-radius:50%;background:var(--green-deep);color:var(--cream);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:600;flex-shrink:0}
     .speaker-card__info{flex:1;min-width:200px}
     .speaker-card__name{font-weight:600;color:var(--green-deep);margin-bottom:4px;font-size:1rem}
-    .speaker-card__sub{font-size:0.8rem;color:var(--text-muted);margin-bottom:var(--space-sm)}
+    .speaker-card__sub{font-size:0.9rem;color:var(--text-muted);margin-bottom:var(--space-sm)}
     .speaker-card__tags{display:flex;gap:var(--space-sm);flex-wrap:wrap}
     .speaker-card__actions{display:flex;gap:var(--space-sm);align-items:center;flex-shrink:0}
-    .payment-badge{padding:3px 10px;border-radius:99px;font-size:0.72rem;font-weight:500}
+    .payment-badge{padding:3px 10px;border-radius:99px;font-size:0.875rem;font-weight:500}
     .payment--paid{background:#e8f5e9;color:#2e7d32}
     .payment--partial{background:#fff8e1;color:#f57f17}
     .payment--unpaid{background:#fce4ec;color:#c62828}
-    .assistant-badge{background:var(--cream-dark);color:var(--text-mid);padding:2px 8px;border-radius:99px;font-size:0.68rem}
-    .speaker-card__notes{margin-top:var(--space-md);padding-top:var(--space-md);border-top:1px solid var(--cream-border);font-size:0.8rem;color:var(--text-muted)}
+    .assistant-badge{background:var(--cream-dark);color:var(--text-mid);padding:2px 8px;border-radius:99px;font-size:0.875rem}
+    .speaker-card__notes{margin-top:var(--space-md);padding-top:var(--space-md);border-top:1px solid var(--cream-border);font-size:0.9rem;color:var(--text-muted)}
     .panel{background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-lg);box-shadow:0 2px 8px var(--shadow-warm);overflow:hidden;margin-bottom:var(--space-xl)}
     .panel__header{padding:var(--space-md) var(--space-lg);border-bottom:1px solid var(--cream-border);font-weight:600;color:var(--green-deep);display:flex;align-items:center;justify-content:space-between;cursor:pointer}
     .panel__body{padding:var(--space-lg);display:none}
     .panel__body.open{display:block}
-    .form-section-title{font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin:var(--space-lg) 0 var(--space-sm)}
+    .form-section-title{font-size:0.875rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin:var(--space-lg) 0 var(--space-sm)}
     .form-section-title:first-child{margin-top:0}
     .form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md)}
     .form-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-md)}
     .form-full{grid-column:1/-1}
     .checks-group{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-    .checks-group label{display:flex;align-items:center;gap:5px;font-size:0.85rem;cursor:pointer;background:var(--cream);padding:4px 10px;border-radius:99px;border:1px solid var(--cream-border)}
+    .checks-group label{display:flex;align-items:center;gap:5px;font-size:0.9rem;cursor:pointer;background:var(--cream);padding:4px 10px;border-radius:99px;border:1px solid var(--cream-border)}
     .loading-state{text-align:center;padding:var(--space-2xl);color:var(--text-muted)}
     .hidden{display:none!important}
     @media(max-width:900px){.admin-layout{grid-template-columns:1fr}.admin-sidebar{position:static;height:auto}.form-grid-2,.form-grid-3{grid-template-columns:1fr}}
   </style>
 </head>
-<body>
+<body class="site">
 
 <nav class="nav">
   <div class="container" style="max-width:100%;padding:0 var(--space-lg);">
     <div class="nav__inner">
       <a href="../index.html" class="nav__logo">Lugha <span>Hai</span></a>
       <div style="display:flex;align-items:center;gap:var(--space-md);">
-        <span style="font-size:0.78rem;color:var(--text-muted);">Msimamizi Mkuu</span>
+        <span style="font-size:0.9rem;color:var(--text-muted);">Msimamizi Mkuu</span>
         <div class="lang-switcher">
           <button class="lang-switcher__btn active" id="btn-sw">SW</button>
           <button class="lang-switcher__btn" id="btn-en">EN</button>
@@ -81,7 +81,7 @@
     <a href="export.html" class="admin-nav-link"><span class="admin-nav-link__icon">⬇️</span><span>Hamisha data</span></a>
     <div class="admin-sidebar__section">FEDHA</div>
     <a href="#" class="admin-nav-link"><span class="admin-nav-link__icon">💰</span><span>Malipo</span></a>
-    <div style="padding:var(--space-lg);"><a href="../index.html" style="font-size:0.78rem;color:var(--green-pale);">← Angalia tovuti</a></div>
+    <div style="padding:var(--space-lg);"><a href="../index.html" style="font-size:0.9rem;color:var(--green-pale);">← Angalia tovuti</a></div>
   </div>
 
   <div class="admin-content">
@@ -214,14 +214,14 @@
         <div class="form-section-title">Game roles / Roli katika mchezo</div>
         <div class="form-group form-full">
           <div id="f_roles_checks" style="display:flex;flex-wrap:wrap;gap:var(--space-md);"></div>
-          <div id="f_roles_note" style="font-size:0.8rem;opacity:.75;margin-top:6px;">Mtu mmoja tu kwa kila jukumu katika lugha moja. Heroes (shujaa/shujaa wa kike) hawarekodiwi — hawana jukumu hapa.</div>
+          <div id="f_roles_note" style="font-size:0.9rem;opacity:.75;margin-top:6px;">Mtu mmoja tu kwa kila jukumu katika lugha moja. Heroes (shujaa/shujaa wa kike) hawarekodiwi — hawana jukumu hapa.</div>
         </div>
 
         <div style="display:flex;gap:var(--space-md);margin-top:var(--space-lg);">
           <button class="btn btn--primary" onclick="saveSpeaker()" id="saveBtn">💾 Hifadhi</button>
           <button class="btn btn--ghost" onclick="closeForm()">Ghairi / Cancel</button>
         </div>
-        <div id="saveMsg" style="margin-top:var(--space-sm);font-size:0.85rem;display:none;"></div>
+        <div id="saveMsg" style="margin-top:var(--space-sm);font-size:0.9rem;display:none;"></div>
       </div>
     </div>
 

@@ -7,18 +7,18 @@
   <link rel="stylesheet" href="../css/style.css" />
   <style>
     .lang-switcher { display:flex;align-items:center;background:var(--cream-dark);border-radius:var(--radius-xl);padding:3px;gap:2px; }
-    .lang-switcher__btn { padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.8rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition); }
+    .lang-switcher__btn { padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.9rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition); }
     .lang-switcher__btn.active { background:var(--white);color:var(--green-deep);box-shadow:0 1px 4px var(--shadow-warm); }
     .admin-layout { display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 65px); }
     .admin-sidebar { background:var(--green-deep);padding:var(--space-lg) 0;position:sticky;top:65px;height:calc(100vh - 65px);overflow-y:auto; }
-    .admin-sidebar__section { padding:var(--space-sm) var(--space-lg);font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-pale);margin-top:var(--space-md); }
-    .admin-nav-link { display:flex;align-items:center;gap:var(--space-md);padding:var(--space-sm) var(--space-lg);font-size:0.88rem;color:var(--green-pale);transition:all var(--transition);cursor:pointer;border-left:3px solid transparent;text-decoration:none; }
+    .admin-sidebar__section { padding:var(--space-sm) var(--space-lg);font-size:0.875rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-pale);margin-top:var(--space-md); }
+    .admin-nav-link { display:flex;align-items:center;gap:var(--space-md);padding:var(--space-sm) var(--space-lg);font-size:0.95rem;color:var(--green-pale);transition:all var(--transition);cursor:pointer;border-left:3px solid transparent;text-decoration:none; }
     .admin-nav-link:hover { background:rgba(255,255,255,0.06);color:var(--cream); }
     .admin-nav-link.active { background:rgba(255,255,255,0.10);color:var(--cream);border-left-color:var(--terracotta); }
     .admin-nav-link__icon { font-size:1rem;width:20px;text-align:center; }
     .admin-content { padding:var(--space-xl);background:var(--cream); }
     .admin-page-title { font-size:1.4rem;font-weight:600;color:var(--green-deep);margin-bottom:4px; }
-    .admin-page-sub { font-size:0.85rem;color:var(--text-muted);margin-bottom:var(--space-xl); }
+    .admin-page-sub { font-size:0.9rem;color:var(--text-muted);margin-bottom:var(--space-xl); }
 
     .export-form {
       background:var(--white);border:1px solid var(--cream-border);
@@ -55,25 +55,25 @@
     .download-btn {
       background:var(--green-soft);color:var(--white);
       padding:6px 18px;border:none;border-radius:var(--radius-md);
-      font-size:0.82rem;font-weight:600;cursor:pointer;
+      font-size:0.9rem;font-weight:600;cursor:pointer;
       font-family:var(--font-body);transition:all var(--transition);
     }
     .download-btn:hover { background:var(--green-deep); }
 
-    table { width:100%;border-collapse:collapse;font-size:0.8rem; }
+    table { width:100%;border-collapse:collapse;font-size:0.9rem; }
     thead { background:var(--cream); }
-    thead th { padding:10px var(--space-md);text-align:left;font-size:0.7rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid var(--cream-border); }
+    thead th { padding:10px var(--space-md);text-align:left;font-size:0.875rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid var(--cream-border); }
     tbody td { padding:10px var(--space-md);color:var(--text-mid);border-bottom:1px solid var(--cream-border);vertical-align:top; }
     tbody tr:last-child td { border-bottom:none; }
     tbody tr:hover td { background:var(--cream); }
-    .td-id { font-family:monospace;color:var(--text-soft);font-size:0.72rem; }
+    .td-id { font-family:monospace;color:var(--text-soft);font-size:0.875rem; }
     .td-translation { color:var(--green-deep);font-weight:500; }
-    .td-audio { font-size:0.72rem; }
+    .td-audio { font-size:0.875rem; }
     .audio-link { color:var(--green-mid);text-decoration:none; }
     .audio-link:hover { text-decoration:underline; }
     .no-audio { color:var(--text-muted); }
-    .badge-done { background:var(--green-mist);color:var(--green-deep);padding:2px 8px;border-radius:99px;font-size:0.68rem;font-weight:500; }
-    .badge-pending { background:var(--cream-dark);color:var(--text-muted);padding:2px 8px;border-radius:99px;font-size:0.68rem; }
+    .badge-done { background:var(--green-mist);color:var(--green-deep);padding:2px 8px;border-radius:99px;font-size:0.875rem;font-weight:500; }
+    .badge-pending { background:var(--cream-dark);color:var(--text-muted);padding:2px 8px;border-radius:99px;font-size:0.875rem; }
 
     .empty-state { text-align:center;padding:var(--space-2xl);color:var(--text-muted); }
     .loading { text-align:center;padding:var(--space-xl);color:var(--text-muted); }
@@ -86,37 +86,37 @@
 
     /* === EXPORT v2: source + mode controls === */
     .export-grid { display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg);margin-bottom:var(--space-lg); }
-    .export-section-title { font-size:0.72rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:var(--space-sm); }
+    .export-section-title { font-size:0.875rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:var(--space-sm); }
     .chk-box { display:flex;flex-direction:column;gap:6px;background:var(--cream);border:1px solid var(--cream-border);border-radius:var(--radius-md);padding:var(--space-md); }
-    .chk { display:flex;align-items:center;gap:8px;font-size:0.88rem;color:var(--text-dark);cursor:pointer; }
+    .chk { display:flex;align-items:center;gap:8px;font-size:0.95rem;color:var(--text-dark);cursor:pointer; }
     .chk input { width:16px;height:16px;flex-shrink:0; }
-    .chk .muted { color:var(--text-muted);font-size:0.78rem; }
+    .chk .muted { color:var(--text-muted);font-size:0.9rem; }
     .chk.disabled { opacity:0.5;cursor:not-allowed; }
-    .hint { font-size:0.78rem;color:var(--text-muted);line-height:1.5; }
-    .auth-warn { background:#fdecea;border:1px solid #922b21;color:#922b21;border-radius:var(--radius-md);padding:var(--space-md) var(--space-lg);margin-bottom:var(--space-lg);font-size:0.88rem; }
+    .hint { font-size:0.9rem;color:var(--text-muted);line-height:1.5; }
+    .auth-warn { background:#fdecea;border:1px solid #922b21;color:#922b21;border-radius:var(--radius-md);padding:var(--space-md) var(--space-lg);margin-bottom:var(--space-lg);font-size:0.95rem; }
     @media(max-width:900px) { .export-grid { grid-template-columns:1fr; } }
 
     /* === EXPORT v2: source + mode controls === */
     .export-grid { display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg);margin-bottom:var(--space-lg); }
-    .export-section-title { font-size:0.72rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:var(--space-sm); }
+    .export-section-title { font-size:0.875rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:var(--space-sm); }
     .chk-box { display:flex;flex-direction:column;gap:6px;background:var(--cream);border:1px solid var(--cream-border);border-radius:var(--radius-md);padding:var(--space-md); }
-    .chk { display:flex;align-items:center;gap:8px;font-size:0.88rem;color:var(--text-dark);cursor:pointer; }
+    .chk { display:flex;align-items:center;gap:8px;font-size:0.95rem;color:var(--text-dark);cursor:pointer; }
     .chk input { width:16px;height:16px;flex-shrink:0; }
-    .chk .muted { color:var(--text-muted);font-size:0.78rem; }
+    .chk .muted { color:var(--text-muted);font-size:0.9rem; }
     .chk.disabled { opacity:0.5;cursor:not-allowed; }
-    .hint { font-size:0.78rem;color:var(--text-muted);line-height:1.5; }
-    .auth-warn { background:#fdecea;border:1px solid #922b21;color:#922b21;border-radius:var(--radius-md);padding:var(--space-md) var(--space-lg);margin-bottom:var(--space-lg);font-size:0.88rem; }
+    .hint { font-size:0.9rem;color:var(--text-muted);line-height:1.5; }
+    .auth-warn { background:#fdecea;border:1px solid #922b21;color:#922b21;border-radius:var(--radius-md);padding:var(--space-md) var(--space-lg);margin-bottom:var(--space-lg);font-size:0.95rem; }
     @media(max-width:900px) { .export-grid { grid-template-columns:1fr; } }
   </style>
 </head>
-<body>
+<body class="site">
 
   <nav class="nav">
     <div class="container" style="max-width:100%;padding:0 var(--space-lg);">
       <div class="nav__inner">
         <a href="../index.html" class="nav__logo">Lugha <span>Hai</span></a>
         <div style="display:flex;align-items:center;gap:var(--space-md);">
-          <span style="font-size:0.78rem;color:var(--text-muted);" data-i18n="nav_admin">Msimamizi Mkuu</span>
+          <span style="font-size:0.9rem;color:var(--text-muted);" data-i18n="nav_admin">Msimamizi Mkuu</span>
           <div class="lang-switcher">
             <button class="lang-switcher__btn active" id="btn-sw">SW</button>
             <button class="lang-switcher__btn" id="btn-en">EN</button>
@@ -142,7 +142,7 @@
       <div class="admin-sidebar__section" data-i18n="sec_finance">FEDHA</div>
       <a href="#" class="admin-nav-link"><span class="admin-nav-link__icon">💰</span><span data-i18n="nav_payments">Malipo</span></a>
       <div style="padding:var(--space-lg);">
-        <a href="../index.html" style="font-size:0.78rem;color:var(--green-pale);" data-i18n="nav_site">← Angalia tovuti</a>
+        <a href="../index.html" style="font-size:0.9rem;color:var(--green-pale);" data-i18n="nav_site">← Angalia tovuti</a>
       </div>
     </div>
 

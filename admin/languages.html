@@ -7,12 +7,12 @@
   <link rel="stylesheet" href="../css/style.css" />
   <style>
     .lang-switcher { display:flex;align-items:center;background:var(--cream-dark);border-radius:var(--radius-xl);padding:3px;gap:2px; }
-    .lang-switcher__btn { padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.8rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition); }
+    .lang-switcher__btn { padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.9rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition); }
     .lang-switcher__btn.active { background:var(--white);color:var(--green-deep);box-shadow:0 1px 4px var(--shadow-warm); }
     .admin-layout { display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 65px); }
     .admin-sidebar { background:var(--green-deep);padding:var(--space-lg) 0;position:sticky;top:65px;height:calc(100vh - 65px);overflow-y:auto; }
-    .admin-sidebar__section { padding:var(--space-sm) var(--space-lg);font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-pale);margin-top:var(--space-md); }
-    .admin-nav-link { display:flex;align-items:center;gap:var(--space-md);padding:var(--space-sm) var(--space-lg);font-size:0.88rem;color:var(--green-pale);transition:all var(--transition);cursor:pointer;border-left:3px solid transparent;text-decoration:none; }
+    .admin-sidebar__section { padding:var(--space-sm) var(--space-lg);font-size:0.875rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-pale);margin-top:var(--space-md); }
+    .admin-nav-link { display:flex;align-items:center;gap:var(--space-md);padding:var(--space-sm) var(--space-lg);font-size:0.95rem;color:var(--green-pale);transition:all var(--transition);cursor:pointer;border-left:3px solid transparent;text-decoration:none; }
     .admin-nav-link:hover { background:rgba(255,255,255,0.06);color:var(--cream); }
     .admin-nav-link.active { background:rgba(255,255,255,0.10);color:var(--cream);border-left-color:var(--terracotta); }
     .admin-nav-link__icon { font-size:1rem;width:20px;text-align:center; }
@@ -35,7 +35,7 @@
       justify-content:space-between; gap:var(--space-lg);
     }
     .lang-detail-header h2 { color:var(--cream); margin-bottom:4px; }
-    .lang-detail-header p  { color:var(--green-pale); font-size:0.85rem; }
+    .lang-detail-header p  { color:var(--green-pale); font-size:0.9rem; }
     .lang-detail-body { padding:var(--space-xl); }
     .lang-meta-grid {
       display:grid;
@@ -44,7 +44,7 @@
       margin-bottom:var(--space-xl);
     }
     .lang-meta-item { display:flex; flex-direction:column; gap:4px; }
-    .lang-meta-label { font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em; }
+    .lang-meta-label { font-size:0.875rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em; }
     .lang-meta-value { font-size:0.95rem; font-weight:500; color:var(--text-dark); }
 
     /* Topics progress grid */
@@ -58,7 +58,7 @@
       gap:var(--space-sm); padding:var(--space-sm);
       border-radius:var(--radius-sm);
       border:1px solid var(--cream-border);
-      font-size:0.8rem;
+      font-size:0.9rem;
     }
     .topic-status-dot {
       width:8px; height:8px; border-radius:50%; flex-shrink:0;
@@ -96,7 +96,7 @@
     }
   </style>
 </head>
-<body>
+<body class="site">
 
   <!-- NAV -->
   <nav class="nav">
@@ -104,7 +104,7 @@
       <div class="nav__inner">
         <a href="../index.html" class="nav__logo">Lugha <span>Hai</span></a>
         <div style="display:flex; align-items:center; gap:var(--space-md);">
-          <span style="font-size:0.78rem; color:var(--text-muted);" data-i18n="admin_label">Msimamizi Mkuu</span>
+          <span style="font-size:0.9rem; color:var(--text-muted);" data-i18n="admin_label">Msimamizi Mkuu</span>
           <div class="lang-switcher">
             <button class="lang-switcher__btn active" onclick="setLang('sw')" id="btn-sw">SW</button>
             <button class="lang-switcher__btn" onclick="setLang('en')" id="btn-en">EN</button>
@@ -142,7 +142,7 @@
         <span class="admin-nav-link__icon">💰</span><span data-i18n="nav_payments">Malipo</span>
       </a>
       <div style="padding:var(--space-lg);">
-        <a href="../index.html" style="font-size:0.78rem;color:var(--green-pale);" data-i18n="nav_view_site">← Angalia tovuti</a>
+        <a href="../index.html" style="font-size:0.9rem;color:var(--green-pale);" data-i18n="nav_view_site">← Angalia tovuti</a>
       </div>
     </div>
 
@@ -189,8 +189,8 @@
           <!-- Overall progress bar -->
           <div style="margin-bottom:var(--space-xl);">
             <div class="flex-between" style="margin-bottom:8px;">
-              <span style="font-size:0.85rem;color:var(--text-soft);" data-i18n="progress_a1">Maendeleo ya A1</span>
-              <span style="font-size:0.85rem;font-weight:500;color:var(--green-deep);">2%</span>
+              <span style="font-size:0.9rem;color:var(--text-soft);" data-i18n="progress_a1">Maendeleo ya A1</span>
+              <span style="font-size:0.9rem;font-weight:500;color:var(--green-deep);">2%</span>
             </div>
             <div class="progress" style="height:10px;">
               <div class="progress__fill" style="width:2%;"></div>
@@ -198,15 +198,15 @@
           </div>
 
           <!-- Topics status -->
-          <div style="margin-bottom:var(--space-md);font-size:0.78rem;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);" data-i18n="topics_status">Hali ya mada</div>
+          <div style="margin-bottom:var(--space-md);font-size:0.9rem;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);" data-i18n="topics_status">Hali ya mada</div>
           <div style="display:flex;gap:var(--space-md);margin-bottom:var(--space-md);flex-wrap:wrap;">
-            <span style="display:flex;align-items:center;gap:5px;font-size:0.78rem;color:var(--text-mid);">
+            <span style="display:flex;align-items:center;gap:5px;font-size:0.9rem;color:var(--text-mid);">
               <span class="topic-status-dot dot--approved"></span> <span data-i18n="legend_approved">Imekubaliwa</span>: 1
             </span>
-            <span style="display:flex;align-items:center;gap:5px;font-size:0.78rem;color:var(--text-mid);">
+            <span style="display:flex;align-items:center;gap:5px;font-size:0.9rem;color:var(--text-mid);">
               <span class="topic-status-dot dot--review"></span> <span data-i18n="legend_review">Ukaguzi</span>: 0
             </span>
-            <span style="display:flex;align-items:center;gap:5px;font-size:0.78rem;color:var(--text-mid);">
+            <span style="display:flex;align-items:center;gap:5px;font-size:0.9rem;color:var(--text-mid);">
               <span class="topic-status-dot dot--pending"></span> <span data-i18n="legend_pending">Bado</span>: 40
             </span>
           </div>
