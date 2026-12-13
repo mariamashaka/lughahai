@@ -85,6 +85,11 @@
               background:var(--bg); color:#F7F3EC; border-radius:18px; padding:14px 16px; display:flex; gap:14px; align-items:center;
               filter:drop-shadow(0 6px 14px rgba(0,0,0,.4)); z-index:5; font-family:var(--font-body, system-ui, sans-serif); }
     #bubble::after { content:''; position:absolute; bottom:-18px; left:32px; width:30px; height:20px; background:var(--bg); clip-path:polygon(0 0,100% 0,0 100%); }
+    /* пояснения (грамматика): тот же стиль, но бежевая полупрозрачная плашка */
+    #bubble.note { --bg:rgba(240,229,208,.93); color:#2C2A24; }
+    #bubble.note #who { opacity:.75; color:#6B4A2F; font-weight:700; }
+    #bubble.note #main, #bubble.note #gloss, #bubble.note #priv { color:#2C2A24; }
+    #bubble.note #portrait { background:rgba(44,42,36,.08); }
     #bubble.you { left:auto; right:12px; flex-direction:row-reverse; }
     #bubble.you::after { left:auto; right:32px; clip-path:polygon(0 0,100% 0,100% 100%); }
     #portrait { image-rendering:pixelated; flex:none; width:72px; height:72px; border-radius:10px; background:rgba(255,255,255,.08); }
@@ -260,6 +265,7 @@
 
   const i18n = {
     sw: { back: '← Rudi', restart: 'Anza upya', you: 'Wewe', next: 'Endelea', said: 'Nimesema',
+          n_grammar: 'Kanuni ya sarufi',
           instr: 'Zamu yako: sema, rekodi, kisha sikiliza na ulinganishe na mfano. Umesema sawa?',
           priv: 'Rekodi yako inabaki kwenye kifaa chako tu.', rec: 'Rekodi sauti yako', stop: 'Simamisha', mine: 'Sikiliza rekodi yako',
           mic_err: 'Kipaza sauti hakipatikani. Ruhusu matumizi ya kipaza sauti kwenye kivinjari.',
@@ -268,6 +274,7 @@
           good: 'Sahihi!', redo: 'Jaribu tena!', bad: 'Jibu sahihi ni:', redobtn: 'Rudia', sounds: '🔊 Sauti', sample: 'mfano', cont: 'Endelea', noaudio: 'Bado hakuna sauti',
           x_write: 'Kumbuka na uandike kwa lugha ya kabila', almost: 'Karibu! Angalia herufi.', x_buildA: 'Sikiliza na ukusanye sentensi', x_buildB: 'Kusanya sentensi kwa lugha ya kabila', ready: 'Tayari', again2: 'Bado si sawa. Jaribu tena!', ksoon: 'Maneno ya kabila yanakuja hivi karibuni', skip: 'Ruka' },
     en: { back: '← Back', restart: 'Start over', you: 'You', next: 'Continue', said: 'I said it',
+          n_grammar: 'Grammar note',
           instr: 'Your turn: say it, record yourself, then compare with the example. Did you say it right?',
           priv: 'Your recording stays on your device only.', rec: 'Record yourself', stop: 'Stop', mine: 'Play your recording',
           mic_err: 'The microphone is not available. Allow microphone access in your browser.',
@@ -786,7 +793,8 @@
     const t = line.choice ? { main: '', gloss: '', audio: null, recorded: true } : currentText(line)
     $('bubble').classList.toggle('you', you)
     if (you) setHeroFace(); else setFace('smile')
-    $('who').textContent = you ? (P ? P.name : L.you) : npcName()
+    $('bubble').classList.toggle('note', !!line.note)
+    $('who').textContent = line.note ? (L['n_' + line.note] || '') : you ? (P ? P.name : L.you) : npcName()
     renderCult(line, t.main)
     $('main').hidden = !!line.choice
     $('main').classList.toggle('plain', !t.recorded)
