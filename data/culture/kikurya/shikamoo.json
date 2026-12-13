@@ -6,28 +6,40 @@
   },
   "sections": [
     {
-      "label": { "sw": "Mzee", "en": "An older man" },
+      "label": {
+        "sw": "Mzee",
+        "en": "An older man"
+      },
       "text": {
         "sw": "Kwa mzee wa kiume unasema: Tata Isakoro, kisha jina la mtoto wake wa kwanza. Mfano: Tata Isakoro Chacha.",
         "en": "To an older man you say: Tata Isakoro, then the name of his first child. For example: Tata Isakoro Chacha."
       }
     },
     {
-      "label": { "sw": "Bibi au mama mkubwa", "en": "An older woman" },
+      "label": {
+        "sw": "Bibi au mama mkubwa",
+        "en": "An older woman"
+      },
       "text": {
         "sw": "Kwa mama mzee unasema: Mama Nyakoro, kisha jina la mtoto wake wa kwanza.",
         "en": "To an older woman you say: Mama Nyakoro, then the name of her first child."
       }
     },
     {
-      "label": { "sw": "Usipomjua mtoto wa kwanza", "en": "If you do not know the first child" },
+      "label": {
+        "sw": "Usipojua jina la mtoto wa kwanza",
+        "en": "If you do not know the first child"
+      },
       "text": {
-        "sw": "Kama humjui mzee wala mtoto wake wa kwanza, sema Marwa. Salamu kamili ni: Tata Isakoro Marwa.",
-        "en": "If you do not know the man or his first child, say Marwa. The full greeting is: Tata Isakoro Marwa."
+        "sw": "Kama humjui mtoto wa kwanza wa mzee, sema Marwa. Salamu kamili ni: Tata Isakoro Marwa, au Mama Nyakoro Marwa. Marwa ni jina la kawaida la mvulana wa kwanza.",
+        "en": "If you do not know the first child's name, say Marwa. The full greeting is: Tata Isakoro Marwa, or Mama Nyakoro Marwa. Marwa is a typical name for a first-born boy. It is the child's name, not the elder's."
       }
     },
     {
-      "label": { "sw": "Kote Tanzania", "en": "Elsewhere in Tanzania" },
+      "label": {
+        "sw": "Kote Tanzania",
+        "en": "Elsewhere in Tanzania"
+      },
       "text": {
         "sw": "Kwa Kiswahili, salamu ya heshima kwa mzee ni «Shikamoo», na jibu ni «Marahaba».",
         "en": "In Swahili, the respectful greeting to an elder is «Shikamoo», and the reply is «Marahaba»."
