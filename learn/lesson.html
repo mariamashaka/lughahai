@@ -17,11 +17,12 @@
     #mapv.on { display:block; }
     #mworld { position:absolute; left:0; top:0; transform-origin:0 0; }
     #mworld img.mmap { position:absolute; left:0; top:0; image-rendering:pixelated; display:block; user-select:none; -webkit-user-drag:none; }
-    #mworld .mpin { position:absolute; width:14px; height:14px; margin:-7px 0 0 -7px; font-size:11px; line-height:14px; text-align:center; border-radius:50%; background:rgba(24,34,29,.55); pointer-events:none; }
-    #mworld .mdoor { position:absolute; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%; border:1px solid rgba(255,255,255,.8); background:rgba(0,0,0,.25); pointer-events:none; }
-    #mworld .mdoor.active, #mworld .mpin.active { background:rgba(255,213,74,.9); border-color:#fff; }
+    #mworld .mpin { position:absolute; transform:translate(-50%,-50%); image-rendering:pixelated; pointer-events:none; }
+    #mworld .mdoor { position:absolute; width:7px; height:7px; margin:-3.5px 0 0 -3.5px; background:url(assets/ui/map_door.png) center/100% 100% no-repeat; image-rendering:pixelated; pointer-events:none; }
+    #mworld .mdoor.active { background-image:url(assets/ui/map_door_on.png); }
+    #mworld .mpin.active { filter:drop-shadow(0 0 1px #ffd54a) drop-shadow(0 0 2px #ffd54a); }
     #mhero { position:absolute; width:11.5px; height:15.3px; margin:-14.7px 0 0 -5.75px; image-rendering:pixelated; pointer-events:none; }
-    #marrow { position:absolute; z-index:6; width:0; height:0; margin:-26px 0 0 -6px; border-left:6px solid transparent; border-right:6px solid transparent; border-top:10px solid #FFD54A; filter:drop-shadow(0 1px 0 #000); animation:mbob .7s ease-in-out infinite; pointer-events:none; }
+    #marrow { position:absolute; z-index:6; width:11px; height:7px; margin:-22px 0 0 -5.5px; background:url(assets/ui/map_arrow.png) center/100% 100% no-repeat; image-rendering:pixelated; animation:mbob .7s ease-in-out infinite; pointer-events:none; }
     @keyframes mbob { 50% { transform:translateY(5px); opacity:.55; } }
     #medge { position:absolute; z-index:20; width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:50%; background:rgba(24,34,29,.88); border:2px solid #FFD54A; display:none; align-items:center; justify-content:center; animation:mblink 1s ease-in-out infinite; cursor:pointer; }
     #medge i { display:block; width:0; height:0; border-top:7px solid transparent; border-bottom:7px solid transparent; border-left:12px solid #FFD54A; }
@@ -492,12 +493,12 @@
     ],
     // pin: значок на карте; go: что говорит Анна, если ученик пошёл не туда («сейчас идём…»)
     places: {
-      well:        { pin: '💧', name: { sw: 'Kisima', en: 'Well' },               go: { sw: 'Sasa twende kisimani!', en: "Now let's go to the well!" } },
+      well:        { pin: 'assets/ui/map_well.png', name: { sw: 'Kisima', en: 'Well' },               go: { sw: 'Sasa twende kisimani!', en: "Now let's go to the well!" } },
       anna_door:   { name: { sw: 'Nyumba ya Anna', en: "Anna's house" },          go: { sw: 'Sasa twende nyumbani kwa Anna!', en: "Now let's go to Anna's house!" } },
-      outb:        { pin: '🚽', name: { sw: 'Choo na bafu', en: 'Toilet and shower' }, go: { sw: 'Sasa twende kwenye choo na bafu!', en: "Now let's go to the toilet and shower!" } },
+      outb:        { pin: 'assets/ui/map_outhouse.png', name: { sw: 'Choo na bafu', en: 'Toilet and shower' }, go: { sw: 'Sasa twende kwenye choo na bafu!', en: "Now let's go to the toilet and shower!" } },
       john_door:   { name: { sw: 'Nyumba ya John', en: "John's house" },          go: { sw: 'Sasa twende nyumbani kwa John!', en: "Now let's go to John's house!" } },
       daniel_door: { name: { sw: 'Nyumba ya Daniel', en: "Daniel's house" } },
-      baobab:      { pin: '🌳', name: { sw: 'Mbuyu', en: 'Baobab' },              go: { sw: 'Sasa twende kwenye mbuyu!', en: "Now let's go to the baobab!" } },
+      baobab:      { pin: 'assets/ui/map_baobab.png', name: { sw: 'Mbuyu', en: 'Baobab' },              go: { sw: 'Sasa twende kwenye mbuyu!', en: "Now let's go to the baobab!" } },
       shop_door:   { name: { sw: 'Duka', en: 'Shop' },          closed: { sw: 'Samahani, duka limefungwa sasa. Njoo siku nyingine.', en: 'Sorry, the shop is closed right now. Come back another day.' } },
       hosp_door:   { name: { sw: 'Hospitali', en: 'Hospital' }, closed: { sw: 'Samahani, hospitali imefungwa sasa. Njoo siku nyingine.', en: 'Sorry, the hospital is closed right now. Come back another day.' } }
     },
@@ -545,7 +546,7 @@
     Object.entries(MAPD.places).forEach(([id, pl]) => {
       const n = MAPD.nodes[id], d = document.createElement('div')
       d.className = pl.pin ? 'mpin' : 'mdoor'; d.id = 'mp-' + id; d.style.left = n[0] + 'px'; d.style.top = n[1] + 'px'
-      if (pl.pin) d.textContent = pl.pin
+      if (pl.pin) { const im = new Image(); im.src = pl.pin; im.alt = ''; im.style.display = 'block'; d.appendChild(im) }
       world.appendChild(d)
     })
     const arrow = document.createElement('div'); arrow.id = 'marrow'; world.appendChild(arrow)
