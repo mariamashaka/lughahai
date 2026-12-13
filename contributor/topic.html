@@ -148,6 +148,28 @@
     .speaker-picker__btn:hover { border-color:var(--green-soft);background:var(--green-mist); }
     .speaker-picker__btn--self { color:var(--text-soft);font-weight:400; }
     @media(max-width:900px) { .topic-grid { grid-template-columns:1fr !important; } .topic-sidebar { position:static !important; } }
+    /* ── word-by-word breakdown (gloss) ── */
+    .gloss { border-top:1px dashed var(--cream-border);padding-top:var(--space-lg); }
+    .gloss__hint { font-size:0.8rem;color:var(--text-soft);line-height:1.5;margin-bottom:var(--space-md); }
+    .gloss__head, .gloss__row { display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) 152px;gap:6px;align-items:center; }
+    .gloss__head { font-size:0.7rem;font-weight:500;color:var(--text-soft);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px; }
+    .gloss__row { margin-bottom:6px; }
+    .gloss__in { width:100%;min-width:0;padding:0.5rem 0.65rem;border:1.5px solid var(--cream-border);border-radius:var(--radius-sm);background:var(--white);color:var(--text-dark);font-size:0.92rem;font-family:var(--font-body);outline:none; }
+    .gloss__in:focus { border-color:var(--green-soft); }
+    .gloss__in--k { font-weight:600;background:var(--green-mist);border-color:var(--green-pale); }
+    .gloss__note { grid-column:1 / -1; }
+    .gloss__tools { display:flex;gap:4px;justify-content:flex-end; }
+    .gloss__tools button { white-space:nowrap;border:none;background:var(--cream-dark);color:var(--text-soft);border-radius:var(--radius-sm);padding:0.4rem 0.55rem;font-size:0.8rem;cursor:pointer;font-family:var(--font-body); }
+    .gloss__tools button:hover { background:var(--green-mist);color:var(--green-deep); }
+    .gloss__actions { display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-top:var(--space-sm); }
+    .gloss__warn { font-size:0.8rem;color:#8a5a00;background:#fff6dc;border-radius:var(--radius-sm);padding:6px 10px;margin-bottom:var(--space-sm); }
+    .gl-count { font-size:0.82rem;color:var(--text-mid); }
+    @media (max-width:640px) {
+      .gloss__head { display:none; }
+      .gloss__row { grid-template-columns:1fr 1fr; }
+      .gloss__in--k { grid-column:1 / -1; }
+      .gloss__tools { grid-column:1 / -1; justify-content:flex-end; }
+    }
   </style>
 </head>
 <body>
@@ -258,7 +280,16 @@
       speakers_error:"Imeshindwa kupakia orodha ya wasemaji. Onyesha upya ukurasa.",
       no_submission_short:"⚠️ HAIHIFADHIWI! Mada haikuundwa kwenye hifadhidata",
       no_submission_banner:"⚠️ Kazi yako HAIHIFADHIWI. Rekodi ya mada haikuweza kuundwa kwenye hifadhidata. Usiendelee kuingiza data — mjulishe msimamizi na usifunge ukurasa.",
-      footer_tagline:"Lugha hai, zilizohifadhiwa kwa vizazi."
+      footer_tagline:"Lugha hai, zilizohifadhiwa kwa vizazi.",
+      gloss_title:"Uchambuzi wa maneno",
+      gloss_hint:"Kwa kila neno andika maana yake kwa Kiswahili na Kiingereza. Unaweza kuunganisha maneno (⤵) au kuongeza mstari. Maelezo ni hiari.",
+      gloss_split:"Gawanya kwa maneno", gloss_resplit:"↺ Gawanya upya", gloss_add:"+ Ongeza neno",
+      gloss_col_k:"Neno (lugha yako)", gloss_merge:"Unganisha na neno lifuatalo", gloss_del:"Futa mstari",
+      gloss_note_btn:"+ maelezo", gloss_note_ph:"Maelezo (si lazima)",
+      gloss_confirm_resplit:"Hii itafuta uchambuzi wa sasa. Endelea?",
+      gloss_changed:"Tafsiri imebadilika tangu uchambuzi ufanywe. Angalia maneno.",
+      gloss_save_error:"⚠️ Uchambuzi haukuhifadhiwa. Jaribu tena.",
+      label_gloss:"Uchambuzi"
     },
     en: {
       nav_dashboard:"Dashboard", nav_signout:"Sign out", loading:"Loading...",
@@ -300,7 +331,16 @@
       speakers_error:"Could not load the speakers list. Please refresh the page.",
       no_submission_short:"⚠️ NOT SAVING! The topic record could not be created",
       no_submission_banner:"⚠️ Your work is NOT being saved. The topic record could not be created in the database. Do not keep entering data — tell the admin and do not close this page.",
-      footer_tagline:"Living languages, preserved for generations."
+      footer_tagline:"Living languages, preserved for generations.",
+      gloss_title:"Word-by-word breakdown",
+      gloss_hint:"For each word write its meaning in Kiswahili and in English. You can merge words (⤵) or add a row. A note is optional.",
+      gloss_split:"Split into words", gloss_resplit:"↺ Split again", gloss_add:"+ Add word",
+      gloss_col_k:"Word (your language)", gloss_merge:"Merge with the next word", gloss_del:"Delete row",
+      gloss_note_btn:"+ note", gloss_note_ph:"Note (optional)",
+      gloss_confirm_resplit:"This will erase the current breakdown. Continue?",
+      gloss_changed:"The translation changed since the breakdown was made. Please check the words.",
+      gloss_save_error:"⚠️ Breakdown was not saved. Try again.",
+      label_gloss:"Breakdown"
     }
   };
 
@@ -440,7 +480,8 @@
           hasAudio: false,
           audioUrl: null,
           audioUploading: false,
-          done: false
+          done: false,
+          gloss: []
         };
       });
     });
@@ -551,6 +592,17 @@
             }
           });
         }
+        // word-by-word breakdown lives in its own table; a failure here must not affect anything else
+        try {
+          const { data: gl, error: gErr } = await supabase
+            .from('phrase_gloss')
+            .select('phrase_id, units')
+            .eq('submission_id', submissionId);
+          if (gErr) throw gErr;
+          (gl || []).forEach(g => {
+            if (phraseState[g.phrase_id]) phraseState[g.phrase_id].gloss = normUnits(g.units);
+          });
+        } catch(e) { console.warn('Gloss load error:', e); }
       } else {
         const { data: newSub, error: insErr } = await supabase
           .from('submissions')
@@ -601,6 +653,95 @@
     }
   }
 
+  // ── GLOSS (word-by-word breakdown) ───────────────────
+  const PUNCT = /^[\s.,!?;:"“”«»()\[\]…\-]+|[\s.,!?;:"“”«»()\[\]…\-]+$/g;
+  function splitWords(text) {
+    return (text || '').split(/\s+/).map(w => w.replace(PUNCT, '')).filter(Boolean);
+  }
+  function normUnits(u) {
+    if (typeof u === 'string') { try { u = JSON.parse(u); } catch(e) { u = []; } }
+    if (!Array.isArray(u)) return [];
+    return u.map(x => ({ k: x.k || '', sw: x.sw || '', en: x.en || '', note: x.note || '' }));
+  }
+  // what goes to the database: no empty rows, no UI-only fields
+  function cleanUnits(g) {
+    return (g || [])
+      .map(u => ({ k: (u.k || '').trim(), sw: (u.sw || '').trim(), en: (u.en || '').trim(), note: (u.note || '').trim() }))
+      .filter(u => u.k || u.sw || u.en || u.note);
+  }
+  function glossComplete(st, field) {
+    const g = cleanUnits(st && st.gloss);
+    return g.length > 0 && g.every(u => u.k && u[field]);
+  }
+  function glossChanged(st) {
+    const g = cleanUnits(st.gloss);
+    if (!g.length) return false;
+    const a = splitWords(g.map(u => u.k).join(' ')).join(' ').toLowerCase();
+    const b = splitWords(st.translation).join(' ').toLowerCase();
+    return a !== b;
+  }
+
+  async function saveGloss(phraseId) {
+    if (!currentUser || !submissionId) return;
+    const st = phraseState[phraseId];
+    if (!st) return;
+    const units = cleanUnits(st.gloss);
+    try {
+      if (!units.length) {
+        const { error } = await supabase.from('phrase_gloss').delete()
+          .eq('submission_id', submissionId).eq('phrase_id', phraseId);
+        if (error) throw error;
+        return;
+      }
+      const { error } = await supabase.from('phrase_gloss').upsert({
+        submission_id: submissionId,
+        phrase_id:     phraseId,
+        units:         units,
+        native_verified: false,   // any edit takes the "checked by a native speaker" mark away
+        updated_at:    new Date().toISOString()
+      }, { onConflict: 'submission_id,phrase_id' });
+      if (error) throw error;
+    } catch(e) {
+      console.warn('Gloss save error:', e);
+      showToast(i18n[currentLang].gloss_save_error, 'error');
+    }
+  }
+
+  function renderGloss(id, state, t) {
+    const g = state.gloss || [];
+    let h = `<div class="gloss"><div class="field-label">${t.gloss_title}</div>
+      <div class="gloss__hint">${t.gloss_hint}</div>`;
+    if (!g.length) {
+      h += `<button class="btn btn--secondary btn--sm" onclick="glossSplit('${id}')">${t.gloss_split}</button></div>`;
+      return h;
+    }
+    if (glossChanged(state)) h += `<div class="gloss__warn">${t.gloss_changed}</div>`;
+    h += `<div class="gloss__head"><span>${t.gloss_col_k}</span><span>Kiswahili</span><span>English</span><span></span></div>`;
+    g.forEach((u, i) => {
+      const showNote = u.note || u._open;
+      h += `<div class="gloss__row">
+        <input class="gloss__in gloss__in--k" value="${escAttr(u.k)}" placeholder="…"
+          oninput="onGloss('${id}',${i},'k',this.value)" onchange="saveGlossNow('${id}')">
+        <input class="gloss__in" value="${escAttr(u.sw)}" placeholder="Kiswahili"
+          oninput="onGloss('${id}',${i},'sw',this.value)" onchange="saveGlossNow('${id}')">
+        <input class="gloss__in" value="${escAttr(u.en)}" placeholder="English"
+          oninput="onGloss('${id}',${i},'en',this.value)" onchange="saveGlossNow('${id}')">
+        <div class="gloss__tools">
+          ${showNote ? '' : `<button onclick="glossNote('${id}',${i})">${t.gloss_note_btn}</button>`}
+          ${i < g.length - 1 ? `<button title="${t.gloss_merge}" onclick="glossMerge('${id}',${i})">⤵</button>` : ''}
+          <button title="${t.gloss_del}" onclick="glossDel('${id}',${i})">✕</button>
+        </div>
+        ${showNote ? `<input class="gloss__in gloss__note" value="${escAttr(u.note)}" placeholder="${t.gloss_note_ph}"
+          oninput="onGloss('${id}',${i},'note',this.value)" onchange="saveGlossNow('${id}')">` : ''}
+      </div>`;
+    });
+    h += `<div class="gloss__actions">
+      <button class="btn btn--ghost btn--sm" onclick="glossAdd('${id}')">${t.gloss_add}</button>
+      <button class="btn btn--ghost btn--sm" onclick="glossResplit('${id}')">${t.gloss_resplit}</button>
+    </div></div>`;
+    return h;
+  }
+
   // ── RENDER ────────────────────────────────────────────
   function render() {
     if (!speakerChosen) { renderSpeakerPicker(); return; }
@@ -615,6 +756,8 @@
     const nAud  = allPhrases.filter(p => phraseState[p.id]?.hasAudio).length;
     const nDone = allPhrases.filter(p => phraseState[p.id]?.done).length;
     const pct   = total ? Math.round(nDone / total * 100) : 100;
+    const nGsw  = allPhrases.filter(p => glossComplete(phraseState[p.id], 'sw')).length;
+    const nGen  = allPhrases.filter(p => glossComplete(phraseState[p.id], 'en')).length;
 
     const speakerBanner = speakers.length > 0 ? `
       <div class="speaker-banner">
@@ -718,6 +861,7 @@
             <div class="phrase-body ${isOpen?'open':''}" id="body-${phrase.id}">
               ${translationBlock}
               ${audioBlock}
+              ${confirmed ? renderGloss(phrase.id, state, t) : ''}
               ${confirmed ? `<div style="display:flex;justify-content:flex-end;">
                 <button class="btn ${isDone?'btn--secondary':'btn--primary'} btn--sm"
                   onclick="markDone('${phrase.id}')">
@@ -746,6 +890,10 @@
               <div style="display:flex;align-items:center;gap:var(--space-sm);">
                 <div class="mini-check ${nDone===total?'done':''}">✓</div>
                 <span style="font-size:0.82rem;color:var(--text-mid);">${t.label_done}: ${nDone}/${total}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:var(--space-sm);">
+                <div class="mini-check ${nGsw===total&&nGen===total?'done':''}" id="gl-check">✓</div>
+                <span class="gl-count" id="gl-count">${t.label_gloss}: SW ${nGsw}/${total} · EN ${nGen}/${total}</span>
               </div>
             </div>
             <div class="flex-between" style="margin-bottom:6px;">
@@ -818,6 +966,50 @@
       const inp = document.getElementById('inp-' + id);
       if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
     });
+  }
+
+  // ── GLOSS INTERACTIONS ────────────────────────────────
+  window.onGloss = function(id, i, field, value) {
+    const g = phraseState[id] && phraseState[id].gloss;
+    if (!g || !g[i]) return;
+    g[i][field] = value;
+    updateChecklist();
+  }
+  window.saveGlossNow = function(id) { return saveGloss(id); }
+  window.glossSplit = async function(id) {
+    const st = phraseState[id]; if (!st) return;
+    st.gloss = splitWords(st.translation).map(w => ({ k: w, sw: '', en: '', note: '' }));
+    await saveGloss(id);
+    render();
+  }
+  window.glossResplit = async function(id) {
+    const st = phraseState[id]; if (!st) return;
+    if (cleanUnits(st.gloss).some(u => u.sw || u.en || u.note) && !confirm(i18n[currentLang].gloss_confirm_resplit)) return;
+    await window.glossSplit(id);
+  }
+  window.glossAdd = async function(id) {
+    const st = phraseState[id]; if (!st) return;
+    st.gloss.push({ k: '', sw: '', en: '', note: '' });
+    render();
+  }
+  window.glossDel = async function(id, i) {
+    const st = phraseState[id]; if (!st || !st.gloss[i]) return;
+    st.gloss.splice(i, 1);
+    await saveGloss(id);
+    render();
+  }
+  window.glossMerge = async function(id, i) {
+    const st = phraseState[id]; if (!st || !st.gloss[i] || !st.gloss[i + 1]) return;
+    const a = st.gloss[i], b = st.gloss[i + 1];
+    const j = (x, y) => [x, y].map(v => (v || '').trim()).filter(Boolean).join(' ');
+    st.gloss.splice(i, 2, { k: j(a.k, b.k), sw: j(a.sw, b.sw), en: j(a.en, b.en), note: j(a.note, b.note) });
+    await saveGloss(id);
+    render();
+  }
+  window.glossNote = function(id, i) {
+    const st = phraseState[id]; if (!st || !st.gloss[i]) return;
+    st.gloss[i]._open = true;
+    render();
   }
 
   // ── AUDIO ─────────────────────────────────────────────
@@ -926,6 +1118,12 @@
     if (spans[2]) spans[2].textContent = t.label_done + ': ' + nDone + '/' + total;
     const bar = document.querySelector('.progress__fill');
     if (bar) bar.style.width = pct + '%';
+    const nGsw = allPhrases.filter(p => glossComplete(phraseState[p.id], 'sw')).length;
+    const nGen = allPhrases.filter(p => glossComplete(phraseState[p.id], 'en')).length;
+    const glc = document.getElementById('gl-count');
+    if (glc) glc.textContent = t.label_gloss + ': SW ' + nGsw + '/' + total + ' · EN ' + nGen + '/' + total;
+    const glk = document.getElementById('gl-check');
+    if (glk) glk.classList.toggle('done', nGsw === total && nGen === total);
   }
 
   // ── SAVE / SUBMIT ─────────────────────────────────────
@@ -934,6 +1132,7 @@
     if (!currentUser) { showToast(i18n[currentLang].not_logged, 'error'); return; }
     const allPhrases = topicData.blocks.flatMap(b => b.phrases);
     await Promise.all(allPhrases.map(p => saveToSupabase(p.id)));
+    await Promise.all(allPhrases.filter(p => (phraseState[p.id]?.gloss || []).length).map(p => saveGloss(p.id)));
     showToast(i18n[currentLang].save_ok, 'success');
   }
 
