@@ -2,6 +2,7 @@
   "languages": [
     {
       "id": "kikurya",
+      "card": { "scene": "assets/cards/scene_kikurya.png", "map": "assets/cards/map_kikurya.png", "hero": "assets/cards/hero_kikurya.png" },
       "name": "Kikurya",
       "country": "Tanzania",
       "countries": [
@@ -314,6 +315,7 @@
     },
     {
       "id": "kinyamwezi",
+      "card": { "scene": "assets/cards/scene_kinyamwezi.png", "map": "assets/cards/map_kinyamwezi.png" },
       "name": "Kinyamwezi",
       "country": "Tanzania",
       "countries": [
@@ -418,6 +420,7 @@
     },
     {
       "id": "kigogo",
+      "card": { "scene": "assets/cards/scene_kigogo.png", "map": "assets/cards/map_kigogo.png" },
       "name": "Kigogo",
       "country": "Tanzania",
       "countries": [
@@ -517,6 +520,7 @@
     },
     {
       "id": "kimakonde",
+      "card": { "scene": "assets/cards/scene_kimakonde.png", "map": "assets/cards/map_kimakonde.png" },
       "name": "Kimakonde",
       "country": "Tanzania",
       "countries": [
@@ -617,6 +621,7 @@
     },
     {
       "id": "kingurimi",
+      "card": { "scene": "assets/cards/scene_kingurimi.png", "map": "assets/cards/map_kingurimi.png" },
       "name": "Kingurimi",
       "country": "Tanzania",
       "countries": [

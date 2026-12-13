@@ -195,7 +195,7 @@
         cta_btn: "Kuwa mchangiaji",
         footer_tagline: "Lugha hai, zilizohifadhiwa kwa vizazi.",
         card_contributors: "Wachangiaji", card_topics: "Mada zilizokamilika",
-        card_speakers: "Wazungumzaji asili", card_content: "Maudhui ya A1",
+        card_speakers: "Wazungumzaji", card_content: "Maudhui ya A1",
         card_active: "Inafanya kazi", no_results: "Hakuna lugha zilizopatikana."
       },
       en: {
@@ -267,6 +267,7 @@
             : ['A1'];
           return {
             id:           l.id,
+            card:         l.card || {},
             name:         l.name,
             country:      l.country,
             region:       l.region,
@@ -301,35 +302,16 @@
 
       noResults.style.display = 'none';
       grid.innerHTML = data.map(lang => {
-        const progress = lang.topics_total > 0 ? Math.round((lang.topics_done / lang.topics_total) * 100) : 0;
-        const badges = lang.levels.map(l =>
-          `<span class="badge badge--approved" style="font-size:0.875rem;">${l}</span>`
-        ).join('');
-
+        const c = lang.card;
+        const layer = (src, cls) => src ? `<img src="${src}" class="${cls}" alt="">` : '';
         return `
           <a href="language.html?id=${lang.id}" class="lang-card">
-            <div class="lang-card__map" style="background:linear-gradient(135deg,var(--green-mist),var(--green-pale));display:flex;align-items:center;justify-content:center;">
-              <div style="font-size:0.875rem;color:var(--green-deep);opacity:0.5;letter-spacing:0.05em;">${lang.country} · ${lang.subregion}</div>
+            <div class="lang-card__scene">
+              ${layer(c.scene, 'lang-card__bg')}${layer(c.hero, 'lang-card__hero')}${layer(c.map, 'lang-card__minimap')}
             </div>
             <div class="lang-card__body">
-              <div class="flex-between flex-gap-sm">
-                <div class="lang-card__name">${lang.name}</div>
-                ${lang.status === 'active' ? `<span class="badge badge--approved" style="font-size:0.875rem;">${t.card_active}</span>` : ''}
-              </div>
-              <div class="lang-card__region"><img src="assets/icons/geography.png" class="ico" alt=""> ${lang.region} · ${lang.country}</div>
-              <div style="margin-top:var(--space-sm);">${badges}</div>
-              <div style="margin-top:var(--space-md);">
-                <div class="flex-between" style="margin-bottom:6px;">
-                  <span style="font-size:0.875rem;color:var(--text-soft);">${t.card_content}</span>
-                  <span style="font-size:0.875rem;color:var(--text-soft);">${progress}%</span>
-                </div>
-                <div class="progress"><div class="progress__fill" style="width:${progress}%;"></div></div>
-              </div>
-              <div class="lang-card__stats">
-                <div class="lang-stat"><span class="lang-stat__value">${lang.contributors}</span><span class="lang-stat__label">${t.card_contributors}</span></div>
-                <div class="lang-stat"><span class="lang-stat__value">${lang.topics_done}/${lang.topics_total}</span><span class="lang-stat__label">${t.card_topics}</span></div>
-                <div class="lang-stat"><span class="lang-stat__value">${lang.speakers}</span><span class="lang-stat__label">${t.card_speakers}</span></div>
-              </div>
+              <div class="lang-card__name">${lang.name}</div>
+              <div class="lang-card__meta">${t.card_speakers}: ${lang.speakers} · ${lang.subregion}</div>
             </div>
           </a>`;
       }).join('');
