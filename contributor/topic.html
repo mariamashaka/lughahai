@@ -163,6 +163,11 @@
     .gloss__tools button:hover { background:var(--green-mist);color:var(--green-deep); }
     .gloss__actions { display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-top:var(--space-sm); }
     .gloss__warn { font-size:0.8rem;color:#8a5a00;background:#fff6dc;border-radius:var(--radius-sm);padding:6px 10px;margin-bottom:var(--space-sm); }
+    .gloss-done { background:var(--green-mist);border:1px solid var(--green-pale);border-radius:var(--radius-md);padding:var(--space-md) var(--space-lg); }
+    .gloss-done__row { display:flex;flex-wrap:wrap;gap:6px 10px;font-size:0.9rem;padding:3px 0;line-height:1.5; }
+    .gloss-done__k { font-weight:600;color:var(--green-deep);min-width:90px; }
+    .gloss-done__note { color:var(--text-soft);font-size:0.8rem; }
+    .gloss-done__head { display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-sm); }
     .gl-count { font-size:0.82rem;color:var(--text-mid); }
     @media (max-width:640px) {
       .gloss__head { display:none; }
@@ -289,7 +294,9 @@
       gloss_confirm_resplit:"Hii itafuta uchambuzi wa sasa. Endelea?",
       gloss_changed:"Tafsiri imebadilika tangu uchambuzi ufanywe. Angalia maneno.",
       gloss_save_error:"⚠️ Uchambuzi haukuhifadhiwa. Jaribu tena.",
-      label_gloss:"Uchambuzi"
+      label_gloss:"Uchambuzi",
+      gloss_confirm:"Thibitisha uchambuzi ✓", gloss_edit:"✏️ Hariri",
+      gloss_need:"Kila mstari unahitaji neno na maana (Kiswahili au English)."
     },
     en: {
       nav_dashboard:"Dashboard", nav_signout:"Sign out", loading:"Loading...",
@@ -340,7 +347,9 @@
       gloss_confirm_resplit:"This will erase the current breakdown. Continue?",
       gloss_changed:"The translation changed since the breakdown was made. Please check the words.",
       gloss_save_error:"⚠️ Breakdown was not saved. Try again.",
-      label_gloss:"Breakdown"
+      label_gloss:"Breakdown",
+      gloss_confirm:"Confirm breakdown ✓", gloss_edit:"✏️ Edit",
+      gloss_need:"Every row needs a word and a meaning (Kiswahili or English)."
     }
   };
 
@@ -481,7 +490,8 @@
           audioUrl: null,
           audioUploading: false,
           done: false,
-          gloss: []
+          gloss: [],
+          glossDone: false
         };
       });
     });
@@ -596,11 +606,14 @@
         try {
           const { data: gl, error: gErr } = await supabase
             .from('phrase_gloss')
-            .select('phrase_id, units')
+            .select('phrase_id, units, done')
             .eq('submission_id', submissionId);
           if (gErr) throw gErr;
           (gl || []).forEach(g => {
-            if (phraseState[g.phrase_id]) phraseState[g.phrase_id].gloss = normUnits(g.units);
+            if (phraseState[g.phrase_id]) {
+              phraseState[g.phrase_id].gloss     = normUnits(g.units);
+              phraseState[g.phrase_id].glossDone = !!g.done;
+            }
           });
         } catch(e) { console.warn('Gloss load error:', e); }
       } else {
@@ -673,6 +686,10 @@
     const g = cleanUnits(st && st.gloss);
     return g.length > 0 && g.every(u => u.k && u[field]);
   }
+  function glossReady(st) {
+    const g = cleanUnits(st && st.gloss);
+    return g.length > 0 && g.every(u => u.k && (u.sw || u.en));
+  }
   function glossChanged(st) {
     const g = cleanUnits(st.gloss);
     if (!g.length) return false;
@@ -697,6 +714,7 @@
         submission_id: submissionId,
         phrase_id:     phraseId,
         units:         units,
+        done:          !!st.glossDone,
         native_verified: false,   // any edit takes the "checked by a native speaker" mark away
         updated_at:    new Date().toISOString()
       }, { onConflict: 'submission_id,phrase_id' });
@@ -709,6 +727,18 @@
 
   function renderGloss(id, state, t) {
     const g = state.gloss || [];
+    if (state.glossDone && g.length) {
+      let d = `<div class="gloss"><div class="gloss-done"><div class="gloss-done__head">
+        <div class="field-label" style="margin:0;">${t.gloss_title} ✓</div>
+        <button class="translation-confirmed__edit" onclick="glossEdit('${id}')">${t.gloss_edit}</button></div>`;
+      if (glossChanged(state)) d += `<div class="gloss__warn">${t.gloss_changed}</div>`;
+      cleanUnits(g).forEach(u => {
+        d += `<div class="gloss-done__row"><span class="gloss-done__k">${escHtml(u.k)}</span>
+          <span>${escHtml(u.sw)}${u.sw && u.en ? ' / ' : ''}${escHtml(u.en)}</span>
+          ${u.note ? `<span class="gloss-done__note">(${escHtml(u.note)})</span>` : ''}</div>`;
+      });
+      return d + `</div></div>`;
+    }
     let h = `<div class="gloss"><div class="field-label">${t.gloss_title}</div>
       <div class="gloss__hint">${t.gloss_hint}</div>`;
     if (!g.length) {
@@ -738,6 +768,10 @@
     h += `<div class="gloss__actions">
       <button class="btn btn--ghost btn--sm" onclick="glossAdd('${id}')">${t.gloss_add}</button>
       <button class="btn btn--ghost btn--sm" onclick="glossResplit('${id}')">${t.gloss_resplit}</button>
+    </div>
+    <div style="display:flex;justify-content:flex-end;align-items:center;gap:var(--space-md);margin-top:var(--space-md);">
+      <span class="gloss__hint" style="margin:0;${glossReady(state) ? 'display:none;' : ''}" id="gl-need-${id}">${t.gloss_need}</span>
+      <button class="btn btn--primary btn--sm" id="gl-ok-${id}" onclick="glossConfirm('${id}')" ${glossReady(state) ? '' : 'disabled'}>${t.gloss_confirm}</button>
     </div></div>`;
     return h;
   }
@@ -973,6 +1007,10 @@
     const g = phraseState[id] && phraseState[id].gloss;
     if (!g || !g[i]) return;
     g[i][field] = value;
+    const ok = glossReady(phraseState[id]);
+    const btn = document.getElementById('gl-ok-' + id), need = document.getElementById('gl-need-' + id);
+    if (btn) btn.disabled = !ok;
+    if (need) need.style.display = ok ? 'none' : '';
     updateChecklist();
   }
   window.saveGlossNow = function(id) { return saveGloss(id); }
@@ -1003,6 +1041,19 @@
     const a = st.gloss[i], b = st.gloss[i + 1];
     const j = (x, y) => [x, y].map(v => (v || '').trim()).filter(Boolean).join(' ');
     st.gloss.splice(i, 2, { k: j(a.k, b.k), sw: j(a.sw, b.sw), en: j(a.en, b.en), note: j(a.note, b.note) });
+    await saveGloss(id);
+    render();
+  }
+  window.glossConfirm = async function(id) {
+    const st = phraseState[id]; if (!st || !glossReady(st)) return;
+    st.gloss = cleanUnits(st.gloss);
+    st.glossDone = true;
+    await saveGloss(id);
+    render();
+  }
+  window.glossEdit = async function(id) {
+    const st = phraseState[id]; if (!st) return;
+    st.glossDone = false;
     await saveGloss(id);
     render();
   }
