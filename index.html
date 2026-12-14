@@ -163,6 +163,7 @@
     <div class="container">
       <div class="footer__logo">Lugha Hai</div>
       <p class="footer__tagline" data-i18n="footer_tagline">Lugha hai, zilizohifadhiwa kwa vizazi.</p>
+      <p id="adminLink" hidden style="margin-bottom:var(--space-md);"><a href="admin/index.html" class="btn btn--terracotta">Админка</a></p>
       <div class="footer__bottom">
         <span>© 2026 Lugha Hai.</span>
         <span style="color:var(--green-pale); font-size:0.9rem;">Created by Mariia Rukavishnikova · Built with ♥ in Tanzania</span>
@@ -336,6 +337,16 @@
     // -- INIT --
     setLang('sw');
     loadLanguages();
+  </script>
+
+  <!-- Кнопка админки: видна только вошедшему администратору -->
+  <script type="module">
+    try {
+      const db = await import('./js/supabase.js')
+      const user = await db.getUser()
+      if (user && (await db.getUserRoles(user.id)).some(r => r.role === 'admin' && r.language_id === '*'))
+        document.getElementById('adminLink').hidden = false
+    } catch (e) { console.warn('admin', e) }
   </script>
 
 </body>
