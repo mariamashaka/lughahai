@@ -46,12 +46,12 @@ export async function initTeam(card, langId, startLang) {
   const full = status.speakers >= NEED.speakers && status.moderators >= NEED.moderators
 
   const img = new Image()
-  img.src = full ? 'assets/team/team_all.png' : 'assets/team/team_pair.png'
+  img.src = full ? 'assets/team/team_all.png' : 'assets/team/team_beckon.png'
   await img.decode()
 
   const q = s => card.querySelector(s)
   const btn = q('.team-pic'), canvas = q('canvas'), ctx = canvas.getContext('2d')
-  const frames = full ? 2 : 1, fw = img.width / frames, fh = img.height
+  const frames = 2, fw = img.width / frames, fh = img.height
   const PAD = 8                          // запас для наклона и подпрыгивания
   btn.style.maxWidth = full ? '420px' : '190px'
   q('.team-bubble').hidden = full
@@ -83,7 +83,9 @@ export async function initTeam(card, langId, startLang) {
     // ноги стоят на месте, верх наклоняется
     ctx.setTransform(k, 0, -k * lean / fh, k, k * (PAD + lean), k * (PAD - hop))
     ctx.imageSmoothingEnabled = false
-    ctx.drawImage(img, up ? fw : 0, 0, fw, fh, 0, 0, fw, fh)
+    // пока команда неполная: два раза зовут рукой к себе, потом руки протянуты
+    const beckon = !full && (tap > 0 ? t % 8 < 4 : t % 36 < 16 && t % 8 < 4)
+    ctx.drawImage(img, up || beckon ? fw : 0, 0, fw, fh, 0, 0, fw, fh)
   }
   function fit() {
     const dpr = window.devicePixelRatio || 1
