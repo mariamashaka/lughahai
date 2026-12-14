@@ -7,8 +7,8 @@ const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 const NEED = { speakers: 3, moderators: 2 }
 
 const TEXT = {
-  sw: { done: 'Timu imekamilika', moderators: 'Tunatafuta msimamizi', speakers: 'Tunatafuta wazungumzaji', learners: 'Wanaojifunza lugha', hello: 'Karibu!' },
-  en: { done: 'The team is complete', moderators: 'We are looking for a moderator', speakers: 'We are looking for native speakers', learners: 'Learning the language', hello: 'Welcome!' }
+  sw: { done: 'Timu imekamilika', moderators: 'Uwe msimamizi', speakers: 'Uwe mzungumzaji', learners: 'Wanaojifunza lugha', hello: 'Karibu!' },
+  en: { done: 'The team is complete', moderators: 'Become a moderator', speakers: 'Become a native speaker', learners: 'Learning the language', hello: 'Welcome!' }
 }
 
 async function rpc(name, body) {
@@ -66,7 +66,8 @@ export async function initTeam(card, langId, startLang) {
     need.innerHTML = ''
     for (const key of ['moderators', 'speakers']) {
       if (status[key] >= NEED[key]) continue
-      const chip = document.createElement('span')
+      const chip = document.createElement('a')
+      chip.href = 'join.html?id=' + encodeURIComponent(langId)
       chip.textContent = T[key]
       need.appendChild(chip)
     }

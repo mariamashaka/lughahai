@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Lugha Hai</title>
+  <link rel="stylesheet" href="css/style.css?v=1413" />
+</head>
+<body class="site">
+  <!-- Заготовка: позже здесь будут требования и свободные роли -->
+  <main class="container" style="max-width:420px;text-align:center;padding-top:var(--space-xl);">
+    <h1 id="j-title" style="font-family:var(--font-display);color:var(--green-deep);">Jiunge na timu</h1>
+    <p id="j-text" style="margin:var(--space-md) 0;">Wasiliana nasi kwa WhatsApp</p>
+    <a class="btn btn--primary" href="https://wa.me/255756977282">WhatsApp +255 756 977 282</a>
+    <p style="margin-top:var(--space-xl);"><a id="j-back" href="language.html">← Rudi</a></p>
+  </main>
+  <script>
+    var en = false
+    try { en = localStorage.getItem('lh_lang') === 'en' } catch (e) {}
+    var id = new URLSearchParams(location.search).get('id') || 'kikurya'
+    document.getElementById('j-back').href = 'language.html?id=' + encodeURIComponent(id)
+    if (en) {
+      document.documentElement.lang = 'en'
+      document.getElementById('j-title').textContent = 'Join the team'
+      document.getElementById('j-text').textContent = 'Contact us on WhatsApp'
+      document.getElementById('j-back').textContent = '← Back'
+    }
+  </script>
+</body>
+</html>

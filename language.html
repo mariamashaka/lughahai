@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lugha Hai</title>
-  <link rel="stylesheet" href="css/style.css?v=1412" />
+  <link rel="stylesheet" href="css/style.css?v=1413" />
   <style>
     .lang-switcher{display:flex;align-items:center;background:var(--cream-dark);border-radius:var(--radius-xl);padding:3px;gap:2px;}
     .lang-switcher__btn{padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.9rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition);}
@@ -330,7 +330,7 @@
       import('./js/site-daniel.js')
         .then(m => m.initDaniel(document.getElementById('learnBlock'), 'Daniel'))
         .catch(e => console.warn('daniel', e))
-      import('./js/team.js')
+      import('./js/team.js?v=1413')
         .then(m => m.initTeam(document.getElementById('teamCard'), langData.id, currentLang))
         .then(tm => { team = tm; team.setLang(currentLang) })
         .catch(e => console.warn('team', e))
