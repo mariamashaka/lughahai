@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lugha Hai</title>
-  <link rel="stylesheet" href="css/style.css?v=1419" />
+  <link rel="stylesheet" href="css/style.css?v=1420" />
   <style>
     .lang-switcher{display:flex;align-items:center;background:var(--cream-dark);border-radius:var(--radius-xl);padding:3px;gap:2px;}
     .lang-switcher__btn{padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.9rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition);}
@@ -164,6 +164,7 @@
           </div>
           <div class="info-card"><div class="info-card__title" data-i18n="info_title">HABARI ZA LUGHA</div><div id="infoRows"></div></div>
           <div class="info-card share-card">
+            <button type="button" class="share-card__pic" aria-label="Babu" hidden><canvas></canvas></button>
             <div class="share-card__title" data-i18n="share_title">Lugha huishi ikizungumzwa.</div>
             <p class="share-card__text" data-i18n="share_text">Tujue lugha na hekima ya mababu zetu.</p>
             <p class="share-card__call" data-i18n="share_call">Waalike marafiki na ndugu wajifunze pia.</p>
@@ -340,6 +341,9 @@
       import('./js/site-daniel.js')
         .then(m => m.initDaniel(document.getElementById('learnBlock'), 'Daniel'))
         .catch(e => console.warn('daniel', e))
+      import('./js/hug.js?v=1420')
+        .then(m => m.initHug(document.querySelector('.share-card')))
+        .catch(e => console.warn('hug', e))
       import('./js/team.js?v=1419')
         .then(m => m.initTeam(document.getElementById('teamCard'), langData.id, currentLang))
         .then(tm => { team = tm; team.setLang(currentLang) })

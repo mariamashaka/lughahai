@@ -906,3 +906,7 @@ tbody td         { padding: 0.75rem 1rem; color: var(--text-mid); }
 .site .zone__desc { font-size: 0.95rem; line-height: 1.5; color: var(--text-mid); margin-bottom: var(--space-md); }
 .zone__body .topic-card { padding: 0.75rem 0.7rem; gap: 6px; }
 @media (max-width: 600px) { .zone__body { padding: 0 10px 10px; } .zone__body .topic-card__right { gap: 6px; } }
+
+.site .share-card__pic { display: block; width: 100%; max-width: 280px; margin: 0 auto var(--space-md); padding: 0; border: 0; background: none; cursor: pointer; line-height: 0; -webkit-tap-highlight-color: transparent; }
+.site .share-card__pic[hidden] { display: none; }
+.site .share-card__pic canvas { width: 100%; height: auto; }
