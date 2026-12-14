@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lugha Hai — Админка · Справочник</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .wrap{padding-top:var(--space-xl);padding-bottom:var(--space-2xl);}
+    select,.form input,.form textarea{width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--cream-border);border-radius:var(--radius-sm);font:inherit;font-size:1rem;background:var(--white);}
+    label{display:block;font-size:0.85rem;font-weight:700;margin-bottom:var(--space-sm);}
+    h2{margin:var(--space-xl) 0 var(--space-md);font-size:1.25rem;}
+    .box{background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-md);padding:var(--space-md);margin-bottom:var(--space-sm);}
+    .box h3{font-size:1rem;color:var(--green-deep);margin:0;}
+    .note{background:var(--cream-dark);border-radius:var(--radius-sm);padding:var(--space-sm) var(--space-md);margin-top:var(--space-sm);white-space:pre-line;}
+    .tools{display:flex;gap:var(--space-md);flex-wrap:wrap;font-size:0.85rem;color:var(--text-muted);white-space:normal;margin-top:4px;}
+    .tools button{border:none;background:none;padding:0;color:var(--green-deep);font-weight:700;text-decoration:underline;cursor:pointer;}
+    .add{margin-top:var(--space-sm);padding:6px 14px;border:1.5px dashed var(--green-soft);border-radius:var(--radius-md);background:transparent;color:var(--green-deep);font-weight:700;cursor:pointer;}
+    .form{margin-top:var(--space-sm);padding:var(--space-md);border:1.5px solid var(--green-soft);border-radius:var(--radius-md);}
+    .form__row{display:flex;gap:var(--space-sm);}
+    .form__row button{padding:8px 18px;border-radius:var(--radius-xl);border:1.5px solid var(--green-deep);background:var(--white);color:var(--green-deep);font-weight:700;cursor:pointer;}
+    .form__row button[type=submit]{background:var(--green-deep);color:var(--cream);}
+    .error{color:#9B1C1C;font-size:0.9rem;margin-top:var(--space-sm);}
+  </style>
+</head>
+<body class="site">
+  <nav class="nav"><div class="container"><div class="nav__inner">
+    <a href="../index.html" class="nav__logo">Lugha <span>Hai</span></a>
+    <a href="index.html" class="btn btn--ghost btn--sm">‹ Админка</a>
+  </div></div></nav>
+
+  <main class="container--narrow wrap">
+    <h1 style="font-size:1.5rem;margin-bottom:var(--space-lg);">Грамматический справочник</h1>
+    <div id="pickers" hidden>
+      <label>Язык<select id="language"></select></label>
+      <label>Раздел<select id="section"></select></label>
+      <p><a id="view" href="../reference.html" target="_blank">Посмотреть на сайте ›</a></p>
+    </div>
+    <div id="main">Проверяю вход…</div>
+  </main>
+
+  <script type="module">
+    import { supabase, getUser, getUserRoles } from '../js/supabase.js'
+
+    const LANG_NAMES = { ru: 'по-русски', sw: 'на суахили', en: 'по-английски' }
+    const el = id => document.getElementById(id)
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+    let notes = [], structure = null, form = null
+
+    function formHtml(n) {
+      const isCard = !n.card_code
+      const field = l => (isCard ? `<label>Название ${LANG_NAMES[l]}<input name="title_${l}" value="${esc(n['title_' + l] || '')}"></label>` : '') +
+        `<label>${isCard ? 'Описание' : 'Пояснение'} ${LANG_NAMES[l]}<textarea name="body_${l}" rows="3">${esc(n['body_' + l] || '')}</textarea></label>`
+      return `<form class="form">${['ru', 'sw', 'en'].map(field).join('')}
+        <div class="form__row"><button type="submit">Сохранить</button><button type="button" data-cancel>Отмена</button></div>
+        <div class="error" hidden></div></form>`
+    }
+    function noteHtml(n) {
+      if (form && form.id === n.id) return formHtml(n)
+      const missing = ['sw', 'en'].filter(l => !n['body_' + l]).map(l => LANG_NAMES[l])
+      const title = n.card_code ? '' : `<b>${esc(n.title_ru || n.title_sw || n.title_en || '')}</b>\n`
+      return `<div class="note">${title}${esc(n.body_ru || n.body_sw || n.body_en)}<div class="tools">
+        <button type="button" data-edit="${n.id}">изменить</button><button type="button" data-delete="${n.id}">удалить</button>` +
+        (missing.length ? `<span>нет текста ${missing.join(' и ')}: посетители его не увидят</span>` : '') + '</div></div>'
+    }
+    function addHtml(card, label) {
+      if (form && !form.id && form.card === card) return formHtml({ card_code: card || null })
+      return `<button type="button" class="add" data-add="${card}">${label}</button>`
+    }
+    function render() {
+      const cards = structure ? structure.groups.map(g => `<h2>${esc(g.title.ru)}</h2>` + g.cards.map(c =>
+        `<div class="box" id="${c.code}"><h3>${esc(c.title.ru.replace('{lang}', el('language').selectedOptions[0].text))}</h3>` +
+        notes.filter(n => n.card_code === c.code).map(noteHtml).join('') +
+        addHtml(c.code, '+ пояснение по языку') + '</div>').join('')).join('')
+        : '<p>Общего каркаса у этого раздела пока нет. Свои характеристики языка добавить можно.</p>'
+      el('main').innerHTML = cards + '<h2>Свои характеристики этого языка</h2>' +
+        notes.filter(n => !n.card_code).map(noteHtml).join('') + addHtml('', '+ своя характеристика')
+    }
+
+    async function load() {
+      const lang = el('language').value, section = el('section').value
+      form = null
+      el('view').href = `../reference.html?id=${lang}&topic=${section}`
+      el('main').textContent = 'Загружаю…'
+      structure = section === 'pronouns' ? await (await fetch('../data/reference/pronouns.json', { cache: 'no-cache' })).json() : null
+      await reload()
+    }
+    async function reload() {
+      const { data, error } = await supabase.from('reference_notes').select('*')
+        .eq('language_id', el('language').value).eq('section_id', el('section').value).order('created_at')
+      if (error) { el('main').textContent = 'Не загрузилось: ' + error.message; return }
+      notes = data
+      render()
+    }
+
+    el('main').addEventListener('click', async e => {
+      const b = e.target.closest('button')
+      if (!b) return
+      if (b.dataset.add !== undefined) form = { card: b.dataset.add }
+      else if (b.dataset.edit) form = { id: b.dataset.edit }
+      else if (b.dataset.cancel !== undefined) form = null
+      else if (b.dataset.delete) {
+        if (!confirm('Удалить это пояснение?')) return
+        const { error } = await supabase.from('reference_notes').delete().eq('id', b.dataset.delete)
+        if (error) return alert('Не удалилось: ' + error.message)
+        return reload()
+      } else return
+      render()
+    })
+    el('main').addEventListener('submit', async e => {
+      e.preventDefault()
+      const f = e.target
+      const value = k => (f.elements[k] ? f.elements[k].value.trim() : '') || null
+      const row = {}
+      for (const l of ['ru', 'sw', 'en']) { row['title_' + l] = value('title_' + l); row['body_' + l] = value('body_' + l) }
+      const fail = text => { const box = f.querySelector('.error'); box.textContent = text; box.hidden = false }
+      const isCard = !!f.elements.title_ru
+      if (!['ru', 'sw', 'en'].some(l => row['body_' + l] && (!isCard || row['title_' + l])))
+        return fail(isCard ? 'Заполните название и описание хотя бы на одном языке.' : 'Напишите текст хотя бы на одном языке.')
+      const table = supabase.from('reference_notes')
+      const { error } = form.id
+        ? await table.update({ ...row, updated_at: new Date().toISOString() }).eq('id', form.id)
+        : await table.insert({ ...row, language_id: el('language').value, section_id: el('section').value, card_code: form.card || null })
+      if (error) return fail('Не сохранилось: ' + error.message)
+      form = null
+      await reload()
+    })
+
+    const user = await getUser()
+    const roles = user ? await getUserRoles(user.id) : []
+    if (!roles.some(r => r.role === 'admin' && r.language_id === '*')) {
+      el('main').innerHTML = 'Эта страница только для администратора. <a href="../auth/login.html">Войти</a>'
+    } else {
+      const json = async url => (await fetch(url, { cache: 'no-cache' })).json()
+      const [langs, ref] = await Promise.all([json('../data/languages.json'), json('../data/reference/sections.json')])
+      el('language').innerHTML = langs.languages.map(l => `<option value="${l.id}">${esc(l.name)}</option>`).join('')
+      if (langs.languages.some(l => l.id === 'kikurya')) el('language').value = 'kikurya'
+      el('section').innerHTML = ref.sections.map(s => `<option value="${s.id}">${esc(s.name.ru)}</option>`).join('')
+      el('language').onchange = el('section').onchange = load
+      el('pickers').hidden = false
+      await load()
+    }
+  </script>
+</body>
+</html>

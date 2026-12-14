@@ -39,17 +39,7 @@
     .ref-table th{background:var(--green-mist);color:var(--green-deep);}
     .ref-table td.is-empty{color:var(--text-muted);}
     .ref-note{background:var(--cream-dark);border-radius:var(--radius-sm);padding:var(--space-sm) var(--space-md);margin-top:var(--space-md);}
-    .ref-add{display:block;width:100%;margin-top:var(--space-md);padding:8px 12px;border:1.5px dashed var(--green-soft);border-radius:var(--radius-md);background:transparent;color:var(--green-deep);font-weight:700;font-size:0.95rem;cursor:pointer;}
     .ref-note__text{white-space:pre-line;}
-    .ref-tools{display:flex;gap:var(--space-md);flex-wrap:wrap;align-items:center;margin-top:4px;font-size:0.85rem;color:var(--text-muted);}
-    .ref-tools button{border:none;background:none;padding:0;color:var(--green-deep);font-weight:700;text-decoration:underline;cursor:pointer;}
-    .ref-form{margin-top:var(--space-md);padding:var(--space-md);border:1.5px solid var(--green-soft);border-radius:var(--radius-md);background:var(--white);}
-    .ref-form label{display:block;font-size:0.85rem;font-weight:700;margin-bottom:var(--space-sm);}
-    .ref-form input,.ref-form textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px;border:1px solid var(--cream-border);border-radius:var(--radius-sm);font:inherit;font-weight:400;font-size:1rem;}
-    .ref-form__row{display:flex;gap:var(--space-sm);margin-top:var(--space-sm);}
-    .ref-form__row button{padding:8px 18px;border-radius:var(--radius-xl);border:1.5px solid var(--green-deep);background:var(--white);color:var(--green-deep);font-weight:700;cursor:pointer;}
-    .ref-form__row button[type=submit]{background:var(--green-deep);color:var(--cream);}
-    .ref-form__error{color:#9B1C1C;font-size:0.9rem;margin-top:var(--space-sm);}
     .ref-empty{background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-lg);padding:var(--space-xl);}
   </style>
 </head>
@@ -94,10 +84,7 @@
     try { lang = localStorage.getItem('lh_lang') === 'en' ? 'en' : 'sw' } catch (e) {}
     let data = null
     let db = null        // клиент базы, загружается отдельно
-    let admin = false
     let notes = []       // пояснения и свои характеристики языка из базы
-    let form = null      // открытая форма: {card, kind, id}
-    const LANG_NAMES = { ru: 'по-русски', sw: 'на суахили', en: 'по-английски' }
 
     const el = id => document.getElementById(id)
 
@@ -162,47 +149,20 @@
       if (own.examples && own.examples.length) body += `<p style="margin-top:var(--space-md);"><b>${t.examples}</b><br>` +
         own.examples.map(x => `${esc(x.text)} — ${esc(x[lang] || '')}`).join('<br>') + '</p>'
       for (const n of notes.filter(n => n.card_code === c.code)) body += noteHtml(n)
-      if (admin) body += addHtml(c.code, '+ пояснение по языку')
       return `<details class="ref-card" id="${c.code}"><summary>${c.title[lang].replace('{lang}', name)}</summary><div class="ref-card__body">${body}</div></details>`
     }
 
-    // Пояснение под карточкой. Посетитель видит только текст на своём языке,
-    // админ видит всё и пометку, каких переводов не хватает
+    // Только чтение: всё редактирование — в админке (admin/reference.html)
     function noteHtml(n) {
-      if (form && form.id === n.id) return formHtml(n)
-      const text = n['body_' + lang] || (admin ? n.body_ru || n.body_sw || n.body_en : '')
-      if (!text) return ''
-      return `<div class="ref-note"><b>${T[lang].own}:</b> <span class="ref-note__text">${esc(text)}</span>${toolsHtml(n)}</div>`
-    }
-    function toolsHtml(n) {
-      if (!admin) return ''
-      const missing = ['sw', 'en'].filter(l => !n['body_' + l]).map(l => LANG_NAMES[l])
-      return `<div class="ref-tools"><button type="button" data-edit="${n.id}">изменить</button><button type="button" data-delete="${n.id}">удалить</button>` +
-        (missing.length ? `<span>нет текста ${missing.join(' и ')}: посетители его не увидят</span>` : '') + '</div>'
+      const text = n['body_' + lang]
+      return text ? `<div class="ref-note"><b>${T[lang].own}:</b> <span class="ref-note__text">${esc(text)}</span></div>` : ''
     }
     // Свои характеристики языка, которых нет в общем каркасе: внизу раздела
     function ownHtml() {
-      const cards = notes.filter(n => !n.card_code).map(n => {
-        if (form && form.id === n.id) return formHtml(n)
-        const pick = f => n[f + '_' + lang] || (admin ? n[f + '_ru'] || n[f + '_sw'] || n[f + '_en'] : '')
-        const title = pick('title'), body = pick('body')
-        if (!title || !body) return ''
-        return `<details class="ref-card" id="own-${n.id}"><summary>${esc(title)}</summary><div class="ref-card__body"><p class="ref-note__text">${esc(body)}</p>${toolsHtml(n)}</div></details>`
-      }).join('')
-      const head = cards || admin ? `<h2 class="ref-group">${T[lang].ownGroup}</h2>` : ''
-      return head + cards + (admin ? addHtml('', '+ своя характеристика') : '')
-    }
-    function addHtml(card, label) {
-      if (form && !form.id && form.card === card) return formHtml({ card_code: card || null })
-      return `<button type="button" class="ref-add" data-add="${card}">${label}</button>`
-    }
-    function formHtml(n) {
-      const isCard = !n.card_code
-      const field = (l, title) => (isCard ? `<label>Название ${LANG_NAMES[l]}<input name="title_${l}" value="${esc(n['title_' + l] || '')}"></label>` : '') +
-        `<label>${title} ${LANG_NAMES[l]}<textarea name="body_${l}" rows="3">${esc(n['body_' + l] || '')}</textarea></label>`
-      return `<form class="ref-form">${['ru', 'sw', 'en'].map(l => field(l, isCard ? 'Описание' : 'Пояснение')).join('')}
-        <div class="ref-form__row"><button type="submit">Сохранить</button><button type="button" data-cancel>Отмена</button></div>
-        <div class="ref-form__error" hidden></div></form>`
+      const cards = notes.filter(n => !n.card_code && n['title_' + lang] && n['body_' + lang]).map(n =>
+        `<details class="ref-card" id="own-${n.id}"><summary>${esc(n['title_' + lang])}</summary><div class="ref-card__body"><p class="ref-note__text">${esc(n['body_' + lang])}</p></div></details>`
+      ).join('')
+      return cards ? `<h2 class="ref-group">${T[lang].ownGroup}</h2>${cards}` : ''
     }
 
     async function loadFromDb() {
@@ -214,40 +174,6 @@
       data.content = Object.fromEntries(f.data.map(r => [r.card_code, { cells: r.cells, text: { ru: r.text_ru, sw: r.text_sw, en: r.text_en } }]))
       render()
     }
-
-    el('main').addEventListener('click', async e => {
-      const b = e.target.closest('button')
-      if (!b || !admin) return
-      if (b.dataset.add !== undefined) form = { card: b.dataset.add }
-      else if (b.dataset.edit) form = { id: b.dataset.edit }
-      else if (b.dataset.cancel !== undefined) form = null
-      else if (b.dataset.delete) {
-        if (!confirm('Удалить это пояснение?')) return
-        const { error } = await db.supabase.from('reference_notes').delete().eq('id', b.dataset.delete)
-        if (error) return alert('Не удалилось: ' + error.message)
-        await loadFromDb()
-        return
-      } else return
-      render()
-    })
-    el('main').addEventListener('submit', async e => {
-      e.preventDefault()
-      const f = e.target
-      const value = k => (f.elements[k] ? f.elements[k].value.trim() : '') || null
-      const row = {}
-      for (const l of ['ru', 'sw', 'en']) { row['title_' + l] = value('title_' + l); row['body_' + l] = value('body_' + l) }
-      const fail = text => { const box = f.querySelector('.ref-form__error'); box.textContent = text; box.hidden = false }
-      const isCard = !!f.elements.title_ru
-      if (!['ru', 'sw', 'en'].some(l => row['body_' + l] && (!isCard || row['title_' + l])))
-        return fail(isCard ? 'Заполните название и описание хотя бы на одном языке.' : 'Напишите текст хотя бы на одном языке.')
-      const table = db.supabase.from('reference_notes')
-      const { error } = form.id
-        ? await table.update({ ...row, updated_at: new Date().toISOString() }).eq('id', form.id)
-        : await table.insert({ ...row, language_id: data.language.id, section_id: topicId, card_code: form.card || null })
-      if (error) return fail('Не сохранилось: ' + error.message)
-      form = null
-      await loadFromDb()
-    })
 
     for (const code of ['sw', 'en', 'ru']) {
       el('btn-' + code).onclick = () => {
@@ -289,7 +215,7 @@
         if (!user) return
         const roles = await db.getUserRoles(user.id)
         if (!roles.some(r => r.role === 'admin' && r.language_id === '*')) return
-        ru = admin = true
+        ru = true
         try { if (localStorage.getItem('lh_ref_ru') !== '0') lang = 'ru' } catch (e) { lang = 'ru' }
         render()
       } catch (e) { console.warn('db', e) }
