@@ -1,17 +1,101 @@
 {
   "sections": [
-    { "id": "pronouns",    "name": { "sw": "Viwakilishi",                 "en": "Pronouns" } },
-    { "id": "nouns",       "name": { "sw": "Nomino",                      "en": "Nouns" } },
-    { "id": "verb-tenses", "name": { "sw": "Nyakati za kitenzi",          "en": "Verb tenses" } },
-    { "id": "agreement",   "name": { "sw": "Upatanisho",                  "en": "Agreement" } },
-    { "id": "being-having","name": { "sw": "Kuwa na kuwa nacho",          "en": "Being and having" } },
-    { "id": "questions",   "name": { "sw": "Maswali",                     "en": "Questions" } }
+    {
+      "id": "pronouns",
+      "name": {
+        "sw": "Viwakilishi",
+        "en": "Pronouns",
+        "ru": "Местоимения"
+      }
+    },
+    {
+      "id": "nouns",
+      "name": {
+        "sw": "Nomino",
+        "en": "Nouns",
+        "ru": "Существительные"
+      }
+    },
+    {
+      "id": "verb-tenses",
+      "name": {
+        "sw": "Nyakati za kitenzi",
+        "en": "Verb tenses",
+        "ru": "Времена глагола"
+      }
+    },
+    {
+      "id": "agreement",
+      "name": {
+        "sw": "Upatanisho",
+        "en": "Agreement",
+        "ru": "Согласование"
+      }
+    },
+    {
+      "id": "being-having",
+      "name": {
+        "sw": "Kuwa na kuwa nacho",
+        "en": "Being and having",
+        "ru": "Быть и иметь"
+      }
+    },
+    {
+      "id": "questions",
+      "name": {
+        "sw": "Maswali",
+        "en": "Questions",
+        "ru": "Вопросы"
+      }
+    }
   ],
   "statuses": [
-    { "id": "not_started", "name": { "sw": "Haijaanza",                        "en": "Not started" } },
-    { "id": "filling",     "name": { "sw": "Inajazwa",                         "en": "Being filled in" } },
-    { "id": "draft",       "name": { "sw": "Rasimu: mzungumzaji 1",            "en": "Draft: 1 speaker" } },
-    { "id": "analysis",    "name": { "sw": "Uchambuzi: wazungumzaji 3 au zaidi","en": "Analysis: 3+ speakers" } },
-    { "id": "verified",    "name": { "sw": "Imehakikiwa na msimamizi",         "en": "Checked by a moderator" } }
-  ]
+    {
+      "id": "not_started",
+      "name": {
+        "sw": "Haijaanza",
+        "en": "Not started",
+        "ru": "Не начат"
+      }
+    },
+    {
+      "id": "filling",
+      "name": {
+        "sw": "Inajazwa",
+        "en": "Being filled in",
+        "ru": "Заполняется"
+      }
+    },
+    {
+      "id": "draft",
+      "name": {
+        "sw": "Rasimu: mzungumzaji 1",
+        "en": "Draft: 1 speaker",
+        "ru": "Черновик: 1 носитель"
+      }
+    },
+    {
+      "id": "analysis",
+      "name": {
+        "sw": "Uchambuzi: wazungumzaji 3 au zaidi",
+        "en": "Analysis: 3+ speakers",
+        "ru": "Анализ: 3+ носителя"
+      }
+    },
+    {
+      "id": "verified",
+      "name": {
+        "sw": "Imehakikiwa na msimamizi",
+        "en": "Checked by a moderator",
+        "ru": "Проверено модератором"
+      }
+    }
+  ],
+  "language_names_ru": {
+    "kikurya": "кикурья",
+    "kigogo": "кигого",
+    "kimakonde": "кимаконде",
+    "kinyamwezi": "киньямвези",
+    "kingurimi": "кингурими"
+  }
 }

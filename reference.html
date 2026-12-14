@@ -29,6 +29,16 @@
     .ref-status--analysis{background:#1B4A7A;color:#fff;}
     .ref-status--verified{background:#2F7A4F;color:#fff;}
     .ref-back{display:inline-block;margin-bottom:var(--space-lg);font-weight:700;color:var(--green-deep);}
+    .ref-group{margin:var(--space-xl) 0 var(--space-md);font-size:1.35rem;}
+    .ref-card{background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-md);margin-bottom:var(--space-sm);box-shadow:0 2px 8px var(--shadow-warm);}
+    .ref-card summary{cursor:pointer;padding:var(--space-md);font-weight:700;color:var(--green-deep);line-height:1.35;}
+    .ref-card__body{padding:0 var(--space-md) var(--space-md);}
+    .ref-card__body p{font-weight:400;font-size:1rem;line-height:1.6;margin-bottom:var(--space-md);}
+    .ref-table{width:100%;border-collapse:collapse;font-size:0.92rem;table-layout:fixed;}
+    .ref-table th,.ref-table td{border:1px solid var(--cream-border);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere;}
+    .ref-table th{background:var(--green-mist);color:var(--green-deep);}
+    .ref-table td.is-empty{color:var(--text-muted);}
+    .ref-note{background:var(--cream-dark);border-radius:var(--radius-sm);padding:var(--space-sm) var(--space-md);margin-top:var(--space-md);}
     .ref-empty{background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-lg);padding:var(--space-xl);}
   </style>
 </head>
@@ -42,6 +52,7 @@
           <div class="lang-switcher">
             <button class="lang-switcher__btn" id="btn-sw" type="button">SW</button>
             <button class="lang-switcher__btn" id="btn-en" type="button">EN</button>
+            <button class="lang-switcher__btn" id="btn-ru" type="button" hidden>RU</button>
           </div>
         </div>
       </div>
@@ -59,14 +70,22 @@
 
   <script>
     const T = {
-      sw: { ref:'Mwongozo wa sarufi', level_soon:'Bado', back:'‹ Mada zote', empty:'Sehemu hii inaandaliwa. Maelezo, majedwali na mifano vitaonekana hapa.', error:'Ukurasa haukupatikana.' },
-      en: { ref:'Grammar reference', level_soon:'Not yet', back:'‹ All sections', empty:'This section is being prepared. Explanations, tables and examples will appear here.', error:'Page not found.' }
+      sw: { pending:'Bado haijachambuliwa.', examples:'Mifano', own:'Jambo la pekee la lugha hii', ref:'Mwongozo wa sarufi', level_soon:'Bado', back:'‹ Mada zote', empty:'Sehemu hii inaandaliwa. Maelezo, majedwali na mifano vitaonekana hapa.', error:'Ukurasa haukupatikana.' },
+      ru: { ref:'Грамматический справочник', level_soon:'Пока нет', back:'‹ Все разделы', empty:'Этот раздел готовится. Здесь появятся объяснения, таблицы и примеры.', error:'Страница не найдена.', pending:'Пока не разобрано.', examples:'Примеры', own:'Особенность этого языка' },
+      en: { pending:'Not analysed yet.', examples:'Examples', own:'Note on this language', ref:'Grammar reference', level_soon:'Not yet', back:'‹ All sections', empty:'This section is being prepared. Explanations, tables and examples will appear here.', error:'Page not found.' }
     }
     const params = new URLSearchParams(location.search)
     const langId = params.get('id') || 'kikurya'
     const topicId = params.get('topic')
     let lang = 'sw'
-    try { lang = localStorage.getItem('lh_lang') === 'en' ? 'en' : 'sw' } catch (e) {}
+    let ru = false
+    try {
+      lang = localStorage.getItem('lh_lang') === 'en' ? 'en' : 'sw'
+      // Русский — только для команды: включается адресом ?ru=1 и запоминается на этом устройстве
+      if (params.get('ru') === '1') { localStorage.setItem('lh_ru', '1'); localStorage.setItem('lh_ref_ru', '1') }
+      ru = localStorage.getItem('lh_ru') === '1'
+      if (ru && localStorage.getItem('lh_ref_ru') === '1') lang = 'ru'
+    } catch (e) { ru = params.get('ru') === '1'; if (ru) lang = 'ru' }
     let data = null
 
     const el = id => document.getElementById(id)
@@ -76,25 +95,33 @@
       document.documentElement.lang = lang
       el('btn-sw').classList.toggle('active', lang === 'sw')
       el('btn-en').classList.toggle('active', lang === 'en')
+      el('btn-ru').hidden = !ru
+      el('btn-ru').classList.toggle('active', lang === 'ru')
       if (!data) return
-      const { language, sections, statuses, status } = data
+      const { language, sections, statuses, status, structure, content, namesRu } = data
+      const name = lang === 'ru' ? (namesRu[language.id] || language.name) : language.name
       const back = 'reference.html?id=' + encodeURIComponent(language.id)
       const badge = id => {
         const s = statuses.find(x => x.id === (status[id] || 'not_started')) || statuses[0]
         return `<span class="ref-status ref-status--${s.id}">${s.name[lang]}</span>`
       }
       document.title = `Lugha Hai — ${t.ref} — ${language.name}`
-      el('crumb-lang').textContent = language.name
+      el('crumb-lang').textContent = name
       el('crumb-lang').href = 'language.html?id=' + encodeURIComponent(language.id)
       el('crumb-ref').textContent = t.ref
       const section = sections.find(s => s.id === topicId)
       if (section) {
-        el('title').textContent = `${section.name[lang]} — ${language.name}`
+        el('title').textContent = `${section.name[lang]} — ${name}`
+        if (structure) {
+          el('main').innerHTML = `<a class="ref-back" href="${back}">${t.back}</a><div>${badge(section.id)}</div>` +
+            structure.groups.map(g => `<h2 class="ref-group">${g.title[lang]}</h2>` + g.cards.map(c => cardHtml(c, content[c.code] || {}, name)).join('')).join('')
+          return
+        }
         el('main').innerHTML = `<a class="ref-back" href="${back}">${t.back}</a>
           <div class="ref-empty"><p style="margin-bottom:var(--space-md);">${badge(section.id)}</p><p>${t.empty}</p></div>`
         return
       }
-      el('title').textContent = `${t.ref}: ${language.name}`
+      el('title').textContent = `${t.ref}: ${name}`
       el('main').innerHTML = `<div class="level-tabs">
           <span class="level-tab active">A1</span><span class="level-tab locked" title="${t.level_soon}">A2</span>
         </div>` + sections.map(s => `<a class="ref-row" href="${back}&topic=${s.id}">
@@ -103,10 +130,33 @@
         </a>`).join('')
     }
 
-    for (const code of ['sw', 'en']) {
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+    // Каркас общий для всех языков; слова, примеры и комментарии берутся из файла языка
+    function cardHtml(c, own, name) {
+      const t = T[lang]
+      let body = `<p>${c.about[lang]}</p>`
+      if (c.columns) {
+        body += `<table class="ref-table"><thead><tr><th></th>${c.columns.map(x => `<th>${x[lang]}</th>`).join('')}</tr></thead><tbody>` +
+          c.rows.map((r, i) => `<tr><th>${r[lang]}</th>${c.columns.map((x, j) => {
+            const v = own.cells && own.cells[i] && own.cells[i][j]
+            return v ? `<td>${esc(v)}</td>` : '<td class="is-empty">—</td>'
+          }).join('')}</tr>`).join('') + '</tbody></table>'
+      } else {
+        body += `<div class="ref-note">${own.text && own.text[lang] ? esc(own.text[lang]) : t.pending}</div>`
+      }
+      if (own.examples && own.examples.length) body += `<p style="margin-top:var(--space-md);"><b>${t.examples}</b><br>` +
+        own.examples.map(x => `${esc(x.text)} — ${esc(x[lang] || '')}`).join('<br>') + '</p>'
+      for (const n of own.comments || []) if (n[lang]) body += `<div class="ref-note"><b>${t.own}:</b> ${esc(n[lang])}</div>`
+      return `<details class="ref-card" id="${c.code}"><summary>${c.title[lang].replace('{lang}', name)}</summary><div class="ref-card__body">${body}</div></details>`
+    }
+
+    for (const code of ['sw', 'en', 'ru']) {
       el('btn-' + code).onclick = () => {
         lang = code
-        try { localStorage.setItem('lh_lang', code) } catch (e) {}
+        try {
+          localStorage.setItem('lh_ref_ru', code === 'ru' ? '1' : '0')
+          if (code !== 'ru') localStorage.setItem('lh_lang', code)
+        } catch (e) {}
         render()
       }
     }
@@ -119,7 +169,12 @@
         ])
         const language = langs.languages.find(l => l.id === langId)
         if (!language) throw new Error('Language not found')
-        data = { language, sections: ref.sections, statuses: ref.statuses, status: status[language.id] || {} }
+        // Каркас раздела и слова языка: файла может ещё не быть
+        const optional = url => json(url).catch(() => null)
+        const structure = topicId === 'pronouns' ? await optional('data/reference/pronouns.json') : null
+        const content = structure ? await optional(`data/reference/content/${language.id}/pronouns.json`) : null
+        data = { language, sections: ref.sections, statuses: ref.statuses, status: status[language.id] || {},
+                 structure, content: content || {}, namesRu: ref.language_names_ru || {} }
       } catch (e) {
         console.warn(e)
         el('main').textContent = T[lang].error

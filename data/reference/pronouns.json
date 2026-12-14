@@ -1,0 +1,590 @@
+{
+  "groups": [
+    {
+      "id": "tables",
+      "title": {
+        "ru": "Слова и таблицы",
+        "sw": "Maneno na majedwali",
+        "en": "Words and tables"
+      },
+      "cards": [
+        {
+          "code": "pron.subject",
+          "title": {
+            "ru": "Я, ты, он: кто делает",
+            "sw": "Mimi, wewe, yeye: nani anafanya",
+            "en": "I, you, he: who does it"
+          },
+          "about": {
+            "ru": "Как сказать, кто делает действие: «я иду», «они едят».",
+            "sw": "Jinsi ya kusema nani anafanya: «ninaenda», «wanakula».",
+            "en": "How to say who is doing something: “I go”, “they eat”."
+          },
+          "columns": [
+            {
+              "ru": "Отдельное слово",
+              "sw": "Neno peke yake",
+              "en": "Separate word"
+            },
+            {
+              "ru": "Часть внутри глагола",
+              "sw": "Kiambishi kwenye kitenzi",
+              "en": "Part inside the verb"
+            }
+          ],
+          "rows": [
+            {
+              "ru": "я",
+              "sw": "mimi",
+              "en": "I"
+            },
+            {
+              "ru": "ты",
+              "sw": "wewe",
+              "en": "you"
+            },
+            {
+              "ru": "он",
+              "sw": "yeye (mwanamume)",
+              "en": "he"
+            },
+            {
+              "ru": "она",
+              "sw": "yeye (mwanamke)",
+              "en": "she"
+            },
+            {
+              "ru": "оно (вещь)",
+              "sw": "yeye/hicho (kitu)",
+              "en": "it (a thing)"
+            },
+            {
+              "ru": "мы с тобой",
+              "sw": "sisi (pamoja na wewe)",
+              "en": "we (with you)"
+            },
+            {
+              "ru": "мы без тебя",
+              "sw": "sisi (bila wewe)",
+              "en": "we (without you)"
+            },
+            {
+              "ru": "вы",
+              "sw": "ninyi",
+              "en": "you (many)"
+            },
+            {
+              "ru": "они",
+              "sw": "wao",
+              "en": "they"
+            }
+          ]
+        },
+        {
+          "code": "pron.object",
+          "title": {
+            "ru": "Меня, тебя: кого",
+            "sw": "Mimi, wewe: nani anatendewa",
+            "en": "Me, you: whom"
+          },
+          "about": {
+            "ru": "Когда действие направлено на кого-то: «он видит меня».",
+            "sw": "Kitendo kinapomlenga mtu: «ananiona».",
+            "en": "When the action is aimed at someone: “he sees me”."
+          },
+          "columns": [
+            {
+              "ru": "Слово",
+              "sw": "Neno",
+              "en": "Word"
+            },
+            {
+              "ru": "Пример",
+              "sw": "Mfano",
+              "en": "Example"
+            }
+          ],
+          "rows": [
+            {
+              "ru": "я",
+              "sw": "mimi",
+              "en": "I"
+            },
+            {
+              "ru": "ты",
+              "sw": "wewe",
+              "en": "you"
+            },
+            {
+              "ru": "он",
+              "sw": "yeye (mwanamume)",
+              "en": "he"
+            },
+            {
+              "ru": "она",
+              "sw": "yeye (mwanamke)",
+              "en": "she"
+            },
+            {
+              "ru": "оно (вещь)",
+              "sw": "yeye/hicho (kitu)",
+              "en": "it (a thing)"
+            },
+            {
+              "ru": "мы с тобой",
+              "sw": "sisi (pamoja na wewe)",
+              "en": "we (with you)"
+            },
+            {
+              "ru": "мы без тебя",
+              "sw": "sisi (bila wewe)",
+              "en": "we (without you)"
+            },
+            {
+              "ru": "вы",
+              "sw": "ninyi",
+              "en": "you (many)"
+            },
+            {
+              "ru": "они",
+              "sw": "wao",
+              "en": "they"
+            }
+          ]
+        },
+        {
+          "code": "pron.indirect",
+          "title": {
+            "ru": "Мне, тебе: кому",
+            "sw": "Kwangu, kwako: nani anapewa",
+            "en": "To me, to you: to whom"
+          },
+          "about": {
+            "ru": "Когда кому-то что-то дают или говорят: «дай мне книгу».",
+            "sw": "Mtu anapopewa au kuambiwa kitu: «nipe kitabu».",
+            "en": "When someone is given or told something: “give me the book”."
+          },
+          "columns": [
+            {
+              "ru": "Слово",
+              "sw": "Neno",
+              "en": "Word"
+            },
+            {
+              "ru": "Пример",
+              "sw": "Mfano",
+              "en": "Example"
+            }
+          ],
+          "rows": [
+            {
+              "ru": "я",
+              "sw": "mimi",
+              "en": "I"
+            },
+            {
+              "ru": "ты",
+              "sw": "wewe",
+              "en": "you"
+            },
+            {
+              "ru": "он",
+              "sw": "yeye (mwanamume)",
+              "en": "he"
+            },
+            {
+              "ru": "она",
+              "sw": "yeye (mwanamke)",
+              "en": "she"
+            },
+            {
+              "ru": "мы с тобой",
+              "sw": "sisi (pamoja na wewe)",
+              "en": "we (with you)"
+            },
+            {
+              "ru": "мы без тебя",
+              "sw": "sisi (bila wewe)",
+              "en": "we (without you)"
+            },
+            {
+              "ru": "вы",
+              "sw": "ninyi",
+              "en": "you (many)"
+            },
+            {
+              "ru": "они",
+              "sw": "wao",
+              "en": "they"
+            }
+          ]
+        },
+        {
+          "code": "pron.with",
+          "title": {
+            "ru": "Со мной, для меня",
+            "sw": "Pamoja nami, kwa ajili yangu",
+            "en": "With me, for me"
+          },
+          "about": {
+            "ru": "Вместе с кем и для кого.",
+            "sw": "Pamoja na nani, na kwa ajili ya nani.",
+            "en": "Together with whom, and for whom."
+          },
+          "columns": [
+            {
+              "ru": "С кем",
+              "sw": "Pamoja na",
+              "en": "With"
+            },
+            {
+              "ru": "Для кого",
+              "sw": "Kwa ajili ya",
+              "en": "For"
+            }
+          ],
+          "rows": [
+            {
+              "ru": "я",
+              "sw": "mimi",
+              "en": "I"
+            },
+            {
+              "ru": "ты",
+              "sw": "wewe",
+              "en": "you"
+            },
+            {
+              "ru": "он",
+              "sw": "yeye (mwanamume)",
+              "en": "he"
+            },
+            {
+              "ru": "она",
+              "sw": "yeye (mwanamke)",
+              "en": "she"
+            },
+            {
+              "ru": "мы с тобой",
+              "sw": "sisi (pamoja na wewe)",
+              "en": "we (with you)"
+            },
+            {
+              "ru": "мы без тебя",
+              "sw": "sisi (bila wewe)",
+              "en": "we (without you)"
+            },
+            {
+              "ru": "вы",
+              "sw": "ninyi",
+              "en": "you (many)"
+            },
+            {
+              "ru": "они",
+              "sw": "wao",
+              "en": "they"
+            }
+          ]
+        },
+        {
+          "code": "pron.possessive",
+          "title": {
+            "ru": "Мой, твой: чей",
+            "sw": "Yangu, yako: cha nani",
+            "en": "My, your: whose"
+          },
+          "about": {
+            "ru": "Чья это вещь или чей это человек.",
+            "sw": "Kitu au mtu ni wa nani.",
+            "en": "Whose thing or person it is."
+          },
+          "columns": [
+            {
+              "ru": "Один предмет",
+              "sw": "Kitu kimoja",
+              "en": "One thing"
+            },
+            {
+              "ru": "Много предметов",
+              "sw": "Vitu vingi",
+              "en": "Many things"
+            }
+          ],
+          "rows": [
+            {
+              "ru": "мой",
+              "sw": "-angu (yangu)",
+              "en": "my"
+            },
+            {
+              "ru": "твой",
+              "sw": "-ako (yako)",
+              "en": "your"
+            },
+            {
+              "ru": "его",
+              "sw": "-ake (mwanamume)",
+              "en": "his"
+            },
+            {
+              "ru": "её",
+              "sw": "-ake (mwanamke)",
+              "en": "her"
+            },
+            {
+              "ru": "наш",
+              "sw": "-etu",
+              "en": "our"
+            },
+            {
+              "ru": "ваш",
+              "sw": "-enu",
+              "en": "your (many)"
+            },
+            {
+              "ru": "их",
+              "sw": "-ao",
+              "en": "their"
+            }
+          ]
+        },
+        {
+          "code": "pron.demonstrative",
+          "title": {
+            "ru": "Этот, тот",
+            "sw": "Huyu, yule",
+            "en": "This, that"
+          },
+          "about": {
+            "ru": "Как показать на человека или вещь: рядом или далеко.",
+            "sw": "Jinsi ya kuonyesha mtu au kitu: karibu au mbali.",
+            "en": "How to point at a person or thing: near or far."
+          },
+          "columns": [
+            {
+              "ru": "Рядом со мной",
+              "sw": "Karibu nami",
+              "en": "Near me"
+            },
+            {
+              "ru": "Рядом с тобой",
+              "sw": "Karibu nawe",
+              "en": "Near you"
+            },
+            {
+              "ru": "Далеко",
+              "sw": "Mbali",
+              "en": "Far"
+            }
+          ],
+          "rows": [
+            {
+              "ru": "человек",
+              "sw": "mtu",
+              "en": "a person"
+            },
+            {
+              "ru": "люди",
+              "sw": "watu",
+              "en": "people"
+            },
+            {
+              "ru": "вещь",
+              "sw": "kitu",
+              "en": "a thing"
+            },
+            {
+              "ru": "вещи",
+              "sw": "vitu",
+              "en": "things"
+            }
+          ]
+        },
+        {
+          "code": "pron.identity",
+          "title": {
+            "ru": "Это я, я тоже",
+            "sw": "Ni mimi, mimi pia",
+            "en": "It is me, me too"
+          },
+          "about": {
+            "ru": "Как сказать, кто это, и как присоединиться.",
+            "sw": "Jinsi ya kusema ni nani, na kujiunga.",
+            "en": "How to say who it is, and to join in."
+          },
+          "columns": [
+            {
+              "ru": "Это …",
+              "sw": "Ni …",
+              "en": "It is …"
+            },
+            {
+              "ru": "… тоже",
+              "sw": "… pia",
+              "en": "… too"
+            }
+          ],
+          "rows": [
+            {
+              "ru": "я",
+              "sw": "mimi",
+              "en": "I"
+            },
+            {
+              "ru": "ты",
+              "sw": "wewe",
+              "en": "you"
+            },
+            {
+              "ru": "он",
+              "sw": "yeye (mwanamume)",
+              "en": "he"
+            },
+            {
+              "ru": "она",
+              "sw": "yeye (mwanamke)",
+              "en": "she"
+            },
+            {
+              "ru": "мы с тобой",
+              "sw": "sisi (pamoja na wewe)",
+              "en": "we (with you)"
+            },
+            {
+              "ru": "мы без тебя",
+              "sw": "sisi (bila wewe)",
+              "en": "we (without you)"
+            },
+            {
+              "ru": "вы",
+              "sw": "ninyi",
+              "en": "you (many)"
+            },
+            {
+              "ru": "они",
+              "sw": "wao",
+              "en": "they"
+            }
+          ]
+        },
+        {
+          "code": "pron.polite",
+          "title": {
+            "ru": "Как говорить со старшими",
+            "sw": "Kuongea na wakubwa",
+            "en": "Speaking to elders"
+          },
+          "about": {
+            "ru": "Меняются ли слова, когда говоришь со старшим.",
+            "sw": "Je, maneno yanabadilika ukiongea na mkubwa?",
+            "en": "Whether the words change when you speak to an elder."
+          },
+          "columns": [
+            {
+              "ru": "Ровеснику",
+              "sw": "Kwa rika lako",
+              "en": "To someone your age"
+            },
+            {
+              "ru": "Старшему",
+              "sw": "Kwa mkubwa",
+              "en": "To an elder"
+            },
+            {
+              "ru": "Ребёнку",
+              "sw": "Kwa mtoto",
+              "en": "To a child"
+            }
+          ],
+          "rows": [
+            {
+              "ru": "ты",
+              "sw": "wewe",
+              "en": "you"
+            },
+            {
+              "ru": "вы",
+              "sw": "ninyi",
+              "en": "you (many)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "title": {
+        "ru": "Особенности языка",
+        "sw": "Sifa za lugha",
+        "en": "How this language works"
+      },
+      "cards": [
+        {
+          "code": "pron.gender",
+          "title": {
+            "ru": "Род в местоимениях языка {lang}",
+            "sw": "Jinsia katika viwakilishi vya {lang}",
+            "en": "Gender in {lang} pronouns"
+          },
+          "about": {
+            "ru": "Разные ли слова для «он» и «она»? В одних языках разные, в других это одно слово.",
+            "sw": "Je, «yeye» wa kiume na wa kike ni maneno tofauti? Katika lugha nyingine ni tofauti, katika nyingine ni neno moja.",
+            "en": "Are “he” and “she” different words? In some languages they are, in others it is one word."
+          }
+        },
+        {
+          "code": "pron.number",
+          "title": {
+            "ru": "Один, двое, много в языке {lang}",
+            "sw": "Mmoja, wawili, wengi katika {lang}",
+            "en": "One, two, many in {lang}"
+          },
+          "about": {
+            "ru": "Есть ли особые слова, когда людей ровно двое.",
+            "sw": "Je, kuna maneno maalum kwa watu wawili tu?",
+            "en": "Are there special words for exactly two people?"
+          }
+        },
+        {
+          "code": "pron.inclusive",
+          "title": {
+            "ru": "«Мы с тобой» и «мы без тебя» в языке {lang}",
+            "sw": "«Sisi pamoja nawe» na «sisi bila wewe» katika {lang}",
+            "en": "“We with you” and “we without you” in {lang}"
+          },
+          "about": {
+            "ru": "Различает ли язык, входит ли собеседник в «мы».",
+            "sw": "Je, lugha inatofautisha kama msikilizaji yumo ndani ya «sisi»?",
+            "en": "Does the language show whether the listener is part of “we”?"
+          }
+        },
+        {
+          "code": "pron.politeness",
+          "title": {
+            "ru": "Вежливость в языке {lang}",
+            "sw": "Heshima katika {lang}",
+            "en": "Politeness in {lang}"
+          },
+          "about": {
+            "ru": "Есть ли особое обращение к старшим и незнакомым.",
+            "sw": "Je, kuna namna maalum ya kuongea na wakubwa na wageni?",
+            "en": "Is there a special way to address elders and strangers?"
+          }
+        },
+        {
+          "code": "pron.visibility",
+          "title": {
+            "ru": "То, чего не видно, в языке {lang}",
+            "sw": "Kisichoonekana katika {lang}",
+            "en": "Things out of sight in {lang}"
+          },
+          "about": {
+            "ru": "Есть ли особое слово для того, кого сейчас не видно.",
+            "sw": "Je, kuna neno maalum kwa asiyeonekana sasa?",
+            "en": "Is there a special word for someone or something out of sight?"
+          }
+        }
+      ]
+    }
+  ]
+}
