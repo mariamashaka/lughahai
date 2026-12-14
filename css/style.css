@@ -885,3 +885,13 @@ tbody td         { padding: 0.75rem 1rem; color: var(--text-mid); }
 .site .team-card .info-card__title, .site .team-card .team-learners { color: var(--green-pale); }
 .site .team-card .team-done { color: var(--cream); }
 .site .team-card .team-bubble { border-color: var(--cream); }
+
+/* Карточка «поделись»: значки пока неактивны */
+.site .info-card.share-card { background: var(--green-mist); border-color: var(--green-pale); text-align: center; }
+.share-card__title { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 600; line-height: 1.3; color: var(--green-deep); margin-bottom: var(--space-sm); }
+.site .share-card__text { font-size: 1rem; line-height: 1.5; color: var(--green-deep); margin-bottom: var(--space-sm); }
+.site .share-card__call { font-size: 1.1rem; font-weight: 700; color: var(--terracotta); margin-bottom: var(--space-md); }
+.share-card__icons { display: flex; justify-content: center; gap: 18px; }
+.share-card__icon { width: 46px; height: 46px; border-radius: 50%; background: #F7F3EC; display: flex; align-items: center; justify-content: center; }
+.share-card__icon svg { width: 24px; height: 24px; fill: var(--green-deep); }
+.share-card__soon { font-size: 0.75rem; color: var(--green-mid); margin-top: var(--space-sm); }
