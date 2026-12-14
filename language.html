@@ -310,7 +310,7 @@
         const key = el.getAttribute('data-i18n')
         if (t[key] !== undefined) el.textContent = t[key]
       })
-      if (langData) render()
+      if (langData) { renderLearnBlock(); render() }
     }
 
     async function init() {
