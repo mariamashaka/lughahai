@@ -41,13 +41,23 @@
     .ref-note{background:var(--cream-dark);border-radius:var(--radius-sm);padding:var(--space-sm) var(--space-md);margin-top:var(--space-md);}
     .ref-note__text{white-space:pre-line;}
     .ref-card .ref-examples{margin-top:var(--space-md);}
-    .ref-card .ref-examples summary{padding:8px 16px;border:1.5px solid var(--green-deep);border-radius:var(--radius-xl);width:fit-content;}
+    .ref-card .ref-examples summary{padding:8px 16px;background:var(--terracotta);color:#fff;border-radius:var(--radius-xl);width:fit-content;}
     .ref-examples[open] summary{margin-bottom:var(--space-sm);}
     .ref-ex{display:flex;gap:var(--space-sm);align-items:flex-start;padding:var(--space-sm) 0;border-top:1px solid var(--cream-border);}
     .ref-ex__text{flex:1;min-width:0;line-height:1.5;}
     .ref-ex__word{display:block;font-weight:700;}
     .ref-ex__tr{display:block;font-size:0.92rem;color:var(--text-soft);}
-    .ref-ex__play{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--green-deep);background:var(--white);cursor:pointer;font-size:1rem;}
+    .ref-ex__play{flex:none;display:flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border:0;border-radius:8px;background:var(--terracotta);fill:#fff;box-shadow:0 3px 0 #94502F;cursor:pointer;}
+    .ref-ex__play:active{transform:translateY(2px);box-shadow:0 1px 0 #94502F;}
+    /* терракотовые акценты; статусы остаются серо-сине-зелёными */
+    .ref-back{color:#A4562F;}
+    .ref-group{color:#A4562F;}
+    .ref-group::after{content:'';display:block;width:48px;height:5px;margin-top:6px;background:repeating-linear-gradient(90deg,var(--terracotta) 0 9px,transparent 9px 13px);}
+    a.ref-row,.ref-card{border-left:5px solid var(--terracotta);}
+    .ref-card>summary::marker{color:var(--terracotta);}
+    .ref-card[open]>summary{background:#FBEDE4;border-radius:0 var(--radius-md) 0 0;margin-bottom:var(--space-md);}
+    .ref-table thead th{background:#F6DFD0;color:#7C3F20;}
+    .ref-note{border-left:4px solid var(--terracotta-light);}
     .ref-empty{background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-lg);padding:var(--space-xl);}
   </style>
 </head>
@@ -169,7 +179,7 @@
         const p = phrases[x.id] || {}
         const tr = (lang === 'ru' ? ['sw', 'en'] : [lang]).filter(l => p[l])
           .map(l => `<span class="ref-ex__tr">${lang === 'ru' ? l.toUpperCase() + ': ' : ''}${esc(p[l])}</span>`).join('')
-        const play = x.audio ? `<button type="button" class="ref-ex__play" data-audio="${esc(x.audio)}" aria-label="▶">🔊</button>` : ''
+        const play = x.audio ? `<button type="button" class="ref-ex__play" data-audio="${esc(x.audio)}" aria-label="▶"><svg viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="4" width="2" height="4"/><rect x="3" y="3" width="1" height="6"/><rect x="4" y="2" width="1" height="8"/><rect x="5" y="1" width="1" height="10"/><rect x="7" y="4" width="1" height="4"/><rect x="9" y="2" width="1" height="1"/><rect x="10" y="3" width="1" height="6"/><rect x="9" y="9" width="1" height="1"/></svg></button>` : ''
         return `<div class="ref-ex"><div class="ref-ex__text"><span class="ref-ex__word">${esc(x.text)}</span>${tr}</div>${play}</div>`
       }).join('')
       return rows ? `<details class="ref-examples" id="ex-${code}"><summary>${T[lang].examples} (${examples[code].length})</summary>${rows}</details>` : ''
