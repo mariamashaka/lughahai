@@ -37,9 +37,13 @@
     .ref-table{width:100%;border-collapse:collapse;font-size:0.92rem;table-layout:fixed;}
     .ref-table th,.ref-table td{border:1px solid var(--cream-border);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere;}
     .ref-table th{background:var(--green-mist);color:var(--green-deep);}
+    /* узкий первый столбец, чтобы словосочетания не рвались на телефоне */
+    .ref-table thead th:first-child{width:25%;}
+    .ref-table th,.ref-table td{padding:6px 5px;}
+    .ref-table td,.ref-table tbody th{font-size:0.84rem;}
     .ref-table td.is-empty{color:var(--text-muted);}
     .ref-note{background:var(--cream-dark);border-radius:var(--radius-sm);padding:var(--space-sm) var(--space-md);margin-top:var(--space-md);}
-    .ref-note__text{white-space:pre-line;}
+    .ref-note__text,.ref-table td{white-space:pre-line;}
     .ref-card .ref-examples{margin-top:var(--space-md);}
     .ref-card .ref-examples summary{padding:8px 16px;background:var(--terracotta);color:#fff;border-radius:var(--radius-xl);width:fit-content;}
     .ref-examples[open] summary{margin-bottom:var(--space-sm);}
@@ -164,8 +168,9 @@
             const v = own.cells && own.cells[i] && own.cells[i][j]
             return v ? `<td>${esc(v)}</td>` : '<td class="is-empty">—</td>'
           }).join('')}</tr>`).join('') + '</tbody></table>'
+        if (own.text && own.text[lang]) body += `<div class="ref-note ref-note__text">${esc(own.text[lang])}</div>`
       } else {
-        body += `<div class="ref-note">${own.text && own.text[lang] ? esc(own.text[lang]) : t.pending}</div>`
+        body += `<div class="ref-note ref-note__text">${own.text && own.text[lang] ? esc(own.text[lang]) : t.pending}</div>`
       }
       body += examplesHtml(c.code)
       for (const n of notes.filter(n => n.card_code === c.code)) body += noteHtml(n)
