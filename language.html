@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lugha Hai</title>
-  <link rel="stylesheet" href="css/style.css?v=1417" />
+  <link rel="stylesheet" href="css/style.css?v=1418" />
   <style>
     .lang-switcher{display:flex;align-items:center;background:var(--cream-dark);border-radius:var(--radius-xl);padding:3px;gap:2px;}
     .lang-switcher__btn{padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.9rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition);}
@@ -224,6 +224,7 @@
         mod_zone_title:"Ukanda wa Wasimamizi",
         mod_zone_desc:"Wasimamizi wana elimu ya juu na wanakagua kazi za wachangiaji.",
         mod_zone_btn:"Omba kuwa Msimamizi",
+        zone_open:"Fungua", zone_hide:"Ficha", mod_dashboard:"Dashibodi ya Msimamizi",
         footer_tagline:"Lugha hai, zilizohifadhiwa kwa vizazi.",
         tribe_text:"{lang} ni lugha ya {tribe}. Mtu mmoja anaitwa {singular}, watu wanaitwa {plural}.",
         culture_items:{
@@ -267,6 +268,7 @@
         mod_zone_title:"Moderators Zone",
         mod_zone_desc:"Moderators have higher education and review contributors' work.",
         mod_zone_btn:"Request Moderator access",
+        zone_open:"Open", zone_hide:"Hide", mod_dashboard:"Moderator Dashboard",
         footer_tagline:"Living languages, preserved for generations.",
         tribe_text:"{lang} is the language of the {tribe} people. A single member is called {singular}, the people are called {plural}.",
         culture_items:{
@@ -338,7 +340,7 @@
       import('./js/site-daniel.js')
         .then(m => m.initDaniel(document.getElementById('learnBlock'), 'Daniel'))
         .catch(e => console.warn('daniel', e))
-      import('./js/team.js?v=1417')
+      import('./js/team.js?v=1418')
         .then(m => m.initTeam(document.getElementById('teamCard'), langData.id, currentLang))
         .then(tm => { team = tm; team.setLang(currentLang) })
         .catch(e => console.warn('team', e))
@@ -505,14 +507,9 @@
           </a>`
         }).join('')
       }
-      const fakeCards = `
-        <div style="background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-md);padding:var(--space-md) var(--space-lg);margin-bottom:var(--space-sm);height:52px;"></div>
-        <div style="background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-md);padding:var(--space-md) var(--space-lg);margin-bottom:var(--space-sm);height:52px;opacity:0.7;"></div>
-        <div style="background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-md);padding:var(--space-md) var(--space-lg);margin-bottom:var(--space-sm);height:52px;opacity:0.4;"></div>`
       const isContributor = hasRole('contributor')
       const isModerator   = hasRole('moderator')
-      col.innerHTML = `
-        ${lvl && isContributor ? `
+      const contribBody = lvl ? `
           <div class="section-label">${t.topics_grammar}</div>
           ${topicCards(lvl.grammar)}
           <div class="section-label" style="margin-top:var(--space-xl);">${t.topics_vocab}</div>
@@ -524,35 +521,40 @@
               <div class="topic-card__name">${g.stage_label ? g.stage_label[nk] : (g.name ? g.name[nk] : g.id)}</div>
               <div class="topic-card__right"><span class="badge badge--not-started" style="font-size:0.875rem;">${t.badge_pending}</span><span style="color:var(--text-muted);">›</span></div>
             </a>`).join('')}
-          </details>`).join('')}` : ''}
-        ` : ''}
-        ${isContributor ? '' : `
-          <div class="locked-zone">
-            <div class="locked-zone__content">${fakeCards}${fakeCards}</div>
-            <div class="locked-zone__overlay">
-              <div class="locked-zone__icon"><img src="assets/icons/contributor.png" class="ico ico--lg" alt=""></div>
-              <div class="locked-zone__title">${t.contrib_zone_title}</div>
-              <div class="locked-zone__desc">${t.contrib_zone_desc}</div>
-              <a href="profile/index.html" class="btn btn--primary btn--sm">${t.contrib_zone_btn}</a>
-            </div>
-          </div>
-        `}
-        ${isModerator ? `
-          <div class="section-label" style="margin-top:var(--space-xl);"><img src="assets/icons/moderator.png" class="ico" alt=""> ${currentLang==='sw'?'Ukanda wa Wasimamizi':'Moderators Zone'}</div>
-          <a href="moderator/index.html" class="btn btn--secondary w-full" style="justify-content:center;display:flex;">
-            ${currentLang==='sw'?'Dashibodi ya Msimamizi':'Moderator Dashboard'}
-          </a>
-        ` : `
-          <div class="locked-zone" style="margin-top:var(--space-lg);">
-            <div class="locked-zone__content">${fakeCards}</div>
-            <div class="locked-zone__overlay">
-              <div class="locked-zone__icon"><img src="assets/icons/moderator.png" class="ico ico--lg" alt=""></div>
-              <div class="locked-zone__title">${t.mod_zone_title}</div>
-              <div class="locked-zone__desc">${t.mod_zone_desc}</div>
-              <a href="profile/index.html" class="btn btn--secondary btn--sm">${t.mod_zone_btn}</a>
-            </div>
-          </div>
-        `}`
+          </details>`).join('')}` : ''}` : ''
+      // Без доступа: объяснение и просьба о роли. Гостя профиль отправил бы на главную, поэтому ему страница «Jiunge»
+      const ask = (desc, btn) => `<p class="zone__desc">${desc}</p>
+          <a href="${currentUser ? 'profile/index.html' : 'join.html?id=' + encodeURIComponent(langData.id)}" class="btn btn--primary btn--sm">${btn}</a>`
+      const zone = (key, title, body) => {
+        const open = isOpen(key)
+        return `<section class="zone">
+          <button type="button" class="zone__head" aria-expanded="${open}" onclick="toggleZone('${key}', this)">
+            <img src="assets/icons/${key}.png" class="ico" alt="">
+            <span class="zone__title">${title}</span>
+            <span class="zone__toggle">${open ? t.zone_hide : t.zone_open}</span>
+          </button>
+          <div class="zone__body" ${open ? '' : 'hidden'}>${body}</div>
+        </section>`
+      }
+      col.innerHTML =
+        zone('contributor', t.contrib_zone_title,
+          isContributor ? contribBody : ask(t.contrib_zone_desc, t.contrib_zone_btn)) +
+        zone('moderator', t.mod_zone_title,
+          isModerator ? `<a href="moderator/index.html" class="btn btn--secondary w-full" style="justify-content:center;display:flex;">${t.mod_dashboard}</a>`
+                      : ask(t.mod_zone_desc, t.mod_zone_btn))
+    }
+
+    // Открытая зона запоминается на этом телефоне
+    function isOpen(key) {
+      try { return localStorage.getItem('lh_zone_' + key) === '1' } catch (e) { return false }
+    }
+    window.toggleZone = function(key, head) {
+      const body = head.nextElementSibling
+      const open = body.hidden
+      body.hidden = !open
+      head.setAttribute('aria-expanded', open)
+      head.querySelector('.zone__toggle').textContent = i18n[currentLang][open ? 'zone_hide' : 'zone_open']
+      try { localStorage.setItem('lh_zone_' + key, open ? '1' : '0') } catch (e) {}
     }
 
     function renderInfo() {

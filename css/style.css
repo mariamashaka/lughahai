@@ -895,3 +895,14 @@ tbody td         { padding: 0.75rem 1rem; color: var(--text-mid); }
 .share-card__icon { width: 46px; height: 46px; border-radius: 50%; background: #F7F3EC; display: flex; align-items: center; justify-content: center; }
 .share-card__icon svg { width: 24px; height: 24px; fill: var(--green-deep); }
 .share-card__soon { font-size: 0.75rem; color: var(--green-mid); margin-top: var(--space-sm); }
+
+/* Зоны носителя и модератора: свёрнуты, открываются по кнопке */
+.zone { background: var(--white); border: 1px solid var(--cream-border); border-radius: var(--radius-lg); margin-bottom: var(--space-md); overflow: hidden; }
+.zone__head { display: flex; align-items: center; gap: 10px; width: 100%; padding: var(--space-md); background: none; border: 0; font: inherit; color: var(--green-deep); text-align: left; cursor: pointer; }
+.zone__title { flex: 1; font-weight: 700; line-height: 1.3; }
+.zone__toggle { font-size: 0.85rem; font-weight: 600; padding: 4px 12px; border: 1px solid var(--green-pale); border-radius: 999px; background: var(--green-mist); white-space: nowrap; }
+.zone__body { padding: 0 var(--space-md) var(--space-md); }
+.zone__body[hidden] { display: none; }
+.site .zone__desc { font-size: 0.95rem; line-height: 1.5; color: var(--text-mid); margin-bottom: var(--space-md); }
+.zone__body .topic-card { padding: 0.75rem 0.7rem; gap: 6px; }
+@media (max-width: 600px) { .zone__body { padding: 0 10px 10px; } .zone__body .topic-card__right { gap: 6px; } }
