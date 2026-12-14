@@ -870,3 +870,14 @@ tbody td         { padding: 0.75rem 1rem; color: var(--text-mid); }
   .site .learn-block.has-daniel { padding-right: var(--space-lg); padding-bottom: var(--space-lg); gap: 0; }
   .site .learn-block.has-daniel .learn-btn { margin-top: calc(var(--daniel-s, 1.5px) * 34); padding: 0.85rem 1.6rem; }
 }
+
+/* Команда сохранения языка */
+.site .team-card { text-align: center; }
+.site .team-bubble { display: inline-block; position: relative; margin-bottom: 8px; padding: 4px 14px; border: 2px solid var(--green-deep); border-radius: 12px; font-weight: 600; color: var(--green-deep); background: var(--cream); }
+.site .team-pic { display: block; width: 100%; margin: 0 auto; padding: 0; border: 0; background: none; cursor: pointer; line-height: 0; -webkit-tap-highlight-color: transparent; }
+.site .team-pic canvas { width: 100%; height: auto; }
+.site .team-done { margin-top: var(--space-sm); font-weight: 600; color: var(--green-deep); }
+.site .team-need { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: var(--space-sm); }
+.site .team-need span { padding: 6px 12px; border-radius: 99px; background: var(--terracotta); color: #fff; font-size: 0.9rem; font-weight: 500; }
+.site .team-learners { margin-top: var(--space-sm); font-size: 0.9rem; color: var(--text-muted); }
+.site .team-card [hidden] { display: none; }

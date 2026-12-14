@@ -144,5 +144,10 @@
   }
   init()
 </script>
+<script type="module">
+  // один раз отмечает в базе, что на этом телефоне учат язык (для счётчика на странице языка)
+  import { registerLearner } from '../js/team.js'
+  registerLearner(new URLSearchParams(location.search).get('id') || 'kikurya')
+</script>
 </body>
 </html>
