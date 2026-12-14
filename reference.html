@@ -40,6 +40,9 @@
     .ref-table td.is-empty{color:var(--text-muted);}
     .ref-note{background:var(--cream-dark);border-radius:var(--radius-sm);padding:var(--space-sm) var(--space-md);margin-top:var(--space-md);}
     .ref-note__text{white-space:pre-line;}
+    .ref-card .ref-examples{margin-top:var(--space-md);}
+    .ref-card .ref-examples summary{padding:8px 16px;border:1.5px solid var(--green-deep);border-radius:var(--radius-xl);width:fit-content;}
+    .ref-examples[open] summary{margin-bottom:var(--space-sm);}
     .ref-ex{display:flex;gap:var(--space-sm);align-items:flex-start;padding:var(--space-sm) 0;border-top:1px solid var(--cream-border);}
     .ref-ex__text{flex:1;min-width:0;line-height:1.5;}
     .ref-ex__word{display:block;font-weight:700;}
@@ -116,7 +119,7 @@
       el('crumb-lang').href = 'language.html?id=' + encodeURIComponent(language.id)
       el('crumb-ref').textContent = t.ref
       const section = sections.find(s => s.id === topicId)
-      const open = [...document.querySelectorAll('details.ref-card[open]')].map(d => d.id)
+      const open = [...document.querySelectorAll('details[open]')].map(d => d.id)
       if (section) {
         el('title').textContent = `${section.name[lang]} — ${name}`
         if (structure) {
@@ -169,7 +172,7 @@
         const play = x.audio ? `<button type="button" class="ref-ex__play" data-audio="${esc(x.audio)}" aria-label="▶">🔊</button>` : ''
         return `<div class="ref-ex"><div class="ref-ex__text"><span class="ref-ex__word">${esc(x.text)}</span>${tr}</div>${play}</div>`
       }).join('')
-      return rows ? `<p style="margin:var(--space-md) 0 4px;"><b>${T[lang].examples}</b></p>${rows}` : ''
+      return rows ? `<details class="ref-examples" id="ex-${code}"><summary>${T[lang].examples} (${examples[code].length})</summary>${rows}</details>` : ''
     }
     async function loadExamples() {
       const [list, found, topic] = await Promise.all([
