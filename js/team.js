@@ -7,8 +7,8 @@ const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 const NEED = { speakers: 3, moderators: 2 }
 
 const TEXT = {
-  sw: { done: 'Timu imekamilika', moderators: 'Tunatafuta msimamizi', speakers: 'Tunatafuta wazungumzaji', learners: 'Wanaojifunza', hello: 'Karibu!' },
-  en: { done: 'The team is complete', moderators: 'We are looking for a moderator', speakers: 'We are looking for native speakers', learners: 'Learners', hello: 'Welcome!' }
+  sw: { done: 'Timu imekamilika', moderators: 'Tunatafuta msimamizi', speakers: 'Tunatafuta wazungumzaji', learners: 'Wanaojifunza lugha', hello: 'Karibu!' },
+  en: { done: 'The team is complete', moderators: 'We are looking for a moderator', speakers: 'We are looking for native speakers', learners: 'Learning the language', hello: 'Welcome!' }
 }
 
 async function rpc(name, body) {
