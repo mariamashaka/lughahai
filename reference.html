@@ -78,14 +78,9 @@
     const langId = params.get('id') || 'kikurya'
     const topicId = params.get('topic')
     let lang = 'sw'
+    // Русский виден только администратору: кнопка появляется после проверки входа
     let ru = false
-    try {
-      lang = localStorage.getItem('lh_lang') === 'en' ? 'en' : 'sw'
-      // Русский — только для команды: включается адресом ?ru=1 и запоминается на этом устройстве
-      if (params.get('ru') === '1') { localStorage.setItem('lh_ru', '1'); localStorage.setItem('lh_ref_ru', '1') }
-      ru = localStorage.getItem('lh_ru') === '1'
-      if (ru && localStorage.getItem('lh_ref_ru') === '1') lang = 'ru'
-    } catch (e) { ru = params.get('ru') === '1'; if (ru) lang = 'ru' }
+    try { lang = localStorage.getItem('lh_lang') === 'en' ? 'en' : 'sw' } catch (e) {}
     let data = null
 
     const el = id => document.getElementById(id)
@@ -181,8 +176,23 @@
       }
       render()
     }
+    // Библиотека базы приходит с чужого сервера, поэтому страницу она не задерживает
+    async function checkAdmin() {
+      try {
+        const db = await import('./js/supabase.js')
+        const user = await db.getUser()
+        if (!user) return
+        const roles = await db.getUserRoles(user.id)
+        if (!roles.some(r => r.role === 'admin')) return
+        ru = true
+        try { if (localStorage.getItem('lh_ref_ru') !== '0') lang = 'ru' } catch (e) { lang = 'ru' }
+        render()
+      } catch (e) { console.warn('admin', e) }
+    }
+
     render()
     init()
+    checkAdmin()
   </script>
 </body>
 </html>
