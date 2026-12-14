@@ -184,20 +184,6 @@
           "ctx_en": "(polite / status form — talking about an elder)"
         },
         {
-          "id": "a27",
-          "sw": "Babu, unaenda wapi?",
-          "en": "Grandfather, where are you going?",
-          "ctx_sw": "",
-          "ctx_en": ""
-        },
-        {
-          "id": "a28",
-          "sw": "Mtoto wangu, unaenda wapi?",
-          "en": "My child, where are you going?",
-          "ctx_sw": "",
-          "ctx_en": ""
-        },
-        {
           "id": "a29",
           "sw": "Babu, hiki ni kitabu chako.",
           "en": "Grandfather, this is your book.",
@@ -598,13 +584,6 @@
           "en": "This is for me.",
           "ctx_sw": "",
           "ctx_en": ""
-        },
-        {
-          "id": "e7",
-          "sw": "Hiki ni kwa ajili yako.",
-          "en": "This is for you.",
-          "ctx_sw": "(wewe — mmoja)",
-          "ctx_en": "(you — one person)"
         }
       ]
     },
