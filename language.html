@@ -152,6 +152,10 @@
         <a href="#" class="learn-btn" id="learnBtn">
           <img src="assets/icons/learn.png" class="ico" alt=""> <span data-i18n="learn_btn">Jifunze</span>
         </a>
+        <script>
+          // ссылка на игру есть сразу, даже если остальные скрипты не загрузились
+          document.getElementById('learnBtn').href = 'learn/index.html?id=' + encodeURIComponent(new URLSearchParams(location.search).get('id') || 'kikurya')
+        </script>
       </div>
       <div class="level-tabs" id="levelTabs"></div>
       <div class="three-col">
@@ -195,7 +199,6 @@
   </footer>
 
   <script type="module">
-    import { getUser, getUserRoles, supabase } from './js/supabase.js'
     import { renderLangMaps } from './js/lang-maps.js'
 
     const i18n = {
@@ -294,6 +297,8 @@
     let currentUser  = null
     let userRoles    = []
     let gameTopics   = []   // темы игры, доступные этому пользователю
+    let userChecked  = false // пока не знаем, кто вошёл, левую колонку не рисуем
+    let supabase     = null
 
     window.setLang = function(lang) {
       currentLang = lang
@@ -312,10 +317,6 @@
       const params = new URLSearchParams(window.location.search)
       const langId = params.get('id') || 'kikurya'
       try {
-        currentUser = await getUser()
-        if (currentUser) userRoles = await getUserRoles(currentUser.id)
-      } catch(e) {}
-      try {
         const [langsRes, topicsRes] = await Promise.all([
           fetch('data/languages.json'),
           fetch('data/topics.json')
@@ -330,11 +331,36 @@
           `<div style="color:var(--terracotta);padding:var(--space-xl);">Error: ${e.message}</div>`
         return
       }
-      try { await loadGameTopics() } catch(e) { console.warn('game topics', e) }
+      // Сначала всё, что лежит в файлах сайта: название, флаги, карты, кнопка игры
       renderHero()
       renderLearnBlock()
       renderLevelTabs()
       render()
+      // Даниэль — украшение: грузится отдельно и ничего не ломает, если не загрузился
+      import('./js/site-daniel.js')
+        .then(m => m.initDaniel(document.getElementById('learnBlock'), 'Daniel'))
+        .catch(e => console.warn('daniel', e))
+      // База данных и вход — после показа страницы
+      loadUser()
+    }
+
+    // Библиотека базы приходит с чужого сервера, поэтому её никто не ждёт
+    async function loadUser() {
+      const slow = setTimeout(showLeft, 8000)   // долго нет ответа: показываем как гостю
+      try {
+        const db = await import('./js/supabase.js')
+        supabase = db.supabase
+        currentUser = await db.getUser()
+        if (currentUser) userRoles = await db.getUserRoles(currentUser.id)
+        await loadGameTopics()
+      } catch(e) { console.warn('user', e) }
+      clearTimeout(slow)
+      showLeft()
+    }
+
+    function showLeft() {
+      userChecked = true
+      renderLeft()
     }
 
     // Игровые темы собираем под именем персонажа: у каждой темы поле role, ступень (stage) задаёт порядок
@@ -452,6 +478,7 @@
     }
 
     function renderLeft() {
+      if (!userChecked) return
       const t   = i18n[currentLang]
       const nk  = currentLang
       const lvl = langData.levels?.[currentLevel]
