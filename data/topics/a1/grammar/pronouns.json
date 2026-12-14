@@ -182,6 +182,48 @@
           "en": "Anna says to John about the elder: he has arrived",
           "ctx_sw": "(heshima / hadhi — mzee anazungumziwa)",
           "ctx_en": "(polite / status form — talking about an elder)"
+        },
+        {
+          "id": "a27",
+          "sw": "Babu, unaenda wapi?",
+          "en": "Grandfather, where are you going?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "a28",
+          "sw": "Mtoto wangu, unaenda wapi?",
+          "en": "My child, where are you going?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "a29",
+          "sw": "Babu, hiki ni kitabu chako.",
+          "en": "Grandfather, this is your book.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "a30",
+          "sw": "Mtoto wangu, hiki ni kitabu chako.",
+          "en": "My child, this is your book.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "a31",
+          "sw": "Babu, ninakuona.",
+          "en": "Grandfather, I see you.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "a32",
+          "sw": "Mtoto wangu, ninakuona.",
+          "en": "My child, I see you.",
+          "ctx_sw": "",
+          "ctx_en": ""
         }
       ]
     },
@@ -310,6 +352,55 @@
           "en": "The elder says to John: I see you",
           "ctx_sw": "(heshima / hadhi)",
           "ctx_en": "(polite / status form)"
+        },
+        {
+          "id": "b22",
+          "sw": "Mama ananiita.",
+          "en": "Mother is calling me.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "b23",
+          "sw": "Mama anakuita.",
+          "en": "Mother is calling you.",
+          "ctx_sw": "(wewe — mmoja)",
+          "ctx_en": "(you — one person)"
+        },
+        {
+          "id": "b24",
+          "sw": "Mama anamwita John.",
+          "en": "Mother is calling John.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "b25",
+          "sw": "Mama anamwita Anna.",
+          "en": "Mother is calling Anna.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "b26",
+          "sw": "Mama anatuita.",
+          "en": "Mother is calling us.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "b27",
+          "sw": "Mama anawaiteni.",
+          "en": "Mother is calling you (pl.).",
+          "ctx_sw": "(ninyi)",
+          "ctx_en": "(you — several people)"
+        },
+        {
+          "id": "b28",
+          "sw": "Mama anawaita wao.",
+          "en": "Mother is calling them.",
+          "ctx_sw": "",
+          "ctx_en": ""
         }
       ]
     },
@@ -347,6 +438,173 @@
           "en": "Daniel sees us and sees them",
           "ctx_sw": "(sisi ni John na Anna; wao ni watoto wale walio mbali)",
           "ctx_en": "(us = John and Anna; them = those children far away)"
+        }
+      ]
+    },
+    {
+      "id": "personal_object_things",
+      "label": {
+        "sw": "B3. Mtendewa — vitu na wanyama (ninakiona...)",
+        "en": "B3. Object pronouns — things and animals (I see it)"
+      },
+      "phrases": [
+        {
+          "id": "b29",
+          "sw": "Unaona kitabu? Ninakiona.",
+          "en": "Do you see the book? I see it.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "b30",
+          "sw": "Unaona ng'ombe? Ninamwona.",
+          "en": "Do you see the cow? I see it.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "b31",
+          "sw": "Unaona nyumba? Ninaiona.",
+          "en": "Do you see the house? I see it.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "b32",
+          "sw": "Unaona mti? Ninauona.",
+          "en": "Do you see the tree? I see it.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "b33",
+          "sw": "Unaona vitabu? Ninaviona.",
+          "en": "Do you see the books? I see them.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "b34",
+          "sw": "Unaona maji? Ninayaona.",
+          "en": "Do you see the water? I see it.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "personal_object_indirect",
+      "label": {
+        "sw": "B4. Mpokeaji — ananipa (mimi/wewe...)",
+        "en": "B4. Indirect object — gives me / you..."
+      },
+      "phrases": [
+        {
+          "id": "b35",
+          "sw": "Anna ananipa kitabu.",
+          "en": "Anna is giving me a book.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "b36",
+          "sw": "Anna anakupa kitabu.",
+          "en": "Anna is giving you a book.",
+          "ctx_sw": "(wewe — mmoja)",
+          "ctx_en": "(you — one person)"
+        },
+        {
+          "id": "b37",
+          "sw": "Anna anampa John kitabu.",
+          "en": "Anna is giving John a book.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "b38",
+          "sw": "John anampa Anna kitabu.",
+          "en": "John is giving Anna a book.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "b39",
+          "sw": "Anna anatupa sisi kitabu.",
+          "en": "Anna is giving us a book.",
+          "ctx_sw": "(anatoa kwetu, si kutupa)",
+          "ctx_en": "(gives to us, not “throws”)"
+        },
+        {
+          "id": "b40",
+          "sw": "Anna anawapa ninyi kitabu.",
+          "en": "Anna is giving you (pl.) a book.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "b41",
+          "sw": "Anna anawapa wao kitabu.",
+          "en": "Anna is giving them a book.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "personal_with",
+      "label": {
+        "sw": "B5. Pamoja nami, kwa ajili yangu",
+        "en": "B5. With me, for me"
+      },
+      "phrases": [
+        {
+          "id": "e1",
+          "sw": "John anaenda pamoja nami.",
+          "en": "John is going with me.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "e2",
+          "sw": "John anaenda pamoja nawe.",
+          "en": "John is going with you.",
+          "ctx_sw": "(wewe — mmoja)",
+          "ctx_en": "(you — one person)"
+        },
+        {
+          "id": "e3",
+          "sw": "Daniel anaenda nyumbani. John anaenda pamoja naye.",
+          "en": "Daniel is going home. John is going with him.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "e4",
+          "sw": "Anna anaenda nyumbani. John anaenda pamoja naye.",
+          "en": "Anna is going home. John is going with her.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "e5",
+          "sw": "John anaenda pamoja nasi / nanyi / nao.",
+          "en": "John is going with us / you (pl.) / them.",
+          "ctx_sw": "(kwa mpangilio: sisi, ninyi, wao)",
+          "ctx_en": "(in this order: us, you pl., them)"
+        },
+        {
+          "id": "e6",
+          "sw": "Hiki ni kwa ajili yangu.",
+          "en": "This is for me.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "e7",
+          "sw": "Hiki ni kwa ajili yako.",
+          "en": "This is for you.",
+          "ctx_sw": "(wewe — mmoja)",
+          "ctx_en": "(you — one person)"
         }
       ]
     },
@@ -475,6 +733,41 @@
           "en": "The elder says to John: this is your book",
           "ctx_sw": "(heshima / hadhi)",
           "ctx_en": "(polite / status form)"
+        },
+        {
+          "id": "c18",
+          "sw": "Kitabu hiki ni cha nani? Ni chetu.",
+          "en": "Whose book is this? It's ours.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "c19",
+          "sw": "Ni chenu.",
+          "en": "It's yours (pl.).",
+          "ctx_sw": "(kitabu — cha ninyi)",
+          "ctx_en": "(the book — yours, several people)"
+        },
+        {
+          "id": "c20",
+          "sw": "Ni chao.",
+          "en": "It's theirs.",
+          "ctx_sw": "(kitabu — cha wao)",
+          "ctx_en": "(the book — theirs)"
+        },
+        {
+          "id": "c21",
+          "sw": "Nyumba hii ni yangu.",
+          "en": "This house is mine.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "c22",
+          "sw": "Ng'ombe huyu ni wangu.",
+          "en": "This cow is mine.",
+          "ctx_sw": "",
+          "ctx_en": ""
         }
       ]
     },
@@ -591,6 +884,64 @@
           "en": "My stones / your stones / his stones / her stones / our stones / your (pl.) stones / their stones",
           "ctx_sw": "(vitu vingi — mawe; kwa mpangilio: wangu, wako, wake wa John, wake wa Anna, wetu, wenu, wao)",
           "ctx_en": "(objects (plural) — stones; in this order: my, your, his, her, our, your (pl.), their)"
+        },
+        {
+          "id": "c3_10",
+          "sw": "Mama yangu / yako / yake / yetu / yenu / yao.",
+          "en": "My / your / his, her / our / your (pl.) / their mother.",
+          "ctx_sw": "(kwa mpangilio: yangu, yako, yake, yetu, yenu, yao)",
+          "ctx_en": "(in this order: my, your, his/her, our, your pl., their)"
+        },
+        {
+          "id": "c3_11",
+          "sw": "Baba yangu / yako / yake / yetu / yenu / yao.",
+          "en": "My / your / his, her / our / your (pl.) / their father.",
+          "ctx_sw": "(kwa mpangilio: yangu, yako, yake, yetu, yenu, yao)",
+          "ctx_en": "(in this order: my, your, his/her, our, your pl., their)"
+        },
+        {
+          "id": "c3_12",
+          "sw": "Kaka yangu / yako / yake / yetu / yenu / yao.",
+          "en": "My / your / his, her / our / your (pl.) / their brother.",
+          "ctx_sw": "(kwa mpangilio: yangu, yako, yake, yetu, yenu, yao)",
+          "ctx_en": "(in this order: my, your, his/her, our, your pl., their)"
+        }
+      ]
+    },
+    {
+      "id": "personal_identity",
+      "label": {
+        "sw": "C4. Ni mimi, mimi pia",
+        "en": "C4. It is me, me too"
+      },
+      "phrases": [
+        {
+          "id": "a23",
+          "sw": "Nani yuko mlangoni? Ni mimi.",
+          "en": "Who is at the door? It's me.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "a24",
+          "sw": "Ni wewe?",
+          "en": "Is it you?",
+          "ctx_sw": "(wewe — mmoja)",
+          "ctx_en": "(you — one person)"
+        },
+        {
+          "id": "a25",
+          "sw": "Ni yeye / ni sisi / ni ninyi / ni wao.",
+          "en": "It's him, her / us / you (pl.) / them.",
+          "ctx_sw": "(kwa mpangilio: yeye, sisi, ninyi, wao)",
+          "ctx_en": "(in this order: him/her, us, you pl., them)"
+        },
+        {
+          "id": "a26",
+          "sw": "Mimi pia ninaenda nyumbani.",
+          "en": "I am going home too.",
+          "ctx_sw": "",
+          "ctx_en": ""
         }
       ]
     },
@@ -749,6 +1100,41 @@
           "en": "These stones / those stones (near you) / those stones over there",
           "ctx_sw": "(vitu vingi — mawe; karibu nami / karibu nawe / mbali nasi wote wawili)",
           "ctx_en": "(objects (plural) — stones; near me / near you / far from both of us)"
+        },
+        {
+          "id": "d21",
+          "sw": "Vitabu hivi / hivyo / vile.",
+          "en": "These books / those books (near you) / those books over there.",
+          "ctx_sw": "(karibu nami / karibu nawe / mbali nasi wote wawili)",
+          "ctx_en": "(near me / near you / far from both of us)"
+        },
+        {
+          "id": "d22",
+          "sw": "Nyumba hizi / hizo / zile.",
+          "en": "These houses / those houses (near you) / those houses over there.",
+          "ctx_sw": "(karibu nami / karibu nawe / mbali nasi wote wawili)",
+          "ctx_en": "(near me / near you / far from both of us)"
+        },
+        {
+          "id": "d23",
+          "sw": "Pesa hizi / hizo / zile.",
+          "en": "This money / that money (near you) / that money over there.",
+          "ctx_sw": "(karibu nami / karibu nawe / mbali nasi wote wawili)",
+          "ctx_en": "(near me / near you / far from both of us)"
+        },
+        {
+          "id": "d24",
+          "sw": "Ng'ombe hawa / hao / wale.",
+          "en": "These cows / those cows (near you) / those cows over there.",
+          "ctx_sw": "(karibu nami / karibu nawe / mbali nasi wote wawili)",
+          "ctx_en": "(near me / near you / far from both of us)"
+        },
+        {
+          "id": "d25",
+          "sw": "Miti hii / hiyo / ile.",
+          "en": "These trees / those trees (near you) / those trees over there.",
+          "ctx_sw": "(karibu nami / karibu nawe / mbali nasi wote wawili)",
+          "ctx_en": "(near me / near you / far from both of us)"
         }
       ]
     },
