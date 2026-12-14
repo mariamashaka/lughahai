@@ -62,6 +62,13 @@
     .ref-card[open]>summary{background:#FBEDE4;border-radius:0 var(--radius-md) 0 0;margin-bottom:var(--space-md);}
     .ref-table thead th{background:#F6DFD0;color:#7C3F20;}
     .ref-note{border-left:4px solid var(--terracotta-light);}
+    /* метки карточки: синие, «проверено» зелёная */
+    .ref-marks{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;}
+    .ref-mark{padding:2px 10px;border-radius:999px;font-size:0.76rem;font-weight:700;background:#1F5FBF;color:#fff;}
+    .ref-mark--preliminary{background:#D6EBFA;color:#14527A;}
+    .ref-mark--moderator{background:#1B3A6B;}
+    .ref-mark--ready{background:#2F7A4F;}
+    .ref-mark--empty{background:#E6E4DF;color:#55595C;}
     .ref-empty{background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-lg);padding:var(--space-xl);}
   </style>
 </head>
@@ -109,6 +116,8 @@
     let notes = []       // пояснения и свои характеристики языка из базы
     let examples = {}    // карточка -> [{id, text, audio}]
     let phrases = {}     // номер фразы -> {sw, en}
+    let markNames = []   // метки карточек: что ещё не готово
+    let marksLoaded = false
     let player = null
 
     const el = id => document.getElementById(id)
@@ -174,9 +183,18 @@
       }
       body += examplesHtml(c.code)
       for (const n of notes.filter(n => n.card_code === c.code)) body += noteHtml(n)
-      return `<details class="ref-card" id="${c.code}"><summary>${c.title[lang].replace('{lang}', name)}</summary><div class="ref-card__body">${body}</div></details>`
+      return `<details class="ref-card" id="${c.code}"><summary>${c.title[lang].replace('{lang}', name)}${marksHtml(own)}</summary><div class="ref-card__body">${body}</div></details>`
     }
 
+    // Метки ставятся в админке. Пустая карточка без метки честно помечается «не заполнено»
+    function marksHtml(own) {
+      if (!marksLoaded) return ''
+      let ids = own.marks || []
+      const filled = own.cells || (own.text && (own.text.ru || own.text.sw || own.text.en))
+      if (!ids.length && !filled) ids = ['empty']
+      const chips = markNames.filter(m => ids.includes(m.id)).map(m => `<span class="ref-mark ref-mark--${m.id}">${m[lang]}</span>`).join('')
+      return chips ? `<span class="ref-marks">${chips}</span>` : ''
+    }
     // Примеры видны, только когда носитель перевёл фразу.
     // По-русски (теория) показываем перевод и на суахили, и на английском
     function examplesHtml(code) {
@@ -237,7 +255,9 @@
       const [n, f] = await Promise.all([q('reference_notes').order('created_at'), q('reference_fill')])
       if (n.error || f.error) { console.warn(n.error || f.error); return }
       notes = n.data
-      data.content = Object.fromEntries(f.data.map(r => [r.card_code, { cells: r.cells, text: { ru: r.text_ru, sw: r.text_sw, en: r.text_en } }]))
+      data.content = Object.fromEntries(f.data.map(r => [r.card_code, { cells: r.cells, marks: r.marks, text: { ru: r.text_ru, sw: r.text_sw, en: r.text_en } }]))
+      markNames = await fetch('data/reference/marks.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => [])
+      marksLoaded = true
       render()
     }
 

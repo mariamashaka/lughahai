@@ -1,0 +1,8 @@
+[
+  { "id": "ready",       "ru": "Проверено модератором",          "sw": "Imethibitishwa na msimamizi", "en": "Checked by a moderator" },
+  { "id": "preliminary", "ru": "Предварительно",                 "sw": "Ya awali",                    "en": "Preliminary" },
+  { "id": "speaker",     "ru": "Ждём перевода носителя",         "sw": "Inasubiri mzungumzaji",       "en": "Waiting for the speaker" },
+  { "id": "phrases",     "ru": "Нужны дополнительные фразы",     "sw": "Sentensi zaidi zinahitajika", "en": "More phrases needed" },
+  { "id": "moderator",   "ru": "Ждём модератора",                "sw": "Inasubiri msimamizi",         "en": "Waiting for a moderator" },
+  { "id": "empty",       "ru": "Пока не заполнено",              "sw": "Bado haijajazwa",             "en": "Not filled yet" }
+]
