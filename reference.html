@@ -40,6 +40,11 @@
     .ref-table td.is-empty{color:var(--text-muted);}
     .ref-note{background:var(--cream-dark);border-radius:var(--radius-sm);padding:var(--space-sm) var(--space-md);margin-top:var(--space-md);}
     .ref-note__text{white-space:pre-line;}
+    .ref-ex{display:flex;gap:var(--space-sm);align-items:flex-start;padding:var(--space-sm) 0;border-top:1px solid var(--cream-border);}
+    .ref-ex__text{flex:1;min-width:0;line-height:1.5;}
+    .ref-ex__word{display:block;font-weight:700;}
+    .ref-ex__tr{display:block;font-size:0.92rem;color:var(--text-soft);}
+    .ref-ex__play{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--green-deep);background:var(--white);cursor:pointer;font-size:1rem;}
     .ref-empty{background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-lg);padding:var(--space-xl);}
   </style>
 </head>
@@ -85,6 +90,9 @@
     let data = null
     let db = null        // клиент базы, загружается отдельно
     let notes = []       // пояснения и свои характеристики языка из базы
+    let examples = {}    // карточка -> [{id, text, audio}]
+    let phrases = {}     // номер фразы -> {sw, en}
+    let player = null
 
     const el = id => document.getElementById(id)
 
@@ -146,11 +154,51 @@
       } else {
         body += `<div class="ref-note">${own.text && own.text[lang] ? esc(own.text[lang]) : t.pending}</div>`
       }
-      if (own.examples && own.examples.length) body += `<p style="margin-top:var(--space-md);"><b>${t.examples}</b><br>` +
-        own.examples.map(x => `${esc(x.text)} — ${esc(x[lang] || '')}`).join('<br>') + '</p>'
+      body += examplesHtml(c.code)
       for (const n of notes.filter(n => n.card_code === c.code)) body += noteHtml(n)
       return `<details class="ref-card" id="${c.code}"><summary>${c.title[lang].replace('{lang}', name)}</summary><div class="ref-card__body">${body}</div></details>`
     }
+
+    // Примеры видны, только когда носитель перевёл фразу.
+    // По-русски (теория) показываем перевод и на суахили, и на английском
+    function examplesHtml(code) {
+      const rows = (examples[code] || []).map(x => {
+        const p = phrases[x.id] || {}
+        const tr = (lang === 'ru' ? ['sw', 'en'] : [lang]).filter(l => p[l])
+          .map(l => `<span class="ref-ex__tr">${lang === 'ru' ? l.toUpperCase() + ': ' : ''}${esc(p[l])}</span>`).join('')
+        const play = x.audio ? `<button type="button" class="ref-ex__play" data-audio="${esc(x.audio)}" aria-label="▶">🔊</button>` : ''
+        return `<div class="ref-ex"><div class="ref-ex__text"><span class="ref-ex__word">${esc(x.text)}</span>${tr}</div>${play}</div>`
+      }).join('')
+      return rows ? `<p style="margin:var(--space-md) 0 4px;"><b>${T[lang].examples}</b></p>${rows}` : ''
+    }
+    async function loadExamples() {
+      const [list, found, topic] = await Promise.all([
+        db.supabase.from('reference_examples').select('*').eq('section_id', topicId).order('sort'),
+        db.supabase.rpc('reference_example_responses', { p_language: data.language.id, p_section: topicId }),
+        fetch(`data/topics/a1/grammar/${encodeURIComponent(topicId)}.json`, { cache: 'no-cache' }).then(r => r.json())
+      ])
+      if (list.error || found.error) { console.warn(list.error || found.error); return }
+      const walk = o => {
+        if (Array.isArray(o)) o.forEach(walk)
+        else if (o && typeof o === 'object') { if (o.id && o.sw) phrases[o.id] = o; Object.values(o).forEach(walk) }
+      }
+      walk(topic)
+      const byId = Object.fromEntries(found.data.map(r => [r.phrase_id, r]))
+      examples = {}
+      for (const e of list.data) {
+        const r = byId[e.phrase_id]
+        if (r && (!e.language_id || e.language_id === data.language.id))
+          (examples[e.card_code] ||= []).push({ id: e.phrase_id, text: r.translation, audio: r.audio_url })
+      }
+      render()
+    }
+    el('main').addEventListener('click', e => {
+      const b = e.target.closest('[data-audio]')
+      if (!b) return
+      if (player) player.pause()
+      player = new Audio(b.dataset.audio)
+      player.play().catch(err => console.warn(err))
+    })
 
     // Только чтение: всё редактирование — в админке (admin/reference.html)
     function noteHtml(n) {
@@ -211,6 +259,7 @@
         await ready
         db = await import('./js/supabase.js')
         await loadFromDb()
+        if (data && data.structure) await loadExamples().catch(e => console.warn(e))
         const user = await db.getUser()
         if (!user) return
         const roles = await db.getUserRoles(user.id)
