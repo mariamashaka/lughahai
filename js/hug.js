@@ -9,7 +9,7 @@ export function initHug(card) {
 
   async function start() {
     const img = new Image()
-    img.src = 'assets/team/hug.png'
+    img.src = 'assets/team/hug.webp'
     await img.decode()
     const fw = img.width / FRAMES, fh = img.height
     let t = 0
