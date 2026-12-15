@@ -123,7 +123,9 @@ import { diffHtml } from '../moderator/diff.js'
 
 const T = {
   sw: { title:'Ukaguzi wa wasimamizi', denied:'Ukurasa huu ni wa Msimamizi Mkuu tu.', loading:'Inapakia…',
-    tabSum:'Muhtasari', tabDis:'Yenye utata', checked:'Zimekaguliwa', started:'Zimeanza', waiting:'Zinasubiri',
+    tabSum:'Muhtasari', tabDis:'Yenye utata', tabNotes:'Maelezo',
+    helpNotes:'Maelezo ambayo wasimamizi wamekuandikia: sentensi ya msingi yenye makosa, mzungumzaji dhaifu, au jambo lingine.', nOpen:'Hazijashughulikiwa', nDone:'Zimeshughulikiwa', emptyNotes:'Hakuna maelezo.',
+    kPhrase:'Kuhusu sentensi', kSpeaker:'Kuhusu mzungumzaji', kOther:'Jingine', resolve:'Imeshughulikiwa', reopen:'Fungua tena', from:'Kutoka', checked:'Zimekaguliwa', started:'Zimeanza', waiting:'Zinasubiri',
     disputed:'Zenye utata', value:'Thamani', paid:'Zimelipwa', balance:'Deni',
     byTopic:'Kwa mada', byMod:'Kwa wasimamizi', topic:'Mada', moderator:'Msimamizi', answers:'Majibu', none:'Bado hakuna wasimamizi.',
     grammar:'Sarufi', vocabulary:'Msamiati', game:'Mchezo', other:'Nyingine',
@@ -132,7 +134,9 @@ const T = {
     open:'Zinazosubiri uamuzi', resolved:'Zilizoamuliwa', emptyDis:'Hakuna cha kuamua.',
     text:'Maandishi', audio:'Sauti', ok:'Sahihi', wrong:'Si sahihi', says:'anasema', correct:'Njia sahihi', speaker:'Msemaji', err:'Hitilafu: ' },
   en: { title:'Moderation', denied:'This page is for the admin only.', loading:'Loading…',
-    tabSum:'Summary', tabDis:'Disputed', checked:'Checked', started:'Started', waiting:'Waiting',
+    tabSum:'Summary', tabDis:'Disputed', tabNotes:'Notes',
+    helpNotes:'Notes the moderators wrote to you: a badly built source phrase, a weak speaker, anything else.', nOpen:'Open', nDone:'Resolved', emptyNotes:'No notes.',
+    kPhrase:'About a phrase', kSpeaker:'About a speaker', kOther:'Other', resolve:'Mark resolved', reopen:'Reopen', from:'From', checked:'Checked', started:'Started', waiting:'Waiting',
     disputed:'Disputed', value:'Value', paid:'Paid', balance:'Owed',
     byTopic:'By topic', byMod:'By moderator', topic:'Topic', moderator:'Moderator', answers:'Answers', none:'No moderators yet.',
     grammar:'Grammar', vocabulary:'Vocabulary', game:'Game', other:'Other',
@@ -143,7 +147,7 @@ const T = {
 }
 const t = k => T[lang][k]
 
-let admin = null, languages = [], current = null, tab = 'sum', showResolved = false, D = null
+let admin = null, languages = [], current = null, tab = 'sum', showResolved = false, showNotesDone = false, D = null
 const names = new Map()
 
 async function init() {
@@ -165,11 +169,12 @@ async function init() {
 async function load() {
   document.getElementById('main').innerHTML = `<div class="loading">${t('loading')}</div>`
   try {
-    const [topics, subs, roles, payments] = await Promise.all([
+    const [topics, subs, roles, payments, notes] = await Promise.all([
       loadTopics(),
       fetchAll(() => supabase.from('submissions').select('id, topic_id, speaker_id').eq('language_id', current).order('id')),
       fetchAll(() => supabase.from('user_roles').select('user_id, role, language_id, status').eq('role', 'moderator').in('language_id', [current, '*'])),
-      fetchAll(() => supabase.from('moderator_payments').select('moderator_id, amount_tzs').eq('language_id', current))
+      fetchAll(() => supabase.from('moderator_payments').select('moderator_id, amount_tzs').eq('language_id', current)),
+      fetchAll(() => supabase.from('moderator_notes').select('id, moderator_id, topic_id, phrase_id, submission_id, kind, body, resolved, created_at').eq('language_id', current).order('created_at', { ascending: false }))
     ])
     const ids = subs.map(s => s.id)
     const byId = Object.fromEntries(subs.map(s => [s.id, s]))
@@ -204,7 +209,7 @@ async function load() {
     }
 
     // names for moderators and speakers
-    const want = [...new Set([...roles.map(r => r.user_id), ...marksBy.keys(), ...order])].filter(x => x && !names.has(x))
+    const want = [...new Set([...roles.map(r => r.user_id), ...marksBy.keys(), ...order, ...notes.map(n => n.moderator_id), ...subs.map(x => x.speaker_id)])].filter(x => x && !names.has(x))
     if (want.length) {
       const { data } = await supabase.from('profiles').select('id, full_name').in('id', want)
       for (const p of data || []) names.set(p.id, p.full_name)
@@ -213,7 +218,7 @@ async function load() {
     const paid = new Map()
     for (const p of payments) paid.set(p.moderator_id, (paid.get(p.moderator_id) || 0) + (p.amount_tzs || 0))
 
-    D = { topics, answers, marksBy, adminMarks, moderatorIds, paid }
+    D = { topics, answers, marksBy, adminMarks, moderatorIds, paid, notes, byId }
   } catch (e) {
     document.getElementById('main').innerHTML = `<div class="empty">${t('err')}${esc(e.message || e)}</div>`
     return
@@ -280,11 +285,13 @@ function render() {
   if (!D) return
   const dis = disputes()
   const nOpen = dis.filter(d => d.open).length
+  const nNotes = D.notes.filter(n => !n.resolved).length
   document.getElementById('tabBar').innerHTML =
     `<button class="chip ${tab === 'sum' ? 'active' : ''}" data-tab="sum">${t('tabSum')}</button>` +
-    `<button class="chip ${tab === 'dis' ? 'active' : ''}" data-tab="dis">${t('tabDis')}${nOpen ? `<span class="n">${nOpen}</span>` : ''}</button>`
+    `<button class="chip ${tab === 'dis' ? 'active' : ''}" data-tab="dis">${t('tabDis')}${nOpen ? `<span class="n">${nOpen}</span>` : ''}</button>` +
+    `<button class="chip ${tab === 'notes' ? 'active' : ''}" data-tab="notes">${t('tabNotes')}${nNotes ? `<span class="n">${nNotes}</span>` : ''}</button>`
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; render() })
-  if (tab === 'sum') renderSummary(dis); else renderDisputes(dis)
+  if (tab === 'sum') renderSummary(dis); else if (tab === 'notes') renderNotes(); else renderDisputes(dis)
 }
 
 function renderSummary(dis) {
@@ -357,6 +364,40 @@ function renderDisputes(dis) {
   document.getElementById('showDone').onclick = () => { showResolved = true; render() }
   main.querySelectorAll('[data-play]').forEach(b => b.onclick = () => new Audio(b.dataset.play).play())
   main.querySelectorAll('[data-dec]').forEach(b => b.onclick = () => decide(b))
+}
+
+function renderNotes() {
+  const main = document.getElementById('main')
+  const open = D.notes.filter(n => !n.resolved), done = D.notes.filter(n => n.resolved)
+  const list = showNotesDone ? done : open
+  const kind = { phrase: t('kPhrase'), speaker: t('kSpeaker'), other: t('kOther') }
+  const cards = list.map(n => {
+    const topic = D.topics.find(x => x.id === n.topic_id)
+    const p = n.topic_id && n.phrase_id ? phraseOf(n.topic_id, n.phrase_id) : null
+    const sp = n.submission_id ? D.byId[n.submission_id]?.speaker_id : null
+    const where = topic ? `${esc(topic.name?.[lang] || topic.name?.en || n.topic_id)}${n.phrase_id ? ' · ' + esc(n.phrase_id) : ''}` : ''
+    return `<div class="card ${n.resolved ? 'done' : ''}">
+      <div class="where">${esc(kind[n.kind] || n.kind)}${where ? ' · ' + where : ''}</div>
+      ${p ? `<h3>${esc(p.sw || '')}</h3><div class="src">${esc(p.en || '')}</div>` : ''}
+      ${sp ? `<div class="ans__who">${t('speaker')}: ${esc(names.get(sp) || '')}</div>` : ''}
+      <div class="note" style="font-size:1rem;margin:8px 0">${esc(n.body)}</div>
+      <div class="tgt"><span class="muted">${t('from')} ${esc(names.get(n.moderator_id) || '')} · ${new Date(n.created_at).toLocaleDateString()}</span>
+        <div class="dec"><button data-note="${esc(n.id)}" data-to="${n.resolved ? '0' : '1'}">${n.resolved ? t('reopen') : '✓ ' + t('resolve')}</button></div></div></div>`
+  }).join('')
+  main.innerHTML = `<p class="help">${t('helpNotes')}</p>
+    <div class="chips">
+      <button class="chip ${!showNotesDone ? 'active' : ''}" id="nOpenBtn">${t('nOpen')} (${open.length})</button>
+      <button class="chip ${showNotesDone ? 'active' : ''}" id="nDoneBtn">${t('nDone')} (${done.length})</button>
+    </div>${cards || `<div class="empty">${t('emptyNotes')}</div>`}`
+  document.getElementById('nOpenBtn').onclick = () => { showNotesDone = false; render() }
+  document.getElementById('nDoneBtn').onclick = () => { showNotesDone = true; render() }
+  main.querySelectorAll('[data-note]').forEach(b => b.onclick = async () => {
+    b.disabled = true
+    const { error } = await supabase.from('moderator_notes').update({ resolved: b.dataset.to === '1' }).eq('id', b.dataset.note)
+    if (error) { alert(t('err') + error.message); b.disabled = false; return }
+    D.notes.find(n => n.id === b.dataset.note).resolved = b.dataset.to === '1'
+    render()
+  })
 }
 
 function card(g) {
