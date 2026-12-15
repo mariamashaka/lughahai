@@ -237,14 +237,13 @@
         <a href="../index.html" class="nav__logo">Lugha <span>Hai</span></a>
         <div class="nav__links">
           <a href="../index.html" class="nav__link" data-i18n="nav_home">Nyumbani</a>
-          <a href="../profile/index.html" class="nav__link" data-i18n="nav_profile">Wasifu</a>
         </div>
         <div class="nav__actions">
           <div class="lang-switcher">
             <button class="lang-switcher__btn active" onclick="setLang('sw')" id="btn-sw">SW</button>
             <button class="lang-switcher__btn" onclick="setLang('en')" id="btn-en">EN</button>
           </div>
-          <a href="../auth/login.html" class="btn btn--ghost btn--sm" data-i18n="nav_signout">Toka</a>
+          <span id="account"><a href="../auth/login.html" class="btn btn--ghost btn--sm" data-i18n="nav_signout">Toka</a></span>
         </div>
       </div>
     </div>
@@ -568,5 +567,6 @@
     setLang('sw');
   </script>
 
+<script type="module">import { mountAccount } from '../js/account.js'; mountAccount(document.getElementById('account'))</script>
 </body>
 </html>

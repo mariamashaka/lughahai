@@ -48,7 +48,7 @@
             <button class="lang-switcher__btn active" onclick="setLang('sw')" id="btn-sw">SW</button>
             <button class="lang-switcher__btn" onclick="setLang('en')" id="btn-en">EN</button>
           </div>
-          <a href="auth/login.html" class="btn btn--ghost" data-i18n="nav_signin">Ingia</a>
+          <span id="account"><a href="auth/login.html" class="btn btn--ghost" data-i18n="nav_signin">Ingia</a></span>
           <a href="auth/register.html" class="btn btn--primary" data-i18n="nav_join">Jiunge</a>
         </div>
       </div>
@@ -349,5 +349,6 @@
     } catch (e) { console.warn('admin', e) }
   </script>
 
+<script type="module">import { mountAccount } from './js/account.js'; mountAccount(document.getElementById('account'))</script>
 </body>
 </html>
