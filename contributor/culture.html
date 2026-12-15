@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lugha Hai — Utamaduni</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .lang-switcher { display:flex;align-items:center;background:var(--cream-dark);border-radius:var(--radius-xl);padding:3px;gap:2px; }
+    .lang-switcher__btn { padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.9rem;font-weight:500;color:var(--text-soft);cursor:pointer; }
+    .lang-switcher__btn.active { background:var(--white);color:var(--green-deep);box-shadow:0 1px 4px var(--shadow-warm); }
+
+    .c-head { background:var(--green-deep);color:var(--cream);padding:var(--space-xl) 0;margin-bottom:var(--space-xl); }
+    .c-head__crumb { font-size:0.9rem;color:var(--green-pale);margin-bottom:var(--space-xs); }
+    .c-head__crumb a { color:var(--green-pale); }
+    .c-head h1 { font-family:var(--font-display);font-size:1.9rem;color:var(--cream);margin:0 0 var(--space-xs); }
+    .c-head p { color:var(--green-mist);font-size:0.95rem;max-width:640px;line-height:1.6;margin:0; }
+    .c-wrap { max-width:760px;margin:0 auto;padding-bottom:var(--space-2xl); }
+
+    .c-card { background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-lg);padding:var(--space-lg);margin-bottom:var(--space-lg);box-shadow:0 2px 8px var(--shadow-warm); }
+    .c-card--green { border-left:6px solid var(--green-soft); }
+    .c-card--terra { border-left:6px solid var(--terracotta); }
+    .c-card--gold { border-left:6px solid var(--gold); }
+    .c-card__title { display:flex;align-items:center;gap:var(--space-sm);font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:var(--green-deep);margin-bottom:var(--space-xs); }
+    .c-card--terra .c-card__title { color:#9a4f2d; }
+    .c-card__num { width:30px;height:30px;border-radius:50%;background:var(--green-deep);color:var(--cream);display:inline-flex;align-items:center;justify-content:center;font-size:0.9rem;font-family:var(--font-body);flex-shrink:0; }
+    .c-card--terra .c-card__num { background:var(--terracotta); }
+    .c-card--gold .c-card__num { background:var(--gold);color:var(--text-dark); }
+    .c-card__hint { font-size:0.92rem;color:var(--text-soft);line-height:1.55;margin-bottom:var(--space-md); }
+
+    .c-label { display:block;font-size:0.875rem;font-weight:500;color:var(--text-mid);text-transform:uppercase;letter-spacing:0.05em;margin:var(--space-md) 0 6px; }
+    .c-label:first-of-type { margin-top:0; }
+    .c-req { color:var(--terracotta);font-weight:700; }
+    .c-in, .c-ta, .c-sel { width:100%;padding:0.7rem 0.9rem;border:1.5px solid var(--cream-border);border-radius:var(--radius-md);background:var(--white);color:var(--text-dark);font-size:1rem;font-family:var(--font-body);outline:none; }
+    .c-in:focus, .c-ta:focus, .c-sel:focus { border-color:var(--green-soft);box-shadow:0 0 0 3px rgba(92,140,117,0.15); }
+    .c-ta { min-height:96px;resize:vertical;line-height:1.5; }
+    .c-in.bad, .c-ta.bad, .c-sel.bad { border-color:var(--terracotta);background:#fdf3ee; }
+    .c-row { display:grid;gap:var(--space-sm);grid-template-columns:1fr 1fr; }
+    @media(max-width:560px){ .c-row { grid-template-columns:1fr; } }
+
+    .c-item { background:var(--cream);border:1px solid var(--cream-border);border-radius:var(--radius-md);padding:var(--space-md);margin-bottom:var(--space-md); }
+    .c-item__top { display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-sm);gap:var(--space-sm); }
+    .c-item__n { font-weight:600;color:var(--green-deep);font-size:0.95rem; }
+    .c-ing { display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.2fr);gap:var(--space-sm); }
+    @media(max-width:560px){ .c-ing { grid-template-columns:1fr 1fr; } .c-ing > :first-child { grid-column:1 / -1; } }
+    .c-uses { display:flex;flex-wrap:wrap;gap:6px; }
+    .c-chip { display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;border:1.5px solid var(--cream-border);background:var(--white);font-size:0.9rem;cursor:pointer;user-select:none; }
+    .c-chip input { accent-color:var(--green-mid); }
+    .c-chip.on { background:var(--green-mist);border-color:var(--green-pale);color:var(--green-deep); }
+    .c-del { background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:0.9rem;padding:4px 8px;border-radius:var(--radius-sm); }
+    .c-del:hover { background:#fdecea;color:#922b21; }
+    .c-add { width:100%;border:2px dashed var(--green-pale);background:transparent;color:var(--green-deep);border-radius:var(--radius-md);padding:0.7rem;font-size:0.95rem;font-weight:500;cursor:pointer; }
+    .c-add:hover { background:var(--green-mist); }
+    .c-add--terra { border-color:var(--terracotta-light);color:#9a4f2d; }
+    .c-add--terra:hover { background:#fbece4; }
+
+    .c-audio { display:flex;align-items:center;gap:var(--space-md);padding:var(--space-sm) var(--space-md);background:var(--cream);border:1px solid var(--cream-border);border-radius:var(--radius-md);margin-top:var(--space-sm); }
+    .c-audio .rb { width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;color:var(--white);font-size:1.05rem;flex-shrink:0; }
+    .c-audio .rb--rec { background:var(--terracotta); }
+    .c-audio .rb--rec.on { background:#922b21;animation:pulse 1.2s infinite; }
+    .c-audio .rb--play { background:var(--green-mid); }
+    .c-audio .st { font-size:0.9rem;color:var(--text-soft);flex:1; }
+    @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(146,43,33,0.4);}50%{box-shadow:0 0 0 8px rgba(146,43,33,0);} }
+
+    .c-photo { display:flex;gap:var(--space-md);align-items:center;flex-wrap:wrap; }
+    .c-photo img { width:140px;height:140px;object-fit:cover;border-radius:var(--radius-md);border:1px solid var(--cream-border); }
+    .c-check { display:flex;gap:10px;align-items:flex-start;font-size:0.95rem;line-height:1.5;margin-top:var(--space-md);background:var(--cream);border:1px solid var(--cream-border);border-radius:var(--radius-md);padding:var(--space-md); }
+    .c-check input { margin-top:4px;accent-color:var(--green-mid);width:18px;height:18px; }
+
+    .c-bar { position:sticky;bottom:0;background:rgba(247,243,236,0.96);border-top:1px solid var(--cream-border);padding:var(--space-md) 0;display:flex;gap:var(--space-sm);justify-content:flex-end;flex-wrap:wrap;z-index:20; }
+    .c-miss { background:#fdf3ee;border:1px solid var(--terracotta-light);border-left:5px solid var(--terracotta);border-radius:var(--radius-md);padding:var(--space-md) var(--space-lg);margin-bottom:var(--space-lg);font-size:0.95rem;color:#7a3a1c; }
+    .c-miss ul { margin:6px 0 0 18px;padding:0; }
+    .c-note { background:#fffbf0;border:1px solid var(--gold);border-left:5px solid var(--gold);border-radius:var(--radius-md);padding:var(--space-md) var(--space-lg);margin-bottom:var(--space-lg);font-size:0.95rem;line-height:1.55;color:#5a4000; }
+
+    .c-list-item { display:flex;align-items:center;gap:var(--space-md);background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-md);padding:var(--space-md) var(--space-lg);margin-bottom:var(--space-sm);cursor:pointer; }
+    .c-list-item:hover { border-color:var(--green-soft);background:var(--green-mist); }
+    .c-list-item__name { flex:1;font-weight:600;color:var(--green-deep); }
+    .c-list-item__sub { font-size:0.875rem;color:var(--text-soft);font-weight:400; }
+    .c-st { font-size:0.875rem;font-weight:500;padding:3px 12px;border-radius:99px;background:var(--cream-dark);color:var(--text-mid);white-space:nowrap; }
+    .c-st--submitted, .c-st--in_review { background:#e8f0fb;color:#2c4f80; }
+    .c-st--accepted, .c-st--published { background:var(--green-mist);color:var(--green-deep); }
+    .c-st--revision { background:#fbece4;color:#9a4f2d; }
+    .c-st--rejected { background:#fdecea;color:#922b21; }
+    .c-toast { position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--green-deep);color:var(--cream);padding:10px 20px;border-radius:99px;font-size:0.95rem;z-index:300;box-shadow:0 6px 20px var(--shadow-deep); }
+    .c-toast.err { background:#922b21; }
+    .loading { text-align:center;padding:var(--space-2xl);color:var(--text-muted); }
+  </style>
+</head>
+<body class="site">
+  <nav class="nav">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="../index.html" class="nav__logo">Lugha <span>Hai</span></a>
+        <div class="nav__links">
+          <a href="index.html" class="nav__link" data-i18n="nav_dashboard">Dashibodi</a>
+        </div>
+        <div class="nav__actions">
+          <div class="lang-switcher">
+            <button class="lang-switcher__btn active" onclick="setLang('sw')" id="btn-sw">SW</button>
+            <button class="lang-switcher__btn" onclick="setLang('en')" id="btn-en">EN</button>
+          </div>
+          <span id="account"><a href="../auth/login.html" class="btn btn--ghost btn--sm">Ingia</a></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="c-head">
+    <div class="container">
+      <div class="c-head__crumb"><a href="index.html" data-i18n="nav_dashboard">Dashibodi</a> › <span data-i18n="crumb">Utamaduni</span> › <span id="crumbSec"></span></div>
+      <h1 id="pageTitle"></h1>
+      <p id="pageIntro"></p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="c-wrap" id="main"><div class="loading">⏳</div></div>
+  </div>
+
+  <script type="module">
+  import { supabase } from '../js/supabase.js'
+  import { mountAccount } from '../js/account.js'
+  mountAccount(document.getElementById('account'))
+
+  const CLOUD = 'diwfef3hg', PRESET = 'lughahai_audio'
+  const params = new URLSearchParams(location.search)
+  const SECTION = params.get('section') || 'food'
+  let languageId = params.get('lang')
+  let lang = localStorage.getItem('lh_lang') === 'en' ? 'en' : 'sw'
+  let user = null, speakers = [], entries = [], E = null   // E = entry being edited
+  let showMissing = false, dirty = false
+  let rec = null, recChunks = [], recording = false, localAudio = null
+
+  const T = {
+    sw: {
+      nav_dashboard:'Dashibodi', crumb:'Utamaduni', sec_food:'Chakula cha jadi',
+      title_food:'Chakula cha jadi', intro_food:'Andika mapishi ya chakula cha kabila lako ili mtu asiyewahi kukipika aweze kukipika. Sehemu zenye * ni lazima.',
+      not_logged:'Tafadhali ingia kwanza.', no_lang:'Lugha haijatajwa. Fungua ukurasa huu kutoka dashibodi.',
+      your_dishes:'Vyakula ulivyoandika', add_dish:'+ Ongeza chakula kipya', none_yet:'Bado hujaandika chakula chochote.',
+      for_who:'Unaingiza kwa ajili ya nani?', myself:'Mimi mwenyewe', untitled:'(bila jina)',
+      st_draft:'Rasimu', st_submitted:'Imetumwa', st_in_review:'Inakaguliwa', st_revision:'Rudisha kwa marekebisho', st_accepted:'Imekubaliwa', st_rejected:'Imekataliwa', st_published:'Imechapishwa',
+      review_note:'Maelezo ya mkaguzi:',
+      locked:'Chakula hiki kimetumwa. Huwezi kukibadilisha hadi mkaguzi akirudishe.',
+      s1:'Jina la chakula', s1h:'Andika jina kwa lugha yako na kwa Kiswahili.',
+      f_title_local:'Jina kwa lugha yako', f_title_sw:'Jina kwa Kiswahili', f_record:'Rekodi jinsi linavyotamkwa',
+      s2:'Historia na wakati wa kupika', s2h:'Si lazima. Andika unachojua: chakula kilitoka wapi, kinapikwa lini na kwa nani.',
+      f_history:'Historia ya chakula', f_occasion:'Kinapikwa lini na kwa ajili ya nani', f_knowledge:'Unajuaje hili?',
+      k_self:'Ninajua mwenyewe (nimekipika au kukiona)', k_heard:'Nimesikia kutoka kwa wengine',
+      s3:'Viungo', s3h:'Andika kila kiungo na kiasi chake. Kiasi ni lazima, hata kama ni takriban (mfano: "konzi 2").',
+      f_ing_sw:'Kiungo (Kiswahili)', f_ing_local:'Kwa lugha yako', f_qty:'Kiasi', f_unit:'Kipimo', f_sub:'Kinaweza kubadilishwa na (si lazima)',
+      f_servings:'Chakula hiki kinatosha watu wangapi?', add_ing:'+ Ongeza kiungo', ingredient:'Kiungo',
+      f_tools:'Vyombo vinavyohitajika (si lazima)', f_tools_ph:'mfano: sufuria, mwiko, kuni',
+      s4:'Hatua za kupika', s4h:'Eleza kana kwamba unamfundisha mtu ambaye hajawahi kupika chakula hiki. Kila hatua: nini cha kufanya, viungo gani, na muda wake.',
+      step:'Hatua', f_step_text:'Fanya nini?', f_step_text_ph:'mfano: Chemsha maji, kisha mimina unga na koroga',
+      f_uses:'Viungo vya hatua hii', f_minutes:'Dakika', f_heat:'Moto', f_sign:'Utajuaje kuwa imekwisha? (si lazima)', f_sign_ph:'mfano: hadi iwe nzito na isishike kwenye mwiko',
+      add_step:'+ Ongeza hatua', no_ing_yet:'(ongeza viungo juu kwanza)',
+      h0:'Hakuna', h1:'Kidogo', h2:'Wastani', h3:'Kali', del:'Futa',
+      s5:'Jinsi ya kuhudumia', s5h:'Kinaliwa na nini? Kinahudumiwa vipi?', f_serving:'Kuhudumia na kula',
+      s6:'Picha na video', s6h:'Picha ya chakula kilichokwisha ni lazima. Video ni hiari: weka kiungo cha YouTube.',
+      f_photo:'Picha ya chakula kilichokwisha', pick_photo:'📷 Chagua picha', change_photo:'Badilisha picha', f_consent:'Hakuna watu kwenye picha, au watu walio kwenye picha wamekubali ichapishwe.',
+      f_video:'Kiungo cha video ya YouTube (si lazima)', video_bad:'Kiungo hakionekani kuwa cha YouTube.',
+      video_hint:'Pakia video kwenye YouTube (chagua "Isiyoorodheshwa" / Unlisted), kisha bandika kiungo hapa.',
+      save:'Hifadhi', submit:'Tuma kwa ukaguzi', back:'← Rudi kwenye orodha',
+      saved:'✓ Imehifadhiwa', sent:'✓ Imetumwa kwa ukaguzi. Asante!', save_err:'⚠️ Haikuhifadhiwa. Angalia mtandao na ujaribu tena.',
+      miss_title:'Bado hujakamilisha:', m_title_local:'Jina kwa lugha yako', m_title_sw:'Jina kwa Kiswahili', m_servings:'Idadi ya watu', m_ing:'Angalau kiungo kimoja', m_ing_row:'Kila kiungo kinahitaji jina na kiasi', m_step:'Angalau hatua moja', m_step_row:'Kila hatua inahitaji maelezo na dakika', m_photo:'Picha ya chakula kilichokwisha', m_consent:'Kubali kuhusu watu kwenye picha',
+      rec_tip:'Bonyeza 🎙 kurekodi', rec_on:'⏺ Inarekodi... bonyeza kusimama', rec_up:'⏳ Inapakia...', rec_ok:'✓ Sauti imehifadhiwa', rec_err:'Ruhusa ya maikrofoni inahitajika',
+      photo_up:'⏳ Inapakia picha...', photo_err:'Picha haikupakiwa. Jaribu tena au mjulishe msimamizi.',
+      confirm_leave:'Una mabadiliko ambayo hayajahifadhiwa. Toka?', footer:'Lugha hai, zilizohifadhiwa kwa vizazi.'
+    },
+    en: {
+      nav_dashboard:'Dashboard', crumb:'Culture', sec_food:'Traditional food',
+      title_food:'Traditional food', intro_food:'Write down a dish of your tribe so that a person who has never cooked it can cook it. Fields marked * are required.',
+      not_logged:'Please sign in first.', no_lang:'No language given. Open this page from the dashboard.',
+      your_dishes:'Dishes you have written', add_dish:'+ Add a new dish', none_yet:'You have not written any dish yet.',
+      for_who:'Whom are you entering for?', myself:'Myself', untitled:'(no name)',
+      st_draft:'Draft', st_submitted:'Submitted', st_in_review:'Being reviewed', st_revision:'Returned for changes', st_accepted:'Accepted', st_rejected:'Rejected', st_published:'Published',
+      review_note:'Reviewer’s note:',
+      locked:'This dish has been submitted. You cannot change it until the reviewer returns it.',
+      s1:'Name of the dish', s1h:'Write the name in your language and in Swahili.',
+      f_title_local:'Name in your language', f_title_sw:'Name in Swahili', f_record:'Record how it is pronounced',
+      s2:'History and occasion', s2h:'Optional. Write what you know: where the dish comes from, when and for whom it is cooked.',
+      f_history:'History of the dish', f_occasion:'When is it cooked and for whom', f_knowledge:'How do you know this?',
+      k_self:'I know it myself (I have cooked or seen it)', k_heard:'I heard it from others',
+      s3:'Ingredients', s3h:'Write each ingredient with its amount. The amount is required, even if approximate (e.g. "2 handfuls").',
+      f_ing_sw:'Ingredient (Swahili)', f_ing_local:'In your language', f_qty:'Amount', f_unit:'Unit', f_sub:'Can be replaced with (optional)',
+      f_servings:'How many people does this feed?', add_ing:'+ Add an ingredient', ingredient:'Ingredient',
+      f_tools:'Equipment needed (optional)', f_tools_ph:'e.g. pot, wooden spoon, firewood',
+      s4:'Cooking steps', s4h:'Explain as if teaching someone who has never cooked this dish. For each step: what to do, which ingredients, and how long it takes.',
+      step:'Step', f_step_text:'What to do?', f_step_text_ph:'e.g. Boil the water, then pour in the flour and stir',
+      f_uses:'Ingredients used in this step', f_minutes:'Minutes', f_heat:'Heat', f_sign:'How do you know it is done? (optional)', f_sign_ph:'e.g. until thick and it no longer sticks to the spoon',
+      add_step:'+ Add a step', no_ing_yet:'(add ingredients above first)',
+      h0:'None', h1:'Low', h2:'Medium', h3:'High', del:'Delete',
+      s5:'How it is served', s5h:'What is it eaten with? How is it served?', f_serving:'Serving and eating',
+      s6:'Photo and video', s6h:'A photo of the finished dish is required. A video is optional: add a YouTube link.',
+      f_photo:'Photo of the finished dish', pick_photo:'📷 Choose a photo', change_photo:'Change photo', f_consent:'There are no people in the photo, or the people in it agree to its publication.',
+      f_video:'YouTube video link (optional)', video_bad:'This does not look like a YouTube link.',
+      video_hint:'Upload the video to YouTube (choose "Unlisted"), then paste the link here.',
+      save:'Save', submit:'Submit for review', back:'← Back to the list',
+      saved:'✓ Saved', sent:'✓ Submitted for review. Thank you!', save_err:'⚠️ Not saved. Check your connection and try again.',
+      miss_title:'Still missing:', m_title_local:'Name in your language', m_title_sw:'Name in Swahili', m_servings:'Number of people', m_ing:'At least one ingredient', m_ing_row:'Every ingredient needs a name and an amount', m_step:'At least one step', m_step_row:'Every step needs a description and minutes', m_photo:'Photo of the finished dish', m_consent:'Confirm about people in the photo',
+      rec_tip:'Press 🎙 to record', rec_on:'⏺ Recording... press to stop', rec_up:'⏳ Uploading...', rec_ok:'✓ Audio saved', rec_err:'Microphone permission needed',
+      photo_up:'⏳ Uploading photo...', photo_err:'The photo was not uploaded. Try again or tell the admin.',
+      confirm_leave:'You have unsaved changes. Leave?', footer:'Living languages, preserved for generations.'
+    }
+  }
+  const t = k => T[lang][k] ?? k
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+  const UNITS = [['g','g'],['kg','kg'],['ml','ml'],['l','l'],['kikombe','kikombe / cup'],['kijiko','kijiko / spoon'],['konzi','konzi / handful'],['pcs','pcs / vipande'],['bana','pinch / chembe'],['other','…']]
+
+  const emptyData = () => ({ title_local:'', title_sw:'', audio_url:'', history:'', occasion:'', knowledge:'self', servings:'', ingredients:[newIng()], tools:'', steps:[newStep()], serving:'', photo_url:'', photo_consent:false, video_url:'' })
+  const newIng = () => ({ id:'i' + Math.random().toString(36).slice(2,8), sw:'', local:'', qty:'', unit:'g', sub:'' })
+  const newStep = () => ({ text:'', uses:[], minutes:'', heat:'', sign:'' })
+
+  function toast(msg, bad) {
+    const d = document.createElement('div'); d.className = 'c-toast' + (bad ? ' err' : ''); d.textContent = msg
+    document.body.appendChild(d); setTimeout(() => d.remove(), 2600)
+  }
+
+  window.setLang = function(l) {
+    lang = l; localStorage.setItem('lh_lang', l)
+    document.getElementById('btn-sw').classList.toggle('active', l === 'sw')
+    document.getElementById('btn-en').classList.toggle('active', l === 'en')
+    document.documentElement.lang = l
+    document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n))
+    document.getElementById('crumbSec').textContent = t('sec_' + SECTION)
+    document.getElementById('pageTitle').textContent = t('title_' + SECTION)
+    document.getElementById('pageIntro').textContent = t('intro_' + SECTION)
+    if (user && languageId) render()
+  }
+
+  // ── LOAD ──────────────────────────────────────────────
+  async function init() {
+    const { data: { user: u } } = await supabase.auth.getUser()
+    user = u
+    setLang(lang)
+    const main = document.getElementById('main')
+    if (!user) { main.innerHTML = `<div class="loading">${t('not_logged')} <a href="../auth/login.html">→</a></div>`; return }
+    if (!languageId) {
+      const { data: roles } = await supabase.from('user_roles').select('language_id').eq('user_id', user.id).eq('role', 'contributor').eq('status', 'approved')
+      const ids = [...new Set((roles || []).map(r => r.language_id).filter(x => x && x !== '*'))]
+      if (ids.length === 1) languageId = ids[0]
+      else { main.innerHTML = `<div class="loading" style="color:var(--terracotta)">${t('no_lang')}</div>`; return }
+    }
+    const { data: sp } = await supabase.from('speakers').select('id, full_name, language_ids').eq('assistant_user_id', user.id)
+    speakers = (sp || []).filter(s => { let l = s.language_ids; if (typeof l === 'string') { try { l = JSON.parse(l) } catch (e) { l = [l] } } return Array.isArray(l) && l.includes(languageId) })
+    await loadEntries()
+    const id = params.get('id')
+    if (id && entries.find(e => e.id === id)) openEntry(id); else render()
+  }
+  async function loadEntries() {
+    const { data, error } = await supabase.from('culture_entries').select('*').eq('user_id', user.id).eq('language_id', languageId).eq('section', SECTION).order('updated_at', { ascending: false })
+    if (error) { console.warn(error); toast(t('save_err'), true) }
+    entries = data || []
+  }
+
+  // ── LIST ──────────────────────────────────────────────
+  function render() { E ? renderEditor() : renderList() }
+  function renderList() {
+    const rows = entries.map(e => {
+      const sp = speakers.find(s => s.id === e.speaker_id)
+      return `<div class="c-list-item" onclick="openEntry('${e.id}')">
+        <div class="c-list-item__name">${esc(e.title || e.data?.title_local || t('untitled'))}
+          <div class="c-list-item__sub">${esc(e.data?.title_sw || '')}${sp ? ' · ' + esc(sp.full_name) : ''}</div></div>
+        <span class="c-st c-st--${e.status}">${t('st_' + e.status)}</span><span>›</span></div>`
+    }).join('')
+    document.getElementById('main').innerHTML = `
+      <div class="c-card c-card--green"><div class="c-card__title">${t('your_dishes')}</div>
+        ${rows || `<p class="c-card__hint">${t('none_yet')}</p>`}
+        <button class="btn btn--terracotta" style="margin-top:var(--space-md)" onclick="newEntry()">${t('add_dish')}</button></div>`
+  }
+  window.newEntry = function() {
+    E = { id: null, speaker_id: speakers.length === 1 ? speakers[0].id : null, status: 'draft', review_note: '', data: emptyData() }
+    dirty = false; showMissing = false; localAudio = null; render(); window.scrollTo(0, 0)
+  }
+  window.openEntry = function(id) {
+    const e = entries.find(x => x.id === id); if (!e) return
+    E = JSON.parse(JSON.stringify(e)); E.data = { ...emptyData(), ...(e.data || {}) }
+    if (!E.data.ingredients?.length) E.data.ingredients = [newIng()]
+    if (!E.data.steps?.length) E.data.steps = [newStep()]
+    dirty = false; showMissing = false; localAudio = null; render(); window.scrollTo(0, 0)
+  }
+  window.backToList = function() {
+    if (dirty && !confirm(t('confirm_leave'))) return
+    E = null; dirty = false; render()
+  }
+
+  // ── EDITOR ────────────────────────────────────────────
+  const locked = () => E && ['submitted', 'in_review', 'accepted', 'published', 'rejected'].includes(E.status)
+  function missing() {
+    const d = E.data, m = []
+    if (!d.title_local.trim()) m.push(['title_local', t('m_title_local')])
+    if (!d.title_sw.trim()) m.push(['title_sw', t('m_title_sw')])
+    if (!(Number(d.servings) > 0)) m.push(['servings', t('m_servings')])
+    if (!d.ingredients.length) m.push(['ing', t('m_ing')])
+    if (d.ingredients.some(i => !i.sw.trim() || !String(i.qty).trim())) m.push(['ing', t('m_ing_row')])
+    if (!d.steps.length) m.push(['step', t('m_step')])
+    if (d.steps.some(s => !s.text.trim() || String(s.minutes).trim() === '')) m.push(['step', t('m_step_row')])
+    if (!d.photo_url) m.push(['photo', t('m_photo')])
+    else if (!d.photo_consent) m.push(['consent', t('m_consent')])
+    return m
+  }
+  const bad = (cond) => showMissing && cond ? ' bad' : ''
+  const isYT = u => !u || /^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(u.trim())
+
+  function ingRows() {
+    return E.data.ingredients.map((g, i) => `
+      <div class="c-item"><div class="c-item__top"><span class="c-item__n">${t('ingredient')} ${i + 1}</span>
+        ${E.data.ingredients.length > 1 ? `<button class="c-del" onclick="delIng(${i})" ${locked() ? 'disabled' : ''}>✕ ${t('del')}</button>` : ''}</div>
+        <div class="c-ing">
+          <div><label class="c-label">${t('f_ing_sw')} <span class="c-req">*</span></label><input class="c-in${bad(!g.sw.trim())}" value="${esc(g.sw)}" oninput="setIng(${i},'sw',this.value)" onchange="refreshUses()"></div>
+          <div><label class="c-label">${t('f_qty')} <span class="c-req">*</span></label><input class="c-in${bad(!String(g.qty).trim())}" inputmode="decimal" value="${esc(g.qty)}" oninput="setIng(${i},'qty',this.value)"></div>
+          <div><label class="c-label">${t('f_unit')}</label><select class="c-sel" onchange="setIng(${i},'unit',this.value)">${UNITS.map(u => `<option value="${u[0]}" ${g.unit === u[0] ? 'selected' : ''}>${u[1]}</option>`).join('')}</select></div>
+        </div>
+        <div class="c-row" style="margin-top:var(--space-sm)">
+          <div><label class="c-label">${t('f_ing_local')}</label><input class="c-in" value="${esc(g.local)}" oninput="setIng(${i},'local',this.value)"></div>
+          <div><label class="c-label">${t('f_sub')}</label><input class="c-in" value="${esc(g.sub)}" oninput="setIng(${i},'sub',this.value)"></div>
+        </div></div>`).join('')
+  }
+  function usesHtml(si) {
+    const s = E.data.steps[si], ings = E.data.ingredients.filter(g => g.sw.trim())
+    if (!ings.length) return `<span class="c-card__hint">${t('no_ing_yet')}</span>`
+    return ings.map(g => `<label class="c-chip ${s.uses.includes(g.id) ? 'on' : ''}"><input type="checkbox" ${s.uses.includes(g.id) ? 'checked' : ''} onchange="toggleUse(${si},'${g.id}',this.checked)">${esc(g.sw)}</label>`).join('')
+  }
+  function stepRows() {
+    return E.data.steps.map((s, i) => `
+      <div class="c-item"><div class="c-item__top"><span class="c-item__n">${t('step')} ${i + 1}</span>
+        ${E.data.steps.length > 1 ? `<button class="c-del" onclick="delStep(${i})" ${locked() ? 'disabled' : ''}>✕ ${t('del')}</button>` : ''}</div>
+        <label class="c-label">${t('f_step_text')} <span class="c-req">*</span></label>
+        <textarea class="c-ta${bad(!s.text.trim())}" placeholder="${esc(t('f_step_text_ph'))}" oninput="setStep(${i},'text',this.value)">${esc(s.text)}</textarea>
+        <label class="c-label">${t('f_uses')}</label><div class="c-uses" id="uses${i}">${usesHtml(i)}</div>
+        <div class="c-row" style="margin-top:var(--space-sm)">
+          <div><label class="c-label">${t('f_minutes')} <span class="c-req">*</span></label><input class="c-in${bad(String(s.minutes).trim() === '')}" inputmode="numeric" value="${esc(s.minutes)}" oninput="setStep(${i},'minutes',this.value)"></div>
+          <div><label class="c-label">${t('f_heat')}</label><select class="c-sel" onchange="setStep(${i},'heat',this.value)">
+            ${[['', 'h0'], ['low', 'h1'], ['medium', 'h2'], ['high', 'h3']].map(h => `<option value="${h[0]}" ${s.heat === h[0] ? 'selected' : ''}>${t(h[1])}</option>`).join('')}</select></div>
+        </div>
+        <label class="c-label">${t('f_sign')}</label><input class="c-in" placeholder="${esc(t('f_sign_ph'))}" value="${esc(s.sign)}" oninput="setStep(${i},'sign',this.value)">
+      </div>`).join('')
+  }
+
+  function renderEditor() {
+    const d = E.data, L = locked(), m = missing()
+    const dis = L ? 'disabled' : ''
+    const audioSt = recording ? t('rec_on') : (d.audio_url ? t('rec_ok') : t('rec_tip'))
+    document.getElementById('main').innerHTML = `
+      <button class="btn btn--ghost btn--sm" onclick="backToList()" style="margin-bottom:var(--space-md)">${t('back')}</button>
+      ${E.status === 'revision' && E.review_note ? `<div class="c-note"><b>${t('review_note')}</b><br>${esc(E.review_note)}</div>` : ''}
+      ${L ? `<div class="c-note">${t('locked')}${E.review_note ? '<br><b>' + t('review_note') + '</b> ' + esc(E.review_note) : ''}</div>` : ''}
+      ${showMissing && m.length ? `<div class="c-miss"><b>${t('miss_title')}</b><ul>${[...new Set(m.map(x => x[1]))].map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
+      ${speakers.length ? `<div class="c-card c-card--gold"><div class="c-card__title">${t('for_who')}</div>
+        <select class="c-sel" ${dis} ${E.id ? 'disabled' : ''} onchange="setSpeaker(this.value)"><option value="">${t('myself')}</option>
+        ${speakers.map(s => `<option value="${s.id}" ${E.speaker_id === s.id ? 'selected' : ''}>${esc(s.full_name)}</option>`).join('')}</select></div>` : ''}
+
+      <fieldset ${dis} style="border:0;padding:0;margin:0;min-width:0">
+      <div class="c-card c-card--green"><div class="c-card__title"><span class="c-card__num">1</span>${t('s1')}</div><div class="c-card__hint">${t('s1h')}</div>
+        <label class="c-label">${t('f_title_local')} <span class="c-req">*</span></label><input class="c-in${bad(!d.title_local.trim())}" value="${esc(d.title_local)}" oninput="setF('title_local',this.value)">
+        <div class="c-audio"><button class="rb rb--rec ${recording ? 'on' : ''}" onclick="toggleRec()" ${dis}>🎙</button>
+          ${d.audio_url || localAudio ? '<button class="rb rb--play" onclick="playAudio()">▶</button>' : ''}<span class="st" id="recSt">${audioSt}</span></div>
+        <label class="c-label">${t('f_title_sw')} <span class="c-req">*</span></label><input class="c-in${bad(!d.title_sw.trim())}" value="${esc(d.title_sw)}" oninput="setF('title_sw',this.value)"></div>
+
+      <div class="c-card c-card--terra"><div class="c-card__title"><span class="c-card__num">2</span>${t('s2')}</div><div class="c-card__hint">${t('s2h')}</div>
+        <label class="c-label">${t('f_history')}</label><textarea class="c-ta" oninput="setF('history',this.value)">${esc(d.history)}</textarea>
+        <label class="c-label">${t('f_occasion')}</label><textarea class="c-ta" oninput="setF('occasion',this.value)">${esc(d.occasion)}</textarea>
+        <label class="c-label">${t('f_knowledge')}</label><select class="c-sel" onchange="setF('knowledge',this.value)">
+          <option value="self" ${d.knowledge === 'self' ? 'selected' : ''}>${t('k_self')}</option><option value="heard" ${d.knowledge === 'heard' ? 'selected' : ''}>${t('k_heard')}</option></select></div>
+
+      <div class="c-card c-card--green"><div class="c-card__title"><span class="c-card__num">3</span>${t('s3')}</div><div class="c-card__hint">${t('s3h')}</div>
+        <label class="c-label">${t('f_servings')} <span class="c-req">*</span></label><input class="c-in${bad(!(Number(d.servings) > 0))}" inputmode="numeric" style="max-width:160px" value="${esc(d.servings)}" oninput="setF('servings',this.value)">
+        <div style="margin-top:var(--space-md)">${ingRows()}</div>
+        <button class="c-add" onclick="addIng()">${t('add_ing')}</button>
+        <label class="c-label">${t('f_tools')}</label><input class="c-in" placeholder="${esc(t('f_tools_ph'))}" value="${esc(d.tools)}" oninput="setF('tools',this.value)"></div>
+
+      <div class="c-card c-card--terra"><div class="c-card__title"><span class="c-card__num">4</span>${t('s4')}</div><div class="c-card__hint">${t('s4h')}</div>
+        ${stepRows()}<button class="c-add c-add--terra" onclick="addStep()">${t('add_step')}</button></div>
+
+      <div class="c-card c-card--green"><div class="c-card__title"><span class="c-card__num">5</span>${t('s5')}</div><div class="c-card__hint">${t('s5h')}</div>
+        <label class="c-label">${t('f_serving')}</label><textarea class="c-ta" oninput="setF('serving',this.value)">${esc(d.serving)}</textarea></div>
+
+      <div class="c-card c-card--gold"><div class="c-card__title"><span class="c-card__num">6</span>${t('s6')}</div><div class="c-card__hint">${t('s6h')}</div>
+        <label class="c-label">${t('f_photo')} <span class="c-req">*</span></label>
+        <div class="c-photo">${d.photo_url ? `<img src="${esc(d.photo_url)}" alt="">` : ''}
+          <label class="btn btn--secondary" id="photoBtn" style="cursor:pointer">${d.photo_url ? t('change_photo') : t('pick_photo')}<input type="file" accept="image/*" hidden onchange="pickPhoto(this)" ${dis}></label></div>
+        <label class="c-check${bad(d.photo_url && !d.photo_consent)}" style="${showMissing && d.photo_url && !d.photo_consent ? 'border-color:var(--terracotta)' : ''}"><input type="checkbox" ${d.photo_consent ? 'checked' : ''} onchange="setF('photo_consent',this.checked)"><span>${t('f_consent')}</span></label>
+        <label class="c-label">${t('f_video')}</label><input class="c-in" placeholder="https://youtu.be/…" value="${esc(d.video_url)}" oninput="setF('video_url',this.value)" onchange="checkVideo(this)">
+        <div class="c-card__hint" style="margin-top:6px" id="videoHint">${t('video_hint')}</div></div>
+      </fieldset>
+
+      ${L ? '' : `<div class="c-bar"><button class="btn btn--secondary" onclick="saveEntry(false)">${t('save')}</button><button class="btn btn--primary" onclick="saveEntry(true)">${t('submit')}</button></div>`}`
+  }
+
+  // ── STATE SETTERS (no re-render while typing) ──────────
+  const mark = () => { dirty = true }
+  window.setF = (k, v) => { E.data[k] = v; mark() }
+  window.setSpeaker = v => { E.speaker_id = v || null; mark() }
+  window.setIng = (i, k, v) => { E.data.ingredients[i][k] = v; mark() }
+  window.setStep = (i, k, v) => { E.data.steps[i][k] = v; mark() }
+  window.refreshUses = () => E.data.steps.forEach((_, i) => { const el = document.getElementById('uses' + i); if (el) el.innerHTML = usesHtml(i) })
+  window.toggleUse = (si, id, on) => { const u = E.data.steps[si].uses; const k = u.indexOf(id); if (on && k < 0) u.push(id); if (!on && k >= 0) u.splice(k, 1); mark(); refreshUses() }
+  window.addIng = () => { E.data.ingredients.push(newIng()); mark(); renderEditor() }
+  window.delIng = i => { const g = E.data.ingredients.splice(i, 1)[0]; E.data.steps.forEach(s => s.uses = s.uses.filter(x => x !== g.id)); mark(); renderEditor() }
+  window.addStep = () => { E.data.steps.push(newStep()); mark(); renderEditor() }
+  window.delStep = i => { E.data.steps.splice(i, 1); mark(); renderEditor() }
+  window.checkVideo = el => {
+    const ok = isYT(el.value); el.classList.toggle('bad', !ok)
+    document.getElementById('videoHint').textContent = ok ? t('video_hint') : t('video_bad')
+  }
+
+  // ── SAVE / SUBMIT ─────────────────────────────────────
+  window.saveEntry = async function(submit) {
+    if (submit) {
+      showMissing = true
+      const m = missing()
+      if (m.length || !isYT(E.data.video_url)) { renderEditor(); window.scrollTo(0, 0); return }
+    }
+    const row = {
+      language_id: languageId, section: SECTION, speaker_id: E.speaker_id || null,
+      title: E.data.title_local.trim() || E.data.title_sw.trim() || null,
+      data: E.data, status: submit ? 'submitted' : (E.status === 'revision' ? 'revision' : 'draft'),
+      updated_at: new Date().toISOString()
+    }
+    let res
+    if (E.id) res = await supabase.from('culture_entries').update(row).eq('id', E.id).select().single()
+    else res = await supabase.from('culture_entries').insert({ ...row, user_id: user.id }).select().single()
+    if (res.error || !res.data) { console.warn(res.error); toast(t('save_err'), true); return }
+    E.id = res.data.id; E.status = res.data.status; dirty = false
+    await loadEntries()
+    if (submit) { toast(t('sent')); E = null; render(); window.scrollTo(0, 0) }
+    else { toast(t('saved')); renderEditor() }
+  }
+
+  // ── AUDIO (title pronunciation) ────────────────────────
+  window.toggleRec = async function() {
+    if (recording) { rec.stop(); return }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+      recChunks = []; rec = new MediaRecorder(stream)
+      rec.ondataavailable = e => { if (e.data.size) recChunks.push(e.data) }
+      rec.onstop = async () => {
+        stream.getTracks().forEach(x => x.stop()); recording = false
+        const blob = new Blob(recChunks, { type: 'audio/webm' }); localAudio = URL.createObjectURL(blob)
+        renderEditor(); document.getElementById('recSt').textContent = t('rec_up')
+        try {
+          const key = languageId + '_culture_' + SECTION + '_' + (E.id || user.id.slice(0, 8)) + '_' + Date.now()
+          const fd = new FormData(); fd.append('file', blob, key + '.webm'); fd.append('upload_preset', PRESET); fd.append('public_id', 'lughahai/culture/' + key)
+          const r = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/video/upload`, { method: 'POST', body: fd }); const j = await r.json()
+          if (!j.secure_url) throw new Error('no url')
+          E.data.audio_url = j.secure_url; mark(); renderEditor(); toast(t('rec_ok'))
+        } catch (e) { toast(t('photo_err'), true); renderEditor() }
+      }
+      rec.start(); recording = true; renderEditor()
+    } catch (e) { toast(t('rec_err'), true) }
+  }
+  window.playAudio = () => { const u = localAudio || E.data.audio_url; if (u) new Audio(u).play() }
+
+  // ── PHOTO (shrunk in the browser: poor internet) ───────
+  window.pickPhoto = async function(input) {
+    const f = input.files && input.files[0]; if (!f) return
+    document.getElementById('photoBtn').firstChild.textContent = t('photo_up')
+    try {
+      const bmp = await createImageBitmap(f), k = Math.min(1, 1280 / Math.max(bmp.width, bmp.height))
+      const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k)
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height)
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.82))
+      const key = languageId + '_culture_' + SECTION + '_' + user.id.slice(0, 8) + '_' + Date.now()
+      const fd = new FormData(); fd.append('file', blob, key + '.jpg'); fd.append('upload_preset', PRESET); fd.append('public_id', 'lughahai/culture/' + key)
+      const r = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/image/upload`, { method: 'POST', body: fd }); const j = await r.json()
+      if (!j.secure_url) throw new Error(JSON.stringify(j))
+      E.data.photo_url = j.secure_url; mark()
+    } catch (e) { console.warn(e); toast(t('photo_err'), true) }
+    renderEditor()
+  }
+
+  window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = '' } })
+  init()
+  </script>
+</body>
+</html>
