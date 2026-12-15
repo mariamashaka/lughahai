@@ -234,6 +234,7 @@
         share_soon:"Inakuja hivi karibuni",
         culture_label:"HAZINA YA UTAMADUNI",
         culture_empty:"Hakuna maudhui bado.",
+        culture_add:"Ongeza mapishi →",
         topics_grammar:"Sarufi", topics_vocab:"Msamiati", topics_game:"Mchezo",
         level_locked:"Bado haijaanza",
         badge_approved:"Imekubaliwa", badge_review:"Ukaguzi",
@@ -279,6 +280,7 @@
         share_soon:"Coming soon",
         culture_label:"CULTURAL ARCHIVE",
         culture_empty:"No content yet.",
+        culture_add:"Add a dish →",
         topics_grammar:"Grammar", topics_vocab:"Vocabulary", topics_game:"Game",
         level_locked:"Not started yet",
         badge_approved:"Approved", badge_review:"In review",
@@ -602,16 +604,21 @@
     function renderCulture() {
       const t     = i18n[currentLang]
       const items = t.culture_items
-      document.getElementById('cultureCards').innerHTML = Object.entries(items).map(([key, item]) =>
-        `<a href="#" class="culture-card" onclick="return false;">
+      const lid   = (langData && langData.id) || 'kikurya'
+      // Sections that already have a contributor form
+      const forms = { food: `contributor/culture.html?section=food&lang=${encodeURIComponent(lid)}` }
+      document.getElementById('cultureCards').innerHTML = Object.entries(items).map(([key, item]) => {
+        const href = forms[key]
+        const sub  = href ? `${t.culture_empty} · <span style="color:var(--terracotta);font-weight:500;">${t.culture_add}</span>` : t.culture_empty
+        return `<a href="${href || '#'}" class="culture-card"${href ? '' : ' onclick="return false;"'}>
           <div class="culture-card__icon"><img src="assets/icons/${key}.png" class="ico ico--lg" alt=""></div>
           <div>
             <div class="culture-card__name">${item.name}</div>
-            <div class="culture-card__count">${t.culture_empty}</div>
+            <div class="culture-card__count">${sub}</div>
           </div>
           <span style="color:var(--text-muted);font-size:0.9rem;">›</span>
         </a>`
-      ).join('')
+      }).join('')
     }
 
     window.selectLevel = function(lvl) {
