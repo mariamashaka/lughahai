@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lugha Hai — Ukaguzi wa mwongozo wa sarufi</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="mod.css">
+  <style>
+    .item{margin-bottom:var(--space-sm)}
+    .item__what{font-size:1.05rem;color:var(--green-deep);font-weight:600}
+    .item__what small{display:block;font-weight:400;color:var(--text-soft);font-size:.9rem}
+    .cells{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0 var(--space-sm)}
+    .cell{font-size:1.1rem}
+    .cell small{display:block;color:var(--text-soft);font-size:.8rem}
+    .cell.empty{color:var(--text-muted)}
+    .stmt{font-size:1.05rem;line-height:1.5;margin:2px 0 var(--space-sm)}
+    .ask{border-left:4px solid var(--terracotta);padding-left:12px}
+    .ask b{color:var(--terracotta);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;display:block}
+    .v.unsure{background:var(--gold-light);border-color:#C9A84C;color:#5c4600;font-weight:600}
+    .item--open{border-left:4px solid var(--terracotta)}
+    .item--set{border-left:4px solid var(--green-soft)}
+    .card-head{font-family:var(--font-display);font-size:1.25rem;color:var(--green-deep);margin:var(--space-xl) 0 2px;line-height:1.3}
+    .card-about{color:var(--text-soft);font-size:.95rem;margin-bottom:var(--space-md)}
+    .ex{display:flex;align-items:center;gap:var(--space-sm);padding:6px 0;border-top:1px solid var(--cream-border)}
+    .ex__t{flex:1;font-size:1.05rem}
+    .ex__t small{display:block;color:var(--text-soft);font-size:.85rem}
+    .gloss{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0}
+    .gloss span{font-size:.95rem}
+    .gloss span small{display:block;color:var(--text-soft);font-size:.8rem}
+    .done-bar{display:flex;flex-direction:column;gap:var(--space-sm);align-items:flex-start;margin-top:var(--space-xl)}
+    .btn-done{border:none;background:var(--green-deep);color:var(--cream);border-radius:var(--radius-xl);padding:10px 24px;font-size:1rem;font-weight:600;cursor:pointer}
+    .btn-done:disabled{opacity:.45;cursor:default}
+  </style>
+</head>
+<body class="site">
+  <nav class="nav">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="../index.html" class="nav__logo">Lugha <span>Hai</span></a>
+        <div class="nav__actions">
+          <div class="lang-switcher">
+            <button class="lang-switcher__btn" id="btn-sw">SW</button>
+            <button class="lang-switcher__btn" id="btn-en">EN</button>
+          </div>
+          <div id="account"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <header class="mod-head">
+    <div class="mod-main" style="padding-bottom:0">
+      <a class="link" id="back" href="index.html"></a>
+      <div class="eyebrow" id="eyebrow"></div>
+      <h1 id="title"></h1>
+      <p id="subtitle"></p>
+    </div>
+  </header>
+  <main class="mod-main" id="app"></main>
+  <script type="module">
+import { supabase, lang, initLangSwitch, esc, session } from './mod.js'
+
+const T = {
+  sw: { loading:'Inapakia…', back:'← Sehemu zote', denied:'Ukurasa huu ni wa wasimamizi.', missing:'Sehemu hii bado haina kadi za kukagua.',
+    eyebrow:'Mwongozo wa sarufi', preview:'Unatazama tu: hakuna kitakachohifadhiwa.',
+    hint:'Hapa unakagua tulichoandika kutokana na majibu ya wasemaji. Wewe si mtaalamu wa lugha, na hilo ni sawa. Soma kila kipengele na useme kama ni sahihi. Wasimamizi wawili wanakagua kila mmoja peke yake.',
+    rule:'Tumia «Sina uhakika» mara chache tu. Ukiitumia mara nyingi, sehemu hii itakaguliwa tena na mtu mwingine.',
+    ok:'✓ Ndiyo, sahihi', wrong:'✗ Hapana', unsure:'? Sina uhakika',
+    wrongField:'Sahihi ni nini? Andika unavyojua.', variantLink:'+ Kuna njia nyingine ya kusema', variantField:'Njia nyingine (mfano: lahaja fulani)',
+    ask:'Swali kwako', answerField:'Jibu lako (ikiwa unajua)', needText:'Andika sahihi ni nini.',
+    examples:'Mifano ya wasemaji', gloss:'Tafsiri neno kwa neno: je, ni sahihi?', glossWrong:'Neno gani si sahihi, na sahihi ni nini?',
+    answered:'Yamejibiwa', finish:'Imekamilika ✓', reopen:'↩ Fungua tena', needAll:'Jibu vipengele vyote kwanza ili ubonyeze «Imekamilika».',
+    finishedMsg:'Sehemu hii imekamilika. Asante!', unsureWarn:'Umetumia «Sina uhakika» mara nyingi. Sehemu hii inaweza kukaguliwa tena na mtu mwingine.',
+    nothing:'(bado hakuna data)', failed:'Haikuhifadhiwa. Jaribu tena.', error:'Imeshindikana kupakia. Jaribu tena.' },
+  en: { loading:'Loading…', back:'← All sections', denied:'This page is for moderators.', missing:'This section has no cards to check yet.',
+    eyebrow:'Grammar reference', preview:'View only: nothing will be saved.',
+    hint:'Here you check what we wrote from the speakers\' answers. You are not a linguist, and that is fine. Read each item and say whether it is right. Two moderators check, each on their own.',
+    rule:'Use "Not sure" only rarely. If you use it a lot, this section will be checked again by someone else.',
+    ok:'✓ Yes, correct', wrong:'✗ No', unsure:'? Not sure',
+    wrongField:'What is correct? Write what you know.', variantLink:'+ There is another way to say it', variantField:'Another way (for example: a certain dialect)',
+    ask:'A question for you', answerField:'Your answer (if you know)', needText:'Write what is correct.',
+    examples:'Speakers\' examples', gloss:'Word-by-word translation: is it correct?', glossWrong:'Which word is wrong, and what is correct?',
+    answered:'Answered', finish:'Done ✓', reopen:'↩ Reopen', needAll:'Answer every item first, then press "Done".',
+    finishedMsg:'This section is done. Thank you!', unsureWarn:'You used "Not sure" a lot. This section may be checked again by someone else.',
+    nothing:'(no data yet)', failed:'Not saved. Please try again.', error:'Could not load. Please try again.' }
+}
+
+const app = document.getElementById('app')
+const params = new URLSearchParams(location.search)
+const sectionId = params.get('section') || 'pronouns'
+let S, structure = null, sections = [], fill = new Map(), examples = {}, phrases = {}, gloss = new Map()
+let marks = new Map(), failedSave = false, player = null, failedLoad = false
+
+const keyOf = (card, item) => card + '|' + item
+const SKIP = /^(Msimamizi athibitishe|Bado hazijatafsiriwa|Sentensi zinakosekana)/i
+const ASK = /^Bado (hakuna data|haijulikani)/i
+
+// the items of one card: table rows and text lines, each with the value that was checked
+function itemsOf(c, own) {
+  const out = []
+  if (c.columns) {
+    c.rows.forEach((r, i) => {
+      const cells = (own.cells && own.cells[i]) || []
+      if (!cells.some(Boolean)) return
+      out.push({ key: 'r' + i, kind: 'row', row: r, cells, value: JSON.stringify(cells) })
+    })
+  }
+  const sw = (own.text_sw || '').split('\n').map(x => x.trim())
+  const en = (own.text_en || '').split('\n').map(x => x.trim())
+  const useEn = lang === 'en' && en.length === sw.length
+  sw.forEach((line, i) => {
+    if (!line || SKIP.test(line)) return
+    out.push({ key: 'l' + i, kind: ASK.test(line) ? 'ask' : 'line', text: useEn && en[i] ? en[i] : line, value: line })
+  })
+  for (const x of examples[c.code] || []) {
+    const g = gloss.get(x.id)
+    if (g && g.length) out.push({ key: 'gl:' + x.id, kind: 'gloss', ex: x, units: g, value: JSON.stringify(g.map(u => [u.k, u.sw, u.en])) })
+  }
+  return out
+}
+
+const liveMark = (card, it) => {
+  const m = marks.get(keyOf(card, it.key))
+  return m && m.verdict && m.checked_value === it.value ? m : null
+}
+const complete = (card, it) => {
+  const m = liveMark(card, it)
+  if (!m) return false
+  if (m.verdict === 'wrong') return !!(m.correct_text || '').trim()
+  return true
+}
+const doneMark = () => marks.get(keyOf('*', '*'))
+const isFinished = () => doneMark()?.finished === true
+
+function allCards() {
+  if (!structure) return []
+  const out = []
+  for (const g of structure.groups) for (const c of g.cards) {
+    const own = fill.get(c.code)
+    if (!own) continue
+    const ms = own.marks || []
+    if (!ms.includes('moderator') && !ms.includes('ready')) continue
+    out.push({ c, own, items: itemsOf(c, own) })
+  }
+  return out.filter(x => x.items.length)
+}
+
+function render() {
+  const t = T[lang]
+  document.getElementById('back').textContent = t.back
+  document.getElementById('back').href = 'index.html?lang=' + encodeURIComponent(S?.language?.id || '')
+  document.getElementById('eyebrow').textContent = t.eyebrow
+  if (failedLoad) { app.innerHTML = `<div class="box box--warn">${t.error}</div>`; return }
+  if (!S) { app.innerHTML = `<p class="muted">${t.loading}</p>`; return }
+  if (S.denied) { app.innerHTML = `<div class="box box--warn">${t.denied}</div>`; return }
+  const sec = sections.find(s => s.id === sectionId)
+  document.getElementById('title').textContent = sec ? sec.name[lang] : sectionId
+  document.getElementById('subtitle').textContent = S.language.name
+  const cards = allCards()
+  if (!cards.length) { app.innerHTML = `<div class="box">${t.missing}</div>`; return }
+  const all = cards.flatMap(x => x.items.map(it => ({ card: x.c.code, it })))
+  const nDone = all.filter(x => complete(x.card, x.it)).length
+  const nUnsure = all.filter(x => liveMark(x.card, x.it)?.verdict === 'unsure').length
+  const locked = !S.canSave
+  let html = (locked ? `<div class="box box--warn">${t.preview}</div>` : '') +
+    `<div class="box box--hint">${t.hint}<br><br><b>${t.rule}</b></div>` +
+    `<div class="sticky-stat"><span>${t.answered}</span><b>${nDone} / ${all.length}</b></div>`
+  for (const { c, items } of cards) {
+    html += `<h2 class="card-head">${esc(c.title[lang].replace('{lang}', S.language.name))}</h2><p class="card-about">${esc(c.about[lang])}</p>`
+    html += items.map(it => itemHtml(c, it, locked)).join('')
+    const ex = examples[c.code] || []
+    if (ex.length) html += `<div class="box"><div class="legend">${t.examples}</div>` + ex.map(x => {
+      const p = phrases[x.id] || {}
+      return `<div class="ex"><div class="ex__t">${esc(x.text)}<small>${esc(p[lang] || p.sw || '')}</small></div>${x.audio ? `<button class="play" data-audio="${esc(x.audio)}">▶</button>` : ''}</div>`
+    }).join('') + '</div>'
+  }
+  const ready = nDone === all.length
+  html += `<div class="done-bar">` +
+    (isFinished()
+      ? `<div class="box box--hint" style="width:100%">${t.finishedMsg}</div>${locked ? '' : `<button class="link" data-reopen>${t.reopen}</button>`}`
+      : `<button class="btn-done" data-finish ${ready && !locked ? '' : 'disabled'}>${t.finish}</button>${ready ? '' : `<span class="muted">${t.needAll}</span>`}`) +
+    (nUnsure / all.length > 0.2 ? `<div class="box box--warn" style="width:100%">${t.unsureWarn}</div>` : '') + `</div>`
+  app.innerHTML = html
+}
+
+function itemHtml(c, it, locked) {
+  const t = T[lang]
+  const m = liveMark(c.code, it)
+  const sel = v => m?.verdict === v ? ' ' + v : ''
+  const dis = locked ? 'disabled' : ''
+  let what = ''
+  if (it.kind === 'row') {
+    const cols = c.columns.map((col, j) => `<div class="cell ${it.cells[j] ? '' : 'empty'}"><small>${esc(col[lang])}</small>${it.cells[j] ? esc(it.cells[j]) : '—'}</div>`).join('')
+    what = `<div class="item__what">${esc(it.row[lang])}</div><div class="cells">${cols}</div>`
+  } else if (it.kind === 'gloss') {
+    what = `<div class="item__what">${t.gloss}</div><div class="ex__t" style="font-size:1rem">${esc(it.ex.text)}</div>` +
+      `<div class="gloss">${it.units.map(u => `<span><b>${esc(u.k)}</b><small>${esc(lang === 'en' ? (u.en || u.sw) : (u.sw || u.en))}</small></span>`).join('')}</div>`
+  } else if (it.kind === 'ask') {
+    what = `<div class="ask"><b>${t.ask}</b><div class="stmt">${esc(it.text)}</div></div>`
+  } else what = `<div class="stmt">${esc(it.text)}</div>`
+  const k = esc(c.code + '|' + it.key)
+  let extra = ''
+  if (m?.verdict === 'wrong') extra = `<label class="field">${it.kind === 'gloss' ? t.glossWrong : t.wrongField}<textarea data-field="correct_text" data-k="${k}" ${dis}>${esc(m.correct_text || '')}</textarea></label>` +
+    (!(m.correct_text || '').trim() ? `<div class="err">${t.needText}</div>` : '')
+  if (it.kind === 'ask' && !m) extra = ''
+  const variant = m?.verdict === 'ok' || m?.verdict === 'unsure'
+    ? ((m.variant_text || '') || m.showVariant
+        ? `<label class="field">${t.variantField}<textarea data-field="variant_text" data-k="${k}" ${dis}>${esc(m.variant_text || '')}</textarea></label>`
+        : (locked ? '' : `<button class="link" data-variant="${k}">${t.variantLink}</button>`))
+    : ''
+  const askBox = it.kind === 'ask'
+    ? `<label class="field">${t.answerField}<textarea data-field="correct_text" data-k="${k}" data-ask="1" ${dis}>${esc(m?.correct_text || '')}</textarea></label>` : ''
+  const buttons = it.kind === 'ask' ? '' : `<div class="row">
+      <button class="v${sel('ok')}" data-v="ok" data-k="${k}" ${dis}>${t.ok}</button>
+      <button class="v${sel('wrong')}" data-v="wrong" data-k="${k}" ${dis}>${t.wrong}</button>
+      <button class="v${sel('unsure')}" data-v="unsure" data-k="${k}" ${dis}>${t.unsure}</button></div>`
+  return `<div class="box item ${complete(c.code, it) ? 'item--set' : 'item--open'}">${what}${askBox}${buttons}${extra}${variant}</div>`
+}
+
+async function save(cardCode, itemKey, patch, value) {
+  const k = keyOf(cardCode, itemKey)
+  const prev = marks.get(k) && marks.get(k).checked_value === value ? marks.get(k) : {}
+  const row = { language_id: S.language.id, section_id: sectionId, card_code: cardCode, item_key: itemKey, moderator_id: S.user.id,
+    verdict: prev.verdict ?? null, correct_text: prev.correct_text ?? null, variant_text: prev.variant_text ?? null,
+    checked_value: value, finished: null, updated_at: new Date().toISOString(), ...patch }
+  const { error } = await supabase.from('reference_checks').upsert(row, { onConflict: 'moderator_id,language_id,section_id,card_code,item_key' })
+  if (error) { console.warn(error); alert(T[lang].failed); return false }
+  marks.set(k, row)
+  return true
+}
+const itemByKey = k => { const [code, key] = k.split('|'); const x = allCards().find(y => y.c.code === code); return x && { code, it: x.items.find(i => i.key === key) } }
+
+app.addEventListener('click', async e => {
+  const play = e.target.closest('[data-audio]')
+  if (play) { if (player) player.pause(); player = new Audio(play.dataset.audio); player.play().catch(() => {}); return }
+  if (!S?.canSave) return
+  const v = e.target.closest('[data-v]')
+  if (v) {
+    const f = itemByKey(v.dataset.k); if (!f?.it) return
+    if (await save(f.code, f.it.key, { verdict: v.dataset.v }, f.it.value)) {
+      if (isFinished()) await save('*', '*', { verdict: null, finished: false }, null)   // a changed answer reopens the section
+      render()
+    }
+    return
+  }
+  const vr = e.target.closest('[data-variant]')
+  if (vr) { const f = itemByKey(vr.dataset.variant); const m = marks.get(keyOf(f.code, f.it.key)); if (m) { m.showVariant = true; render() } return }
+  if (e.target.closest('[data-finish]')) { if (await save('*', '*', { verdict: null, finished: true }, null)) render(); return }
+  if (e.target.closest('[data-reopen]')) { if (await save('*', '*', { verdict: null, finished: false }, null)) render() }
+})
+
+// free text is saved when the field is left
+app.addEventListener('focusout', async e => {
+  const ta = e.target.closest('[data-field]')
+  if (!ta || !S?.canSave) return
+  const f = itemByKey(ta.dataset.k); if (!f?.it) return
+  const old = marks.get(keyOf(f.code, f.it.key))
+  const val = ta.value.trim()
+  if (ta.dataset.ask) {
+    if (!val && !old) return
+    if (await save(f.code, f.it.key, { verdict: val ? 'ok' : null, correct_text: val || null }, f.it.value)) render()
+    return
+  }
+  if ((old?.[ta.dataset.field] || '') === val) return
+  if (await save(f.code, f.it.key, { [ta.dataset.field]: val || null }, f.it.value)) render()
+})
+
+initLangSwitch(render)
+render()
+
+try {
+  const s = await session()
+  if (s && !s.denied) {
+    const json = url => fetch(url, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)
+    const [secs, struct, fills, exList, exResp, topic, chk, gl] = await Promise.all([
+      json('../data/reference/sections.json'),
+      json(`../data/reference/${encodeURIComponent(sectionId)}.json`),
+      supabase.from('reference_fill').select('*').eq('language_id', s.language.id).eq('section_id', sectionId),
+      supabase.from('reference_examples').select('*').eq('section_id', sectionId).order('sort'),
+      supabase.rpc('reference_example_responses', { p_language: s.language.id, p_section: sectionId }),
+      json(`../data/topics/a1/grammar/${encodeURIComponent(sectionId)}.json`),
+      supabase.from('reference_checks').select('*').eq('moderator_id', s.user.id).eq('language_id', s.language.id).eq('section_id', sectionId),
+      supabase.from('phrase_gloss').select('phrase_id, units, submissions!inner(language_id, topic_id)')
+        .eq('submissions.language_id', s.language.id).eq('submissions.topic_id', sectionId)
+    ])
+    sections = secs?.sections || []
+    structure = struct
+    for (const r of fills.data || []) fill.set(r.card_code, r)
+    const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') { if (o.id && o.sw) phrases[o.id] = o; Object.values(o).forEach(walk) } }
+    walk(topic)
+    const byId = Object.fromEntries((exResp.data || []).map(r => [r.phrase_id, r]))
+    for (const e of exList.data || []) {
+      const r = byId[e.phrase_id]
+      if (r && (!e.language_id || e.language_id === s.language.id)) (examples[e.card_code] ||= []).push({ id: e.phrase_id, text: r.translation, audio: r.audio_url })
+    }
+    for (const r of chk.data || []) marks.set(keyOf(r.card_code, r.item_key), r)
+    for (const g of gl.data || []) if (!gloss.has(g.phrase_id)) gloss.set(g.phrase_id, g.units || [])
+  }
+  S = s
+} catch (e) { console.error(e); failedLoad = true }
+render()
+  </script>
+<script type="module">import { mountAccount } from '../js/account.js'; mountAccount(document.getElementById('account'))</script>
+</body>
+</html>
