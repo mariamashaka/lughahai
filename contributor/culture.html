@@ -210,6 +210,7 @@
       sec_clans:'Makoo na ukoo', title_clans:'Koo (ukoo)', intro_clans:'Andika kuhusu koo moja la kabila lako: lilipo, historia yake, tofauti za lugha, na mila zake. Andika unachojua tu. Sehemu zenye * ni lazima.',
       sec_names:'Majina', title_names:'Majina ya kabila', intro_names:'Andika jina moja la jadi la kabila lako na maana yake, au maelezo ya jumla ya jinsi majina yanavyotolewa. Sehemu zenye * ni lazima.',
       your_items_clans:'Makoo uliyoandika', your_items_names:'Majina uliyoandika',
+      x_title:'Kitu kingine unachotaka kuongeza', x_hint:'Je, kuna jambo ambalo fomu hii haikuuliza? Liandike hapa kwa uhuru. Si lazima. Mkaguzi ataamua jinsi ya kulitumia.', x_label:'Maelezo yako',
       none_yet_g:'Bado hujaandika chochote hapa.', add_clan:'+ Ongeza koo jipya', add_name:'+ Ongeza jina', add_custom:'+ Maelezo ya jumla ya kutoa majina',
       kind_clan:'Koo', kind_name:'Jina', kind_custom:'Jinsi majina yanavyotolewa',
       sel_pick:'— chagua —', yes:'Ndiyo', no:'Hapana', unknown:'Sijui',
@@ -251,6 +252,7 @@
       sec_clans:'Clans & lineage', title_clans:'Clan', intro_clans:'Write about one clan of your tribe: where it lives, its history, differences in language and its customs. Write only what you know. Fields marked * are required.',
       sec_names:'Names', title_names:'Names of the tribe', intro_names:'Write one traditional name of your tribe and its meaning, or a general description of how names are given. Fields marked * are required.',
       your_items_clans:'Clans you have written', your_items_names:'Names you have written',
+      x_title:'Anything else you want to add', x_hint:'Is there something this form did not ask? Write it here in your own words. Optional. The reviewer will decide how to use it.', x_label:'Your note',
       none_yet_g:'You have not written anything here yet.', add_clan:'+ Add a clan', add_name:'+ Add a name', add_custom:'+ General: how names are given',
       kind_clan:'Clan', kind_name:'Name', kind_custom:'How names are given',
       sel_pick:'— choose —', yes:'Yes', no:'No', unknown:'I do not know',
@@ -342,7 +344,7 @@
   const GEN = SECTION !== 'food'
   const kindFields = kind => KINDS[kind].cards.flatMap(c => c.fields)
   function genEmpty(kind) {
-    const d = { kind }
+    const d = { kind, extra:'' }
     for (const f of kindFields(kind)) {
       if (f.type === 'list') d[f.k] = [ {} ]
       else if (f.type === 'media') { d.photo_url = ''; d.photo_consent = false; d.video_url = '' }
@@ -354,7 +356,9 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
   const UNITS = [['g','g'],['kg','kg'],['ml','ml'],['l','l'],['kikombe','kikombe / cup'],['kijiko','kijiko / spoon'],['konzi','konzi / handful'],['pcs','pcs / vipande'],['bana','pinch / chembe'],['other','…']]
 
-  const emptyData = kind => GEN ? genEmpty(kind) : ({ title_local:'', title_sw:'', audio_url:'', history:'', occasion:'', knowledge:'self', servings:'', ingredients:[newIng()], tools:'', steps:[newStep()], serving:'', photo_url:'', photo_consent:false, video_url:'' })
+  const extraCard = (n, dis, val) => `<div class="c-card c-card--terra"><div class="c-card__title"><span class="c-card__num">${n}</span>${t('x_title')}</div><div class="c-card__hint">${t('x_hint')}</div>
+    <label class="c-label">${t('x_label')}</label><textarea class="c-ta" ${dis} oninput="setF('extra',this.value)">${esc(val)}</textarea></div>`
+  const emptyData = kind => GEN ? genEmpty(kind) : ({ extra:'', title_local:'', title_sw:'', audio_url:'', history:'', occasion:'', knowledge:'self', servings:'', ingredients:[newIng()], tools:'', steps:[newStep()], serving:'', photo_url:'', photo_consent:false, video_url:'' })
   const newIng = () => ({ id:'i' + Math.random().toString(36).slice(2,8), sw:'', local:'', qty:'', unit:'g', sub:'' })
   const newStep = () => ({ text:'', uses:[], minutes:'', heat:'', sign:'' })
 
@@ -553,6 +557,7 @@
         <label class="c-check${bad(d.photo_url && !d.photo_consent)}" style="${showMissing && d.photo_url && !d.photo_consent ? 'border-color:var(--terracotta)' : ''}"><input type="checkbox" ${d.photo_consent ? 'checked' : ''} onchange="setF('photo_consent',this.checked)"><span>${t('f_consent')}</span></label>
         <label class="c-label">${t('f_video')}</label><input class="c-in" placeholder="https://youtu.be/…" value="${esc(d.video_url)}" oninput="setF('video_url',this.value)" onchange="checkVideo(this)">
         <div class="c-card__hint" style="margin-top:6px" id="videoHint">${t('video_hint')}</div></div>
+      ${extraCard(7, dis, d.extra)}
       </fieldset>
 
       ${L ? '' : `<div class="c-bar"><button class="btn btn--secondary" onclick="saveEntry(false)">${t('save')}</button><button class="btn btn--primary" onclick="saveEntry(true)">${t('submit')}</button></div>`}`
@@ -594,7 +599,7 @@
     const d = E.data, L = locked(), m = missing(), dis = L ? 'disabled' : ''
     const cards = KINDS[d.kind].cards.map((c, i) => `
       <div class="c-card c-card--${c.col}"><div class="c-card__title"><span class="c-card__num">${i + 1}</span>${t(c.n)}</div><div class="c-card__hint">${t(c.n + 'h')}</div>
-        ${c.fields.map(f => fieldHtml(f, d, dis)).join('')}</div>`).join('')
+        ${c.fields.map(f => fieldHtml(f, d, dis)).join('')}</div>`).join('') + extraCard(KINDS[d.kind].cards.length + 1, dis, d.extra)
     document.getElementById('main').innerHTML = `
       <button class="btn btn--ghost btn--sm" onclick="backToList()" style="margin-bottom:var(--space-md)">${t('back')}</button>
       ${SECTION_KINDS[SECTION].length > 1 ? `<div class="c-card__hint" style="margin-bottom:var(--space-sm)"><b>${t(KINDS[d.kind].label)}</b></div>` : ''}
