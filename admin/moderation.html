@@ -111,7 +111,7 @@
     <div class="admin-page-title" id="pageTitle"></div>
     <div class="chips" id="langBar"></div>
     <div class="chips" id="tabBar"></div>
-    <div id="main"><div class="loading">…</div></div>
+    <div id="main"><div class="loading"><img src="../assets/icons/loading.png" class="ico ico--wait" alt=""></div></div>
   </div>
 </div>
 
@@ -167,7 +167,7 @@ async function init() {
 }
 
 async function load() {
-  document.getElementById('main').innerHTML = `<div class="loading">${t('loading')}</div>`
+  document.getElementById('main').innerHTML = `<div class="loading"><img src="../assets/icons/loading.png" class="ico ico--wait" alt=""> ${t('loading')}</div>`
   try {
     const [topics, subs, roles, payments, notes] = await Promise.all([
       loadTopics(),

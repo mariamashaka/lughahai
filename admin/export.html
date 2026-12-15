@@ -257,7 +257,7 @@
       alert_pick: "Tafadhali chagua lugha na mada",
       alert_spk: "Chagua angalau msemaji mmoja",
       alert_topic_nf: "Mada haipatikani",
-      loading: "⏳ Inapakia...",
+      loading: "Inapakia...",
       empty: "😔 Hakuna data kwa chaguo hili.",
       rows_word: "safu",
       preview_first: "onyesho: {n} za kwanza",
@@ -308,7 +308,7 @@
       alert_pick: "Please choose a language and a topic",
       alert_spk: "Choose at least one speaker",
       alert_topic_nf: "Topic not found",
-      loading: "⏳ Loading...",
+      loading: "Loading...",
       empty: "😔 No data for this selection.",
       rows_word: "rows",
       preview_first: "preview: first {n}",
@@ -471,7 +471,7 @@
       renderSpeakerBox(false);
       return;
     }
-    box.innerHTML = '<div class="hint">⏳ ...</div>';
+    box.innerHTML = '<div class="hint"><img src="../assets/icons/loading.png" class="ico ico--wait" alt=""> ...</div>';
     const { data, error } = await supabase
       .from('speakers')
       .select('id, full_name, language_ids, created_at')
@@ -582,7 +582,7 @@
     const topic = state.topics.find(t => t.id === topicId);
     if (!topic) { alert(t('alert_topic_nf')); return; }
 
-    area.innerHTML = `<div class="loading">${esc(t('loading'))}</div>`;
+    area.innerHTML = `<div class="loading"><img src="../assets/icons/loading.png" class="ico ico--wait" alt=""> ${esc(t('loading'))}</div>`;
     try {
       const subs = await fetchAll(() => supabase
         .from('submissions')

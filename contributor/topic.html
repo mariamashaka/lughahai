@@ -219,7 +219,7 @@
   </div>
 
   <div class="container" id="mainContainer">
-    <div class="loading">⏳ <span data-i18n="loading">Inapakia...</span></div>
+    <div class="loading"><img src="../assets/icons/loading.png" class="ico ico--wait" alt=""> <span data-i18n="loading">Inapakia...</span></div>
   </div>
 
   <footer class="footer">
@@ -264,7 +264,7 @@
       audio_tip:"Bonyeza 🎙 kurekodi sauti yako",
       audio_saved:"✓ Sauti imehifadhiwa kwenye wingu",
       audio_recording:"⏺ Inarekodi... bonyeza kusimama",
-      audio_uploading:"⏳ Inapakia sauti...",
+      audio_uploading:'<img src="../assets/icons/loading.png" class="ico ico--wait" alt=""> Inapakia sauti...',
       btn_done:"Imekamilika ✓", btn_undo:"↩ Rudi",
       checklist_title:"Maendeleo",
       label_translations:"Tafsiri", label_audio:"Sauti", label_done:"Zilizokamilika",
@@ -317,7 +317,7 @@
       audio_tip:"Click 🎙 to record your voice",
       audio_saved:"✓ Audio saved to cloud",
       audio_recording:"⏺ Recording... click to stop",
-      audio_uploading:"⏳ Uploading audio...",
+      audio_uploading:'<img src="../assets/icons/loading.png" class="ico ico--wait" alt=""> Uploading audio...',
       btn_done:"Mark done ✓", btn_undo:"↩ Undo",
       checklist_title:"Progress",
       label_translations:"Translations", label_audio:"Audio", label_done:"Completed",
@@ -542,7 +542,7 @@
     try { sessionStorage.setItem('lh_speaker_' + languageId, speakerId || 'self'); } catch(e) {}
     await applyCovered();
     document.getElementById('mainContainer').innerHTML =
-      `<div class="loading">⏳ ${i18n[currentLang].loading}</div>`;
+      `<div class="loading"><img src="../assets/icons/loading.png" class="ico ico--wait" alt=""> ${i18n[currentLang].loading}</div>`;
     await loadFromSupabase(currentTopicId);
     render();
   }

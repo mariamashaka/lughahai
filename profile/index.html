@@ -11,13 +11,18 @@
     .lang-switcher__btn.active{background:var(--white);color:var(--green-deep);box-shadow:0 1px 4px var(--shadow-warm);}
     .wrap{max-width:760px;margin:0 auto;}
     .profile-header{background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-lg);padding:var(--space-lg);box-shadow:0 2px 12px var(--shadow-warm);display:flex;align-items:center;gap:var(--space-lg);margin-bottom:var(--space-lg);flex-wrap:wrap;}
-    .profile-header__name{font-size:1.3rem;font-weight:600;color:var(--green-deep);margin-bottom:2px;}
+    .profile-header__name{font-family:var(--font-display);font-size:1.8rem;font-weight:600;color:var(--green-deep);margin-bottom:2px;line-height:1.15;}
+    .profile-header__name em{font-style:italic;color:var(--terracotta);}
+    .eyebrow{font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--terracotta);margin-bottom:var(--space-sm);}
     .profile-header__email{font-size:0.95rem;color:var(--text-soft);margin-bottom:var(--space-sm);word-break:break-all;}
     .photo-actions{display:flex;gap:var(--space-sm);flex-wrap:wrap;margin-top:var(--space-sm);}
-    .card{background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-lg);padding:var(--space-lg);box-shadow:0 2px 8px var(--shadow-warm);margin-bottom:var(--space-md);}
-    .card__title{font-size:0.875rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:var(--space-md);padding-bottom:var(--space-sm);border-bottom:1px solid var(--cream-border);}
+    .card{background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-lg);padding:var(--space-lg);box-shadow:0 2px 12px var(--shadow-warm);margin-bottom:var(--space-lg);overflow:visible;}
+    .card:hover{transform:none;box-shadow:0 2px 12px var(--shadow-warm);border-color:var(--cream-border);}
+    .card__title{font-family:var(--font-display);font-size:1.25rem;font-weight:600;letter-spacing:-0.01em;text-transform:none;color:var(--green-deep);margin-bottom:var(--space-md);padding-bottom:var(--space-sm);border-bottom:2px solid var(--terracotta-light);}
     .role-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 12px;border-radius:var(--radius-xl);font-size:0.9rem;font-weight:500;background:var(--green-mist);color:var(--green-deep);}
-    .role-badge.pending{background:var(--cream-dark);color:var(--text-mid);}
+    .role-badge.pending{background:var(--gold-light);color:#6B5518;}
+    .req-card{background:#F7EFD9;border:1px solid var(--gold-light);border-radius:var(--radius-lg);padding:var(--space-lg);margin-bottom:var(--space-lg);}
+    .req-card .card__title{border-bottom-color:var(--terracotta-light);}
     .fld{display:flex;flex-direction:column;gap:4px;margin-bottom:var(--space-md);}
     .fld label,.lbl{font-size:0.9rem;font-weight:500;color:var(--text-mid);}
     .fld .hint,.hint{font-size:0.85rem;color:var(--text-soft);line-height:1.45;}
@@ -25,9 +30,9 @@
     .fld input,.fld select,.fld textarea,.rowline input,.rowline select{width:100%;padding:9px 12px;border:1px solid var(--cream-border);border-radius:var(--radius-sm);background:var(--white);font:inherit;font-size:1rem;color:var(--text-dark);box-sizing:border-box;}
     .fld input:focus,.fld select:focus,.fld textarea:focus,.rowline input:focus,.rowline select:focus{outline:2px solid var(--green-soft);outline-offset:0;}
     .grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md);}
-    .sub{font-size:1rem;font-weight:600;color:var(--green-deep);margin:var(--space-lg) 0 var(--space-xs);}
+    .sub{font-size:.8rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--terracotta);margin:var(--space-lg) 0 var(--space-sm);}
     .rowline{display:grid;grid-template-columns:1fr 1fr auto;gap:var(--space-sm);margin-bottom:var(--space-sm);align-items:center;}
-    .lang-row{border:1px solid var(--cream-border);border-radius:var(--radius-md);padding:var(--space-md);margin-bottom:var(--space-sm);background:var(--cream);}
+    .lang-row{border:1px solid var(--cream-border);border-left:4px solid var(--terracotta-light);border-radius:var(--radius-md);padding:var(--space-md);margin-bottom:var(--space-sm);background:var(--cream);}
     .lang-row .top{display:grid;grid-template-columns:1fr 1fr auto;gap:var(--space-sm);align-items:center;margin-bottom:var(--space-sm);}
     .lang-row .top input,.lang-row .top select{width:100%;padding:9px 12px;border:1px solid var(--cream-border);border-radius:var(--radius-sm);background:var(--white);font:inherit;font-size:1rem;box-sizing:border-box;}
     .checks{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.9rem;color:var(--text-mid);}
@@ -36,7 +41,7 @@
     .x:hover{color:var(--terracotta);}
     .check1{display:flex;align-items:center;gap:8px;font-size:.95rem;color:var(--text-mid);margin-top:var(--space-sm);cursor:pointer;}
     .banner{border-radius:var(--radius-md);padding:var(--space-md);margin-bottom:var(--space-md);font-size:.95rem;line-height:1.5;}
-    .banner--info{background:var(--green-mist);color:var(--green-deep);border:1px solid var(--green-pale);}
+    .banner--info{background:var(--green-mist);color:var(--green-deep);border:1px solid var(--green-pale);display:flex;align-items:center;gap:8px;}
     .banner--warn{background:#F7E3D7;color:#7A3418;border:1px solid var(--terracotta-light);}
     .banner ul{margin:6px 0 0 18px;padding:0;}
     .okmsg{color:var(--green-deep);font-weight:500;font-size:.95rem;margin-left:var(--space-sm);}
@@ -64,7 +69,7 @@
 
   <div class="section">
     <div class="container wrap" id="mainContainer">
-      <div class="loading">⏳</div>
+      <div class="loading"><img src="../assets/icons/loading.png" class="ico ico--lg ico--wait" alt=""></div>
     </div>
   </div>
 
@@ -87,7 +92,7 @@
         signout:'Toka', not_logged:'Tafadhali ingia kwanza.', login_btn:'Ingia',
         learner:'Mwanafunzi', contributor:'Mzungumzaji', moderator:'Msimamizi', admin:'Msimamizi Mkuu', pending:'inasubiri',
         photo_add:'Weka picha', photo_change:'Badilisha picha', photo_remove:'Ondoa picha', photo_opt:'Picha ni hiari. Bila picha, tunaonyesha herufi zako za kwanza.',
-        about:'Kuhusu mimi',
+        my_profile:'Wasifu wangu', about:'Kuhusu mimi',
         banner_new:'Jaza taarifa zako za lazima (zenye *). Bila hizo huwezi kuomba jukumu la mzungumzaji au msimamizi.',
         banner_old:'Tafadhali jaza taarifa zako za lazima (zenye *). Jukumu ulilo nalo halibadiliki.',
         banner_ok:'Taarifa zote za lazima zimejazwa.',
@@ -120,7 +125,7 @@
         signout:'Sign out', not_logged:'Please sign in first.', login_btn:'Sign in',
         learner:'Learner', contributor:'Speaker', moderator:'Moderator', admin:'Admin', pending:'pending',
         photo_add:'Add photo', photo_change:'Change photo', photo_remove:'Remove photo', photo_opt:'A photo is optional. Without one we show your initials.',
-        about:'About me',
+        my_profile:'My profile', about:'About me',
         banner_new:'Please fill in your required details (marked *). You cannot request a speaker or moderator role until you do.',
         banner_old:'Please fill in your required details (marked *). Your current role is not affected.',
         banner_ok:'All required details are filled in.',
@@ -309,7 +314,7 @@
           <div class="hint" style="margin-bottom:8px">${t('work_h')}</div>
           <div class="grid2">${fld('education', 'education', '', 'text')}${fld('profession', 'profession', '', 'text')}</div>
 
-          <div class="savebar"><button class="btn btn--primary" id="saveBtn">${t('save')}</button>${hasSaved ? `<button class="btn btn--ghost" id="cancelBtn">${t('cancel')}</button>` : ''}<span class="okmsg" id="saveMsg"></span></div>
+          <div class="savebar"><button class="btn btn--terracotta" id="saveBtn">${t('save')}</button>${hasSaved ? `<button class="btn btn--ghost" id="cancelBtn">${t('cancel')}</button>` : ''}<span class="okmsg" id="saveMsg"></span></div>
         </div>
       `
     }
@@ -345,6 +350,11 @@
         ${game.list.length ? game.list.map(([id, n]) => `<div style="margin:4px 0">${ico('game')} <b>${esc(langName(id))}</b> · ${n} ${t('game_lessons')}</div>`).join('') : `<p class="hint">${t('game_none')}</p>`}</div>`
     }
 
+    function nameHtml(n) {
+      const w = String(n).trim().split(/\s+/)
+      return w.length > 1 ? esc(w.slice(0, -1).join(' ')) + ' <em>' + esc(w[w.length - 1]) + '</em>' : esc(n)
+    }
+
     function render() {
       const miss = missing(false)
       const hasApproved = roles.some(r => r.role !== 'learner' && r.status === 'approved' && r.language_id !== '*')
@@ -354,7 +364,8 @@
         <div class="profile-header">
           <div id="avatarBox">${avatarHtml({ full_name: M.full_name, photo_url: M.photo_url }, true)}</div>
           <div style="flex:1;min-width:200px">
-            <div class="profile-header__name">${esc(M.full_name || user.email)}</div>
+            <div class="eyebrow">${t('my_profile')}</div>
+            <div class="profile-header__name">${nameHtml(M.full_name || user.email)}</div>
             <div class="profile-header__email">${esc(user.email || '')}</div>
             <div class="hint">${t('photo_opt')}</div>
             <div class="photo-actions">
@@ -373,8 +384,8 @@
 
         ${rolesBlock()}
 
-        <div class="card" style="background:var(--green-mist);border-color:var(--green-pale)">
-          <div class="card__title" style="border-color:var(--green-pale)">${t('request_title')}</div>
+        <div class="req-card">
+          <div class="card__title">${t('request_title')}</div>
           <p class="hint" style="margin-bottom:var(--space-md)">${t('request_text')}</p>
           ${canRequest ? '' : `<div class="banner banner--warn">${t('blocked')}</div>`}
           <div id="requestForm" style="${canRequest ? '' : 'opacity:.5;pointer-events:none'}">
@@ -382,7 +393,7 @@
               <select id="reqRole"><option value="contributor">${esc(t('opt_contributor'))}</option><option value="moderator">${esc(t('opt_moderator'))}</option></select></div>
             <div class="fld"><label>${t('request_lang_label')}</label><select id="reqLang">${opts}</select></div>
             <div class="fld"><label>${t('request_note_label')}</label><textarea id="reqNote" rows="3" placeholder="${esc(t('request_note_ph'))}"></textarea></div>
-            <button class="btn btn--primary btn--sm" id="reqBtn">${t('request_btn')}</button>
+            <button class="btn btn--terracotta" id="reqBtn">${t('request_btn')}</button>
             <div id="reqMsg" class="okmsg" style="margin:8px 0 0"></div>
           </div>
         </div>`
