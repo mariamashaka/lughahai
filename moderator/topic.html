@@ -115,7 +115,7 @@ function phraseCard(p) {
   })
   html += `<div class="phrase__foot">
       ${fin ? `<button class="v" data-act="reopen" data-phrase="${esc(p.id)}">${t.reopen}</button>`
-            : `<button class="v" data-act="allok" data-phrase="${esc(p.id)}" ${busy.has(p.id) ? 'disabled' : ''}>${t.allok}</button>`}
+            : ''}
       <button class="link" data-act="note" data-phrase="${esc(p.id)}">${t.note}</button>
     </div>
     ${fin ? `<div class="row"><button class="link" data-act="toggle" data-phrase="${esc(p.id)}">▴</button></div>` :
