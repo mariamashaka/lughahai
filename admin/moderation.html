@@ -66,6 +66,13 @@
     .dec button{padding:5px 14px;border-radius:99px;border:1px solid var(--cream-border);background:var(--white);font-size:.9rem;cursor:pointer;color:var(--green-deep)}
     .dec button.on.ok{background:var(--green-mid);color:#fff;border-color:var(--green-mid)}
     .dec button.on.wrong{background:var(--terracotta);color:#fff;border-color:var(--terracotta)}
+    .bang{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--terracotta);color:#fff;font-weight:700;font-size:.85rem;margin-right:6px}
+    .chip.active .bang{background:#fff;color:var(--terracotta)}
+    .urgent-bar{display:flex;align-items:center;gap:var(--space-md);background:#F7E1D3;border:1px solid var(--terracotta);border-radius:var(--radius-md);padding:var(--space-md);margin-bottom:var(--space-lg);color:#7A3418;cursor:pointer}
+    .urgent-bar b{font-size:1.05rem}
+    .why{display:flex;gap:10px;align-items:flex-start;background:#F7E1D3;border-left:4px solid var(--terracotta);border-radius:var(--radius-sm);padding:10px 12px;margin:var(--space-sm) 0 var(--space-md);color:#7A3418;font-size:.98rem;line-height:1.5}
+    .why .bang{flex:none;margin-top:1px}
+    .card.urgent{border-color:var(--terracotta)}
     .loading{text-align:center;padding:var(--space-2xl);color:var(--text-muted)}
     .empty{text-align:center;padding:var(--space-2xl) 0;color:var(--text-soft)}
     .help{font-size:.95rem;color:var(--text-mid);line-height:1.55;margin-bottom:var(--space-lg)}
@@ -110,6 +117,7 @@
   <div class="admin-content">
     <div class="admin-page-title" id="pageTitle"></div>
     <div class="chips" id="langBar"></div>
+    <div id="urgBar"></div>
     <div class="chips" id="tabBar"></div>
     <div id="main"><div class="loading"><img src="../assets/icons/loading.png" class="ico ico--wait" alt=""></div></div>
   </div>
@@ -123,7 +131,11 @@ import { diffHtml } from '../moderator/diff.js'
 
 const T = {
   sw: { title:'Ukaguzi wa wasimamizi', denied:'Ukurasa huu ni wa Msimamizi Mkuu tu.', loading:'Inapakia…',
-    tabSum:'Muhtasari', tabDis:'Yenye utata', tabNotes:'Maelezo',
+    tabSum:'Muhtasari', tabDis:'Yenye utata', tabNotes:'Maelezo', tabUrg:'Haraka', urgent:'Haraka', emptyUrg:'Hakuna cha haraka.',
+    helpUrg:'Sentensi hizi zinahitaji uamuzi wako sasa: hazina jibu sahihi, kwa hiyo lazima zirekodiwe upya. Sentensi ya mhusika wa mchezo haiwezi kubadilishwa na sauti ya mhusika mwingine.',
+    urgBar:'Zinazohitaji uamuzi wako sasa:', urgOpen:'Fungua',
+    whyRerec:'Majibu yote ya wasemaji yamekataliwa, au hakuna sauti sahihi. Sentensi inahitaji kurekodiwa upya (jadili na wasimamizi).',
+    whyChar:'Sentensi ya mhusika {hero} imekataliwa. Haiwezi kutumia sauti ya mhusika mwingine. Lazima irekodiwe upya na mwenye sauti hii{voice}.',
     helpNotes:'Maelezo ambayo wasimamizi wamekuandikia: sentensi ya msingi yenye makosa, mzungumzaji dhaifu, au jambo lingine.', nOpen:'Hazijashughulikiwa', nDone:'Zimeshughulikiwa', emptyNotes:'Hakuna maelezo.',
     kPhrase:'Kuhusu sentensi', kSpeaker:'Kuhusu mzungumzaji', kOther:'Jingine', resolve:'Imeshughulikiwa', reopen:'Fungua tena', from:'Kutoka', checked:'Zimekaguliwa', started:'Zimeanza', waiting:'Zinasubiri',
     disputed:'Zenye utata', value:'Thamani', paid:'Zimelipwa', balance:'Deni',
@@ -134,7 +146,11 @@ const T = {
     open:'Zinazosubiri uamuzi', resolved:'Zilizoamuliwa', emptyDis:'Hakuna cha kuamua.',
     text:'Maandishi', audio:'Sauti', ok:'Sahihi', wrong:'Si sahihi', says:'anasema', correct:'Njia sahihi', speaker:'Msemaji', err:'Hitilafu: ' },
   en: { title:'Moderation', denied:'This page is for the admin only.', loading:'Loading…',
-    tabSum:'Summary', tabDis:'Disputed', tabNotes:'Notes',
+    tabSum:'Summary', tabDis:'Disputed', tabNotes:'Notes', tabUrg:'Urgent', urgent:'Urgent', emptyUrg:'Nothing urgent.',
+    helpUrg:'These phrases need your decision now: they have no correct answer, so they must be re-recorded. A game character\'s line cannot be replaced by another character\'s voice.',
+    urgBar:'Waiting for your decision now:', urgOpen:'Open',
+    whyRerec:'All speakers\' answers were rejected, or there is no correct audio. The phrase has to be recorded again (talk it over with the moderators).',
+    whyChar:'The line of the character {hero} was rejected. Another character\'s voice cannot stand in for it. It has to be re-recorded by the owner of this voice{voice}.',
     helpNotes:'Notes the moderators wrote to you: a badly built source phrase, a weak speaker, anything else.', nOpen:'Open', nDone:'Resolved', emptyNotes:'No notes.',
     kPhrase:'About a phrase', kSpeaker:'About a speaker', kOther:'Other', resolve:'Mark resolved', reopen:'Reopen', from:'From', checked:'Checked', started:'Started', waiting:'Waiting',
     disputed:'Disputed', value:'Value', paid:'Paid', balance:'Owed',
@@ -147,7 +163,7 @@ const T = {
 }
 const t = k => T[lang][k]
 
-let admin = null, languages = [], current = null, tab = 'sum', showResolved = false, showNotesDone = false, D = null
+let firstRender = true, admin = null, languages = [], current = null, tab = 'sum', showResolved = false, showNotesDone = false, D = null
 const names = new Map()
 
 async function init() {
@@ -169,13 +185,17 @@ async function init() {
 async function load() {
   document.getElementById('main').innerHTML = `<div class="loading"><img src="../assets/icons/loading.png" class="ico ico--wait" alt=""> ${t('loading')}</div>`
   try {
-    const [topics, subs, roles, payments, notes] = await Promise.all([
+    const [topics, subs, roles, payments, notes, hv, spk] = await Promise.all([
       loadTopics(),
       fetchAll(() => supabase.from('submissions').select('id, topic_id, speaker_id').eq('language_id', current).order('id')),
       fetchAll(() => supabase.from('user_roles').select('user_id, role, language_id, status').eq('role', 'moderator').in('language_id', [current, '*'])),
       fetchAll(() => supabase.from('moderator_payments').select('moderator_id, amount_tzs').eq('language_id', current)),
-      fetchAll(() => supabase.from('moderator_notes').select('id, moderator_id, topic_id, phrase_id, submission_id, kind, body, resolved, created_at').eq('language_id', current).order('created_at', { ascending: false }))
+      fetchAll(() => supabase.from('moderator_notes').select('id, moderator_id, topic_id, phrase_id, submission_id, kind, body, resolved, created_at').eq('language_id', current).order('created_at', { ascending: false })),
+      fetchAll(() => supabase.from('hero_voices').select('hero_role, speaker_id').eq('language_id', current).order('hero_role')),
+      fetchAll(() => supabase.from('speakers').select('id, full_name').order('id'))
     ])
+    const spName = Object.fromEntries(spk.map(x => [x.id, x.full_name]))
+    const voices = new Map(hv.map(v => [v.hero_role, spName[v.speaker_id] || '']))
     const ids = subs.map(s => s.id)
     const byId = Object.fromEntries(subs.map(s => [s.id, s]))
     const responses = ids.length ? await fetchAll(() => supabase.from('phrase_responses')
@@ -218,7 +238,7 @@ async function load() {
     const paid = new Map()
     for (const p of payments) paid.set(p.moderator_id, (paid.get(p.moderator_id) || 0) + (p.amount_tzs || 0))
 
-    D = { topics, answers, marksBy, adminMarks, moderatorIds, paid, notes, byId }
+    D = { topics, answers, marksBy, adminMarks, moderatorIds, paid, notes, byId, voices }
   } catch (e) {
     document.getElementById('main').innerHTML = `<div class="empty">${t('err')}${esc(e.message || e)}</div>`
     return
@@ -235,6 +255,42 @@ const stateOf = a => {        // best state among all moderators
     if (s === 'started') best = 'started'
   }
   return best
+}
+
+// what stands for one part of an answer: the admin's decision, else the moderators' marks
+function verdictOf(a, target) {
+  const adm = adminDecision(a, target)
+  if (adm) return adm.verdict
+  const vs = []
+  for (const mk of D.marksBy.values()) { const m = liveMark(mk, a, target); if (m) vs.push(m.verdict) }
+  if (!vs.length) return null
+  if (vs.every(v => v === 'wrong')) return 'wrong'
+  if (vs.every(v => v === 'ok')) return 'ok'
+  return 'mixed'
+}
+
+// phrases that cannot go on without a new recording: the "!" list
+function urgent() {
+  const groups = new Map()
+  for (const a of D.answers) {
+    const k = a.topic_id + '|' + a.phrase_id
+    if (!groups.has(k)) groups.set(k, [])
+    groups.get(k).push(a)
+  }
+  const out = []
+  for (const list of groups.values()) {
+    const { topic_id, phrase_id } = list[0]
+    const topic = D.topics.find(x => x.id === topic_id)
+    const flagged = new Set()
+    for (const a of list) for (const x of targetsOf(a)) if (verdictOf(a, x) === 'wrong') flagged.add(a.submission_id + '|' + x)
+    if (!flagged.size) continue
+    const rejected = list.filter(a => targetsOf(a).some(x => flagged.has(a.submission_id + '|' + x)))
+    if (topic?.type === 'game') { out.push({ topic_id, phrase_id, kind: 'char', role: topic.role, flagged, open: true }); continue }
+    const okAudio = list.some(a => a.audio_url && verdictOf(a, 'audio') !== 'wrong')
+    const audioRejected = list.some(a => a.audio_url && verdictOf(a, 'audio') === 'wrong')
+    if (rejected.length === list.length || (!okAudio && audioRejected)) out.push({ topic_id, phrase_id, kind: 'rerec', flagged, open: true })
+  }
+  return out.sort((x, y) => (x.kind === 'char' ? 0 : 1) - (y.kind === 'char' ? 0 : 1))
 }
 
 // every (answer, target) where a moderator said "wrong" or wrote a correct way, grouped by topic + phrase
@@ -284,17 +340,23 @@ function render() {
   document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { current = b.dataset.lang; showResolved = false; load() })
   if (!D) return
   const dis = disputes()
+  const urg = urgent()
+  if (firstRender) { firstRender = false; if (urg.length) tab = 'urg' }
   const nOpen = dis.filter(d => d.open).length
   const nNotes = D.notes.filter(n => !n.resolved).length
+  document.getElementById('urgBar').innerHTML = urg.length && tab !== 'urg'
+    ? `<div class="urgent-bar" id="urgGo"><span class="bang">!</span><b>${t('urgBar')} ${urg.length}</b><span style="margin-left:auto">${t('urgOpen')} →</span></div>` : ''
+  const go = document.getElementById('urgGo'); if (go) go.onclick = () => { tab = 'urg'; render() }
   document.getElementById('tabBar').innerHTML =
+    `<button class="chip ${tab === 'urg' ? 'active' : ''}" data-tab="urg"><span class="bang">!</span>${t('tabUrg')}${urg.length ? `<span class="n">${urg.length}</span>` : ''}</button>` +
     `<button class="chip ${tab === 'sum' ? 'active' : ''}" data-tab="sum">${t('tabSum')}</button>` +
     `<button class="chip ${tab === 'dis' ? 'active' : ''}" data-tab="dis">${t('tabDis')}${nOpen ? `<span class="n">${nOpen}</span>` : ''}</button>` +
     `<button class="chip ${tab === 'notes' ? 'active' : ''}" data-tab="notes">${t('tabNotes')}${nNotes ? `<span class="n">${nNotes}</span>` : ''}</button>`
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; render() })
-  if (tab === 'sum') renderSummary(dis); else if (tab === 'notes') renderNotes(); else renderDisputes(dis)
+  if (tab === 'sum') renderSummary(dis, urg); else if (tab === 'notes') renderNotes(); else if (tab === 'urg') renderUrgent(urg); else renderDisputes(dis)
 }
 
-function renderSummary(dis) {
+function renderSummary(dis, urg) {
   const main = document.getElementById('main')
   const per = new Map()                      // topic id -> counts
   const get = id => { if (!per.has(id)) per.set(id, { total: 0, checked: 0, started: 0, waiting: 0 }); return per.get(id) }
@@ -339,6 +401,7 @@ function renderSummary(dis) {
       <div class="stat"><b>${sum.checked}</b><span>${t('checked')}</span></div>
       <div class="stat"><b>${sum.started}</b><span>${t('started')}</span></div>
       <div class="stat"><b>${sum.waiting}</b><span>${t('waiting')}</span></div>
+      <div class="stat ${urg.length ? 'warn' : ''}"><b>${urg.length}</b><span>${t('urgent')}</span></div>
       <div class="stat ${dis.some(d => d.open) ? 'warn' : ''}"><b>${dis.filter(d => d.open).length}</b><span>${t('disputed')}</span></div>
       <div class="stat"><b>${money(totalValue)}</b><span>${t('value')}</span></div>
       <div class="stat"><b>${money(totalPaid)}</b><span>${t('paid')}</span></div>
@@ -347,6 +410,19 @@ function renderSummary(dis) {
     ${modRows ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('moderator')}</th><th>${t('checked')}</th><th>${t('started')}</th><th>${t('value')}</th><th>${t('paid')}</th><th>${t('balance')}</th></tr></thead><tbody>${modRows}</tbody></table></div>` : `<div class="muted">${t('none')}</div>`}
     <h2 class="sec">${t('byTopic')}</h2>
     <div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('topic')}</th><th>${t('answers')}</th><th>${t('checked')}</th><th>${t('started')}</th><th>${t('waiting')}</th><th>${t('disputed')}</th><th>${t('value')}</th></tr></thead><tbody>${rows}</tbody></table></div>`
+}
+
+function renderUrgent(urg) {
+  const main = document.getElementById('main')
+  main.innerHTML = `<p class="help">${t('helpUrg')}</p>` + (urg.length ? urg.map(g => {
+    const topic = D.topics.find(x => x.id === g.topic_id)
+    const hero = ({ anna: 'Anna', john: 'John', grace: 'Grace', daniel: 'Daniel', mzee: 'Mzee', hero: 'Hero' })[g.role] || g.role || ''
+    const voice = g.kind === 'char' && D.voices.get(g.role) ? ' (' + D.voices.get(g.role) + ')' : ''
+    const msg = g.kind === 'char' ? t('whyChar').replace('{hero}', esc(hero)).replace('{voice}', esc(voice)) : t('whyRerec')
+    return card({ ...g, banner: `<div class="why"><span class="bang">!</span><span>${msg}</span></div>` })
+  }).join('') : `<div class="empty">${t('emptyUrg')}</div>`)
+  main.querySelectorAll('[data-play]').forEach(b => b.onclick = () => new Audio(b.dataset.play).play())
+  main.querySelectorAll('[data-dec]').forEach(b => b.onclick = () => decide(b))
 }
 
 function renderDisputes(dis) {
@@ -431,9 +507,9 @@ function card(g) {
     }).join('')
     return `<div class="ans"><div class="ans__who">${who}</div>${rows}</div>`
   }).join('')
-  return `<div class="card ${open ? '' : 'done'}">
+  return `<div class="card ${open ? '' : 'done'} ${g.banner ? 'urgent' : ''}">
     <div class="where">${esc(topic?.name?.[lang] || topic?.name?.en || topic?.name || g.topic_id)} · ${esc(g.phrase_id)}</div>
-    <h3>${esc(p?.sw || '')}</h3><div class="src">${esc(p?.en || '')}</div>${body}</div>`
+    <h3>${esc(p?.sw || '')}</h3><div class="src">${esc(p?.en || '')}</div>${g.banner || ''}${body}</div>`
 }
 
 async function decide(btn) {

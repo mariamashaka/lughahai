@@ -62,6 +62,7 @@ export async function loadTopics() {
       return {
         id: entry.id,
         type: entry.role ? 'game' : data.type,
+        role: entry.role || null,
         name: entry.name || data.name,
         blocks
       }
