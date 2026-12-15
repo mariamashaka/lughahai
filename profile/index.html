@@ -90,7 +90,7 @@
         about:'Kuhusu mimi',
         banner_new:'Jaza taarifa zako za lazima (zenye *). Bila hizo huwezi kuomba jukumu la mzungumzaji au msimamizi.',
         banner_old:'Tafadhali jaza taarifa zako za lazima (zenye *). Jukumu ulilo nalo halibadiliki.',
-        banner_ok:'Taarifa zote za lazima zimejazwa. ✓',
+        banner_ok:'Taarifa zote za lazima zimejazwa.',
         missing:'Bado inakosekana:',
         m_name:'jina kamili (majina mawili au matatu)', m_phone:'simu', m_contact:'WhatsApp au barua pepe ya kuwasiliana', m_residence:'unapoishi sasa',
         m_birth:'ulipozaliwa', m_grew:'ulipokulia', m_origin:'asili ya familia (au chagua “haihusiki”)', m_lang:'lugha moja angalau pamoja na kiwango',
@@ -107,13 +107,13 @@
         lv_none:'Sijui', lv_few_words:'Maneno machache', lv_understand:'Naelewa lakini sisemi', lv_speak_some:'Nasema kidogo', lv_speak_well:'Nasema vizuri', lv_native:'Mzungumzaji kamili (asili)',
         lf_family:'familia', lf_community:'kijiji / jamii', lf_school:'shuleni', lf_lived:'niliishi huko', lf_self:'nilijifunza mwenyewe', lf_other:'kwingine',
         s_work:'Elimu na kazi', work_h:'Hiari. Kwa anayeomba kuwa msimamizi ni lazima.', education:'Kiwango cha elimu', profession:'Kazi / taaluma',
-        save:'Hifadhi', saved:'Imehifadhiwa ✓', err:'Hitilafu: ',
+        save:'Hifadhi', saved:'Imehifadhiwa', edit:'Hariri', cancel:'Ghairi', err:'Hitilafu: ',
         roles_title:'Majukumu yangu', no_roles:'Kwa sasa una jukumu la mwanafunzi tu.',
         request_title:'Omba jukumu jipya', request_text:'Je, unazungumza lugha ya urithi? Omba jukumu la mzungumzaji au msimamizi. Tutawasiliana nawe.',
         blocked:'Jaza kwanza taarifa za lazima hapo juu ili kuomba jukumu.',
         request_role_label:'Jukumu', request_lang_label:'Lugha', request_note_label:'Maelezo (hiari)', request_note_ph:'Eleza kwa nini unataka jukumu hili…',
         opt_contributor:'Mzungumzaji: ninazungumza lugha hii', opt_moderator:'Msimamizi: ninaweza kukagua maudhui',
-        request_btn:'Tuma ombi', request_sent:'✓ Ombi limetumwa! Tutawasiliana nawe hivi karibuni.'
+        request_btn:'Tuma ombi', request_sent:'Ombi limetumwa! Tutawasiliana nawe hivi karibuni.'
       },
       en: {
         signout:'Sign out', not_logged:'Please sign in first.', login_btn:'Sign in',
@@ -122,7 +122,7 @@
         about:'About me',
         banner_new:'Please fill in your required details (marked *). You cannot request a speaker or moderator role until you do.',
         banner_old:'Please fill in your required details (marked *). Your current role is not affected.',
-        banner_ok:'All required details are filled in. ✓',
+        banner_ok:'All required details are filled in.',
         missing:'Still missing:',
         m_name:'full name (two or three names)', m_phone:'phone', m_contact:'WhatsApp or contact email', m_residence:'where you live now',
         m_birth:'where you were born', m_grew:'where you grew up', m_origin:'family origins (or tick “not applicable”)', m_lang:'at least one language with a level',
@@ -139,13 +139,13 @@
         lv_none:'I don’t know it', lv_few_words:'A few words', lv_understand:'I understand but don’t speak', lv_speak_some:'I speak a little', lv_speak_well:'I speak well', lv_native:'Fully native',
         lf_family:'family', lf_community:'village / community', lf_school:'school', lf_lived:'lived there', lf_self:'self-taught', lf_other:'other',
         s_work:'Education and work', work_h:'Optional. Required if you apply to be a moderator.', education:'Level of education', profession:'Profession / occupation',
-        save:'Save', saved:'Saved ✓', err:'Error: ',
+        save:'Save', saved:'Saved', edit:'Edit', cancel:'Cancel', err:'Error: ',
         roles_title:'My roles', no_roles:'You are a learner only for now.',
         request_title:'Request a new role', request_text:'Do you speak a heritage language? Request the speaker or moderator role. We will contact you.',
         blocked:'Fill in the required details above first to request a role.',
         request_role_label:'Role', request_lang_label:'Language', request_note_label:'Notes (optional)', request_note_ph:'Explain why you want this role…',
         opt_contributor:'Speaker: I speak this language', opt_moderator:'Moderator: I can review content',
-        request_btn:'Send request', request_sent:'✓ Request sent! We will contact you soon.'
+        request_btn:'Send request', request_sent:'Request sent! We will contact you soon.'
       }
     }
     const LEVELS = ['none','few_words','understand','speak_some','speak_well','native']
@@ -156,7 +156,7 @@
     const t = k => i18n[lang][k]
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]))
 
-    let user = null, languages = [], roles = [], M = null     // M = editable model
+    let user = null, languages = [], roles = [], M = null, editing = true, snap = '', hasSaved = false     // M = editable model
 
     window.setLang = function(l) {
       lang = l
@@ -218,6 +218,9 @@
       if (!M.origins.mother.length) M.origins.mother.push({ people: '', closeness: '' })
       if (!M.origins.father.length) M.origins.father.push({ people: '', closeness: '' })
       if (!M.langs.length) M.langs.push({ language: '', level: '', learned_from: [] })
+      snap = JSON.stringify(M)
+      hasSaved = !!(pr.residence || pr.birth_place || pr.grew_up || (o.data || []).length || (l.data || []).length || pr.origin_na)
+      editing = !hasSaved
       render()
     }
 
@@ -248,7 +251,7 @@
       const nonLearner = roles.filter(r => r.role !== 'learner' && r.language_id !== '*')
       const adm = roles.some(r => r.role === 'admin' && r.language_id === '*')
       const langName = id => languages.find(l => l.id === id)?.name || id
-      const icon = { contributor: '🗣️', moderator: '✅' }
+      const icon = { contributor: ico('contributor'), moderator: ico('moderator') }
       const groups = ['contributor', 'moderator'].map(role => {
         const rs = nonLearner.filter(r => r.role === role)
         if (!rs.length) return ''
@@ -256,33 +259,17 @@
           `<span class="role-badge ${r.status === 'approved' ? '' : 'pending'}">${esc(langName(r.language_id))}${r.status === 'approved' ? '' : ' · ' + esc(t('pending'))}</span>`).join(' ') + `</div>`
       }).join('')
       return `<div class="card"><div class="card__title">${t('roles_title')}</div>
-        <div style="margin:6px 0"><b>📖 ${esc(t('learner'))}</b></div>
-        ${adm ? `<div style="margin:6px 0"><b>⚙️ ${esc(t('admin'))}</b></div>` : ''}
+        <div style="margin:6px 0"><b>${ico('learn')} ${esc(t('learner'))}</b></div>
+        ${adm ? `<div style="margin:6px 0"><b>${ico('admin')} ${esc(t('admin'))}</b></div>` : ''}
         ${groups || `<p class="hint">${t('no_roles')}</p>`}</div>`
     }
 
-    function render() {
-      const miss = missing(false)
-      const hasApproved = roles.some(r => r.role !== 'learner' && r.status === 'approved' && r.language_id !== '*')
-      const opts = languages.map(l => `<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('')
-      const canRequest = missing(false).length === 0
-      document.getElementById('mainContainer').innerHTML = `
-        <div class="profile-header">
-          <div id="avatarBox">${avatarHtml({ full_name: M.full_name, photo_url: M.photo_url }, true)}</div>
-          <div style="flex:1;min-width:200px">
-            <div class="profile-header__name">${esc(M.full_name || user.email)}</div>
-            <div class="profile-header__email">${esc(user.email || '')}</div>
-            <div class="hint">${t('photo_opt')}</div>
-            <div class="photo-actions">
-              <label class="btn btn--secondary btn--sm" style="cursor:pointer">${t(M.photo_url ? 'photo_change' : 'photo_add')}<input type="file" id="photoFile" accept="image/*" hidden></label>
-              ${M.photo_url ? `<button class="btn btn--ghost btn--sm" id="photoDel">${t('photo_remove')}</button>` : ''}
-            </div>
-          </div>
-        </div>
 
-        ${miss.length === 0 ? `<div class="banner banner--info">${t('banner_ok')}</div>`
-          : `<div class="banner banner--warn">${t(hasApproved ? 'banner_old' : 'banner_new')}<br><b>${t('missing')}</b><ul>${miss.map(k => `<li>${t(k)}</li>`).join('')}</ul></div>`}
+    const OKI = '<img src="../assets/icons/approved.png" class="ico" style="width:18px;height:18px" alt="">'
+    const ico = n => `<img src="../assets/icons/${n}.png" class="ico" alt="">`
 
+    function aboutEdit() {
+      return `
         <div class="card" id="aboutCard">
           <div class="card__title">${t('about')}</div>
 
@@ -312,8 +299,58 @@
           <div class="hint" style="margin-bottom:8px">${t('work_h')}</div>
           <div class="grid2">${fld('education', 'education', '', 'text')}${fld('profession', 'profession', '', 'text')}</div>
 
-          <div class="savebar"><button class="btn btn--primary" id="saveBtn">${t('save')}</button><span class="okmsg" id="saveMsg"></span></div>
+          <div class="savebar"><button class="btn btn--primary" id="saveBtn">${t('save')}</button>${hasSaved ? `<button class="btn btn--ghost" id="cancelBtn">${t('cancel')}</button>` : ''}<span class="okmsg" id="saveMsg"></span></div>
         </div>
+      `
+    }
+
+    function aboutView() {
+      const row = (label, val) => `<div style="margin-bottom:var(--space-sm)"><div class="hint">${esc(t(label))}</div><div style="font-size:1.02rem">${val ? esc(val) : '<span class="hint">—</span>'}</div></div>`
+      const side = k => M.origins[k].filter(o => o.people.trim()).map(o => o.people.trim() + (o.closeness.trim() ? ' (' + o.closeness.trim() + ')' : '')).join(', ')
+      const langs = M.langs.filter(l => l.language.trim() && l.level).map(l =>
+        `<div style="margin-bottom:6px"><b>${esc(l.language)}</b> · ${esc(t('lv_' + l.level))}${l.learned_from.length ? `<div class="hint">${esc(t('learned'))} ${l.learned_from.map(v => esc(t('lf_' + v))).join(', ')}</div>` : ''}</div>`).join('')
+      return `<div class="card" id="aboutCard">
+        <div class="card__title" style="display:flex;justify-content:space-between;align-items:center"><span>${t('about')}</span><button class="btn btn--secondary btn--sm" id="editBtn" style="text-transform:none;letter-spacing:0">${t('edit')}</button></div>
+        <div class="sub" style="margin-top:0">${t('s_contact')}</div>
+        ${row('full_name', M.full_name)}
+        <div class="grid2">${row('phone', M.phone)}${row('whatsapp', M.whatsapp)}</div>
+        ${row('contact_email', M.contact_email)}
+        <div class="sub">${t('s_places')}</div>
+        ${row('residence', M.residence)}
+        <div class="grid2">${row('birth_place', M.birth_place)}${row('grew_up', M.grew_up)}</div>
+        <div class="sub">${t('s_roots')}</div>
+        ${M.origin_na ? `<div class="hint">${t('na')}</div>` : row('mother_side', side('mother')) + row('father_side', side('father'))}
+        <div class="sub">${t('s_langs')}</div>
+        ${langs || '<span class="hint">—</span>'}
+        <div class="sub">${t('s_work')}</div>
+        <div class="grid2">${row('education', M.education)}${row('profession', M.profession)}</div>
+        ${M.saved_msg ? `<div class="okmsg" style="margin:0">${M.saved_msg}</div>` : ''}
+      </div>`
+    }
+
+    function render() {
+      const miss = missing(false)
+      const hasApproved = roles.some(r => r.role !== 'learner' && r.status === 'approved' && r.language_id !== '*')
+      const opts = languages.map(l => `<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('')
+      const canRequest = missing(false).length === 0
+      document.getElementById('mainContainer').innerHTML = `
+        <div class="profile-header">
+          <div id="avatarBox">${avatarHtml({ full_name: M.full_name, photo_url: M.photo_url }, true)}</div>
+          <div style="flex:1;min-width:200px">
+            <div class="profile-header__name">${esc(M.full_name || user.email)}</div>
+            <div class="profile-header__email">${esc(user.email || '')}</div>
+            <div class="hint">${t('photo_opt')}</div>
+            <div class="photo-actions">
+              <label class="btn btn--secondary btn--sm" style="cursor:pointer">${t(M.photo_url ? 'photo_change' : 'photo_add')}<input type="file" id="photoFile" accept="image/*" hidden></label>
+              ${M.photo_url ? `<button class="btn btn--ghost btn--sm" id="photoDel">${t('photo_remove')}</button>` : ''}
+            </div>
+          </div>
+        </div>
+
+        ${miss.length === 0 ? `<div class="banner banner--info">${OKI} ${t('banner_ok')}</div>`
+          : `<div class="banner banner--warn">${t(hasApproved ? 'banner_old' : 'banner_new')}<br><b>${t('missing')}</b><ul>${miss.map(k => `<li>${t(k)}</li>`).join('')}</ul></div>`}
+
+        ${editing ? aboutEdit() : aboutView()}
 
         ${rolesBlock()}
 
@@ -354,6 +391,8 @@
         else if (b.id === 'addLang') { M.langs.push({ language: '', level: '', learned_from: [] }); render() }
         else if (b.dataset.lrm) { M.langs.splice(+b.dataset.lrm, 1); if (!M.langs.length) M.langs.push({ language: '', level: '', learned_from: [] }); render() }
         else if (b.id === 'saveBtn') save()
+        else if (b.id === 'editBtn') { M.saved_msg = ''; editing = true; render() }
+        else if (b.id === 'cancelBtn') { M = JSON.parse(snap); editing = false; render() }
         else if (b.id === 'reqBtn') requestRole()
         else if (b.id === 'photoDel') removePhoto()
       }
@@ -380,8 +419,8 @@
         const lrows = M.langs.filter(l => l.language.trim() && l.level)
           .map(l => ({ user_id: user.id, language: l.language.trim(), level: l.level, learned_from: l.learned_from }))
         if (lrows.length) { r = await supabase.from('profile_languages').insert(lrows); if (r.error) throw r.error }
+        snap = JSON.stringify(M); hasSaved = true; editing = false; M.saved_msg = OKI + ' ' + esc(t('saved'))
         render()
-        document.getElementById('saveMsg').textContent = t('saved')
       } catch (e) { msg.textContent = t('err') + (e.message || e) }
     }
 
@@ -395,7 +434,7 @@
         note: document.getElementById('reqNote').value.trim() || null
       }, { onConflict: 'user_id,language_id,role' })
       if (error) { msg.textContent = t('err') + (error.message === 'profile_incomplete' ? t('blocked') : error.message); return }
-      msg.textContent = t('request_sent')
+      msg.innerHTML = OKI + ' ' + esc(t('request_sent'))
       const r = await supabase.from('user_roles').select('role, language_id, status').eq('user_id', user.id)
       roles = r.data || roles
       setTimeout(render, 1200)

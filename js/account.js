@@ -22,6 +22,7 @@ function addStyle() {
   .acct__menu{position:absolute;right:0;top:calc(100% + 8px);min-width:200px;background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-md);box-shadow:0 8px 24px var(--shadow-deep);padding:6px;z-index:200}
   .acct__who{padding:8px 12px;font-size:.9rem;color:var(--text-soft);border-bottom:1px solid var(--cream-border);margin-bottom:4px;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .acct__menu a,.acct__menu button{display:block;width:100%;text-align:left;padding:9px 12px;border:0;background:none;border-radius:var(--radius-sm);font:inherit;font-size:.95rem;color:var(--text-dark);cursor:pointer;text-decoration:none}
+  .acct__menu a,.acct__menu button{display:flex!important;align-items:center;gap:10px}
   .acct__menu a:hover,.acct__menu button:hover{background:var(--cream-dark)}`
   document.head.appendChild(s)
 }
@@ -41,13 +42,14 @@ export async function mountAccount(el) {
     supabase.from('profiles').select('full_name, photo_url').eq('id', user.id).maybeSingle()
   ])
   const has = r => roles.some(x => x.role === r)
-  const items = [`<a href="${ROOT}profile/index.html">👤 ${t.profile}</a>`, `<a href="${ROOT}learn/index.html">📖 ${t.learn}</a>`]
-  if (has('contributor')) items.push(`<a href="${ROOT}contributor/index.html">🗣️ ${t.speak}</a>`)
-  if (has('moderator')) items.push(`<a href="${ROOT}moderator/index.html">✅ ${t.review}</a>`)
-  if (roles.some(r => r.role === 'admin' && r.language_id === '*')) items.push(`<a href="${ROOT}admin/index.html">⚙️ ${t.admin}</a>`)
+  const ic = n => `<img src="${ROOT}assets/icons/${n}.png" class="ico" alt="">`
+  const items = [`<a href="${ROOT}profile/index.html">${ic('profile')} ${t.profile}</a>`, `<a href="${ROOT}learn/index.html">${ic('learn')} ${t.learn}</a>`]
+  if (has('contributor')) items.push(`<a href="${ROOT}contributor/index.html">${ic('contributor')} ${t.speak}</a>`)
+  if (has('moderator')) items.push(`<a href="${ROOT}moderator/index.html">${ic('moderator')} ${t.review}</a>`)
+  if (roles.some(r => r.role === 'admin' && r.language_id === '*')) items.push(`<a href="${ROOT}admin/index.html">${ic('admin')} ${t.admin}</a>`)
   el.className = (el.className + ' acct').trim()
   el.innerHTML = `<button class="acct__btn" aria-label="${t.menu}" title="${t.menu}">${avatarHtml(profile)}</button>
-    <div class="acct__menu" hidden><div class="acct__who">${esc(profile?.full_name || user.email)}</div>${items.join('')}<button data-out>🚪 ${t.out}</button></div>`
+    <div class="acct__menu" hidden><div class="acct__who">${esc(profile?.full_name || user.email)}</div>${items.join('')}<button data-out>${ic('signout')} ${t.out}</button></div>`
   const menu = el.querySelector('.acct__menu')
   el.querySelector('.acct__btn').onclick = e => { e.stopPropagation(); menu.hidden = !menu.hidden }
   document.addEventListener('click', e => { if (!el.contains(e.target)) menu.hidden = true })
