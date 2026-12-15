@@ -203,11 +203,158 @@
       confirm_leave:'You have unsaved changes. Leave?', footer:'Living languages, preserved for generations.'
     }
   }
+
+  // ── Extra strings and field config for clans / names ──
+  const TX = {
+    sw: {
+      sec_clans:'Makoo na ukoo', title_clans:'Koo (ukoo)', intro_clans:'Andika kuhusu koo moja la kabila lako: lilipo, historia yake, tofauti za lugha, na mila zake. Andika unachojua tu. Sehemu zenye * ni lazima.',
+      sec_names:'Majina', title_names:'Majina ya kabila', intro_names:'Andika jina moja la jadi la kabila lako na maana yake, au maelezo ya jumla ya jinsi majina yanavyotolewa. Sehemu zenye * ni lazima.',
+      your_items_clans:'Makoo uliyoandika', your_items_names:'Majina uliyoandika',
+      none_yet_g:'Bado hujaandika chochote hapa.', add_clan:'+ Ongeza koo jipya', add_name:'+ Ongeza jina', add_custom:'+ Maelezo ya jumla ya kutoa majina',
+      kind_clan:'Koo', kind_name:'Jina', kind_custom:'Jinsi majina yanavyotolewa',
+      sel_pick:'— chagua —', yes:'Ndiyo', no:'Hapana', unknown:'Sijui',
+      // clan
+      c1:'Jina la koo', c1h:'Andika jina kwa lugha yako. Ukijua njia nyingine za kuliandika, ziandike pia.',
+      f_name_local:'Jina la koo', f_variants:'Majina au tahajia nyingine (si lazima)', f_name_sw_opt:'Jina kwa Kiswahili (si lazima)',
+      c2:'Wanapoishi', c2h:'Wilaya, vijiji au maeneo ambako koo hili linapatikana.', f_places:'Wanapoishi',
+      c3:'Tofauti za lugha', c3h:'Je, watu wa koo hili wanasema lugha kwa njia tofauti na koo zingine? (maneno, matamshi, lahaja)',
+      f_lang_diff:'Je, kuna tofauti za lugha?', f_lang_diff_text:'Eleza tofauti hizo, toa mifano ya maneno', f_lang_diff_ph:'mfano: wao husema "…" badala ya "…"',
+      c4:'Historia na mila', c4h:'Andika angalau historia au mila. Hata kidogo kinasaidia.',
+      f_history:'Historia ya koo: lilianzia wapi, nani alilianzisha', f_traditions:'Mila na sifa za koo (nini kinawatofautisha)',
+      f_famous:'Watu mashuhuri wa koo hili', f_famous_name:'Jina', f_famous_why:'Kwa nini anajulikana',
+      f_names_typ:'Majina yanayotumika sana katika koo hili (si lazima)',
+      f_knowledge_clan:'Unajuaje hili?', k_member:'Mimi ni wa koo hili', k_other:'Mimi si wa koo hili, lakini ninalijua', k_heard:'Nimesikia kutoka kwa wengine',
+      c5:'Wengine wanasemaje kuhusu koo hili', c5h:'Si lazima. Huu ni maoni ya watu au dhana, si ukweli. Mkaguzi atapitia kabla ya kuchapishwa. Usiandike mambo ya kuudhi.',
+      f_neighbors:'Wengine wanasemaje kuhusu koo hili', f_neighbors_ph:'mfano: watu husema kuwa wao…',
+      c6:'Picha na video (si lazima)', c6h:'Unaweza kuweka picha au kiungo cha YouTube.', f_photo_opt:'Picha', f_video_opt:'Kiungo cha video ya YouTube',
+      // name
+      n1:'Jina', n1h:'Andika jina la jadi kama linavyotamkwa, na rekodi sauti yako.',
+      f_gender:'Jina hili ni la nani?', g_boy:'Mvulana', g_girl:'Msichana', g_both:'Wote wawili',
+      n2:'Maana ya jina', n2h:'Jina hili linamaanisha nini?', f_meaning:'Maana kwa Kiswahili', f_meaning_more:'Maelezo zaidi, maana halisi kwa lugha yako (si lazima)',
+      n3:'Linatolewa lini', n3h:'Mtoto anapewaje jina hili?', f_when:'Linatolewa wakati gani?',
+      w_first:'Mtoto wa kwanza', w_order:'Kulingana na mpangilio wa kuzaliwa', w_event:'Kulingana na tukio wakati wa kuzaliwa', w_ancestor:'Jina la babu au mzee wa ukoo', w_other:'Jingine',
+      f_when_text:'Eleza: ni mtoto gani, au tukio gani, au sababu gani',
+      n4:'Matumizi', n4h:'Koo, eneo, na hali ya jina leo.',
+      f_clan_of:'Koo au eneo ambako jina linatumika', f_use_now:'Linatumika leo?', u_common:'Linatumika sana', u_some:'Wachache tu', u_old:'Majina ya zamani tu',
+      f_short:'Jina la kifupi au la utani (si lazima)', f_bearers:'Watu wanaojulikana wenye jina hili (si lazima)', f_knowledge:'Unajuaje hili?', k_self:'Ninajua mwenyewe', k_heard:'Nimesikia kutoka kwa wengine',
+      // custom
+      m1:'Nani anatoa jina', m1h:'Eleza utaratibu wa kutoa majina katika kabila lako.',
+      f_who:'Nani anatoa jina na lini', f_ceremony:'Sherehe au desturi ya kutoa jina (inafanyikaje)',
+      m2:'Majina kwa mpangilio wa kuzaliwa', m2h:'Mfano: mtoto wa kwanza wa kiume, wa pili, wa tatu. Ongeza mstari kwa kila nafasi.',
+      f_order:'Nafasi', f_order_pos:'Nafasi (mfano: mvulana wa kwanza)', f_order_names:'Majina yanayotumika', f_order_note:'Maelezo (si lazima)',
+      m3:'Mabadiliko ya kisasa', m3h:'Si lazima.', f_event_names:'Majina ya matukio (mvua, usiku, vita…)', f_change:'Dini na maisha ya kisasa yamebadilishaje utoaji wa majina',
+      add_row:'+ Ongeza mstari', row:'Mstari',
+      // missing
+      mg_name:'Jina', mg_places:'Wanapoishi', mg_lang_diff:'Chagua kama kuna tofauti za lugha', mg_lang_text:'Eleza tofauti za lugha', mg_one_desc:'Historia au mila (angalau kimoja)', mg_gender:'Jina ni la nani', mg_meaning:'Maana ya jina', mg_when:'Linatolewa lini', mg_clan_of:'Koo au eneo', mg_who:'Nani anatoa jina', mg_order:'Angalau mstari mmoja wa mpangilio', mg_order_row:'Kila mstari unahitaji nafasi na majina', mg_know:'Unajuaje hili', mg_photo_consent:'Kubali kuhusu watu kwenye picha', mg_video:'Kiungo cha YouTube si sahihi'
+    },
+    en: {
+      sec_clans:'Clans & lineage', title_clans:'Clan', intro_clans:'Write about one clan of your tribe: where it lives, its history, differences in language and its customs. Write only what you know. Fields marked * are required.',
+      sec_names:'Names', title_names:'Names of the tribe', intro_names:'Write one traditional name of your tribe and its meaning, or a general description of how names are given. Fields marked * are required.',
+      your_items_clans:'Clans you have written', your_items_names:'Names you have written',
+      none_yet_g:'You have not written anything here yet.', add_clan:'+ Add a clan', add_name:'+ Add a name', add_custom:'+ General: how names are given',
+      kind_clan:'Clan', kind_name:'Name', kind_custom:'How names are given',
+      sel_pick:'— choose —', yes:'Yes', no:'No', unknown:'I do not know',
+      c1:'Name of the clan', c1h:'Write the name in your language. If it is written in other ways, add them too.',
+      f_name_local:'Name of the clan', f_variants:'Other names or spellings (optional)', f_name_sw_opt:'Name in Swahili (optional)',
+      c2:'Where they live', c2h:'Districts, villages or areas where this clan is found.', f_places:'Where they live',
+      c3:'Differences in language', c3h:'Do people of this clan speak differently from other clans? (words, pronunciation, dialect)',
+      f_lang_diff:'Are there differences in language?', f_lang_diff_text:'Describe the differences and give example words', f_lang_diff_ph:'e.g. they say "…" instead of "…"',
+      c4:'History and customs', c4h:'Write at least the history or the customs. Even a little helps.',
+      f_history:'History of the clan: where it began, who founded it', f_traditions:'Customs and traits of the clan (what makes it different)',
+      f_famous:'Well-known people of this clan', f_famous_name:'Name', f_famous_why:'Why they are known',
+      f_names_typ:'Names commonly used in this clan (optional)',
+      f_knowledge_clan:'How do you know this?', k_member:'I belong to this clan', k_other:'I do not belong to it, but I know it', k_heard:'I heard it from others',
+      c5:'What others say about this clan', c5h:'Optional. This is people’s opinion or a stereotype, not a fact. A reviewer will check it before publication. Do not write anything insulting.',
+      f_neighbors:'What others say about this clan', f_neighbors_ph:'e.g. people say that they…',
+      c6:'Photo and video (optional)', c6h:'You may add a photo or a YouTube link.', f_photo_opt:'Photo', f_video_opt:'YouTube video link',
+      n1:'Name', n1h:'Write the traditional name as it is pronounced, and record your voice.',
+      f_gender:'Who is this name for?', g_boy:'Boy', g_girl:'Girl', g_both:'Both',
+      n2:'Meaning of the name', n2h:'What does this name mean?', f_meaning:'Meaning in Swahili', f_meaning_more:'More detail, literal meaning in your language (optional)',
+      n3:'When it is given', n3h:'How does a child get this name?', f_when:'When is it given?',
+      w_first:'First child', w_order:'By birth order', w_event:'By an event at the time of birth', w_ancestor:'Name of a grandparent or ancestor', w_other:'Other',
+      f_when_text:'Explain: which child, or which event, or which reason',
+      n4:'Use', n4h:'Clan, area, and how the name is used today.',
+      f_clan_of:'Clan or area where the name is used', f_use_now:'Is it used today?', u_common:'Widely used', u_some:'Only a few people', u_old:'Old names only',
+      f_short:'Short form or nickname (optional)', f_bearers:'Well-known people with this name (optional)', f_knowledge:'How do you know this?', k_self:'I know it myself', k_heard:'I heard it from others',
+      m1:'Who gives the name', m1h:'Describe how names are given in your tribe.',
+      f_who:'Who gives the name and when', f_ceremony:'The naming ceremony or custom (how it is done)',
+      m2:'Names by birth order', m2h:'Example: first boy, second, third. Add a row for each position.',
+      f_order:'Position', f_order_pos:'Position (e.g. first boy)', f_order_names:'Names used', f_order_note:'Note (optional)',
+      m3:'Modern changes', m3h:'Optional.', f_event_names:'Names from events (rain, night, war…)', f_change:'How religion and modern life changed the giving of names',
+      add_row:'+ Add a row', row:'Row',
+      mg_name:'Name', mg_places:'Where they live', mg_lang_diff:'Choose whether there are language differences', mg_lang_text:'Describe the language differences', mg_one_desc:'History or customs (at least one)', mg_gender:'Who the name is for', mg_meaning:'Meaning of the name', mg_when:'When it is given', mg_clan_of:'Clan or area', mg_who:'Who gives the name', mg_order:'At least one birth-order row', mg_order_row:'Every row needs a position and names', mg_know:'How you know this', mg_photo_consent:'Confirm about people in the photo', mg_video:'The YouTube link is not valid'
+    }
+  }
+  for (const l of ['sw','en']) Object.assign(T[l], TX[l])
+
+  const WHEN_OPTS = [['first','w_first'],['order','w_order'],['event','w_event'],['ancestor','w_ancestor'],['other','w_other']]
+  // Field types: text, area, select, audio, list, media. req: true, or a function(d) => bool
+  const KINDS = {
+    clan: { label:'kind_clan', cards: [
+      { n:'c1', col:'green', fields:[
+        { k:'name_local', type:'text', req:true, l:'f_name_local', m:'mg_name' },
+        { k:'audio_url', type:'audio' },
+        { k:'variants', type:'text', l:'f_variants' },
+        { k:'name_sw', type:'text', l:'f_name_sw_opt' } ] },
+      { n:'c2', col:'terra', fields:[ { k:'places', type:'area', req:true, l:'f_places', m:'mg_places' } ] },
+      { n:'c3', col:'green', fields:[
+        { k:'lang_diff', type:'select', req:true, l:'f_lang_diff', m:'mg_lang_diff', opts:[['yes','yes'],['no','no'],['unknown','unknown']] },
+        { k:'lang_diff_text', type:'area', req:d => d.lang_diff === 'yes', l:'f_lang_diff_text', ph:'f_lang_diff_ph', m:'mg_lang_text', showIf:d => d.lang_diff === 'yes' } ] },
+      { n:'c4', col:'terra', fields:[
+        { k:'history', type:'area', l:'f_history' },
+        { k:'traditions', type:'area', l:'f_traditions' },
+        { k:'famous', type:'list', l:'f_famous', cols:[{k:'name',l:'f_famous_name',req:true},{k:'why',l:'f_famous_why'}] },
+        { k:'names_typ', type:'text', l:'f_names_typ' },
+        { k:'knowledge', type:'select', req:true, l:'f_knowledge_clan', m:'mg_know', opts:[['member','k_member'],['other','k_other'],['heard','k_heard']] } ],
+        check:d => (d.history || '').trim() || (d.traditions || '').trim() ? null : 'mg_one_desc' },
+      { n:'c5', col:'gold', fields:[ { k:'neighbors', type:'area', l:'f_neighbors', ph:'f_neighbors_ph' } ] },
+      { n:'c6', col:'green', fields:[ { k:'media', type:'media' } ] } ] },
+    name: { label:'kind_name', cards: [
+      { n:'n1', col:'green', fields:[
+        { k:'name_local', type:'text', req:true, l:'f_name_local', m:'mg_name' },
+        { k:'audio_url', type:'audio' },
+        { k:'variants', type:'text', l:'f_variants' },
+        { k:'gender', type:'select', req:true, l:'f_gender', m:'mg_gender', opts:[['boy','g_boy'],['girl','g_girl'],['both','g_both']] } ] },
+      { n:'n2', col:'terra', fields:[
+        { k:'meaning', type:'area', req:true, l:'f_meaning', m:'mg_meaning' },
+        { k:'meaning_more', type:'area', l:'f_meaning_more' } ] },
+      { n:'n3', col:'green', fields:[
+        { k:'when', type:'select', req:true, l:'f_when', m:'mg_when', opts:WHEN_OPTS },
+        { k:'when_text', type:'area', l:'f_when_text' } ] },
+      { n:'n4', col:'gold', fields:[
+        { k:'clan_of', type:'text', req:true, l:'f_clan_of', m:'mg_clan_of' },
+        { k:'use_now', type:'select', l:'f_use_now', opts:[['common','u_common'],['some','u_some'],['old','u_old']] },
+        { k:'short', type:'text', l:'f_short' },
+        { k:'bearers', type:'text', l:'f_bearers' },
+        { k:'knowledge', type:'select', req:true, l:'f_knowledge', m:'mg_know', opts:[['self','k_self'],['heard','k_heard']] } ] } ] },
+    custom: { label:'kind_custom', cards: [
+      { n:'m1', col:'green', fields:[
+        { k:'who', type:'area', req:true, l:'f_who', m:'mg_who' },
+        { k:'ceremony', type:'area', l:'f_ceremony' } ] },
+      { n:'m2', col:'terra', fields:[
+        { k:'order', type:'list', req:true, l:'f_order', m:'mg_order', rowMsg:'mg_order_row', cols:[{k:'pos',l:'f_order_pos',req:true},{k:'names',l:'f_order_names',req:true},{k:'note',l:'f_order_note'}] } ] },
+      { n:'m3', col:'gold', fields:[
+        { k:'event_names', type:'area', l:'f_event_names' },
+        { k:'change', type:'area', l:'f_change' },
+        { k:'knowledge', type:'select', req:true, l:'f_knowledge', m:'mg_know', opts:[['self','k_self'],['heard','k_heard']] } ] } ] }
+  }
+  const SECTION_KINDS = { clans:['clan'], names:['name','custom'] }
+  const GEN = SECTION !== 'food'
+  const kindFields = kind => KINDS[kind].cards.flatMap(c => c.fields)
+  function genEmpty(kind) {
+    const d = { kind }
+    for (const f of kindFields(kind)) {
+      if (f.type === 'list') d[f.k] = [ {} ]
+      else if (f.type === 'media') { d.photo_url = ''; d.photo_consent = false; d.video_url = '' }
+      else d[f.k] = ''
+    }
+    return d
+  }
   const t = k => T[lang][k] ?? k
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
   const UNITS = [['g','g'],['kg','kg'],['ml','ml'],['l','l'],['kikombe','kikombe / cup'],['kijiko','kijiko / spoon'],['konzi','konzi / handful'],['pcs','pcs / vipande'],['bana','pinch / chembe'],['other','…']]
 
-  const emptyData = () => ({ title_local:'', title_sw:'', audio_url:'', history:'', occasion:'', knowledge:'self', servings:'', ingredients:[newIng()], tools:'', steps:[newStep()], serving:'', photo_url:'', photo_consent:false, video_url:'' })
+  const emptyData = kind => GEN ? genEmpty(kind) : ({ title_local:'', title_sw:'', audio_url:'', history:'', occasion:'', knowledge:'self', servings:'', ingredients:[newIng()], tools:'', steps:[newStep()], serving:'', photo_url:'', photo_consent:false, video_url:'' })
   const newIng = () => ({ id:'i' + Math.random().toString(36).slice(2,8), sw:'', local:'', qty:'', unit:'g', sub:'' })
   const newStep = () => ({ text:'', uses:[], minutes:'', heat:'', sign:'' })
 
@@ -259,24 +406,25 @@
     const rows = entries.map(e => {
       const sp = speakers.find(s => s.id === e.speaker_id)
       return `<div class="c-list-item" onclick="openEntry('${e.id}')">
-        <div class="c-list-item__name">${esc(e.title || e.data?.title_local || t('untitled'))}
-          <div class="c-list-item__sub">${esc(e.data?.title_sw || '')}${sp ? ' · ' + esc(sp.full_name) : ''}</div></div>
+        <div class="c-list-item__name">${esc(e.title || e.data?.title_local || e.data?.name_local || (GEN && e.data?.kind ? t(KINDS[e.data.kind].label) : t('untitled')))}
+          <div class="c-list-item__sub">${esc(GEN ? (SECTION_KINDS[SECTION].length > 1 && e.data?.kind ? t(KINDS[e.data.kind].label) : '') : (e.data?.title_sw || ''))}${sp ? ' · ' + esc(sp.full_name) : ''}</div></div>
         <span class="c-st c-st--${e.status}">${t('st_' + e.status)}</span><span>›</span></div>`
     }).join('')
     document.getElementById('main').innerHTML = `
-      <div class="c-card c-card--green"><div class="c-card__title">${t('your_dishes')}</div>
-        ${rows || `<p class="c-card__hint">${t('none_yet')}</p>`}
-        <button class="btn btn--terracotta" style="margin-top:var(--space-md)" onclick="newEntry()">${t('add_dish')}</button></div>`
+      <div class="c-card c-card--green"><div class="c-card__title">${GEN ? t('your_items_' + SECTION) : t('your_dishes')}</div>
+        ${rows || `<p class="c-card__hint">${GEN ? t('none_yet_g') : t('none_yet')}</p>`}
+        ${GEN ? SECTION_KINDS[SECTION].map(k => `<button class="btn btn--terracotta" style="margin:var(--space-md) var(--space-sm) 0 0" onclick="newEntry('${k}')">${t('add_' + k)}</button>`).join('')
+              : `<button class="btn btn--terracotta" style="margin-top:var(--space-md)" onclick="newEntry()">${t('add_dish')}</button>`}</div>`
   }
-  window.newEntry = function() {
-    E = { id: null, speaker_id: speakers.length === 1 ? speakers[0].id : null, status: 'draft', review_note: '', data: emptyData() }
+  window.newEntry = function(kind) {
+    E = { id: null, speaker_id: speakers.length === 1 ? speakers[0].id : null, status: 'draft', review_note: '', data: emptyData(kind) }
     dirty = false; showMissing = false; localAudio = null; render(); window.scrollTo(0, 0)
   }
   window.openEntry = function(id) {
     const e = entries.find(x => x.id === id); if (!e) return
-    E = JSON.parse(JSON.stringify(e)); E.data = { ...emptyData(), ...(e.data || {}) }
-    if (!E.data.ingredients?.length) E.data.ingredients = [newIng()]
-    if (!E.data.steps?.length) E.data.steps = [newStep()]
+    E = JSON.parse(JSON.stringify(e)); E.data = { ...emptyData(e.data?.kind), ...(e.data || {}) }
+    if (!GEN) { if (!E.data.ingredients?.length) E.data.ingredients = [newIng()]; if (!E.data.steps?.length) E.data.steps = [newStep()] }
+    else for (const f of kindFields(E.data.kind)) if (f.type === 'list' && !E.data[f.k]?.length) E.data[f.k] = [ {} ]
     dirty = false; showMissing = false; localAudio = null; render(); window.scrollTo(0, 0)
   }
   window.backToList = function() {
@@ -286,7 +434,29 @@
 
   // ── EDITOR ────────────────────────────────────────────
   const locked = () => E && ['submitted', 'in_review', 'accepted', 'published', 'rejected'].includes(E.status)
+  const blank = v => v == null || String(v).trim() === ''
+  function genMissing() {
+    const d = E.data, m = [], kind = d.kind
+    for (const c of KINDS[kind].cards) {
+      for (const f of c.fields) {
+        if (f.type === 'list') {
+          const rows = (d[f.k] || []).filter(r => Object.values(r).some(v => !blank(v)))
+          if (f.req && !rows.length) m.push([f.k, t(f.m)])
+          if (rows.some(r => f.cols.some(cl => cl.req && blank(r[cl.k])))) m.push([f.k, t(f.rowMsg || f.m || 'mg_name')])
+        } else if (f.type === 'media') {
+          if (d.photo_url && !d.photo_consent) m.push(['consent', t('mg_photo_consent')])
+          if (!isYT(d.video_url)) m.push(['video', t('mg_video')])
+        } else if (f.type !== 'audio') {
+          const need = typeof f.req === 'function' ? f.req(d) : f.req
+          if (need && blank(d[f.k])) m.push([f.k, t(f.m)])
+        }
+      }
+      if (c.check) { const r = c.check(d); if (r) m.push(['check', t(r)]) }
+    }
+    return m
+  }
   function missing() {
+    if (GEN) return genMissing()
     const d = E.data, m = []
     if (!d.title_local.trim()) m.push(['title_local', t('m_title_local')])
     if (!d.title_sw.trim()) m.push(['title_sw', t('m_title_sw')])
@@ -338,6 +508,7 @@
   }
 
   function renderEditor() {
+    if (GEN) return genRenderEditor()
     const d = E.data, L = locked(), m = missing()
     const dis = L ? 'disabled' : ''
     const audioSt = recording ? t('rec_on') : (d.audio_url ? t('rec_ok') : t('rec_tip'))
@@ -387,6 +558,60 @@
       ${L ? '' : `<div class="c-bar"><button class="btn btn--secondary" onclick="saveEntry(false)">${t('save')}</button><button class="btn btn--primary" onclick="saveEntry(true)">${t('submit')}</button></div>`}`
   }
 
+
+  // ── GENERIC EDITOR (clans, names) ─────────────────────
+  function fieldHtml(f, d, dis) {
+    const reqOn = typeof f.req === 'function' ? f.req(d) : f.req
+    const star = reqOn ? ' <span class="c-req">*</span>' : ''
+    const isBad = reqOn && showMissing && blank(d[f.k])
+    const bc = isBad ? ' bad' : ''
+    if (f.showIf && !f.showIf(d)) return ''
+    const lab = f.l ? `<label class="c-label">${t(f.l)}${star}</label>` : ''
+    if (f.type === 'text') return `${lab}<input class="c-in${bc}" value="${esc(d[f.k])}" oninput="setF('${f.k}',this.value)">`
+    if (f.type === 'area') return `${lab}<textarea class="c-ta${bc}" ${f.ph ? `placeholder="${esc(t(f.ph))}"` : ''} oninput="setF('${f.k}',this.value)">${esc(d[f.k])}</textarea>`
+    if (f.type === 'select') return `${lab}<select class="c-sel${bc}" onchange="setF('${f.k}',this.value);${f.k === 'lang_diff' ? 'renderEditor()' : ''}"><option value="">${t('sel_pick')}</option>${f.opts.map(o => `<option value="${o[0]}" ${d[f.k] === o[0] ? 'selected' : ''}>${t(o[1])}</option>`).join('')}</select>`
+    if (f.type === 'audio') {
+      const audioSt = recording ? t('rec_on') : (d.audio_url ? t('rec_ok') : t('rec_tip'))
+      return `<div class="c-audio"><button class="rb rb--rec ${recording ? 'on' : ''}" onclick="toggleRec()" ${dis}>🎙</button>${d.audio_url || localAudio ? '<button class="rb rb--play" onclick="playAudio()">▶</button>' : ''}<span class="st" id="recSt">${audioSt}</span></div>`
+    }
+    if (f.type === 'list') {
+      const rows = (d[f.k] || []).map((r, i) => `
+        <div class="c-item"><div class="c-item__top"><span class="c-item__n">${t('row')} ${i + 1}</span>
+          ${d[f.k].length > 1 ? `<button class="c-del" onclick="delRow('${f.k}',${i})" ${dis}>✕ ${t('del')}</button>` : ''}</div>
+          <div class="c-row">${f.cols.map(cl => `<div><label class="c-label">${t(cl.l)}${cl.req ? ' <span class="c-req">*</span>' : ''}</label><input class="c-in${showMissing && cl.req && Object.values(r).some(v => !blank(v)) && blank(r[cl.k]) ? ' bad' : ''}" value="${esc(r[cl.k])}" oninput="setRow('${f.k}',${i},'${cl.k}',this.value)"></div>`).join('')}</div></div>`).join('')
+      return `${lab}${rows}<button class="c-add" onclick="addRow('${f.k}')" ${dis}>${t('add_row')}</button>`
+    }
+    if (f.type === 'media') return `
+      <label class="c-label">${t('f_photo_opt')}</label>
+      <div class="c-photo">${d.photo_url ? `<img src="${esc(d.photo_url)}" alt="">` : ''}
+        <label class="btn btn--secondary" id="photoBtn" style="cursor:pointer">${d.photo_url ? t('change_photo') : t('pick_photo')}<input type="file" accept="image/*" hidden onchange="pickPhoto(this)" ${dis}></label></div>
+      ${d.photo_url ? `<label class="c-check" style="${showMissing && !d.photo_consent ? 'border-color:var(--terracotta)' : ''}"><input type="checkbox" ${d.photo_consent ? 'checked' : ''} onchange="setF('photo_consent',this.checked)"><span>${t('f_consent')}</span></label>` : ''}
+      <label class="c-label">${t('f_video_opt')}</label><input class="c-in" placeholder="https://youtu.be/…" value="${esc(d.video_url)}" oninput="setF('video_url',this.value)" onchange="checkVideo(this)">
+      <div class="c-card__hint" style="margin-top:6px" id="videoHint">${t('video_hint')}</div>`
+    return ''
+  }
+  function genRenderEditor() {
+    const d = E.data, L = locked(), m = missing(), dis = L ? 'disabled' : ''
+    const cards = KINDS[d.kind].cards.map((c, i) => `
+      <div class="c-card c-card--${c.col}"><div class="c-card__title"><span class="c-card__num">${i + 1}</span>${t(c.n)}</div><div class="c-card__hint">${t(c.n + 'h')}</div>
+        ${c.fields.map(f => fieldHtml(f, d, dis)).join('')}</div>`).join('')
+    document.getElementById('main').innerHTML = `
+      <button class="btn btn--ghost btn--sm" onclick="backToList()" style="margin-bottom:var(--space-md)">${t('back')}</button>
+      ${SECTION_KINDS[SECTION].length > 1 ? `<div class="c-card__hint" style="margin-bottom:var(--space-sm)"><b>${t(KINDS[d.kind].label)}</b></div>` : ''}
+      ${E.status === 'revision' && E.review_note ? `<div class="c-note"><b>${t('review_note')}</b><br>${esc(E.review_note)}</div>` : ''}
+      ${L ? `<div class="c-note">${t('locked')}${E.review_note ? '<br><b>' + t('review_note') + '</b> ' + esc(E.review_note) : ''}</div>` : ''}
+      ${showMissing && m.length ? `<div class="c-miss"><b>${t('miss_title')}</b><ul>${[...new Set(m.map(x => x[1]))].map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
+      ${speakers.length ? `<div class="c-card c-card--gold"><div class="c-card__title">${t('for_who')}</div>
+        <select class="c-sel" ${dis} ${E.id ? 'disabled' : ''} onchange="setSpeaker(this.value)"><option value="">${t('myself')}</option>
+        ${speakers.map(s => `<option value="${s.id}" ${E.speaker_id === s.id ? 'selected' : ''}>${esc(s.full_name)}</option>`).join('')}</select></div>` : ''}
+      <fieldset ${dis} style="border:0;padding:0;margin:0;min-width:0">${cards}</fieldset>
+      ${L ? '' : `<div class="c-bar"><button class="btn btn--secondary" onclick="saveEntry(false)">${t('save')}</button><button class="btn btn--primary" onclick="saveEntry(true)">${t('submit')}</button></div>`}`
+  }
+  window.renderEditor = renderEditor
+  window.addRow = k => { E.data[k].push({}); mark(); renderEditor() }
+  window.delRow = (k, i) => { E.data[k].splice(i, 1); mark(); renderEditor() }
+  window.setRow = (k, i, ck, v) => { E.data[k][i][ck] = v; mark() }
+
   // ── STATE SETTERS (no re-render while typing) ──────────
   const mark = () => { dirty = true }
   window.setF = (k, v) => { E.data[k] = v; mark() }
@@ -411,9 +636,10 @@
       const m = missing()
       if (m.length || !isYT(E.data.video_url)) { renderEditor(); window.scrollTo(0, 0); return }
     }
+    if (GEN) for (const f of kindFields(E.data.kind)) if (f.type === 'list') E.data[f.k] = E.data[f.k].filter(r => Object.values(r).some(v => !blank(v)))
     const row = {
       language_id: languageId, section: SECTION, speaker_id: E.speaker_id || null,
-      title: E.data.title_local.trim() || E.data.title_sw.trim() || null,
+      title: GEN ? ((E.data.name_local || '').trim() || t(KINDS[E.data.kind].label)) : (E.data.title_local.trim() || E.data.title_sw.trim() || null),
       data: E.data, status: submit ? 'submitted' : (E.status === 'revision' ? 'revision' : 'draft'),
       updated_at: new Date().toISOString()
     }
@@ -424,7 +650,7 @@
     E.id = res.data.id; E.status = res.data.status; dirty = false
     await loadEntries()
     if (submit) { toast(t('sent')); E = null; render(); window.scrollTo(0, 0) }
-    else { toast(t('saved')); renderEditor() }
+    else { if (GEN) for (const f of kindFields(E.data.kind)) if (f.type === 'list' && !E.data[f.k].length) E.data[f.k] = [ {} ]; toast(t('saved')); renderEditor() }
   }
 
   // ── AUDIO (title pronunciation) ────────────────────────

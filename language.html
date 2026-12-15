@@ -234,7 +234,7 @@
         share_soon:"Inakuja hivi karibuni",
         culture_label:"HAZINA YA UTAMADUNI",
         culture_empty:"Hakuna maudhui bado.",
-        culture_add:"Ongeza mapishi →",
+        culture_add:"Ongeza →",
         topics_grammar:"Sarufi", topics_vocab:"Msamiati", topics_game:"Mchezo",
         level_locked:"Bado haijaanza",
         badge_approved:"Imekubaliwa", badge_review:"Ukaguzi",
@@ -263,7 +263,8 @@
           tales:{name:"Hadithi na misemo",desc:"Ngano na methali"},
           rituals:{name:"Mila na desturi",desc:"Matambiko na sherehe"},
           beliefs:{name:"Imani",desc:"Dini na mila za kale"},
-          clans:{name:"Makoo na ukoo",desc:"Familia na mfumo wa jamii"}
+          clans:{name:"Makoo na ukoo",desc:"Familia na mfumo wa jamii"},
+          names:{name:"Majina",desc:"Majina ya jadi na maana zake"}
         }
       },
       en: {
@@ -280,7 +281,7 @@
         share_soon:"Coming soon",
         culture_label:"CULTURAL ARCHIVE",
         culture_empty:"No content yet.",
-        culture_add:"Add a dish →",
+        culture_add:"Add →",
         topics_grammar:"Grammar", topics_vocab:"Vocabulary", topics_game:"Game",
         level_locked:"Not started yet",
         badge_approved:"Approved", badge_review:"In review",
@@ -309,7 +310,8 @@
           tales:{name:"Tales & proverbs",desc:"Folk tales and sayings"},
           rituals:{name:"Rituals",desc:"Ceremonies and celebrations"},
           beliefs:{name:"Beliefs",desc:"Religion and ancient traditions"},
-          clans:{name:"Clans & lineage",desc:"Family and social structure"}
+          clans:{name:"Clans & lineage",desc:"Family and social structure"},
+          names:{name:"Names",desc:"Traditional names and their meanings"}
         }
       }
     }
@@ -606,7 +608,8 @@
       const items = t.culture_items
       const lid   = (langData && langData.id) || 'kikurya'
       // Sections that already have a contributor form
-      const forms = { food: `contributor/culture.html?section=food&lang=${encodeURIComponent(lid)}` }
+      const form  = sec => `contributor/culture.html?section=${sec}&lang=${encodeURIComponent(lid)}`
+      const forms = { food: form('food'), clans: form('clans'), names: form('names') }
       document.getElementById('cultureCards').innerHTML = Object.entries(items).map(([key, item]) => {
         const href = forms[key]
         const sub  = href ? `${t.culture_empty} · <span style="color:var(--terracotta);font-weight:500;">${t.culture_add}</span>` : t.culture_empty
