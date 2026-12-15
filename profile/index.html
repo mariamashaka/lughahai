@@ -108,6 +108,7 @@
         lf_family:'familia', lf_community:'kijiji / jamii', lf_school:'shuleni', lf_lived:'niliishi huko', lf_self:'nilijifunza mwenyewe', lf_other:'kwingine',
         s_work:'Elimu na kazi', work_h:'Hiari. Kwa anayeomba kuwa msimamizi ni lazima.', education:'Kiwango cha elimu', profession:'Kazi / taaluma',
         save:'Hifadhi', saved:'Imehifadhiwa', edit:'Hariri', cancel:'Ghairi', err:'Hitilafu: ',
+        game_title:'Mchezo', game_none:'Bado hujacheza.', game_lessons:'masomo yaliyokamilika', game_hero:'Shujaa wako:',
         roles_title:'Majukumu yangu', no_roles:'Kwa sasa una jukumu la mwanafunzi tu.',
         request_title:'Omba jukumu jipya', request_text:'Je, unazungumza lugha ya urithi? Omba jukumu la mzungumzaji au msimamizi. Tutawasiliana nawe.',
         blocked:'Jaza kwanza taarifa za lazima hapo juu ili kuomba jukumu.',
@@ -140,6 +141,7 @@
         lf_family:'family', lf_community:'village / community', lf_school:'school', lf_lived:'lived there', lf_self:'self-taught', lf_other:'other',
         s_work:'Education and work', work_h:'Optional. Required if you apply to be a moderator.', education:'Level of education', profession:'Profession / occupation',
         save:'Save', saved:'Saved', edit:'Edit', cancel:'Cancel', err:'Error: ',
+        game_title:'Game', game_none:'You have not played yet.', game_lessons:'lessons finished', game_hero:'Your hero:',
         roles_title:'My roles', no_roles:'You are a learner only for now.',
         request_title:'Request a new role', request_text:'Do you speak a heritage language? Request the speaker or moderator role. We will contact you.',
         blocked:'Fill in the required details above first to request a role.',
@@ -156,7 +158,7 @@
     const t = k => i18n[lang][k]
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]))
 
-    let user = null, languages = [], roles = [], M = null, editing = true, snap = '', hasSaved = false     // M = editable model
+    let user = null, languages = [], roles = [], M = null, editing = true, snap = '', hasSaved = false, game = { hero: '', list: [] }     // M = editable model
 
     window.setLang = function(l) {
       lang = l
@@ -198,13 +200,21 @@
       }
       try { languages = (await (await fetch('../data/languages.json')).json()).languages || [] }
       catch (e) { languages = [{ id:'kikurya', name:'Kikurya' }, { id:'kinyamwezi', name:'Kinyamwezi' }] }
-      const [p, o, l, r] = await Promise.all([
+      const [p, o, l, r, g] = await Promise.all([
         supabase.from('profiles').select('*').eq('id', user.id).maybeSingle(),
         supabase.from('profile_origins').select('side, people, closeness, created_at').eq('user_id', user.id).order('created_at'),
         supabase.from('profile_languages').select('language, level, learned_from, created_at').eq('user_id', user.id).order('created_at'),
-        supabase.from('user_roles').select('role, language_id, status').eq('user_id', user.id)
+        supabase.from('user_roles').select('role, language_id, status').eq('user_id', user.id),
+        supabase.from('game_state').select('key, value').eq('user_id', user.id)
       ])
       const pr = p.data || {}
+      const byLang = {}; let hero = ''
+      for (const x of g.data || []) {
+        if (x.key === 'lh_profile') { try { hero = JSON.parse(x.value).name || '' } catch (e) {} }
+        const m = x.key.match(/^lh_done_.+_([^_]+)$/)
+        if (m && x.value === '1') byLang[m[1]] = (byLang[m[1]] || 0) + 1
+      }
+      game = { hero, list: Object.entries(byLang).sort((a, b) => b[1] - a[1]) }
       roles = r.data || []
       M = {
         full_name: pr.full_name || user.user_metadata?.full_name || '', phone: pr.phone || user.user_metadata?.phone || '',
@@ -328,6 +338,13 @@
       </div>`
     }
 
+    function gameBlock() {
+      const langName = id => languages.find(l => l.id === id)?.name || id
+      return `<div class="card"><div class="card__title">${t('game_title')}</div>
+        ${game.hero ? `<div style="margin-bottom:6px"><span class="hint">${t('game_hero')}</span> <b>${esc(game.hero)}</b></div>` : ''}
+        ${game.list.length ? game.list.map(([id, n]) => `<div style="margin:4px 0">${ico('game')} <b>${esc(langName(id))}</b> · ${n} ${t('game_lessons')}</div>`).join('') : `<p class="hint">${t('game_none')}</p>`}</div>`
+    }
+
     function render() {
       const miss = missing(false)
       const hasApproved = roles.some(r => r.role !== 'learner' && r.status === 'approved' && r.language_id !== '*')
@@ -351,6 +368,8 @@
           : `<div class="banner banner--warn">${t(hasApproved ? 'banner_old' : 'banner_new')}<br><b>${t('missing')}</b><ul>${miss.map(k => `<li>${t(k)}</li>`).join('')}</ul></div>`}
 
         ${editing ? aboutEdit() : aboutView()}
+
+        ${gameBlock()}
 
         ${rolesBlock()}
 
