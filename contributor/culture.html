@@ -431,7 +431,7 @@
         { k:'change', type:'area', l:'f_change' },
         { k:'knowledge', type:'select', req:true, l:'f_knowledge', m:'mg_know', opts:[['self','k_self'],['heard','k_heard']] } ] } ] }
   }
-  const SECTION_KINDS = { clans:['clan'], names:['name','custom'], songs:['song'], dances:['dance'] }
+  const SECTION_KINDS = { clans:['clan'], names:['custom','name'], songs:['song'], dances:['dance'] }
   const GEN = SECTION !== 'food'
   const kindFields = kind => KINDS[kind].cards.flatMap(c => c.fields)
   function genEmpty(kind) {
