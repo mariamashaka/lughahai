@@ -609,7 +609,7 @@
       const lid   = (langData && langData.id) || 'kikurya'
       // Sections that already have a contributor form
       const form  = sec => `contributor/culture.html?section=${sec}&lang=${encodeURIComponent(lid)}`
-      const forms = { food: form('food'), clans: form('clans'), names: form('names') }
+      const forms = { food: form('food'), clans: form('clans'), names: form('names'), songs: form('songs'), dances: form('dances') }
       document.getElementById('cultureCards').innerHTML = Object.entries(items).map(([key, item]) => {
         const href = forms[key]
         const sub  = href ? `${t.culture_empty} · <span style="color:var(--terracotta);font-weight:500;">${t.culture_add}</span>` : t.culture_empty
