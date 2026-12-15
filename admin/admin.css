@@ -1,0 +1,14 @@
+/* Admin area: the same site style, but deep blue instead of green. Terracotta stays. */
+body.admin {
+  --green-deep:  #1F1B6B;
+  --green-mid:   #3A33B5;
+  --green-soft:  #6459D6;
+  --green-pale:  #B8B3EE;
+  --green-mist:  #DEDBF8;
+  --text-dark:   #1C1A3A;
+  --text-mid:    #46446E;
+  --text-soft:   #7C7A9E;
+  --text-muted:  #A3A2C0;
+  --shadow-warm: rgba(31, 27, 107, 0.12);
+  --shadow-deep: rgba(31, 27, 107, 0.22);
+}

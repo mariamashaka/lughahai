@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lugha Hai — Admin · Uhasibu</title>
   <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="admin.css"/>
   <style>
     .lang-switcher{display:flex;align-items:center;background:var(--cream-dark);border-radius:var(--radius-xl);padding:3px;gap:2px}
     .lang-switcher__btn{padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.9rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition)}
@@ -62,7 +63,7 @@
     @media(max-width:900px){.admin-layout{grid-template-columns:1fr}.admin-sidebar{position:static;height:auto}}
   </style>
 </head>
-<body class="site">
+<body class="site admin">
 
 <nav class="nav">
   <div class="container" style="max-width:100%;padding:0 var(--space-lg);">
@@ -90,7 +91,8 @@
     <a href="users.html" class="admin-nav-link"><span class="admin-nav-link__icon">👥</span><span>Watumiaji</span></a>
     <a href="speakers.html" class="admin-nav-link"><span class="admin-nav-link__icon">🎙️</span><span>Wasemaji</span></a>
     <a href="topics.html" class="admin-nav-link"><span class="admin-nav-link__icon">📚</span><span>Mada na Bei</span></a>
-    <a href="disputes.html" class="admin-nav-link"><span class="admin-nav-link__icon">⚠️</span><span>Pingamizi</span></a>
+    <a href="moderation.html" class="admin-nav-link"><span class="admin-nav-link__icon">✅</span><span>Ukaguzi</span></a>
+      <a href="disputes.html" class="admin-nav-link"><span class="admin-nav-link__icon">⚠️</span><span>Pingamizi</span></a>
     <div class="admin-sidebar__section">DATA</div>
     <a href="export.html" class="admin-nav-link"><span class="admin-nav-link__icon">⬇️</span><span>Hamisha data</span></a>
     <div style="padding:var(--space-lg);"><a href="../index.html" style="font-size:0.9rem;color:var(--green-pale);">← Angalia tovuti</a></div>

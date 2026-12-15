@@ -11,6 +11,8 @@ export function initLangSwitch(onChange) {
   const paint = () => {
     for (const l of ['sw', 'en']) document.getElementById('btn-' + l).classList.toggle('active', l === lang)
     document.documentElement.lang = lang
+    const me = document.getElementById('nav-profile')
+    if (me) me.textContent = lang === 'sw' ? '👤 Wasifu' : '👤 Profile'
   }
   for (const l of ['sw', 'en']) document.getElementById('btn-' + l).onclick = () => {
     lang = l

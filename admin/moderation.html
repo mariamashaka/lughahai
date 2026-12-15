@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lugha Hai — Admin · Ukaguzi</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="admin.css" />
+  <style>
+    .lang-switcher{display:flex;align-items:center;background:var(--cream-dark);border-radius:var(--radius-xl);padding:3px;gap:2px}
+    .lang-switcher__btn{padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.9rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition)}
+    .lang-switcher__btn.active{background:var(--white);color:var(--green-deep);box-shadow:0 1px 4px var(--shadow-warm)}
+    .admin-layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 65px)}
+    .admin-sidebar{background:var(--green-deep);padding:var(--space-lg) 0;position:sticky;top:65px;height:calc(100vh - 65px);overflow-y:auto}
+    .admin-sidebar__section{padding:var(--space-sm) var(--space-lg);font-size:0.875rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-pale);margin-top:var(--space-md)}
+    .admin-nav-link{display:flex;align-items:center;gap:var(--space-md);padding:var(--space-sm) var(--space-lg);font-size:0.95rem;color:var(--green-pale);transition:all var(--transition);cursor:pointer;border-left:3px solid transparent;text-decoration:none}
+    .admin-nav-link:hover{background:rgba(255,255,255,0.06);color:var(--cream)}
+    .admin-nav-link.active{background:rgba(255,255,255,0.10);color:var(--cream);border-left-color:var(--terracotta)}
+    .admin-nav-link__icon{font-size:1rem;width:20px;text-align:center}
+    .admin-content{padding:var(--space-xl);background:var(--cream);min-width:0}
+    .admin-page-title{font-size:1.4rem;font-weight:600;color:var(--green-deep);margin-bottom:var(--space-md)}
+    .hidden{display:none!important}
+    .muted{color:var(--text-soft)}
+
+    .chips{display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-bottom:var(--space-lg)}
+    .chip{padding:6px 16px;border-radius:99px;border:1px solid var(--cream-border);background:var(--white);color:var(--green-deep);font-size:0.95rem;cursor:pointer}
+    .chip:hover{border-color:var(--green-soft)}
+    .chip.active{background:var(--green-deep);color:var(--cream);border-color:var(--green-deep)}
+    .chip .n{display:inline-block;margin-left:6px;padding:0 7px;border-radius:99px;background:var(--terracotta);color:#fff;font-size:.8rem}
+
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:var(--space-md);margin-bottom:var(--space-xl)}
+    .stat{background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-md);padding:var(--space-md);box-shadow:0 2px 8px var(--shadow-warm)}
+    .stat b{display:block;font-family:var(--font-display);font-size:1.6rem;color:var(--green-deep)}
+    .stat span{font-size:.9rem;color:var(--text-soft)}
+    .stat.warn b{color:var(--terracotta)}
+
+    h2.sec{font-size:1.15rem;font-weight:600;color:var(--green-deep);margin:var(--space-xl) 0 var(--space-sm)}
+    .tbl-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-lg);box-shadow:0 2px 8px var(--shadow-warm)}
+    table.tbl{border-collapse:collapse;width:100%;font-size:.95rem}
+    table.tbl th,table.tbl td{padding:8px 12px;border-bottom:1px solid var(--cream-border);text-align:right;white-space:nowrap}
+    table.tbl th:first-child,table.tbl td:first-child{text-align:left;white-space:normal}
+    table.tbl thead th{background:var(--cream-dark);color:var(--green-deep);font-weight:600}
+    table.tbl tr.grp td{background:var(--cream);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-soft);font-weight:600;text-align:left}
+    table.tbl tr:last-child td{border-bottom:none}
+    table.tbl td.bad{color:var(--terracotta);font-weight:600}
+    table.tbl td.good{color:var(--green-mid);font-weight:600}
+
+    .card{background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-lg);padding:var(--space-lg);margin-bottom:var(--space-lg);box-shadow:0 2px 8px var(--shadow-warm)}
+    .card.done{opacity:.8}
+    .card .where{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-soft)}
+    .card h3{margin:2px 0 2px;font-size:1.1rem;color:var(--green-deep)}
+    .card .src{color:var(--text-soft);font-size:.95rem;margin-bottom:var(--space-md)}
+    .ans{border-top:1px solid var(--cream-border);padding:var(--space-md) 0}
+    .ans__who{font-size:.9rem;font-weight:600;color:var(--green-deep)}
+    .ans__txt{font-size:1.05rem;margin:2px 0}
+    .diff{background:#F3D3C2;border-radius:3px}
+    .tone{background:var(--gold-light);border-radius:3px}
+    .tgt{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm);margin:6px 0}
+    .tgt__name{font-size:.85rem;color:var(--text-soft);min-width:48px}
+    .play{border:1px solid var(--cream-border);background:var(--cream);border-radius:99px;padding:3px 12px;cursor:pointer}
+    .badge{font-size:.85rem;padding:2px 10px;border-radius:99px}
+    .badge.ok{background:var(--green-mist);color:var(--green-deep)}
+    .badge.wrong{background:#F3D3C2;color:#8A3B1B}
+    .note{font-size:.9rem;color:var(--text-mid);background:var(--cream);border-radius:var(--radius-sm);padding:6px 10px;margin:4px 0}
+    .dec{display:flex;gap:6px;margin-left:auto}
+    .dec button{padding:5px 14px;border-radius:99px;border:1px solid var(--cream-border);background:var(--white);font-size:.9rem;cursor:pointer;color:var(--green-deep)}
+    .dec button.on.ok{background:var(--green-mid);color:#fff;border-color:var(--green-mid)}
+    .dec button.on.wrong{background:var(--terracotta);color:#fff;border-color:var(--terracotta)}
+    .loading{text-align:center;padding:var(--space-2xl);color:var(--text-muted)}
+    .empty{text-align:center;padding:var(--space-2xl) 0;color:var(--text-soft)}
+    .help{font-size:.95rem;color:var(--text-mid);line-height:1.55;margin-bottom:var(--space-lg)}
+    @media(max-width:900px){.admin-layout{grid-template-columns:1fr}.admin-sidebar{position:static;height:auto}.admin-content{padding:var(--space-md)}}
+  </style>
+</head>
+<body class="site admin">
+
+<nav class="nav">
+  <div class="container" style="max-width:100%;padding:0 var(--space-lg);">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__logo">Lugha <span>Hai</span></a>
+      <div style="display:flex;align-items:center;gap:var(--space-md);">
+        <span style="font-size:0.9rem;color:var(--text-muted);">Msimamizi Mkuu</span>
+        <div class="lang-switcher">
+          <button class="lang-switcher__btn" id="btn-sw">SW</button>
+          <button class="lang-switcher__btn" id="btn-en">EN</button>
+        </div>
+        <a href="../auth/login.html" class="btn btn--ghost btn--sm">Toka</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="admin-layout">
+  <div class="admin-sidebar">
+    <div class="admin-sidebar__section">MUHTASARI</div>
+    <a href="index.html" class="admin-nav-link"><span class="admin-nav-link__icon">📊</span><span>Dashibodi</span></a>
+    <a href="accounting.html" class="admin-nav-link"><span class="admin-nav-link__icon">📋</span><span>Uhasibu</span></a>
+    <div class="admin-sidebar__section">MAUDHUI</div>
+    <a href="languages.html" class="admin-nav-link"><span class="admin-nav-link__icon">🌍</span><span>Lugha</span></a>
+    <a href="users.html" class="admin-nav-link"><span class="admin-nav-link__icon">👥</span><span>Watumiaji</span></a>
+    <a href="speakers.html" class="admin-nav-link"><span class="admin-nav-link__icon">🎙️</span><span>Wasemaji</span></a>
+    <a href="topics.html" class="admin-nav-link"><span class="admin-nav-link__icon">📚</span><span>Mada na Bei</span></a>
+    <a href="moderation.html" class="admin-nav-link active"><span class="admin-nav-link__icon">✅</span><span>Ukaguzi</span></a>
+    <a href="disputes.html" class="admin-nav-link"><span class="admin-nav-link__icon">⚠️</span><span>Pingamizi</span></a>
+    <div class="admin-sidebar__section">DATA</div>
+    <a href="export.html" class="admin-nav-link"><span class="admin-nav-link__icon">⬇️</span><span>Hamisha data</span></a>
+    <div style="padding:var(--space-lg);"><a href="../index.html" style="font-size:0.9rem;color:var(--green-pale);">← Angalia tovuti</a></div>
+  </div>
+
+  <div class="admin-content">
+    <div class="admin-page-title" id="pageTitle"></div>
+    <div class="chips" id="langBar"></div>
+    <div class="chips" id="tabBar"></div>
+    <div id="main"><div class="loading">…</div></div>
+  </div>
+</div>
+
+<script type="module">
+import { getUser, getUserRoles } from '../js/supabase.js'
+import { supabase, fetchAll, esc, loadTopics, initLangSwitch, lang, markKey, finKey,
+         targetsOf, valueOf, liveMark, answerState, RATE_PER_PHRASE, money } from '../moderator/mod.js'
+import { diffHtml } from '../moderator/diff.js'
+
+const T = {
+  sw: { title:'Ukaguzi wa wasimamizi', denied:'Ukurasa huu ni wa Msimamizi Mkuu tu.', loading:'Inapakia…',
+    tabSum:'Muhtasari', tabDis:'Yenye utata', checked:'Zimekaguliwa', started:'Zimeanza', waiting:'Zinasubiri',
+    disputed:'Zenye utata', value:'Thamani', paid:'Zimelipwa', balance:'Deni',
+    byTopic:'Kwa mada', byMod:'Kwa wasimamizi', topic:'Mada', moderator:'Msimamizi', answers:'Majibu', none:'Bado hakuna wasimamizi.',
+    grammar:'Sarufi', vocabulary:'Msamiati', game:'Mchezo', other:'Nyingine',
+    helpSum:'Jibu moja la msemaji = fungu moja. "Imekaguliwa" ni jibu lililowekewa alama zote na msimamizi akabonyeza "Imekamilika". Thamani = zilizokaguliwa × ' + RATE_PER_PHRASE + ' TZS.',
+    helpDis:'Hapa kuna vifungu ambavyo msimamizi aliandika "si sahihi" au "njia sahihi". Uamuzi wako unashinda wa msimamizi. Kilichokataliwa kinaondoka kwenye mchezo.',
+    open:'Zinazosubiri uamuzi', resolved:'Zilizoamuliwa', emptyDis:'Hakuna cha kuamua.',
+    text:'Maandishi', audio:'Sauti', ok:'Sahihi', wrong:'Si sahihi', says:'anasema', correct:'Njia sahihi', speaker:'Msemaji', err:'Hitilafu: ' },
+  en: { title:'Moderation', denied:'This page is for the admin only.', loading:'Loading…',
+    tabSum:'Summary', tabDis:'Disputed', checked:'Checked', started:'Started', waiting:'Waiting',
+    disputed:'Disputed', value:'Value', paid:'Paid', balance:'Owed',
+    byTopic:'By topic', byMod:'By moderator', topic:'Topic', moderator:'Moderator', answers:'Answers', none:'No moderators yet.',
+    grammar:'Grammar', vocabulary:'Vocabulary', game:'Game', other:'Other',
+    helpSum:'One speaker answer = one unit. "Checked" means every part was marked and the moderator pressed Done. Value = checked × ' + RATE_PER_PHRASE + ' TZS.',
+    helpDis:'Phrases where a moderator wrote "incorrect" or a "correct way". Your decision overrides the moderator. Rejected answers leave the game.',
+    open:'Waiting for your decision', resolved:'Decided', emptyDis:'Nothing to decide.',
+    text:'Text', audio:'Audio', ok:'Correct', wrong:'Incorrect', says:'says', correct:'Correct way', speaker:'Speaker', err:'Error: ' }
+}
+const t = k => T[lang][k]
+
+let admin = null, languages = [], current = null, tab = 'sum', showResolved = false, D = null
+const names = new Map()
+
+async function init() {
+  const user = await getUser()
+  if (!user) { location.href = '../auth/login.html'; return }
+  const roles = await getUserRoles(user.id)
+  if (!roles.some(r => r.role === 'admin' && r.language_id === '*')) {
+    document.getElementById('main').innerHTML = `<div class="empty">${T.sw.denied} / ${T.en.denied}</div>`
+    return
+  }
+  admin = user
+  languages = (await (await fetch('../data/languages.json')).json()).languages
+  const asked = new URLSearchParams(location.search).get('lang')
+  current = (languages.find(l => l.id === asked) || languages.find(l => l.id === 'kikurya') || languages[0]).id
+  initLangSwitch(render)
+  await load()
+}
+
+async function load() {
+  document.getElementById('main').innerHTML = `<div class="loading">${t('loading')}</div>`
+  try {
+    const [topics, subs, roles, payments] = await Promise.all([
+      loadTopics(),
+      fetchAll(() => supabase.from('submissions').select('id, topic_id, speaker_id').eq('language_id', current).order('id')),
+      fetchAll(() => supabase.from('user_roles').select('user_id, role, language_id, status').eq('role', 'moderator').in('language_id', [current, '*'])),
+      fetchAll(() => supabase.from('moderator_payments').select('moderator_id, amount_tzs').eq('language_id', current))
+    ])
+    const ids = subs.map(s => s.id)
+    const byId = Object.fromEntries(subs.map(s => [s.id, s]))
+    const responses = ids.length ? await fetchAll(() => supabase.from('phrase_responses')
+      .select('id, submission_id, phrase_id, translation, audio_url, speaker_id, created_at')
+      .in('submission_id', ids).eq('is_done', true).order('created_at').order('id')) : []
+    const mods = ids.length ? await fetchAll(() => supabase.from('moderations')
+      .select('id, submission_id, phrase_id, moderator_id, target, verdict, error_note, correct_text, checked_value, finished, decided_by_admin, created_at')
+      .in('submission_id', ids).order('created_at').order('id')) : []
+
+    // answers, numbered like the moderator sees them
+    const order = []
+    const answers = responses.map(r => {
+      const s = byId[r.submission_id]
+      const speaker = r.speaker_id || s.speaker_id || s.id
+      if (!order.includes(speaker)) order.push(speaker)
+      return { ...r, topic_id: s.topic_id, speaker, translation: (r.translation || '').trim() }
+    }).filter(a => a.translation || a.audio_url)
+    for (const a of answers) a.number = order.indexOf(a.speaker) + 1
+
+    // marks per moderator (same rules as on the moderator side) and admin decisions
+    const marksBy = new Map(), adminMarks = new Map()
+    for (const m of mods) {
+      if (m.decided_by_admin) {
+        for (const x of m.target === 'both' ? ['text', 'audio'] : [m.target]) adminMarks.set(markKey(m.submission_id, m.phrase_id, x), m)
+        continue
+      }
+      if (!marksBy.has(m.moderator_id)) marksBy.set(m.moderator_id, new Map())
+      const mk = marksBy.get(m.moderator_id)
+      if (!m.verdict) { mk.set(finKey(m.submission_id, m.phrase_id), m); continue }
+      for (const x of m.target === 'both' ? ['text', 'audio'] : [m.target]) mk.set(markKey(m.submission_id, m.phrase_id, x), m)
+    }
+
+    // names for moderators and speakers
+    const want = [...new Set([...roles.map(r => r.user_id), ...marksBy.keys(), ...order])].filter(x => x && !names.has(x))
+    if (want.length) {
+      const { data } = await supabase.from('profiles').select('id, full_name').in('id', want)
+      for (const p of data || []) names.set(p.id, p.full_name)
+    }
+    const moderatorIds = [...new Set([...roles.filter(r => r.status === 'approved').map(r => r.user_id), ...marksBy.keys()])]
+    const paid = new Map()
+    for (const p of payments) paid.set(p.moderator_id, (paid.get(p.moderator_id) || 0) + (p.amount_tzs || 0))
+
+    D = { topics, answers, marksBy, adminMarks, moderatorIds, paid }
+  } catch (e) {
+    document.getElementById('main').innerHTML = `<div class="empty">${t('err')}${esc(e.message || e)}</div>`
+    return
+  }
+  render()
+}
+
+// ── calculations ──────────────────────────────────────────────────
+const stateOf = a => {        // best state among all moderators
+  let best = 'waiting'
+  for (const mk of D.marksBy.values()) {
+    const s = answerState(mk, a)
+    if (s === 'checked') return 'checked'
+    if (s === 'started') best = 'started'
+  }
+  return best
+}
+
+// every (answer, target) where a moderator said "wrong" or wrote a correct way, grouped by topic + phrase
+function disputes() {
+  const groups = new Map()
+  for (const a of D.answers) for (const target of targetsOf(a)) {
+    const flags = []
+    for (const [modId, mk] of D.marksBy) {
+      const m = liveMark(mk, a, target)
+      if (m && (m.verdict === 'wrong' || (m.correct_text || '').trim())) flags.push({ modId, m })
+    }
+    if (!flags.length) continue
+    const key = a.topic_id + '|' + a.phrase_id
+    if (!groups.has(key)) groups.set(key, { topic_id: a.topic_id, phrase_id: a.phrase_id, flagged: new Set() })
+    groups.get(key).flagged.add(a.submission_id + '|' + target)
+  }
+  const out = []
+  for (const g of groups.values()) {
+    const open = [...g.flagged].some(k => {
+      const [sub, target] = k.split('|')
+      const a = D.answers.find(x => x.submission_id === sub && x.phrase_id === g.phrase_id)
+      return !adminDecision(a, target)
+    })
+    out.push({ ...g, open })
+  }
+  return out
+}
+
+function adminDecision(a, target) {
+  const m = D.adminMarks.get(markKey(a.submission_id, a.phrase_id, target))
+  if (!m) return null
+  if (m.checked_value != null && m.checked_value.trim() !== valueOf(a, target)) return null
+  return m
+}
+
+const phraseOf = (topicId, phraseId) => {
+  const topic = D.topics.find(x => x.id === topicId)
+  for (const b of topic?.blocks || []) { const p = b.phrases.find(x => x.id === phraseId); if (p) return p }
+  return null
+}
+
+// ── rendering ─────────────────────────────────────────────────────
+function render() {
+  document.getElementById('pageTitle').textContent = '✅ ' + t('title')
+  document.getElementById('langBar').innerHTML = languages.map(l =>
+    `<button class="chip ${l.id === current ? 'active' : ''}" data-lang="${esc(l.id)}">${esc(l.name || l.id)}</button>`).join('')
+  document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { current = b.dataset.lang; showResolved = false; load() })
+  if (!D) return
+  const dis = disputes()
+  const nOpen = dis.filter(d => d.open).length
+  document.getElementById('tabBar').innerHTML =
+    `<button class="chip ${tab === 'sum' ? 'active' : ''}" data-tab="sum">${t('tabSum')}</button>` +
+    `<button class="chip ${tab === 'dis' ? 'active' : ''}" data-tab="dis">${t('tabDis')}${nOpen ? `<span class="n">${nOpen}</span>` : ''}</button>`
+  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; render() })
+  if (tab === 'sum') renderSummary(dis); else renderDisputes(dis)
+}
+
+function renderSummary(dis) {
+  const main = document.getElementById('main')
+  const per = new Map()                      // topic id -> counts
+  const get = id => { if (!per.has(id)) per.set(id, { total: 0, checked: 0, started: 0, waiting: 0 }); return per.get(id) }
+  for (const a of D.answers) { const c = get(a.topic_id); c.total++; c[stateOf(a)]++ }
+  const dispBy = {}
+  for (const d of dis.filter(x => x.open)) dispBy[d.topic_id] = (dispBy[d.topic_id] || 0) + 1
+
+  const sum = { total: 0, checked: 0, started: 0, waiting: 0 }
+  for (const c of per.values()) for (const k in sum) sum[k] += c[k]
+  const typeName = { grammar: t('grammar'), vocabulary: t('vocabulary'), game: t('game') }
+  const groups = {}
+  for (const tp of D.topics) if (per.has(tp.id)) (groups[typeName[tp.type] ? tp.type : 'other'] ||= []).push(tp)
+
+  let rows = ''
+  for (const g of ['grammar', 'vocabulary', 'game', 'other']) {
+    if (!groups[g]) continue
+    rows += `<tr class="grp"><td colspan="7">${typeName[g] || t('other')}</td></tr>`
+    for (const tp of groups[g]) {
+      const c = per.get(tp.id), d = dispBy[tp.id] || 0
+      rows += `<tr><td>${esc(tp.name?.[lang] || tp.name?.en || tp.name || tp.id)}</td><td>${c.total}</td>` +
+        `<td class="good">${c.checked}</td><td>${c.started}</td><td>${c.waiting}</td>` +
+        `<td class="${d ? 'bad' : ''}">${d}</td><td>${money(c.checked * RATE_PER_PHRASE)}</td></tr>`
+    }
+  }
+
+  // moderators
+  let modRows = ''
+  let totalValue = 0, totalPaid = 0
+  for (const id of D.moderatorIds) {
+    const mk = D.marksBy.get(id) || new Map()
+    let checked = 0, started = 0
+    for (const a of D.answers) { const s = answerState(mk, a); if (s === 'checked') checked++; else if (s === 'started') started++ }
+    const value = checked * RATE_PER_PHRASE, paid = D.paid.get(id) || 0
+    totalValue += value; totalPaid += paid
+    modRows += `<tr><td>${esc(names.get(id) || id.slice(0, 8))}</td><td class="good">${checked}</td><td>${started}</td>` +
+      `<td>${money(value)}</td><td>${money(paid)}</td><td class="${value - paid > 0 ? 'bad' : ''}">${money(value - paid)}</td></tr>`
+  }
+
+  main.innerHTML = `
+    <p class="help">${t('helpSum')}</p>
+    <div class="stats">
+      <div class="stat"><b>${sum.checked}</b><span>${t('checked')}</span></div>
+      <div class="stat"><b>${sum.started}</b><span>${t('started')}</span></div>
+      <div class="stat"><b>${sum.waiting}</b><span>${t('waiting')}</span></div>
+      <div class="stat ${dis.some(d => d.open) ? 'warn' : ''}"><b>${dis.filter(d => d.open).length}</b><span>${t('disputed')}</span></div>
+      <div class="stat"><b>${money(totalValue)}</b><span>${t('value')}</span></div>
+      <div class="stat"><b>${money(totalPaid)}</b><span>${t('paid')}</span></div>
+    </div>
+    <h2 class="sec">${t('byMod')}</h2>
+    ${modRows ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('moderator')}</th><th>${t('checked')}</th><th>${t('started')}</th><th>${t('value')}</th><th>${t('paid')}</th><th>${t('balance')}</th></tr></thead><tbody>${modRows}</tbody></table></div>` : `<div class="muted">${t('none')}</div>`}
+    <h2 class="sec">${t('byTopic')}</h2>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('topic')}</th><th>${t('answers')}</th><th>${t('checked')}</th><th>${t('started')}</th><th>${t('waiting')}</th><th>${t('disputed')}</th><th>${t('value')}</th></tr></thead><tbody>${rows}</tbody></table></div>`
+}
+
+function renderDisputes(dis) {
+  const main = document.getElementById('main')
+  const open = dis.filter(d => d.open), done = dis.filter(d => !d.open)
+  const list = showResolved ? done : open
+  main.innerHTML = `
+    <p class="help">${t('helpDis')}</p>
+    <div class="chips">
+      <button class="chip ${!showResolved ? 'active' : ''}" id="showOpen">${t('open')} (${open.length})</button>
+      <button class="chip ${showResolved ? 'active' : ''}" id="showDone">${t('resolved')} (${done.length})</button>
+    </div>
+    ${list.length ? list.map(card).join('') : `<div class="empty">${t('emptyDis')}</div>`}`
+  document.getElementById('showOpen').onclick = () => { showResolved = false; render() }
+  document.getElementById('showDone').onclick = () => { showResolved = true; render() }
+  main.querySelectorAll('[data-play]').forEach(b => b.onclick = () => new Audio(b.dataset.play).play())
+  main.querySelectorAll('[data-dec]').forEach(b => b.onclick = () => decide(b))
+}
+
+function card(g) {
+  const topic = D.topics.find(x => x.id === g.topic_id)
+  const p = phraseOf(g.topic_id, g.phrase_id)
+  const group = D.answers.filter(a => a.topic_id === g.topic_id && a.phrase_id === g.phrase_id)
+  const open = g.open
+  const body = group.map(a => {
+    const others = group.filter(o => o !== a && o.translation).map(o => o.translation)
+    const who = `${t('speaker')} ${a.number}` + (names.get(a.speaker) ? ` · ${esc(names.get(a.speaker))}` : '')
+    const rows = targetsOf(a).map(target => {
+      const flagged = g.flagged.has(a.submission_id + '|' + target)
+      const marks = []
+      for (const [modId, mk] of D.marksBy) {
+        const m = liveMark(mk, a, target)
+        if (!m) continue
+        const who2 = esc(names.get(modId) || '')
+        marks.push(`<span class="badge ${m.verdict}">${who2} ${m.verdict === 'ok' ? '✓ ' + t('ok') : '✗ ' + t('wrong')}</span>` +
+          (m.error_note ? `<div class="note">${esc(m.error_note)}</div>` : '') +
+          (m.correct_text ? `<div class="note"><b>${t('correct')}:</b> ${esc(m.correct_text)}</div>` : ''))
+      }
+      const dec = adminDecision(a, target)
+      const key = `${a.submission_id}|${a.phrase_id}|${target}`
+      const buttons = flagged ? `<div class="dec">
+          <button class="ok ${dec?.verdict === 'ok' ? 'on' : ''}" data-dec="ok" data-key="${esc(key)}">✓ ${t('ok')}</button>
+          <button class="wrong ${dec?.verdict === 'wrong' ? 'on' : ''}" data-dec="wrong" data-key="${esc(key)}">✗ ${t('wrong')}</button></div>` : ''
+      const val = target === 'text'
+        ? `<div class="ans__txt">${diffHtml(a.translation, others)}</div>`
+        : `<button class="play" data-play="${esc(a.audio_url)}">▶</button>`
+      return `<div class="tgt"><span class="tgt__name">${t(target)}</span>${val}${buttons}</div>${marks.join('')}`
+    }).join('')
+    return `<div class="ans"><div class="ans__who">${who}</div>${rows}</div>`
+  }).join('')
+  return `<div class="card ${open ? '' : 'done'}">
+    <div class="where">${esc(topic?.name?.[lang] || topic?.name?.en || topic?.name || g.topic_id)} · ${esc(g.phrase_id)}</div>
+    <h3>${esc(p?.sw || '')}</h3><div class="src">${esc(p?.en || '')}</div>${body}</div>`
+}
+
+async function decide(btn) {
+  const [sub, phrase, target] = btn.dataset.key.split('|')
+  const a = D.answers.find(x => x.submission_id === sub && x.phrase_id === phrase)
+  if (!a) return
+  const verdict = btn.dataset.dec
+  const row = { submission_id: sub, phrase_id: phrase, moderator_id: admin.id, target, verdict,
+    checked_value: valueOf(a, target), decided_by_admin: true }
+  document.querySelectorAll('[data-dec]').forEach(b => b.disabled = true)
+  const { error } = await supabase.from('moderations').insert(row)
+  if (error) { alert(t('err') + error.message); document.querySelectorAll('[data-dec]').forEach(b => b.disabled = false); return }
+  D.adminMarks.set(markKey(sub, phrase, target), { ...row, created_at: new Date().toISOString() })
+  render()
+}
+
+init()
+</script>
+</body>
+</html>
