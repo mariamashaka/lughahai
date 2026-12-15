@@ -25,6 +25,7 @@
   <header class="mod-head">
     <div class="mod-main" style="padding-bottom:0">
       <a class="link" id="back" href="index.html"></a>
+      <div class="eyebrow" id="eyebrow"></div>
       <h1 id="title"></h1>
       <p id="subtitle"></p>
     </div>
@@ -230,7 +231,9 @@ app.addEventListener('input', e => {
   if (el.dataset.note) { const n = noteOpen[el.dataset.phrase]; n[el.dataset.note] = el.value; n.sent = false }
 })
 
-initLangSwitch(render)
+const paintEyebrow = () => { document.getElementById('eyebrow').textContent = lang === 'sw' ? 'Eneo la wasimamizi' : 'Moderator area' }
+initLangSwitch(() => { paintEyebrow(); render() })
+paintEyebrow()
 render()
 
 try {

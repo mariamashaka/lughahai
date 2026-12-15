@@ -24,6 +24,7 @@
   </nav>
   <header class="mod-head">
     <div class="mod-main" style="padding-bottom:0">
+      <div class="eyebrow" id="eyebrow"></div>
       <h1 id="title"></h1>
       <p id="subtitle"></p>
     </div>
@@ -93,7 +94,9 @@ function render() {
 }
 
 app.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { tab = b.dataset.tab; render() } })
-initLangSwitch(render)
+const paintEyebrow = () => { document.getElementById('eyebrow').textContent = lang === 'sw' ? 'Eneo la wasimamizi' : 'Moderator area' }
+initLangSwitch(() => { paintEyebrow(); render() })
+paintEyebrow()
 render()
 
 try {

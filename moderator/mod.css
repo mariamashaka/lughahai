@@ -42,3 +42,4 @@ a.topic:hover{border-color:var(--green-pale)}
 .link{border:none;background:none;color:var(--terracotta);font-size:.9rem;text-decoration:underline;padding:4px 0}
 .phrase__foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--space-sm);margin-top:var(--space-md);align-items:center}
 .err{color:#922b21;font-size:.9rem}
+.eyebrow{font-size:.875rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--terracotta);margin-bottom:4px}
