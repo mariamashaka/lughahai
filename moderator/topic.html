@@ -32,13 +32,13 @@
   </header>
   <main class="mod-main" id="app"></main>
   <script type="module">
-import { supabase, lang, initLangSwitch, esc, session, loadTopics, loadWork, answerState, liveMark, markKey, targetsOf, valueOf, money, RATE_PER_PHRASE } from './mod.js'
+import { supabase, lang, initLangSwitch, esc, session, loadTopics, loadWork, answerState, liveMark, markKey, finKey, allMarked, targetsOf, valueOf, money, RATE_PER_PHRASE } from './mod.js'
 import { diffHtml } from './diff.js'
 
 const T = {
   sw: { loading:'Inapakia…', back:'← Mada zote', denied:'Ukurasa huu ni wa wasimamizi.', missing:'Mada haikupatikana.',
     preview:'Unatazama tu: hakuna kitakachohifadhiwa.', speaker:'Msemaji', text:'Maandishi', audio:'Sauti', ok:'✓ Sahihi', wrong:'✗ Si sahihi',
-    play:'▶ Sikiliza', allok:'✓ Zote sahihi', why:'Kwa nini si sahihi?', whyAudio:'Tatizo la sauti (neno si sahihi, mkazo…)',
+    play:'▶ Sikiliza', finish:'Imekamilika ✓', reopen:'↩ Fungua tena', needAll:'Kagua maandishi na sauti zote kwanza.', allok:'✓ Zote sahihi (imekamilika)', why:'Kwa nini si sahihi?', whyAudio:'Tatizo la sauti (neno si sahihi, mkazo…)',
     correct:'Sahihi ni kusema hivi', save:'Hifadhi', comment:'Maelezo (mfano: ndivyo wasemavyo katika lahaja fulani)', addComment:'+ maelezo',
     note:'✉ Ujumbe kwa msimamizi mkuu', noteKind:'Kuhusu nini', kPhrase:'Sentensi ya Kiswahili / Kiingereza', kSpeaker:'Msemaji', kOther:'Jambo lingine',
     send:'Tuma', sent:'Ujumbe umetumwa', needWhy:'Andika sababu kwanza.', failed:'Haikuhifadhiwa. Jaribu tena.', noAudio:'hakuna sauti',
@@ -47,7 +47,7 @@ const T = {
     error:'Imeshindikana kupakia. Jaribu tena.' },
   en: { loading:'Loading…', back:'← All topics', denied:'This page is for moderators.', missing:'Topic not found.',
     preview:'View only: nothing will be saved.', speaker:'Speaker', text:'Text', audio:'Audio', ok:'✓ Correct', wrong:'✗ Wrong',
-    play:'▶ Listen', allok:'✓ All correct', why:'Why is it wrong?', whyAudio:'What is wrong with the audio (wrong word, stress…)',
+    play:'▶ Listen', finish:'Done ✓', reopen:'↩ Reopen', needAll:'Mark all the text and audio first.', allok:'✓ All correct (done)', why:'Why is it wrong?', whyAudio:'What is wrong with the audio (wrong word, stress…)',
     correct:'The correct way to say it', save:'Save', comment:'Comment (for example: said this way in a particular dialect)', addComment:'+ comment',
     note:'✉ Note to the admin', noteKind:'About', kPhrase:'The Swahili / English phrase', kSpeaker:'A speaker', kOther:'Something else',
     send:'Send', sent:'Note sent', needWhy:'Please write the reason first.', failed:'Not saved. Please try again.', noAudio:'no audio',
@@ -58,10 +58,11 @@ const T = {
 
 const app = document.getElementById('app')
 const topicId = new URLSearchParams(location.search).get('id')
-let S, topic, work, byPhrase = new Map(), filter = 'todo', failed = false
+let S, topic, work, byPhrase = new Map(), filter = 'all', failed = false
 const open = {}        // key -> { verdict, why, correct } : form being filled
 const noteOpen = {}    // phrase id -> { kind, speaker, body, sent }
 const busy = new Set()
+const expanded = new Set()   // finished phrases the moderator opened again
 let keep = new Set()   // phrases touched now stay on screen until the filter changes
 
 const phrases = () => topic.blocks.flatMap(b => b.phrases)
@@ -99,6 +100,11 @@ function phraseCard(p) {
   const note = noteOpen[p.id]
   const ctx = p['ctx_' + lang]
   const other = lang === 'sw' ? 'en' : 'sw'
+  const fin = done(p.id)
+  if (fin && !expanded.has(p.id)) {
+    return `<div class="box phrase phrase--done" id="p-${esc(p.id)}" data-act="toggle" data-phrase="${esc(p.id)}">
+      <span class="tick">✓</span><span class="phrase__src">${esc(p[lang])}</span><span class="chev">▾</span></div>`
+  }
   let html = `<div class="box phrase" id="p-${esc(p.id)}">
     <div class="phrase__src">${esc(p[lang])}<small>${esc(p[other])}${ctx ? ' · ' + esc(ctx) : ''}</small></div>`
   list.forEach((a, i) => {
@@ -108,9 +114,12 @@ function phraseCard(p) {
       ${targetsOf(a).map(x => verdictRow(a, x)).join('')}</div>`
   })
   html += `<div class="phrase__foot">
-      <button class="v ${done(p.id) && list.every(a => targetsOf(a).every(x => liveMark(work.marks, a, x).verdict === 'ok')) ? 'ok' : ''}" data-act="allok" data-phrase="${esc(p.id)}" ${busy.has(p.id) ? 'disabled' : ''}>${t.allok}</button>
+      ${fin ? `<button class="v" data-act="reopen" data-phrase="${esc(p.id)}">${t.reopen}</button>`
+            : `<button class="v" data-act="allok" data-phrase="${esc(p.id)}" ${busy.has(p.id) ? 'disabled' : ''}>${t.allok}</button>`}
       <button class="link" data-act="note" data-phrase="${esc(p.id)}">${t.note}</button>
     </div>
+    ${fin ? `<div class="row"><button class="link" data-act="toggle" data-phrase="${esc(p.id)}">▴</button></div>` :
+      `<div class="row"><button class="btn btn--primary" data-act="finish" data-phrase="${esc(p.id)}" ${busy.has(p.id) ? 'disabled' : ''}>${t.finish}</button></div>`}
     <div class="err" id="err-${esc(p.id)}"></div>`
   if (note) {
     const speakers = [...new Set(list.map(a => a.number))]
@@ -138,7 +147,8 @@ function render() {
   const withData = phrases().filter(p => answersOf(p.id).length)
   const checked = withData.flatMap(p => answersOf(p.id)).filter(a => answerState(work.marks, a) === 'checked').length
   const total = withData.reduce((n, p) => n + answersOf(p.id).length, 0)
-  document.getElementById('subtitle').textContent = `${S.language.name} · ${checked}/${total} · ${t.earned}: ${money(checked * RATE_PER_PHRASE)}`
+  document.getElementById('subtitle').textContent = S.language.name
+  const sticky = `<div class="sticky-stat"><span>✓ ${checked}/${total}</span><b>${money(checked * RATE_PER_PHRASE)}</b></div>`
 
   const visible = p => answersOf(p.id).length && (filter === 'all' || keep.has(p.id) || (filter === 'done') === done(p.id))
   let list = ''
@@ -146,7 +156,7 @@ function render() {
     const part = block.phrases.filter(visible)
     if (part.length) list += `<div class="group-title">${esc(block.label?.[lang] || '')}</div>` + part.map(phraseCard).join('')
   }
-  app.innerHTML = (S.canSave ? '' : `<div class="box box--warn">${t.preview}</div>`) +
+  app.innerHTML = sticky + (S.canSave ? '' : `<div class="box box--warn">${t.preview}</div>`) +
     `<div class="tabs">${['todo', 'done', 'all'].map(k => `<button class="tab ${filter === k ? 'active' : ''}" data-act="filter" data-filter="${k}">${t[k]}</button>`).join('')}</div>
     <p class="legend">${t.legend}</p>${list || `<p class="muted">${t.empty}</p>`}`
 }
@@ -161,13 +171,17 @@ async function write(phraseId, rows) {
     const { error } = await supabase.from('moderations').insert(rows)
     if (error) { console.error(error); return false }
   }
-  for (const r of rows) work.marks.set(markKey(r.submission_id, r.phrase_id, r.target), r)
+  for (const r of rows) work.marks.set(r.verdict ? markKey(r.submission_id, r.phrase_id, r.target) : finKey(r.submission_id, r.phrase_id), r)
   return true
 }
 
 const row = (a, target, verdict, why, correct) => ({
   submission_id: a.submission_id, phrase_id: a.phrase_id, moderator_id: S.user.id, target, verdict,
-  error_note: why?.trim() || null, correct_text: correct?.trim() || null, checked_value: valueOf(a, target)
+  error_note: why?.trim() || null, correct_text: correct?.trim() || null, checked_value: valueOf(a, target), finished: null
+})
+const finRow = (a, finished) => ({
+  submission_id: a.submission_id, phrase_id: a.phrase_id, moderator_id: S.user.id, target: 'both', verdict: null,
+  error_note: null, correct_text: null, checked_value: null, finished
 })
 
 async function save(phraseId, rows, after) {
@@ -187,12 +201,21 @@ app.addEventListener('click', async e => {
   if (act === 'filter') { filter = b.dataset.filter; keep = new Set(); render(); return }
   if (act === 'play') { player?.pause(); player = new Audio(b.dataset.url); player.play().catch(console.warn); return }
   if (act === 'note') { noteOpen[phrase] = noteOpen[phrase] ? null : { kind: 'phrase', body: '' }; keep.add(phrase); render(); return }
+  if (act === 'toggle') { expanded.has(phrase) ? expanded.delete(phrase) : expanded.add(phrase); render(); return }
+  if (act === 'finish' || act === 'reopen') {
+    const list = answersOf(phrase)
+    if (act === 'finish' && !list.every(a => allMarked(work.marks, a))) {
+      const el = document.getElementById('err-' + phrase); if (el) el.textContent = T[lang].needAll; return
+    }
+    await save(phrase, list.map(a => finRow(a, act === 'finish')), () => { act === 'finish' ? expanded.delete(phrase) : expanded.add(phrase) })
+    return
+  }
   if (act === 'allok') {
-    const rows = answersOf(phrase).flatMap(a => targetsOf(a).map(x => {
+    const rows = answersOf(phrase).flatMap(a => [...targetsOf(a).map(x => {
       const m = liveMark(work.marks, a, x)
       return row(a, x, 'ok', m?.verdict === 'ok' ? m.error_note : null)
-    }))
-    await save(phrase, rows, () => rows.forEach(r => delete open[markKey(r.submission_id, r.phrase_id, r.target)]))
+    }), finRow(a, true)])
+    await save(phrase, rows, () => { expanded.delete(phrase); rows.forEach(r => delete open[markKey(r.submission_id, r.phrase_id, r.target)]) })
     return
   }
   if (act === 'send') {

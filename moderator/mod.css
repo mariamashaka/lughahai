@@ -31,8 +31,9 @@ a.topic:hover{border-color:var(--green-pale)}
 .tone{background:var(--gold-light);color:#5c4600;border-radius:3px}
 .legend{font-size:.875rem;color:var(--text-soft);margin-bottom:var(--space-md)}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-sm)}
-.row__label{width:84px;font-size:.9rem;color:var(--text-mid)}
-.v{border:1.5px solid var(--cream-border);background:var(--white);border-radius:var(--radius-xl);padding:7px 16px;font-size:.95rem;color:var(--text-mid)}
+.row__label{width:74px;font-size:.9rem;color:var(--text-mid)}
+.row .link{flex-basis:100%;text-align:left}
+.v{border:1.5px solid var(--cream-border);background:var(--white);border-radius:var(--radius-xl);padding:6px 11px;font-size:.9rem;color:var(--text-mid);white-space:nowrap}
 .v.ok{background:var(--green-mist);border-color:var(--green-soft);color:var(--green-deep);font-weight:600}
 .v.wrong{background:#FDECEA;border-color:#c0564b;color:#922b21;font-weight:600}
 .play{border:none;background:var(--terracotta);color:var(--white);border-radius:var(--radius-xl);padding:7px 18px;font-size:.95rem}
@@ -43,3 +44,10 @@ a.topic:hover{border-color:var(--green-pale)}
 .phrase__foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--space-sm);margin-top:var(--space-md);align-items:center}
 .err{color:#922b21;font-size:.9rem}
 .eyebrow{font-size:.875rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--terracotta);margin-bottom:4px}
+@media(max-width:520px){.box{padding:var(--space-md)}.mod-main{padding-left:10px;padding-right:10px}.row{gap:6px}.row__label{width:70px}}
+.sticky-stat{position:sticky;top:64px;z-index:50;display:flex;justify-content:space-between;align-items:center;background:var(--green-deep);color:var(--cream);border-radius:var(--radius-xl);padding:8px 18px;margin-bottom:var(--space-md);box-shadow:0 4px 12px var(--shadow-warm)}
+.sticky-stat b{color:var(--gold-light)}
+.phrase--done{display:flex;align-items:center;gap:var(--space-sm);cursor:pointer;padding-top:10px;padding-bottom:10px;background:var(--green-mist);border-color:var(--green-pale)}
+.phrase--done .phrase__src{flex:1;font-size:1rem;font-weight:500}
+.phrase--done .tick{color:var(--green-deep);font-weight:700}
+.phrase--done .chev{color:var(--text-soft)}

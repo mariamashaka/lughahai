@@ -81,12 +81,13 @@ export async function loadWork(languageId, userId) {
     .select('id, submission_id, phrase_id, translation, audio_url, speaker_id, created_at')
     .in('submission_id', ids).eq('is_done', true).order('created_at').order('id'))
   const moderations = await fetchAll(() => supabase.from('moderations')
-    .select('submission_id, phrase_id, target, verdict, error_note, correct_text, checked_value, created_at')
+    .select('submission_id, phrase_id, target, verdict, error_note, correct_text, checked_value, finished, created_at')
     .in('submission_id', ids).eq('moderator_id', userId).eq('decided_by_admin', false)
     .order('created_at').order('id'))
 
   const marks = new Map()                     // the latest mark wins
   for (const m of moderations) {
+    if (!m.verdict) { marks.set(finKey(m.submission_id, m.phrase_id), m); continue }   // "done" / "reopened" marker
     for (const t of m.target === 'both' ? ['text', 'audio'] : [m.target]) {
       marks.set(markKey(m.submission_id, m.phrase_id, t), m)
     }
@@ -102,6 +103,7 @@ export async function loadWork(languageId, userId) {
   return { answers, marks }
 }
 
+export const finKey = (sub, phrase) => 'fin|' + sub + '|' + phrase
 export const markKey = (sub, phrase, target) => sub + '|' + phrase + '|' + target
 
 export const targetsOf = a => [a.translation && 'text', a.audio_url && 'audio'].filter(Boolean)
@@ -116,10 +118,15 @@ export function liveMark(marks, a, target) {
   return m
 }
 
+export const isFinished = (marks, a) => marks.get(finKey(a.submission_id, a.phrase_id))?.finished === true
+
+// "checked" (and paid) only when every part is marked AND the moderator pressed "Done"
 export function answerState(marks, a) {
   const t = targetsOf(a)
   const n = t.filter(x => liveMark(marks, a, x)).length
-  return n === 0 ? 'waiting' : n === t.length ? 'checked' : 'started'
+  if (n === 0) return 'waiting'
+  return n === t.length && isFinished(marks, a) ? 'checked' : 'started'
 }
+export const allMarked = (marks, a) => targetsOf(a).every(x => liveMark(marks, a, x))
 
 export const money = n => n.toLocaleString('en-US') + ' TZS'
