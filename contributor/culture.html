@@ -114,7 +114,7 @@
   </div>
 
   <div class="container">
-    <div class="c-wrap" id="main"><div class="loading">⏳</div></div>
+    <div class="c-wrap" id="main"><div class="loading"><img src="../assets/icons/loading.png" class="ico ico--wait" alt=""></div></div>
   </div>
 
   <script type="module">
@@ -163,8 +163,8 @@
       save:'Hifadhi', submit:'Tuma kwa ukaguzi', back:'← Rudi kwenye orodha',
       saved:'✓ Imehifadhiwa', sent:'✓ Imetumwa kwa ukaguzi. Asante!', save_err:'⚠️ Haikuhifadhiwa. Angalia mtandao na ujaribu tena.',
       miss_title:'Bado hujakamilisha:', m_title_local:'Jina kwa lugha yako', m_title_sw:'Jina kwa Kiswahili', m_servings:'Idadi ya watu', m_ing:'Angalau kiungo kimoja', m_ing_row:'Kila kiungo kinahitaji jina na kiasi', m_step:'Angalau hatua moja', m_step_row:'Kila hatua inahitaji maelezo na dakika', m_photo:'Picha ya chakula kilichokwisha', m_consent:'Kubali kuhusu watu kwenye picha',
-      rec_tip:'Bonyeza 🎙 kurekodi', rec_on:'⏺ Inarekodi... bonyeza kusimama', rec_up:'⏳ Inapakia...', rec_ok:'✓ Sauti imehifadhiwa', rec_err:'Ruhusa ya maikrofoni inahitajika',
-      photo_up:'⏳ Inapakia picha...', photo_err:'Picha haikupakiwa. Jaribu tena au mjulishe msimamizi.',
+      rec_tip:'Bonyeza 🎙 kurekodi', rec_on:'⏺ Inarekodi... bonyeza kusimama', rec_up:'<img src="../assets/icons/loading.png" class="ico ico--wait" alt=""> Inapakia...', rec_ok:'✓ Sauti imehifadhiwa', rec_err:'Ruhusa ya maikrofoni inahitajika',
+      photo_up:'<img src="../assets/icons/loading.png" class="ico ico--wait" alt=""> Inapakia picha...', photo_err:'Picha haikupakiwa. Jaribu tena au mjulishe msimamizi.',
       confirm_leave:'Una mabadiliko ambayo hayajahifadhiwa. Toka?', footer:'Lugha hai, zilizohifadhiwa kwa vizazi.'
     },
     en: {
@@ -198,8 +198,8 @@
       save:'Save', submit:'Submit for review', back:'← Back to the list',
       saved:'✓ Saved', sent:'✓ Submitted for review. Thank you!', save_err:'⚠️ Not saved. Check your connection and try again.',
       miss_title:'Still missing:', m_title_local:'Name in your language', m_title_sw:'Name in Swahili', m_servings:'Number of people', m_ing:'At least one ingredient', m_ing_row:'Every ingredient needs a name and an amount', m_step:'At least one step', m_step_row:'Every step needs a description and minutes', m_photo:'Photo of the finished dish', m_consent:'Confirm about people in the photo',
-      rec_tip:'Press 🎙 to record', rec_on:'⏺ Recording... press to stop', rec_up:'⏳ Uploading...', rec_ok:'✓ Audio saved', rec_err:'Microphone permission needed',
-      photo_up:'⏳ Uploading photo...', photo_err:'The photo was not uploaded. Try again or tell the admin.',
+      rec_tip:'Press 🎙 to record', rec_on:'⏺ Recording... press to stop', rec_up:'<img src="../assets/icons/loading.png" class="ico ico--wait" alt=""> Uploading...', rec_ok:'✓ Audio saved', rec_err:'Microphone permission needed',
+      photo_up:'<img src="../assets/icons/loading.png" class="ico ico--wait" alt=""> Uploading photo...', photo_err:'The photo was not uploaded. Try again or tell the admin.',
       confirm_leave:'You have unsaved changes. Leave?', footer:'Living languages, preserved for generations.'
     }
   }
@@ -663,7 +663,7 @@
       rec.onstop = async () => {
         stream.getTracks().forEach(x => x.stop()); recording = false
         const blob = new Blob(recChunks, { type: 'audio/webm' }); localAudio = URL.createObjectURL(blob)
-        renderEditor(); document.getElementById('recSt').textContent = t('rec_up')
+        renderEditor(); document.getElementById('recSt').innerHTML = t('rec_up')
         try {
           const key = languageId + '_culture_' + SECTION + '_' + (E.id || user.id.slice(0, 8)) + '_' + Date.now()
           const fd = new FormData(); fd.append('file', blob, key + '.webm'); fd.append('upload_preset', PRESET); fd.append('public_id', 'lughahai/culture/' + key)
@@ -680,7 +680,7 @@
   // ── PHOTO (shrunk in the browser: poor internet) ───────
   window.pickPhoto = async function(input) {
     const f = input.files && input.files[0]; if (!f) return
-    document.getElementById('photoBtn').firstChild.textContent = t('photo_up')
+    document.getElementById('photoBtn').firstChild.replaceWith(Object.assign(document.createElement('span'), { innerHTML: t('photo_up') }))
     try {
       const bmp = await createImageBitmap(f), k = Math.min(1, 1280 / Math.max(bmp.width, bmp.height))
       const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k)
