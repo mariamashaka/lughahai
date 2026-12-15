@@ -31,7 +31,7 @@
   </header>
   <main class="mod-main" id="app"></main>
   <script type="module">
-import { supabase, lang, initLangSwitch, esc, session, loadTopics, loadWork, answerState, money, RATE_PER_PHRASE } from './mod.js'
+import { supabase, lang, initLangSwitch, esc, session, loadTopics, loadWork, answerState, money, RATE_PER_PHRASE, loadExtraGroups } from './mod.js'
 
 const T = {
   sw: { title:'Ukaguzi', loading:'Inapakia…', denied:'Ukurasa huu ni wa wasimamizi. Omba nafasi ya msimamizi kwenye wasifu wako.',
@@ -40,7 +40,7 @@ const T = {
     waiting:'Zinasubiri', started:'Zimeanzwa', checked:'Zimekaguliwa', earned:'Thamani ya kazi yako', paid:'Umelipwa',
     unit:'Hesabu ni ya majibu: sentensi moja ya msemaji mmoja. TZS 7,000 kwa majibu 100.',
     all:'Zote', todo:'Za kukagua', done:'Zilizokaguliwa', grammar:'Sarufi', vocabulary:'Msamiati', game:'Mchezo',
-    speakers:'wasemaji', phrases:'sentensi', empty:'Hakuna kitu hapa bado.', soon:'Maswali ya sarufi, marejeo, kamusi na utamaduni yataongezwa baadaye.',
+    speakers:'wasemaji', phrases:'sentensi', empty:'Hakuna kitu hapa bado.', soon:'Maswali ya sarufi mwishoni mwa mada, pamoja na ukaguzi wa marejeo, kamusi na utamaduni, vitafunguliwa baadaye.', emptyGroup:'Bado hakuna kitu cha kukagua hapa.', checkSoon:'Ukaguzi unakuja hivi karibuni', failedGroup:'Imeshindikana kupakia sehemu hii.',
     error:'Imeshindikana kupakia. Jaribu tena.' },
   en: { title:'Review', loading:'Loading…', denied:'This page is for moderators. Request the moderator role in your profile.',
     preview:'View only: you are not a moderator of this language, nothing will be saved.',
@@ -48,11 +48,11 @@ const T = {
     waiting:'Waiting', started:'Started', checked:'Checked', earned:'Value of your work', paid:'Paid to you',
     unit:'Counted in answers: one phrase from one speaker. TZS 7,000 per 100 answers.',
     all:'All', todo:'To check', done:'Checked', grammar:'Grammar', vocabulary:'Vocabulary', game:'Game',
-    speakers:'speakers', phrases:'phrases', empty:'Nothing here yet.', soon:'Grammar questions, reference, dictionary and culture will be added later.',
+    speakers:'speakers', phrases:'phrases', empty:'Nothing here yet.', soon:'Grammar questions at the end of each topic, and checking of the reference, dictionary and culture, will open later.', emptyGroup:'Nothing to check here yet.', checkSoon:'Checking opens soon', failedGroup:'Could not load this part.',
     error:'Could not load. Please try again.' }
 }
 const app = document.getElementById('app')
-let S, rows = [], paid = 0, tab = 'all', failed = false
+let S, rows = [], extra = [], paid = 0, tab = 'all', failed = false
 
 function render() {
   const t = T[lang]
@@ -62,21 +62,31 @@ function render() {
   if (S.denied) { app.innerHTML = `<div class="box box--warn">${t.denied}</div>`; return }
   document.getElementById('subtitle').textContent = S.language.name
   const sum = k => rows.reduce((n, r) => n + r[k], 0)
-  const shown = rows.filter(r => tab === 'all' || (tab === 'todo' ? r.waiting + r.started > 0 : r.checked === r.total))
   const picker = S.allowed.length > 1 ? `<div class="tabs">${S.allowed.map(l =>
     `<a class="tab ${l.id === S.language.id ? 'active' : ''}" href="?lang=${esc(l.id)}">${esc(l.name)}</a>`).join('')}</div>` : ''
-  let list = ''
-  for (const type of ['grammar', 'vocabulary', 'game']) {
-    const part = shown.filter(r => r.type === type)
-    if (!part.length) continue
-    list += `<div class="group-title">${t[type]}</div>` + part.map(r => `
+  const pass = r => tab === 'all' || (tab === 'todo' ? r.waiting + r.started > 0 : r.total > 0 && r.checked === r.total)
+  const phraseBox = r => `
       <a class="box topic" href="topic.html?lang=${esc(S.language.id)}&id=${esc(r.id)}">
         <h3>${esc(r.name[lang])}</h3>
         <div class="muted">${r.phrases} ${t.phrases} · ${r.speakers} ${t.speakers}<br>
           ${t.waiting}: ${r.waiting} · ${t.started}: ${r.started} · ${t.checked}: ${r.checked} · ${money(r.checked * RATE_PER_PHRASE)}</div>
         <div class="bar"><i style="width:${Math.round(r.checked / r.total * 100)}%"></i></div>
-      </a>`).join('')
+      </a>`
+  const extraBox = r => `
+      <${r.href ? 'a' : 'div'} class="box topic" ${r.href ? `href="${esc(r.href)}"` : ''}>
+        <h3>${esc(r.name[lang])}</h3>
+        <div class="muted">${r.total} ${r.unit[lang]}<br>
+          ${t.waiting}: ${r.waiting} · ${t.started}: ${r.started} · ${t.checked}: ${r.checked}${r.href ? '' : `<br><i>${t.checkSoon}</i>`}</div>
+        <div class="bar"><i style="width:${Math.round(r.checked / r.total * 100)}%"></i></div>
+      </${r.href ? 'a' : 'div'}>`
+  const section = (title, items, box, failedPart) => {
+    const part = items.filter(pass)
+    return `<div class="group-title">${title}</div>` +
+      (failedPart ? `<p class="muted">${t.failedGroup}</p>` : part.length ? part.map(box).join('') : `<p class="muted">${t.emptyGroup}</p>`)
   }
+  let list = ''
+  for (const type of ['grammar', 'vocabulary', 'game']) list += section(t[type], rows.filter(r => r.type === type), phraseBox)
+  for (const g of extra) list += section(g.title[lang], g.rows, extraBox, g.failed)
   app.innerHTML = picker +
     (S.canSave ? '' : `<div class="box box--warn">${t.preview}</div>`) +
     `<div class="box box--hint">${t.hint}</div>
@@ -89,7 +99,7 @@ function render() {
     </div>
     <p class="legend">${t.unit}</p>
     <div class="tabs">${['all', 'todo', 'done'].map(k => `<button class="tab ${tab === k ? 'active' : ''}" data-tab="${k}">${t[k]}</button>`).join('')}</div>
-    ${list || `<p class="muted">${t.empty}</p>`}
+    ${list}
     <p class="muted">${t.soon}</p>`
 }
 
@@ -107,6 +117,7 @@ try {
       supabase.from('moderator_payments').select('amount_tzs').eq('moderator_id', s.user.id).eq('language_id', s.language.id)
     ])
     paid = (pay.data || []).reduce((n, p) => n + p.amount_tzs, 0)
+    extra = await loadExtraGroups(s.language.id)
     for (const topic of topics) {
       const ids = new Set(topic.blocks.flatMap(b => b.phrases.map(p => p.id)))
       const answers = work.answers.filter(a => a.topic_id === topic.id && ids.has(a.phrase_id))

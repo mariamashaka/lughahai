@@ -131,3 +131,62 @@ export function answerState(marks, a) {
 export const allMarked = (marks, a) => targetsOf(a).every(x => liveMark(marks, a, x))
 
 export const money = n => n.toLocaleString('en-US') + ' TZS'
+
+// ── Check lists beyond phrases ───────────────────────────────────────
+// Each source below answers "what is waiting for this moderator" in one shape, so a new kind of
+// material only needs one more entry here. A row: { id, name:{sw,en}, unit:{sw,en}, href|null,
+// total, waiting, started, checked }. A row with no href has no check page yet.
+const CULTURE_NAMES = {
+  food:   { sw: 'Chakula cha jadi', en: 'Traditional food' },
+  clans:  { sw: 'Makoo na ukoo', en: 'Clans & lineage' },
+  names:  { sw: 'Majina', en: 'Names' }
+}
+
+async function referenceRows(languageId) {
+  const sections = (await (await fetch('../data/reference/sections.json')).json()).sections
+  const { data, error } = await supabase.from('reference_fill').select('section_id, marks').eq('language_id', languageId)
+  if (error) throw error
+  const rows = []
+  for (const s of sections) {
+    const cards = (data || []).filter(c => c.section_id === s.id)
+    const ready = cards.filter(c => (c.marks || []).includes('ready')).length
+    const waiting = cards.filter(c => (c.marks || []).includes('moderator') && !(c.marks || []).includes('ready')).length
+    if (!ready && !waiting) continue                 // appears once the admin hands cards over
+    rows.push({ id: s.id, name: s.name, unit: { sw: 'kadi', en: 'cards' }, href: null,
+      total: ready + waiting, waiting, started: 0, checked: ready })
+  }
+  return rows
+}
+
+async function cultureRows(languageId) {
+  const { data, error } = await supabase.from('culture_entries').select('section, status').eq('language_id', languageId)
+  if (error) throw error
+  const bySection = new Map()
+  for (const e of data || []) {
+    if (e.status === 'draft') continue
+    if (!bySection.has(e.section)) bySection.set(e.section, { id: e.section, name: CULTURE_NAMES[e.section] || { sw: e.section, en: e.section },
+      unit: { sw: 'makala', en: 'articles' }, href: null, total: 0, waiting: 0, started: 0, checked: 0 })
+    const r = bySection.get(e.section)
+    r.total++
+    if (e.status === 'submitted') r.waiting++
+    else if (e.status === 'in_review' || e.status === 'revision') r.started++
+    else r.checked++                                  // accepted, rejected, published: decided
+  }
+  return [...bySection.values()]
+}
+
+// The dictionary has no data source yet: the group exists, so it fills in by itself once there is one.
+const dictionaryRows = async () => []
+
+export const EXTRA_GROUPS = [
+  { key: 'reference',  title: { sw: 'Mwongozo wa sarufi', en: 'Grammar reference' }, load: referenceRows },
+  { key: 'dictionary', title: { sw: 'Kamusi', en: 'Dictionary' },                    load: dictionaryRows },
+  { key: 'culture',    title: { sw: 'Utamaduni', en: 'Culture' },                    load: cultureRows }
+]
+
+export async function loadExtraGroups(languageId) {
+  return Promise.all(EXTRA_GROUPS.map(async g => {
+    try { return { key: g.key, title: g.title, rows: await g.load(languageId) } }
+    catch (e) { console.warn(g.key, e); return { key: g.key, title: g.title, rows: [], failed: true } }
+  }))
+}
