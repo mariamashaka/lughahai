@@ -16,6 +16,8 @@
     .c-head h1 { font-family:var(--font-display);font-size:1.9rem;color:var(--cream);margin:0 0 var(--space-xs); }
     .c-head p { color:var(--green-mist);font-size:0.95rem;max-width:640px;line-height:1.6;margin:0; }
     .c-wrap { max-width:760px;margin:0 auto;padding-bottom:var(--space-2xl); }
+    .c-pre { margin:0 0 var(--space-md) 18px;padding:0;line-height:1.55;font-size:0.95rem;color:var(--text-mid); }
+    .c-pre li { margin-bottom:8px; }
 
     .c-card { background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-lg);padding:var(--space-lg);margin-bottom:var(--space-lg);box-shadow:0 2px 8px var(--shadow-warm); }
     .c-card--green { border-left:6px solid var(--green-soft); }
@@ -256,6 +258,27 @@
       hh7:'Ndani ya nyumba', hh7h:'Mpangilio wa ndani na kazi za nyumba.', f_interior:'Mpangilio: nani analala wapi, jiko, vitu', f_functions:'Kazi nyingine za nyumba',
       hh8:'Nyumba inapoisha', hh8h:'Nini kinafanyika nyumba ikiachwa, mmiliki akihama au akifa? Kuna makatazo?', f_ending:'Mwisho wa nyumba',
       hh9:'Katika makabila mengine', hh9h:'Si lazima. Ukijua, andika.', f_others:'Je, makabila mengine yana nyumba kama hii? Inaitwaje huko, na inatofautianaje?',
+
+      sec_tales:'Hadithi na misemo', title_tales:'Hadithi na misemo', intro_tales:'Andika hadithi, methali, vitendawili na maneno mengine ya kabila lako ulivyoyasikia kutoka kwa wazee. Sehemu zenye * ni lazima.',
+      your_items_tales:'Ulivyoandika', f_nm_name:'Jina',
+      tl_pre_title:'Tunakusanya nini hapa',
+      tl_pre:'<p class="c-card__hint">Hapa tunakusanya kila kitu ambacho kabila lako limeunda na kuhifadhi kwa maneno, kwa mdomo na kwa maandishi. Chagua unachokijua:</p><ul class="c-pre"><li><b>Ngano</b> (hadithi ya kubuni inayosimuliwa, mara nyingi jioni kwa watoto; mwishoni huwa na funzo)</li><li><b>Hadithi ya asili</b> (simulizi ya jinsi mambo yalivyoanza: ukoo, jina la mahali, desturi)</li><li><b>Methali</b> (neno fupi la hekima lenye maana ya ndani)</li><li><b>Nahau au msemo</b> (maneno ambayo maana yake si ile ya maneno yenyewe)</li><li><b>Kitendawili</b> (swali la fumbo lenye jibu)</li><li><b>Baraka na laana</b> (maneno yanayosemwa kumtakia mtu mema au mabaya; ni sehemu ya urithi wa kabila na ni muhimu kuyahifadhi. Tunaomba uyaandike kwa heshima, kama yanavyosemwa kwa mila, si kwa lengo la kumdhuru mtu halisi)</li><li><b>Kitu kingine</b> (nyimbo za kubembeleza watoto, vitanza ndimi, mashairi, na chochote kingine cha kabila lako kisichopo kwenye orodha)</li></ul><p class="c-card__hint">Andika kama ulivyosikia kutoka kwa wazee, kwa lugha yako, kisha tafsiri kwa Kiswahili. Unaweza kuingiza kimoja kimoja; hata kitendawili kimoja ni mchango.</p>',
+      add_ngano:'+ Ngano', add_legend:'+ Hadithi ya asili', add_proverb:'+ Methali', add_idiom:'+ Nahau au msemo', add_riddle:'+ Kitendawili', add_blessing:'+ Baraka au laana', add_other:'+ Kitu kingine',
+      kind_ngano:'Ngano', kind_legend:'Hadithi ya asili', kind_proverb:'Methali', kind_idiom:'Nahau au msemo', kind_riddle:'Kitendawili', kind_blessing:'Baraka na laana', kind_other:'Kitu kingine',
+      ng1:'Jina na sauti', ng1h:'Jina la ngano, na rekodi ya mtu anayeisimulia kama unayo.', f_tale_name:'Jina la ngano (au mstari wake wa kwanza)', f_tale_audio:'Rekodi ya ngano ikisimuliwa',
+      ng2:'Hadithi yenyewe', ng2h:'Andika au rekodi hadithi nzima, kuanzia mwanzo hadi mwisho. Angalau maandishi au rekodi, na tafsiri kwa Kiswahili.', f_story:'Hadithi kwa lugha yako (maandishi)', f_story_sw:'Hadithi kwa Kiswahili (tafsiri au muhtasari wa hadithi nzima)', f_moral:'Funzo: hadithi inafundisha nini?',
+      ng3:'Nani anasimulia na lini', ng3h:'Si lazima.', f_teller:'Nani husimulia na kwa nani', f_tale_when:'Husimuliwa lini (jioni, msibani, n.k.)', f_chars:'Wahusika wakuu',
+      lg1:'Jina la hadithi', lg1h:'Jina la hadithi, au kwa kifupi inaeleza nini.', f_legend_name:'Jina la hadithi',
+      lg2:'Hadithi inaeleza nini', lg2h:'Hadithi hii inaeleza asili ya nini?', f_explains:'Inaeleza asili ya', ex_clan:'Ukoo au kabila', ex_place:'Mahali (mlima, mto, kijiji)', ex_custom:'Desturi', ex_thing:'Kitu au mnyama', ex_event:'Tukio', ex_other:'Jingine', f_explains_text:'Eleza hasa inaeleza nini',
+      lg3:'Hadithi yenyewe', lg3h:'Andika au rekodi hadithi nzima, na tafsiri kwa Kiswahili.', f_truth:'Watu wanaichukuliaje hadithi hii?', tr_true:'Ni historia ya kweli', tr_part:'Kweli kidogo, nyingine imeongezwa', tr_story:'Ni hadithi tu', tr_unknown:'Sijui',
+      pv1:'Methali', pv1h:'Andika methali kwa lugha yako. Mfano wa maana ya ndani: "Haraka haraka haina baraka" inafundisha kuwa kufanya kitu kwa haraka kunaleta hasara.', f_prov:'Methali kwa lugha yako',
+      f_literal:'Tafsiri ya neno kwa neno kwa Kiswahili', f_hidden:'Maana ya ndani: methali inafundisha nini hasa?', f_situation:'Inasemwa katika hali gani? (mfano)', f_similar:'Je, kuna methali inayofanana katika kabila lingine au kwa Kiswahili? (si lazima)',
+      id1:'Nahau au msemo', id1h:'Maneno ambayo maana yake si ile ya maneno yenyewe. Mfano: "kupiga moyo konde" maana yake ni kujipa ujasiri.', f_idiom:'Msemo kwa lugha yako', f_idiom_mean:'Maana halisi (si ile ya maneno yenyewe)', f_example:'Mfano wa sentensi (si lazima)',
+      rd1:'Kitendawili', rd1h:'Kitendawili kina jibu. Andika kitendawili, jibu lake, na kwa nini jibu ni hilo.', f_riddle:'Kitendawili kwa lugha yako', f_rid_trans:'Tafsiri kwa Kiswahili', f_answer:'Jibu', f_why:'Kwa nini jibu ni hilo? Eleza kitendawili', f_how_asked:'Kinaulizwaje? (maneno ya kuanza, wasikilizaji wanajibu nini) (si lazima)',
+      bl1:'Baraka au laana', bl1h:'Maneno ya baraka na laana ni sehemu muhimu ya urithi wa kabila na yanastahili kuhifadhiwa. Tafadhali yaandike kwa heshima: eleza yanasemwa lini, na nani, kwa nani, na yana maana gani kwa watu. Usiandike laana kwa lengo la kumdhuru mtu halisi.',
+      f_bl_type:'Hii ni baraka au laana?', bl_bless:'Baraka', bl_curse:'Laana', f_bl_text:'Maneno kwa lugha yako', f_bl_who:'Nani anasema, kwa nani', f_bl_when:'Inasemwa lini', f_bl_mean:'Maana yake, na watu wanaamini nini kuhusu maneno haya',
+      ot1:'Kitu kingine', ot1h:'Chochote cha kabila lako kisichopo kwenye orodha: nyimbo za kubembeleza, vitanza ndimi, mashairi. Nyimbo zenye muziki ziandike pia katika sehemu ya Nyimbo.', f_other_name:'Jina au aina (mfano: wimbo wa kubembeleza, kitanza ndimi, shairi)', f_other_text:'Maneno kwa lugha yako', f_other_what:'Ni nini na inatumika lini',
+      mg_text_or_audio:'Maandishi ya hadithi au rekodi (angalau kimoja)', mg_story_sw:'Hadithi kwa Kiswahili', mg_prov:'Methali', mg_literal:'Tafsiri ya neno kwa neno', mg_hidden:'Maana ya ndani', mg_idiom:'Msemo', mg_idiom_mean:'Maana halisi', mg_riddle:'Kitendawili', mg_answer:'Jibu', mg_why:'Kwa nini jibu ni hilo', mg_explains:'Inaeleza asili ya nini', mg_bl_type:'Baraka au laana', mg_bl_text:'Maneno', mg_bl_who:'Nani anasema, kwa nani', mg_bl_when:'Inasemwa lini', mg_bl_mean:'Maana yake', mg_other_text:'Maneno',
       none_yet_g:'Bado hujaandika chochote hapa.', add_clan:'+ Ongeza koo jipya', add_name:'+ Ongeza jina', add_custom:'+ Maelezo ya jumla ya kutoa majina',
       kind_clan:'Koo', kind_name:'Jina', kind_custom:'Jinsi majina yanavyotolewa',
       sel_pick:'— chagua —', yes:'Ndiyo', no:'Hapana', unknown:'Sijui',
@@ -343,6 +366,27 @@
       hh7:'Inside of the house', hh7h:'The arrangement inside and the functions of the house.', f_interior:'Layout: who sleeps where, the hearth, items', f_functions:'Other functions of the house',
       hh8:'When the house ends', hh8h:'What happens when the house is left, the owner moves or dies? Are there taboos?', f_ending:'The end of the house',
       hh9:'In other tribes', hh9h:'Optional. Write it if you know.', f_others:'Do other tribes have a similar house? What is it called there, and how is it different?',
+
+      sec_tales:'Tales & proverbs', title_tales:'Tales and proverbs', intro_tales:'Write down tales, proverbs, riddles and other sayings of your tribe as you heard them from the elders. Fields marked * are required.',
+      your_items_tales:'What you have written', f_nm_name:'Name',
+      tl_pre_title:'What we collect here',
+      tl_pre:'<p class="c-card__hint">Here we collect everything your tribe has created and kept in words, spoken and written. Choose what you know:</p><ul class="c-pre"><li><b>Folk tale</b> (an invented story that is told, often in the evening to children; it usually ends with a moral)</li><li><b>Origin story</b> (an account of how things began: a clan, the name of a place, a custom)</li><li><b>Proverb</b> (a short piece of folk wisdom with a hidden meaning)</li><li><b>Idiom or saying</b> (words whose meaning is not the meaning of the words themselves)</li><li><b>Riddle</b> (a question in picture-language that has an answer)</li><li><b>Blessings and curses</b> (words said to wish someone good or harm; they are part of the heritage of the tribe and it is important to keep them. We ask you to write them with respect, as they are said by custom, and not in order to harm a real person)</li><li><b>Something else</b> (lullabies, tongue twisters, poems, and anything else of your tribe that is not on the list)</li></ul><p class="c-card__hint">Write as you heard it from the elders, in your language, then translate it into Swahili. You can enter them one at a time; even a single riddle is a contribution.</p>',
+      add_ngano:'+ Folk tale', add_legend:'+ Origin story', add_proverb:'+ Proverb', add_idiom:'+ Idiom or saying', add_riddle:'+ Riddle', add_blessing:'+ Blessing or curse', add_other:'+ Something else',
+      kind_ngano:'Folk tale', kind_legend:'Origin story', kind_proverb:'Proverb', kind_idiom:'Idiom or saying', kind_riddle:'Riddle', kind_blessing:'Blessing and curse', kind_other:'Something else',
+      ng1:'Name and sound', ng1h:'The name of the tale, and a recording of someone telling it if you have one.', f_tale_name:'Name of the tale (or its first line)', f_tale_audio:'Recording of the tale being told',
+      ng2:'The story itself', ng2h:'Write or record the whole story, from the beginning to the end. At least the text or a recording, and a translation into Swahili.', f_story:'The story in your language (text)', f_story_sw:'The story in Swahili (translation or a summary of the whole story)', f_moral:'The moral: what does the story teach?',
+      ng3:'Who tells it and when', ng3h:'Optional.', f_teller:'Who tells it and to whom', f_tale_when:'When is it told (evening, at a funeral, etc.)', f_chars:'Main characters',
+      lg1:'Name of the story', lg1h:'The name of the story, or in short what it explains.', f_legend_name:'Name of the story',
+      lg2:'What the story explains', lg2h:'What does this story explain the origin of?', f_explains:'It explains the origin of', ex_clan:'A clan or tribe', ex_place:'A place (mountain, river, village)', ex_custom:'A custom', ex_thing:'A thing or an animal', ex_event:'An event', ex_other:'Other', f_explains_text:'Explain exactly what it explains',
+      lg3:'The story itself', lg3h:'Write or record the whole story, with a translation into Swahili.', f_truth:'How do people regard this story?', tr_true:'It is true history', tr_part:'Partly true, partly added', tr_story:'It is only a story', tr_unknown:'I do not know',
+      pv1:'Proverb', pv1h:'Write the proverb in your language. Example of a hidden meaning: "Haraka haraka haina baraka" teaches that doing things in a hurry brings loss.', f_prov:'Proverb in your language',
+      f_literal:'Word-for-word translation into Swahili', f_hidden:'Hidden meaning: what does the proverb really teach?', f_situation:'In what situation is it said? (an example)', f_similar:'Is there a similar proverb in another tribe or in Swahili? (optional)',
+      id1:'Idiom or saying', id1h:'Words whose meaning is not the meaning of the words themselves. Example: "kupiga moyo konde" means to take courage.', f_idiom:'The saying in your language', f_idiom_mean:'Real meaning (not that of the words)', f_example:'An example sentence (optional)',
+      rd1:'Riddle', rd1h:'A riddle has an answer. Write the riddle, its answer, and why that is the answer.', f_riddle:'Riddle in your language', f_rid_trans:'Translation into Swahili', f_answer:'The answer', f_why:'Why is that the answer? Explain the riddle', f_how_asked:'How is it asked? (opening words, what the listeners answer) (optional)',
+      bl1:'Blessing or curse', bl1h:'Words of blessing and curse are an important part of the heritage of the tribe and deserve to be kept. Please write them with respect: explain when they are said, by whom, to whom, and what they mean to people. Do not write a curse in order to harm a real person.',
+      f_bl_type:'Is this a blessing or a curse?', bl_bless:'Blessing', bl_curse:'Curse', f_bl_text:'The words in your language', f_bl_who:'Who says it, to whom', f_bl_when:'When it is said', f_bl_mean:'What it means, and what people believe about these words',
+      ot1:'Something else', ot1h:'Anything of your tribe that is not on the list: lullabies, tongue twisters, poems. Songs with music can also be written in the Songs section.', f_other_name:'Name or kind (e.g. lullaby, tongue twister, poem)', f_other_text:'The words in your language', f_other_what:'What it is and when it is used',
+      mg_text_or_audio:'The story text or a recording (at least one)', mg_story_sw:'The story in Swahili', mg_prov:'Proverb', mg_literal:'Word-for-word translation', mg_hidden:'Hidden meaning', mg_idiom:'The saying', mg_idiom_mean:'Real meaning', mg_riddle:'Riddle', mg_answer:'The answer', mg_why:'Why that is the answer', mg_explains:'What it explains the origin of', mg_bl_type:'Blessing or curse', mg_bl_text:'The words', mg_bl_who:'Who says it, to whom', mg_bl_when:'When it is said', mg_bl_mean:'What it means', mg_other_text:'The words',
       none_yet_g:'You have not written anything here yet.', add_clan:'+ Add a clan', add_name:'+ Add a name', add_custom:'+ General: how names are given',
       kind_clan:'Clan', kind_name:'Name', kind_custom:'How names are given',
       sel_pick:'— choose —', yes:'Yes', no:'No', unknown:'I do not know',
@@ -405,7 +449,7 @@
       { n:'c6', col:'green', fields:[ { k:'media', type:'media' } ] } ] },
     name: { label:'kind_name', cards: [
       { n:'n1', col:'green', fields:[
-        { k:'name_local', type:'text', req:true, l:'f_name_local', m:'mg_name' },
+        { k:'name_local', type:'text', req:true, l:'f_nm_name', m:'mg_name' },
         { k:'audio_url', type:'audio' },
         { k:'variants', type:'text', l:'f_variants' },
         { k:'gender', type:'select', req:true, l:'f_gender', m:'mg_gender', opts:[['boy','g_boy'],['girl','g_girl'],['both','g_both']] } ] },
@@ -504,6 +548,82 @@
       { n:'hm', col:'terra', fields:[
         { k:'knowledge', type:'select', l:'f_knowledge', opts:[['self','k_self'],['heard','k_heard']] },
         { k:'media', type:'media' } ] } ] },
+
+    ngano: { label:'kind_ngano', cards: [
+      { n:'ng1', col:'green', fields:[
+        { k:'name_local', type:'text', req:true, l:'f_tale_name', m:'mg_name' },
+        { k:'name_sw', type:'text', l:'f_name_sw_opt' },
+        { k:'audio_url', type:'audio', l:'f_tale_audio', file:true } ] },
+      { n:'ng2', col:'terra', fields:[
+        { k:'story', type:'area', l:'f_story', big:true },
+        { k:'translation', type:'area', req:true, l:'f_story_sw', m:'mg_story_sw', big:true },
+        { k:'moral', type:'area', l:'f_moral' } ],
+        check:d => (d.story || '').trim() || d.audio_url ? null : 'mg_text_or_audio' },
+      { n:'ng3', col:'green', fields:[
+        { k:'teller', type:'area', l:'f_teller' },
+        { k:'when', type:'text', l:'f_tale_when' },
+        { k:'characters', type:'text', l:'f_chars' },
+        { k:'knowledge', type:'select', l:'f_knowledge', opts:[['self','k_self'],['heard','k_heard']] } ] },
+      { n:'hm', col:'gold', fields:[ { k:'media', type:'media' } ] } ] },
+    legend: { label:'kind_legend', cards: [
+      { n:'lg1', col:'green', fields:[
+        { k:'name_local', type:'text', req:true, l:'f_legend_name', m:'mg_name' },
+        { k:'name_sw', type:'text', l:'f_name_sw_opt' },
+        { k:'audio_url', type:'audio', l:'f_tale_audio', file:true } ] },
+      { n:'lg2', col:'terra', fields:[
+        { k:'explains', type:'select', req:true, l:'f_explains', m:'mg_explains', opts:[['clan','ex_clan'],['place','ex_place'],['custom','ex_custom'],['thing','ex_thing'],['event','ex_event'],['other','ex_other']] },
+        { k:'explains_text', type:'area', l:'f_explains_text' } ] },
+      { n:'lg3', col:'green', fields:[
+        { k:'story', type:'area', l:'f_story', big:true },
+        { k:'translation', type:'area', req:true, l:'f_story_sw', m:'mg_story_sw', big:true },
+        { k:'truth', type:'select', l:'f_truth', opts:[['true','tr_true'],['part','tr_part'],['story','tr_story'],['unknown','tr_unknown']] },
+        { k:'teller', type:'area', l:'f_teller' },
+        { k:'knowledge', type:'select', l:'f_knowledge', opts:[['self','k_self'],['heard','k_heard']] } ],
+        check:d => (d.story || '').trim() || d.audio_url ? null : 'mg_text_or_audio' },
+      { n:'hm', col:'gold', fields:[ { k:'media', type:'media' } ] } ] },
+    proverb: { label:'kind_proverb', cards: [
+      { n:'pv1', col:'green', fields:[
+        { k:'name_local', type:'area', req:true, l:'f_prov', m:'mg_prov' },
+        { k:'audio_url', type:'audio', l:'f_pron' },
+        { k:'literal', type:'area', req:true, l:'f_literal', m:'mg_literal' },
+        { k:'meaning', type:'area', req:true, l:'f_hidden', m:'mg_hidden' },
+        { k:'situation', type:'area', l:'f_situation' },
+        { k:'similar', type:'area', l:'f_similar' },
+        { k:'knowledge', type:'select', l:'f_knowledge', opts:[['self','k_self'],['heard','k_heard']] } ] } ] },
+    idiom: { label:'kind_idiom', cards: [
+      { n:'id1', col:'terra', fields:[
+        { k:'name_local', type:'area', req:true, l:'f_idiom', m:'mg_idiom' },
+        { k:'audio_url', type:'audio', l:'f_pron' },
+        { k:'literal', type:'area', req:true, l:'f_literal', m:'mg_literal' },
+        { k:'meaning', type:'area', req:true, l:'f_idiom_mean', m:'mg_idiom_mean' },
+        { k:'example', type:'area', l:'f_example' },
+        { k:'knowledge', type:'select', l:'f_knowledge', opts:[['self','k_self'],['heard','k_heard']] } ] } ] },
+    riddle: { label:'kind_riddle', cards: [
+      { n:'rd1', col:'gold', fields:[
+        { k:'name_local', type:'area', req:true, l:'f_riddle', m:'mg_riddle' },
+        { k:'audio_url', type:'audio', l:'f_pron' },
+        { k:'translation', type:'area', l:'f_rid_trans' },
+        { k:'answer', type:'text', req:true, l:'f_answer', m:'mg_answer' },
+        { k:'why', type:'area', req:true, l:'f_why', m:'mg_why' },
+        { k:'how_asked', type:'area', l:'f_how_asked' },
+        { k:'knowledge', type:'select', l:'f_knowledge', opts:[['self','k_self'],['heard','k_heard']] } ] } ] },
+    blessing: { label:'kind_blessing', cards: [
+      { n:'bl1', col:'terra', fields:[
+        { k:'bl_type', type:'select', req:true, l:'f_bl_type', m:'mg_bl_type', opts:[['bless','bl_bless'],['curse','bl_curse']] },
+        { k:'name_local', type:'area', req:true, l:'f_bl_text', m:'mg_bl_text' },
+        { k:'audio_url', type:'audio', l:'f_pron' },
+        { k:'translation', type:'area', req:true, l:'f_trans', m:'mg_trans' },
+        { k:'who', type:'area', req:true, l:'f_bl_who', m:'mg_bl_who' },
+        { k:'when', type:'area', req:true, l:'f_bl_when', m:'mg_bl_when' },
+        { k:'meaning', type:'area', req:true, l:'f_bl_mean', m:'mg_bl_mean' },
+        { k:'knowledge', type:'select', l:'f_knowledge', opts:[['self','k_self'],['heard','k_heard']] } ] } ] },
+    other: { label:'kind_other', cards: [
+      { n:'ot1', col:'green', fields:[
+        { k:'name_local', type:'text', req:true, l:'f_other_name', m:'mg_name' },
+        { k:'audio_url', type:'audio', l:'f_pron' },
+        { k:'text', type:'area', req:true, l:'f_other_text', m:'mg_other_text', big:true },
+        { k:'translation', type:'area', l:'f_trans' },
+        { k:'what', type:'area', l:'f_other_what' } ] } ] },
     custom: { label:'kind_custom', cards: [
       { n:'m1', col:'green', fields:[
         { k:'who', type:'area', req:true, l:'f_who', m:'mg_who' },
@@ -515,7 +635,7 @@
         { k:'change', type:'area', l:'f_change' },
         { k:'knowledge', type:'select', req:true, l:'f_knowledge', m:'mg_know', opts:[['self','k_self'],['heard','k_heard']] } ] } ] }
   }
-  const SECTION_KINDS = { clans:['clan'], names:['custom','name'], songs:['song'], dances:['dance'], housing:['house_overview','house'] }
+  const SECTION_KINDS = { clans:['clan'], names:['custom','name'], songs:['song'], dances:['dance'], housing:['house_overview','house'], tales:['ngano','legend','proverb','idiom','riddle','blessing','other'] }
   const GEN = SECTION !== 'food'
   const kindFields = kind => KINDS[kind].cards.flatMap(c => c.fields)
   function genEmpty(kind) {
@@ -590,6 +710,7 @@
         <span class="c-st c-st--${e.status}">${t('st_' + e.status)}</span><span>›</span></div>`
     }).join('')
     document.getElementById('main').innerHTML = `
+      ${SECTION === 'tales' ? `<div class="c-card c-card--terra"><div class="c-card__title">${t('tl_pre_title')}</div>${t('tl_pre')}</div>` : ''}
       <div class="c-card c-card--green"><div class="c-card__title">${GEN ? t('your_items_' + SECTION) : t('your_dishes')}</div>
         ${rows || `<p class="c-card__hint">${GEN ? t('none_yet_g') : t('none_yet')}</p>`}
         ${GEN ? SECTION_KINDS[SECTION].map(k => `<button class="btn btn--terracotta" style="margin:var(--space-md) var(--space-sm) 0 0" onclick="newEntry('${k}')">${t('add_' + k)}</button>`).join('')
