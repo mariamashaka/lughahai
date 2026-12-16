@@ -36,7 +36,7 @@
           <div class="lang-switcher">
             <button class="lang-switcher__btn" id="btn-sw">SW</button>
             <button class="lang-switcher__btn" id="btn-en">EN</button>
-            <button class="lang-switcher__btn" id="btn-ru">RU</button>
+            <button class="lang-switcher__btn" id="btn-ru" style="display:none">RU</button>
           </div>
           <div id="account"></div>
         </div>
@@ -53,6 +53,7 @@
   </header>
   <main class="mod-main" id="app"></main>
   <script type="module">
+import { getUserRoles } from '../js/supabase.js'
 import { supabase, lang as modLang, esc, session, loadWork } from './mod.js'
 let lang = 'sw'
 try { lang = ['ru','en'].includes(localStorage.getItem('lh_lang')) ? localStorage.getItem('lh_lang') : modLang } catch (e) { lang = modLang }
@@ -192,6 +193,7 @@ app.addEventListener('focusout', async e => {
   render()
 })
 
+let isAdmin = false
 const paintLang = () => { for (const l of ['sw','en','ru']) document.getElementById('btn-' + l).classList.toggle('active', l === lang); document.documentElement.lang = lang }
 for (const l of ['sw','en','ru']) document.getElementById('btn-' + l).onclick = () => { lang = l; try { localStorage.setItem('lh_lang', l) } catch (e) {} paintLang(); render() }
 paintLang()
@@ -199,6 +201,9 @@ render()
 try {
   S = await session()
   if (S && !S.denied) {
+    isAdmin = (await getUserRoles(S.user.id)).some(r => r.role === 'admin' && r.language_id === '*')
+    document.getElementById('btn-ru').style.display = isAdmin ? '' : 'none'
+    if (!isAdmin && lang === 'ru') { lang = modLang; paintLang() }
     Q = await (await fetch('../data/moderator-questions/' + encodeURIComponent(topicId) + '.json')).json()
     const needed = new Set(Q.questions.flatMap(q => q.phrases.map(p => p.t)))
     const idx = await (await fetch('../data/index.json')).json()
