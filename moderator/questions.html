@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lugha Hai — Maswali ya sarufi</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="mod.css">
+  <style>
+    .q{margin-bottom:var(--space-lg)}
+    .q h2{font-family:var(--font-display);font-size:1.25rem;color:var(--green-deep);line-height:1.3;margin:0 0 4px}
+    .q__num{color:var(--terracotta);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+    .q__term{color:var(--text-soft);font-size:.92rem;font-style:italic;margin:0 0 var(--space-sm)}
+    .q__intro{line-height:1.55;margin:0 0 var(--space-sm)}
+    .q__ask{border-left:4px solid var(--terracotta);padding-left:12px;font-weight:600;line-height:1.5;margin:var(--space-sm) 0}
+    .ph{border-top:1px solid var(--cream-border);padding:8px 0}
+    .ph__t{font-size:1.05rem}
+    .ph__t small{display:block;color:var(--text-soft);font-size:.85rem}
+    .ph__a{font-size:1rem;padding:2px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .ph__a em{color:var(--text-soft);font-size:.8rem;font-style:normal}
+    .opts{display:flex;flex-direction:column;gap:8px;margin:var(--space-sm) 0}
+    .opts .v{white-space:normal;text-align:left;line-height:1.4}
+    .v.unsure{background:var(--gold-light);border-color:#C9A84C;color:#5c4600;font-weight:600}
+    .q--set{border-left:4px solid var(--green-soft)}
+    .done-bar{display:flex;flex-direction:column;gap:var(--space-sm);align-items:flex-start;margin-top:var(--space-xl)}
+    .btn-done{border:none;background:var(--green-deep);color:var(--cream);border-radius:var(--radius-xl);padding:10px 24px;font-size:1rem;font-weight:600;cursor:pointer}
+    .btn-done:disabled{opacity:.45;cursor:default}
+  </style>
+</head>
+<body class="site">
+  <nav class="nav">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="../index.html" class="nav__logo">Lugha <span>Hai</span></a>
+        <div class="nav__actions">
+          <div class="lang-switcher">
+            <button class="lang-switcher__btn" id="btn-sw">SW</button>
+            <button class="lang-switcher__btn" id="btn-en">EN</button>
+          </div>
+          <div id="account"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <header class="mod-head">
+    <div class="mod-main" style="padding-bottom:0">
+      <a class="link" id="back" href="index.html"></a>
+      <div class="eyebrow" id="eyebrow"></div>
+      <h1 id="title"></h1>
+      <p id="subtitle"></p>
+    </div>
+  </header>
+  <main class="mod-main" id="app"></main>
+  <script type="module">
+import { supabase, lang, initLangSwitch, esc, session, loadWork } from './mod.js'
+
+const T = {
+  sw: { loading:'Inapakia…', back:'← Sehemu zote', denied:'Ukurasa huu ni wa wasimamizi.', missing:'Maswali hayapatikani.', eyebrow:'Maswali ya sarufi',
+    preview:'Unatazama tu: hakuna kitakachohifadhiwa.',
+    hint:'Wewe si mtaalamu wa lugha, na hilo ni sawa. Kila swali lina maelezo rahisi; maneno ya wanaisimu yako kwenye mabano tu. Jibu kuhusu lugha yako mwenyewe.',
+    rule:'«Sina uhakika» inaruhusiwa, lakini swali hilo halilipiwi. Usiitumie mara nyingi.',
+    term:'Kwa lugha ya wanaisimu', phrases:'Sentensi za mada na majibu ya wasemaji', speaker:'Msemaji', noPhrases:'Hakuna sentensi kwa swali hili: andika mwenyewe.',
+    unsure:'? Sina uhakika', detail:'Maelezo yako', detailNeed:'Andika maelezo kwanza.', textAns:'Jibu lako (si lazima)',
+    optional:'si lazima', answered:'Yamejibiwa', finish:'Imekamilika ✓', reopen:'↩ Fungua tena', needAll:'Jibu maswali yote ya lazima kwanza.',
+    finishedMsg:'Sehemu hii imekamilika. Asante!', failed:'Haikuhifadhiwa. Jaribu tena.', error:'Imeshindikana kupakia. Jaribu tena.', noAnswer:'hakuna jibu bado' },
+  en: { loading:'Loading…', back:'← All sections', denied:'This page is for moderators.', missing:'Questions not found.', eyebrow:'Grammar questions',
+    preview:'View only: nothing will be saved.',
+    hint:'You are not a linguist, and that is fine. Every question has a plain explanation; the linguists\' words are only in brackets. Answer about your own language.',
+    rule:'"Not sure" is allowed, but that question is not paid. Please do not use it a lot.',
+    term:'In linguists\' words', phrases:'Phrases from the topic and the speakers\' answers', speaker:'Speaker', noPhrases:'There are no phrases for this question: write them yourself.',
+    unsure:'? Not sure', detail:'Your details', detailNeed:'Write the details first.', textAns:'Your answer (optional)',
+    optional:'optional', answered:'Answered', finish:'Done ✓', reopen:'↩ Reopen', needAll:'Answer all the required questions first.',
+    finishedMsg:'This section is done. Thank you!', failed:'Not saved. Please try again.', error:'Could not load. Please try again.', noAnswer:'no answer yet' }
+}
+
+const app = document.getElementById('app')
+const topicId = new URLSearchParams(location.search).get('id') || 'pronouns'
+let S, Q = null, work = { answers: [] }, phraseIdx = {}, ans = new Map(), drafts = {}, failedLoad = false, failedSave = false
+const noCyr = s => /[Ѐ-ӿ]/.test(s || '') ? '' : (s || '')
+const isFin = () => ans.get('*')?.finished === true
+const needDetail = (q, a) => { const o = q.options.find(x => x.id === a.choice); return !!(o && o.detail) }
+const isDone = q => {
+  const a = ans.get(q.id)
+  if (!a) return false
+  if (q.type === 'text') return true
+  if (a.choice === 'unsure') return true
+  return !!a.choice && (!needDetail(q, a) || !!(a.detail || '').trim())
+}
+const required = () => Q.questions.filter(q => !q.optional)
+
+async function save(qid, patch) {
+  const prev = ans.get(qid) || {}
+  const row = { ...prev, ...patch, moderator_id: S.user.id, language_id: S.language.id, topic_id: topicId, question_id: qid, updated_at: new Date().toISOString() }
+  delete row.id
+  const { error } = await supabase.from('moderator_answers').upsert(row, { onConflict: 'moderator_id,language_id,topic_id,question_id' })
+  if (error) { console.warn(error); failedSave = true; return false }
+  failedSave = false
+  ans.set(qid, row)
+  return true
+}
+
+function phraseHtml(ref) {
+  const t = T[lang]
+  return ref.ids.map(id => {
+    const p = (phraseIdx[ref.t] || {})[id]
+    if (!p) return ''
+    const list = work.answers.filter(a => a.topic_id === ref.t && a.phrase_id === id)
+    const ctx = noCyr(lang === 'en' ? (p.ctx_en || p.ctx_sw) : p.ctx_sw)
+    return `<div class="ph"><div class="ph__t"><b>${esc(id)}</b> ${esc(lang === 'en' ? (p.en || p.sw) : p.sw)}<small>${esc(ctx)}</small></div>` +
+      (list.length ? list.map(a => `<div class="ph__a"><em>${t.speaker} ${a.number}</em> ${esc(a.translation)}${a.audio_url ? ` <audio controls preload="none" src="${esc(a.audio_url)}" style="height:30px"></audio>` : ''}</div>`).join('')
+        : `<div class="ph__a"><em>${t.noAnswer}</em></div>`) + '</div>'
+  }).join('')
+}
+
+function qHtml(q, i, locked) {
+  const t = T[lang], a = ans.get(q.id) || {}, dis = locked || isFin() ? 'disabled' : ''
+  const o = q.options.find(x => x.id === a.choice)
+  let h = `<div class="box q ${isDone(q) ? 'q--set' : ''}"><div class="q__num">${i + 1} / ${Q.questions.length}${q.optional ? ' · ' + t.optional : ''}</div>
+    <h2>${esc(q.title[lang])}</h2><p class="q__term">${esc(q.term[lang])}</p><p class="q__intro">${esc(q.intro[lang])}</p>`
+  if (q.phrases.length) h += `<div class="legend">${t.phrases}</div>` + q.phrases.map(phraseHtml).join('')
+  else if (q.type !== 'text') h += `<p class="muted">${t.noPhrases}</p>`
+  h += `<p class="q__ask">${esc(q.ask[lang])}</p>`
+  if (q.type === 'text') {
+    h += `<textarea data-q="${q.id}" data-f="detail" ${dis} placeholder="${esc(t.textAns)}">${esc(a.detail || '')}</textarea>`
+  } else {
+    h += '<div class="opts">' + q.options.map(x => `<button class="v ${a.choice === x.id ? 'ok' : ''}" data-q="${q.id}" data-o="${x.id}" ${dis}>${esc(x[lang])}</button>`).join('') +
+      `<button class="v unsure ${a.choice === 'unsure' ? 'ok' : ''}" data-q="${q.id}" data-o="unsure" ${dis}>${t.unsure}</button></div>`
+    if (o && o.detail) h += `<div class="field"><label>${esc(o.detail[lang])}</label><textarea data-q="${q.id}" data-f="detail" ${dis}>${esc(a.detail || '')}</textarea></div>`
+    else if (a.choice) h += `<div class="field"><label>${t.textAns}</label><textarea data-q="${q.id}" data-f="note" ${dis}>${esc(a.note || '')}</textarea></div>`
+  }
+  return h + '</div>'
+}
+
+function render() {
+  const t = T[lang]
+  document.getElementById('back').textContent = t.back
+  document.getElementById('back').href = 'index.html?lang=' + encodeURIComponent(S?.language?.id || '')
+  document.getElementById('eyebrow').textContent = t.eyebrow
+  if (failedLoad) { app.innerHTML = `<div class="box box--warn">${t.error}</div>`; return }
+  if (!S || !Q) { app.innerHTML = `<p class="muted">${t.loading}</p>`; return }
+  if (S.denied) { app.innerHTML = `<div class="box box--warn">${t.denied}</div>`; return }
+  document.getElementById('title').textContent = Q.name[lang]
+  document.getElementById('subtitle').textContent = S.language.name
+  const locked = !S.canSave
+  const nDone = required().filter(isDone).length, ready = nDone === required().length
+  const active = document.activeElement
+  const keep = active && active.tagName === 'TEXTAREA' ? { q: active.dataset.q, f: active.dataset.f, pos: active.selectionStart } : null
+  app.innerHTML = (locked ? `<div class="box box--warn">${t.preview}</div>` : '') +
+    `<div class="box box--hint">${esc(Q.intro[lang])}<br><br>${t.hint}<br><br><b>${t.rule}</b></div>` +
+    `<div class="sticky-stat"><span>${t.answered}</span><b>${nDone} / ${required().length}</b></div>` +
+    Q.questions.map((q, i) => qHtml(q, i, locked)).join('') +
+    `<div class="done-bar">` + (isFin()
+      ? `<div class="box box--hint" style="width:100%">${t.finishedMsg}</div>${locked ? '' : `<button class="link" data-reopen>${t.reopen}</button>`}`
+      : `<button class="btn-done" data-finish ${ready && !locked ? '' : 'disabled'}>${t.finish}</button>${ready ? '' : `<span class="muted">${t.needAll}</span>`}`) +
+    (failedSave ? `<div class="box box--warn" style="width:100%">${t.failed}</div>` : '') + '</div>'
+  if (keep) { const el = app.querySelector(`textarea[data-q="${keep.q}"][data-f="${keep.f}"]`); if (el) { el.focus(); el.setSelectionRange(keep.pos, keep.pos) } }
+}
+
+app.addEventListener('click', async e => {
+  if (!S?.canSave) return
+  const b = e.target.closest('button'); if (!b) return
+  if (b.dataset.o) {
+    const q = Q.questions.find(x => x.id === b.dataset.q)
+    const same = ans.get(q.id)?.choice === b.dataset.o
+    if (!same) await save(q.id, { choice: b.dataset.o, detail: '' })
+    render()
+  } else if (b.dataset.finish !== undefined) {
+    await save('*', { finished: true }); render()
+  } else if (b.dataset.reopen !== undefined) {
+    await save('*', { finished: false }); render()
+  }
+})
+app.addEventListener('focusout', async e => {
+  const el = e.target
+  if (el.tagName !== 'TEXTAREA' || !S?.canSave) return
+  const qid = el.dataset.q, f = el.dataset.f, val = el.value
+  if ((ans.get(qid)?.[f] || '') === val) return
+  if (!ans.get(qid) && !val.trim()) return
+  await save(qid, { [f]: val })
+  render()
+})
+
+initLangSwitch(render)
+render()
+try {
+  S = await session()
+  if (S && !S.denied) {
+    Q = await (await fetch('../data/moderator-questions/' + encodeURIComponent(topicId) + '.json')).json()
+    const needed = new Set(Q.questions.flatMap(q => q.phrases.map(p => p.t)))
+    const idx = await (await fetch('../data/index.json')).json()
+    const list = Array.isArray(idx) ? idx : idx.topics
+    for (const tid of needed) {
+      const entry = list.find(x => x.id === tid)
+      if (!entry) continue
+      const data = await (await fetch('../' + entry.path)).json()
+      phraseIdx[tid] = Object.fromEntries((data.blocks || []).flatMap(b => b.phrases || []).map(p => [p.id, p]))
+    }
+    const [w, mine] = await Promise.all([
+      loadWork(S.language.id, S.user.id),
+      supabase.from('moderator_answers').select('*').eq('language_id', S.language.id).eq('topic_id', topicId).eq('moderator_id', S.user.id)
+    ])
+    work = w
+    for (const r of mine.data || []) ans.set(r.question_id, r)
+  }
+} catch (e) { console.warn(e); failedLoad = true }
+render()
+  </script>
+</body>
+</html>

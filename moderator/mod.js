@@ -175,10 +175,35 @@ async function cultureRows(languageId) {
   return [...bySection.values()]
 }
 
+// Grammar questions: one row per topic that has a file in data/moderator-questions/
+export const QUESTION_TOPICS = ['pronouns']
+
+async function questionRows(languageId) {
+  const user = await getUser()
+  const { data, error } = await supabase.from('moderator_answers')
+    .select('topic_id, question_id, choice, finished').eq('language_id', languageId).eq('moderator_id', user.id)
+  if (error) throw error
+  const rows = []
+  for (const id of QUESTION_TOPICS) {
+    const res = await fetch('../data/moderator-questions/' + id + '.json')
+    if (!res.ok) continue
+    const q = await res.json()
+    const mine = (data || []).filter(a => a.topic_id === id)
+    const answered = mine.filter(a => a.question_id !== '*' && a.choice).length
+    const done = mine.some(a => a.question_id === '*' && a.finished)
+    const total = q.questions.length
+    rows.push({ id, name: q.name, unit: { sw: 'maswali', en: 'questions' },
+      href: 'questions.html?lang=' + encodeURIComponent(languageId) + '&id=' + id,
+      total, waiting: done ? 0 : total - answered, started: done ? 0 : answered, checked: done ? total : 0 })
+  }
+  return rows
+}
+
 // The dictionary has no data source yet: the group exists, so it fills in by itself once there is one.
 const dictionaryRows = async () => []
 
 export const EXTRA_GROUPS = [
+  { key: 'questions',  title: { sw: 'Maswali ya sarufi', en: 'Grammar questions' }, load: questionRows },
   { key: 'reference',  title: { sw: 'Mwongozo wa sarufi', en: 'Grammar reference' }, load: referenceRows },
   { key: 'dictionary', title: { sw: 'Kamusi', en: 'Dictionary' },                    load: dictionaryRows },
   { key: 'culture',    title: { sw: 'Utamaduni', en: 'Culture' },                    load: cultureRows }
