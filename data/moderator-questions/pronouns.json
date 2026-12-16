@@ -1,33 +1,53 @@
 {
   "topic": "pronouns",
   "section": "pronouns",
-  "name": { "sw": "Viwakilishi (mimi, wewe, yeye, sisi…)", "en": "Pronouns (I, you, he, we…)" },
+  "name": {
+    "sw": "Viwakilishi (mimi, wewe, yeye, sisi…)",
+    "en": "Pronouns (I, you, he, we…)",
+    "ru": "Местоимения (я, ты, он, мы…)"
+  },
   "intro": {
     "sw": "Maswali haya yanahusu viwakilishi: maneno kama mimi, wewe, yeye, sisi, huyu, wake. Angalia sentensi na majibu ya wasemaji, kisha ujibu kwa kuangalia lugha yako.",
-    "en": "These questions are about pronouns: words like I, you, he, we, this, his. Look at the phrases and the speakers' answers, then answer about your own language."
+    "en": "These questions are about pronouns: words like I, you, he, we, this, his. Look at the phrases and the speakers' answers, then answer about your own language.",
+    "ru": "Эти вопросы о местоимениях: словах вроде я, ты, он, мы, этот, его. Посмотри фразы и ответы спикеров, потом ответь про свой язык."
   },
   "questions": [
     {
       "id": "subject",
       "old": null,
-      "feeds": ["pron.subject"],
+      "feeds": [
+        "pron.subject"
+      ],
       "pay_tzs": 500,
       "title": {
         "sw": "Anayefanya kitendo: neno peke yake au sehemu ya kitenzi?",
-        "en": "Who does the action: a separate word or a part of the verb?"
+        "en": "Who does the action: a separate word or a part of the verb?",
+        "ru": "Кто делает действие: отдельное слово или часть глагола?"
       },
       "term": {
         "sw": "Wanaisimu huita hii: kiima (subject), na swali kama neno 'mimi' linaweza kuachwa ('pro-drop').",
-        "en": "Linguists call this: the subject, and whether the word for 'I' can be left out ('pro-drop')."
+        "en": "Linguists call this: the subject, and whether the word for 'I' can be left out ('pro-drop').",
+        "ru": "На языке лингвистов: подлежащее и возможность опускать слово «я» (pro-drop)."
       },
       "intro": {
         "sw": "Katika Kiswahili mtu anayefanya kitendo huonyeshwa ndani ya kitenzi: 'ninaenda' tayari inamaanisha 'mimi naenda'. Neno 'mimi' halihitajiki; tunaliongeza tunapotaka kusisitiza: 'Mimi ninaenda, si yeye.' Katika Kiingereza neno 'I' linahitajika kila wakati: 'I go'.",
-        "en": "In Swahili the person who acts is shown inside the verb: 'ninaenda' already means 'I go'. The word 'mimi' is not needed; we add it only to stress: 'Mimi ninaenda, si yeye' (It is I who goes, not him). In English the word 'I' is always needed: 'I go'."
+        "en": "In Swahili the person who acts is shown inside the verb: 'ninaenda' already means 'I go'. The word 'mimi' is not needed; we add it only to stress: 'Mimi ninaenda, si yeye' (It is I who goes, not him). In English the word 'I' is always needed: 'I go'.",
+        "ru": "В суахили лицо, которое действует, показано внутри глагола: «ninaenda» уже значит «я иду». Слово «mimi» не нужно, его добавляют для акцента: «Mimi ninaenda, si yeye» (иду именно я, а не он). В английском слово «I» нужно всегда: «I go»."
       },
-      "phrases": [{ "t": "pronouns", "ids": ["a1", "a2", "a3"] }],
+      "phrases": [
+        {
+          "t": "pronouns",
+          "ids": [
+            "a1",
+            "a2",
+            "a3"
+          ]
+        }
+      ],
       "ask": {
         "sw": "Angalia majibu ya wasemaji. Katika lugha yako, unasemaje 'mimi naenda nyumbani' katika mazungumzo ya kawaida?",
-        "en": "Look at the speakers' answers. In your language, how would you say 'I am going home' in ordinary talk?"
+        "en": "Look at the speakers' answers. In your language, how would you say 'I am going home' in ordinary talk?",
+        "ru": "Посмотри ответы спикеров. Как в твоём языке в обычной речи сказать «я иду домой»?"
       },
       "options": [
         {
@@ -36,8 +56,10 @@
           "en": "The verb alone is enough; we add the word for 'I' only to stress",
           "detail": {
             "sw": "Andika 'naenda nyumbani' bila neno la 'mimi', kisha 'Ni mimi ninayeenda, si yeye' (kusisitiza), pamoja na tafsiri ya Kiswahili.",
-            "en": "Write 'I am going home' without a word for 'I', then 'It is I who is going, not him' (stressing), with the Swahili translation."
-          }
+            "en": "Write 'I am going home' without a word for 'I', then 'It is I who is going, not him' (stressing), with the Swahili translation.",
+            "ru": "Напиши «иду домой» без слова «я», потом «Это я иду, а не он» (акцент), с переводом на суахили."
+          },
+          "ru": "Достаточно одного глагола; слово «я» добавляем только для акцента"
         },
         {
           "id": "o2",
@@ -45,8 +67,10 @@
           "en": "A separate word for 'I' is needed every time",
           "detail": {
             "sw": "Andika sentensi 'mimi naenda nyumbani' na 'wewe unaenda nyumbani' kama unavyosema, pamoja na tafsiri.",
-            "en": "Write 'I am going home' and 'you are going home' as you say them, with the translation."
-          }
+            "en": "Write 'I am going home' and 'you are going home' as you say them, with the translation.",
+            "ru": "Напиши «я иду домой» и «ты идёшь домой», как говоришь, с переводом."
+          },
+          "ru": "Отдельное слово «я» нужно всегда"
         },
         {
           "id": "o3",
@@ -54,8 +78,10 @@
           "en": "A separate word and a part inside the verb are always used together",
           "detail": {
             "sw": "Andika sentensi 'mimi naenda nyumbani' na uonyeshe sehemu iliyo ndani ya kitenzi, pamoja na tafsiri.",
-            "en": "Write 'I am going home' and mark the part that is inside the verb, with the translation."
-          }
+            "en": "Write 'I am going home' and mark the part that is inside the verb, with the translation.",
+            "ru": "Напиши «я иду домой» и отметь часть внутри глагола, с переводом."
+          },
+          "ru": "Отдельное слово и часть внутри глагола всегда стоят вместе"
         },
         {
           "id": "o4",
@@ -63,38 +89,57 @@
           "en": "It depends",
           "detail": {
             "sw": "Eleza lini neno peke yake linatumika na lini halitumiki, na toa mifano miwili.",
-            "en": "Explain when the separate word is used and when it is not, and give two examples."
-          }
+            "en": "Explain when the separate word is used and when it is not, and give two examples.",
+            "ru": "Объясни, когда отдельное слово используется, а когда нет, и дай два примера."
+          },
+          "ru": "Зависит от ситуации"
         }
       ]
     },
     {
       "id": "he-she",
       "old": null,
-      "feeds": ["pron.gender"],
+      "feeds": [
+        "pron.gender"
+      ],
       "pay_tzs": 500,
       "title": {
         "sw": "'Yeye' wa kiume na wa kike",
-        "en": "'He' and 'she'"
+        "en": "'He' and 'she'",
+        "ru": "«Он» и «она»"
       },
       "term": {
         "sw": "Wanaisimu huita hii: jinsia ya kisarufi (grammatical gender) katika viwakilishi.",
-        "en": "Linguists call this: grammatical gender in pronouns."
+        "en": "Linguists call this: grammatical gender in pronouns.",
+        "ru": "На языке лингвистов: грамматический род в местоимениях."
       },
       "intro": {
         "sw": "Katika Kiswahili 'yeye' ni neno moja kwa mwanamume na kwa mwanamke: 'Yeye anaenda' (John) na 'Yeye anaenda' (Anna). Katika Kiingereza kuna maneno mawili: 'he' na 'she'.",
-        "en": "In Swahili 'yeye' is one word for a man and a woman: 'Yeye anaenda' (John) and 'Yeye anaenda' (Anna). In English there are two words: 'he' and 'she'."
+        "en": "In Swahili 'yeye' is one word for a man and a woman: 'Yeye anaenda' (John) and 'Yeye anaenda' (Anna). In English there are two words: 'he' and 'she'.",
+        "ru": "В суахили «yeye» — одно слово для мужчины и женщины: «Yeye anaenda» (John) и «Yeye anaenda» (Anna). В английском два слова: «he» и «she»."
       },
-      "phrases": [{ "t": "pronouns", "ids": ["a3", "a4", "c3", "c4"] }],
+      "phrases": [
+        {
+          "t": "pronouns",
+          "ids": [
+            "a3",
+            "a4",
+            "c3",
+            "c4"
+          ]
+        }
+      ],
       "ask": {
         "sw": "Angalia majibu kwa a3 na a4 (John na Anna), na kwa c3 na c4. Je, neno la 'yeye' (na mwanzo wa kitenzi) ni lilelile kwa mwanamume na mwanamke?",
-        "en": "Look at the answers for a3 and a4 (John and Anna), and for c3 and c4. Is the word for 'he / she' (and the start of the verb) the same for a man and a woman?"
+        "en": "Look at the answers for a3 and a4 (John and Anna), and for c3 and c4. Is the word for 'he / she' (and the start of the verb) the same for a man and a woman?",
+        "ru": "Посмотри ответы к a3 и a4 (John и Anna), а также к c3 и c4. Слово для «он / она» (и начало глагола) одинаковое для мужчины и женщины?"
       },
       "options": [
         {
           "id": "o1",
           "sw": "Ni lilelile kwa mwanamume na mwanamke",
-          "en": "It is the same for a man and a woman"
+          "en": "It is the same for a man and a woman",
+          "ru": "Одинаковое для мужчины и женщины"
         },
         {
           "id": "o2",
@@ -102,8 +147,10 @@
           "en": "It is different for a man and a woman",
           "detail": {
             "sw": "Andika neno la mwanamume na neno la mwanamke, na sentensi moja kwa kila moja (kwa mfano 'John anaenda' na 'Anna anaenda'), pamoja na tafsiri.",
-            "en": "Write the word for a man and the word for a woman, and one sentence for each (for example 'John is going' and 'Anna is going'), with the translation."
-          }
+            "en": "Write the word for a man and the word for a woman, and one sentence for each (for example 'John is going' and 'Anna is going'), with the translation.",
+            "ru": "Напиши слово для мужчины и слово для женщины и по одному предложению (например «John идёт» и «Anna идёт»), с переводом."
+          },
+          "ru": "Разное для мужчины и женщины"
         },
         {
           "id": "o3",
@@ -111,38 +158,55 @@
           "en": "It is different for a man, a woman and a thing",
           "detail": {
             "sw": "Andika maneno yote matatu, sentensi moja kwa kila moja, pamoja na tafsiri.",
-            "en": "Write all three words, one sentence for each, with the translation."
-          }
+            "en": "Write all three words, one sentence for each, with the translation.",
+            "ru": "Напиши все три слова, по одному предложению для каждого, с переводом."
+          },
+          "ru": "Разное для мужчины, женщины и предмета"
         }
       ]
     },
     {
       "id": "we-incl",
       "old": null,
-      "feeds": ["pron.inclusive"],
+      "feeds": [
+        "pron.inclusive"
+      ],
       "pay_tzs": 500,
       "title": {
         "sw": "'Sisi' pamoja nawe na 'sisi' bila wewe",
-        "en": "'We' with you and 'we' without you"
+        "en": "'We' with you and 'we' without you",
+        "ru": "«Мы» с тобой и «мы» без тебя"
       },
       "term": {
         "sw": "Wanaisimu huita hii: 'we' jumuishi na 'we' la kutenga (inclusive na exclusive 'we').",
-        "en": "Linguists call this: inclusive and exclusive 'we'."
+        "en": "Linguists call this: inclusive and exclusive 'we'.",
+        "ru": "На языке лингвистов: инклюзивное и эксклюзивное «мы»."
       },
       "intro": {
         "sw": "Fikiria unamwambia rafiki yako: 'Sisi tunaenda nyumbani.' Inaweza kumaanisha mambo mawili. (A) Wewe pia unaenda pamoja nasi. (B) Sisi tunaenda, lakini wewe huendi. Katika Kiswahili 'sisi' ni neno moja kwa hali zote mbili. Baadhi ya lugha zina maneno mawili tofauti.",
-        "en": "Imagine you tell your friend: 'We are going home.' It can mean two things. (A) You are also going with us. (B) We are going, but you are not. In Swahili 'sisi' is one word for both cases. Some languages have two different words."
+        "en": "Imagine you tell your friend: 'We are going home.' It can mean two things. (A) You are also going with us. (B) We are going, but you are not. In Swahili 'sisi' is one word for both cases. Some languages have two different words.",
+        "ru": "Представь, что ты говоришь другу: «Мы идём домой». Это может значить два разных случая. (A) Ты тоже идёшь с нами. (B) Мы идём, а ты — нет. В суахили «sisi» — одно слово для обоих случаев. В некоторых языках два разных слова."
       },
-      "phrases": [{ "t": "verb-tenses", "ids": ["f_incl", "f_excl"] }],
+      "phrases": [
+        {
+          "t": "verb-tenses",
+          "ids": [
+            "f_incl",
+            "f_excl"
+          ]
+        }
+      ],
       "ask": {
         "sw": "Katika lugha yako, kwa (A) na (B) kuna maneno mawili tofauti ya 'sisi'?",
-        "en": "In your language, are there two different words for 'we' in (A) and (B)?"
+        "en": "In your language, are there two different words for 'we' in (A) and (B)?",
+        "ru": "Есть ли в твоём языке два разных слова «мы» для случаев (A) и (B)?"
       },
       "options": [
         {
           "id": "o1",
           "sw": "Neno moja la 'sisi' kwa hali zote mbili",
-          "en": "One word for 'we' in both cases"
+          "en": "One word for 'we' in both cases",
+          "ru": "Одно слово «мы» для обоих случаев"
         },
         {
           "id": "o2",
@@ -150,8 +214,10 @@
           "en": "Two different words",
           "detail": {
             "sw": "Andika neno la (A) na neno la (B), kila moja ndani ya sentensi 'tunaenda nyumbani', pamoja na tafsiri.",
-            "en": "Write the word for (A) and the word for (B), each in the sentence 'we are going home', with the translation."
-          }
+            "en": "Write the word for (A) and the word for (B), each in the sentence 'we are going home', with the translation.",
+            "ru": "Напиши слово для (A) и слово для (B), каждое в предложении «мы идём домой», с переводом."
+          },
+          "ru": "Два разных слова"
         },
         {
           "id": "o3",
@@ -159,38 +225,58 @@
           "en": "The word is one, but to be clear we add words (for example 'we together with you')",
           "detail": {
             "sw": "Andika jinsi mnavyoongeza maneno kwa (A) na kwa (B), pamoja na tafsiri.",
-            "en": "Write how you add words for (A) and for (B), with the translation."
-          }
+            "en": "Write how you add words for (A) and for (B), with the translation.",
+            "ru": "Напиши, как вы добавляете слова для (A) и для (B), с переводом."
+          },
+          "ru": "Слово одно, но для ясности добавляем слова (например «мы вместе с тобой»)"
         }
       ]
     },
     {
       "id": "dual",
       "old": null,
-      "feeds": ["pron.number"],
+      "feeds": [
+        "pron.number"
+      ],
       "pay_tzs": 500,
       "title": {
         "sw": "Watu wawili tu: 'sisi wawili', 'ninyi wawili', 'wao wawili'",
-        "en": "Exactly two people: 'we two', 'you two', 'they two'"
+        "en": "Exactly two people: 'we two', 'you two', 'they two'",
+        "ru": "Ровно двое: «мы двое», «вы двое», «они двое»"
       },
       "term": {
         "sw": "Wanaisimu huita hii: idadi ya wawili (dual number).",
-        "en": "Linguists call this: the dual number."
+        "en": "Linguists call this: the dual number.",
+        "ru": "На языке лингвистов: двойственное число."
       },
       "intro": {
         "sw": "Katika Kiswahili na Kiingereza 'wawili' / 'two' ni namba tu: 'sisi wawili' ni 'sisi' pamoja na 'wawili'. Katika baadhi ya lugha kuna maneno maalum kwa watu wawili tu, tofauti na maneno ya watu wengi.",
-        "en": "In Swahili and English 'wawili' / 'two' is just a number: 'sisi wawili' is 'sisi' plus 'wawili'. In some languages there are special words for exactly two people, different from the words for many people."
+        "en": "In Swahili and English 'wawili' / 'two' is just a number: 'sisi wawili' is 'sisi' plus 'wawili'. In some languages there are special words for exactly two people, different from the words for many people.",
+        "ru": "В суахили и английском «wawili» / «two» — просто число: «sisi wawili» это «sisi» плюс «wawili». В некоторых языках есть особые слова именно для двоих, отличные от слов для многих."
       },
-      "phrases": [{ "t": "pronouns", "ids": ["a15", "a16", "a17", "b14", "c14"] }],
+      "phrases": [
+        {
+          "t": "pronouns",
+          "ids": [
+            "a15",
+            "a16",
+            "a17",
+            "b14",
+            "c14"
+          ]
+        }
+      ],
       "ask": {
         "sw": "Angalia majibu kwa a15, a16, a17 (wawili tu) na ulinganishe na a5, a9, a12 (watu wengi). Kwa watu wawili tu ('sisi', 'ninyi', 'wao'), kuna maneno maalum, au ni yaleyale ya watu wengi?",
-        "en": "Look at the answers for a15, a16, a17 (exactly two) and compare them with a5, a9, a12 (many people). For exactly two people ('we', 'you', 'they'), are there special words, or the same words as for many?"
+        "en": "Look at the answers for a15, a16, a17 (exactly two) and compare them with a5, a9, a12 (many people). For exactly two people ('we', 'you', 'they'), are there special words, or the same words as for many?",
+        "ru": "Посмотри ответы к a15, a16, a17 (ровно двое) и сравни с a5, a9, a12 (много людей). Для ровно двоих («мы», «вы», «они») есть особые слова или те же, что для многих?"
       },
       "options": [
         {
           "id": "o1",
           "sw": "Ni maneno yaleyale ya watu wengi (pamoja na neno 'wawili')",
-          "en": "The same words as for many people (with the word 'two')"
+          "en": "The same words as for many people (with the word 'two')",
+          "ru": "Те же слова, что для многих (плюс слово «два»)"
         },
         {
           "id": "o2",
@@ -198,32 +284,50 @@
           "en": "There are special words for exactly two people",
           "detail": {
             "sw": "Andika 'sisi wawili', 'ninyi wawili' na 'wao wawili' kwa lugha yako, pamoja na tafsiri.",
-            "en": "Write 'we two', 'you two' and 'they two' in your language, with the translation."
-          }
+            "en": "Write 'we two', 'you two' and 'they two' in your language, with the translation.",
+            "ru": "Напиши «мы двое», «вы двое» и «они двое» на своём языке, с переводом."
+          },
+          "ru": "Есть особые слова для ровно двоих"
         }
       ]
     },
     {
       "id": "object",
       "old": null,
-      "feeds": ["pron.object"],
+      "feeds": [
+        "pron.object"
+      ],
       "pay_tzs": 500,
       "title": {
         "sw": "Anayeonwa: 'ananiona', 'anakuona', 'anatuona'…",
-        "en": "Who is seen: 'he sees me', 'he sees you', 'he sees us'…"
+        "en": "Who is seen: 'he sees me', 'he sees you', 'he sees us'…",
+        "ru": "Кого видят: «он видит меня», «он видит тебя», «он видит нас»…"
       },
       "term": {
         "sw": "Wanaisimu huita hii: yambwa (object), kiambishi cha yambwa (object marker).",
-        "en": "Linguists call this: the object, and the object marker."
+        "en": "Linguists call this: the object, and the object marker.",
+        "ru": "На языке лингвистов: прямое дополнение и объектный маркер."
       },
       "intro": {
         "sw": "Katika Kiswahili 'ananiona' ni 'anaona mimi': kipande 'ni' kiko ndani ya kitenzi, kabla ya shina. Katika Kiingereza ni neno peke yake baada ya kitenzi: 'he sees me'.",
-        "en": "In Swahili 'ananiona' means 'he sees me': the piece 'ni' is inside the verb, before the root. In English it is a separate word after the verb: 'he sees me'."
+        "en": "In Swahili 'ananiona' means 'he sees me': the piece 'ni' is inside the verb, before the root. In English it is a separate word after the verb: 'he sees me'.",
+        "ru": "В суахили «ananiona» значит «он видит меня»: кусочек «ni» стоит внутри глагола, перед корнем. В английском это отдельное слово после глагола: «he sees me»."
       },
-      "phrases": [{ "t": "pronouns", "ids": ["b1", "b2", "b5", "b11"] }],
+      "phrases": [
+        {
+          "t": "pronouns",
+          "ids": [
+            "b1",
+            "b2",
+            "b5",
+            "b11"
+          ]
+        }
+      ],
       "ask": {
         "sw": "Katika lugha yako, 'anaona mimi / wewe / sisi / wao' linaonyeshwa vipi?",
-        "en": "In your language, how is 'he sees me / you / us / them' shown?"
+        "en": "In your language, how is 'he sees me / you / us / them' shown?",
+        "ru": "Как в твоём языке выражается «он видит меня / тебя / нас / их»?"
       },
       "options": [
         {
@@ -232,8 +336,10 @@
           "en": "A piece inside the verb (like Swahili)",
           "detail": {
             "sw": "Andika vitenzi vya majibu b1, b2, b5 na b11, na uonyeshe kipande kinachomaanisha 'mimi', 'wewe', 'sisi', 'wao'.",
-            "en": "Write the verbs of answers b1, b2, b5 and b11, and mark the piece that means 'me', 'you', 'us', 'them'."
-          }
+            "en": "Write the verbs of answers b1, b2, b5 and b11, and mark the piece that means 'me', 'you', 'us', 'them'.",
+            "ru": "Напиши глаголы из ответов b1, b2, b5 и b11 и отметь кусочек, который значит «меня», «тебя», «нас», «их»."
+          },
+          "ru": "Кусочек внутри глагола (как в суахили)"
         },
         {
           "id": "o2",
@@ -241,8 +347,10 @@
           "en": "A separate word after the verb (like English)",
           "detail": {
             "sw": "Andika maneno hayo manne ('mimi', 'wewe', 'sisi', 'wao' katika nafasi hii) na sentensi moja kama mfano.",
-            "en": "Write those four words ('me', 'you', 'us', 'them' in this position) and one sentence as an example."
-          }
+            "en": "Write those four words ('me', 'you', 'us', 'them' in this position) and one sentence as an example.",
+            "ru": "Напиши эти четыре слова («меня», «тебя», «нас», «их» в этой позиции) и одно предложение как пример."
+          },
+          "ru": "Отдельное слово после глагола (как в английском)"
         },
         {
           "id": "o3",
@@ -250,38 +358,59 @@
           "en": "Both",
           "detail": {
             "sw": "Eleza lini kipande ndani ya kitenzi kinatumika na lini neno peke yake, na toa mifano.",
-            "en": "Explain when the piece inside the verb is used and when the separate word, and give examples."
-          }
+            "en": "Explain when the piece inside the verb is used and when the separate word, and give examples.",
+            "ru": "Объясни, когда используется кусочек внутри глагола, а когда отдельное слово, и дай примеры."
+          },
+          "ru": "И то и другое"
         }
       ]
     },
     {
       "id": "object-things",
       "old": null,
-      "feeds": ["pron.object"],
+      "feeds": [
+        "pron.object"
+      ],
       "pay_tzs": 500,
       "title": {
         "sw": "Anayeonwa ni kitu: 'ninakiona', 'ninaiona', 'ninauona'…",
-        "en": "What is seen is a thing: 'I see it' (a book, a house, a tree…)"
+        "en": "What is seen is a thing: 'I see it' (a book, a house, a tree…)",
+        "ru": "Что видят — вещь: «я вижу его» (книгу, дом, дерево…)"
       },
       "term": {
         "sw": "Wanaisimu huita hii: kiambishi cha yambwa kinachopatana na ngeli ya nomino (noun class agreement).",
-        "en": "Linguists call this: the object marker agreeing with the noun class."
+        "en": "Linguists call this: the object marker agreeing with the noun class.",
+        "ru": "На языке лингвистов: объектный маркер, согласующийся с классом существительного."
       },
       "intro": {
         "sw": "Katika Kiswahili kipande cha 'hicho' (kitu) hubadilika kulingana na kitu: kitabu → ninakiona, nyumba → ninaiona, mti → ninauona, vitabu → ninaviona, maji → ninayaona. Katika Kiingereza ni 'it' (au 'them') tu.",
-        "en": "In Swahili the piece for 'it' (a thing) changes with the thing: kitabu → ninakiona, nyumba → ninaiona, mti → ninauona, vitabu → ninaviona, maji → ninayaona. In English it is just 'it' (or 'them')."
+        "en": "In Swahili the piece for 'it' (a thing) changes with the thing: kitabu → ninakiona, nyumba → ninaiona, mti → ninauona, vitabu → ninaviona, maji → ninayaona. In English it is just 'it' (or 'them').",
+        "ru": "В суахили кусочек для «его» (вещи) меняется в зависимости от вещи: kitabu → ninakiona, nyumba → ninaiona, mti → ninauona, vitabu → ninaviona, maji → ninayaona. В английском это просто «it» (или «them»)."
       },
-      "phrases": [{ "t": "pronouns", "ids": ["b29", "b30", "b31", "b32", "b33", "b34"] }],
+      "phrases": [
+        {
+          "t": "pronouns",
+          "ids": [
+            "b29",
+            "b30",
+            "b31",
+            "b32",
+            "b33",
+            "b34"
+          ]
+        }
+      ],
       "ask": {
         "sw": "Angalia majibu ya 'ninakiona / ninaiona…' (b29 hadi b34). Katika lugha yako, kipande au neno la 'it' ni lilelile kwa vitu vyote, au linabadilika kulingana na kitu?",
-        "en": "Look at the answers for 'I see it' (b29 to b34). In your language, is the piece or word for 'it' the same for all things, or does it change with the thing?"
+        "en": "Look at the answers for 'I see it' (b29 to b34). In your language, is the piece or word for 'it' the same for all things, or does it change with the thing?",
+        "ru": "Посмотри ответы «я вижу его» (b29–b34). В твоём языке кусочек или слово для «его» одинаковое для всех вещей или меняется в зависимости от вещи?"
       },
       "options": [
         {
           "id": "o1",
           "sw": "Ni lilelile kwa vitu vyote",
-          "en": "It is the same for all things"
+          "en": "It is the same for all things",
+          "ru": "Одинаковое для всех вещей"
         },
         {
           "id": "o2",
@@ -289,38 +418,60 @@
           "en": "It changes with the thing",
           "detail": {
             "sw": "Kwa kila kitu (kitabu, ng'ombe, nyumba, mti, vitabu, maji) andika kipande kinachotumika.",
-            "en": "For each thing (book, cow, house, tree, books, water) write the piece that is used."
-          }
+            "en": "For each thing (book, cow, house, tree, books, water) write the piece that is used.",
+            "ru": "Для каждой вещи (книга, корова, дом, дерево, книги, вода) напиши используемый кусочек."
+          },
+          "ru": "Меняется в зависимости от вещи"
         }
       ]
     },
     {
       "id": "me-cases",
       "old": "mq3",
-      "feeds": ["pron.object", "pron.indirect", "pron.with"],
+      "feeds": [
+        "pron.object",
+        "pron.indirect",
+        "pron.with"
+      ],
       "pay_tzs": 500,
       "title": {
         "sw": "'Mimi' katika nafasi tofauti: mimi, nami, kwangu, kwa ajili yangu",
-        "en": "'I' in different roles: I, me, to me, with me, for me"
+        "en": "'I' in different roles: I, me, to me, with me, for me",
+        "ru": "«Я» в разных ролях: я, со мной, мне, для меня"
       },
       "term": {
         "sw": "Wanaisimu huita hii: hali za viwakilishi vya nafsi (cases of personal pronouns).",
-        "en": "Linguists call this: the cases of personal pronouns."
+        "en": "Linguists call this: the cases of personal pronouns.",
+        "ru": "На языке лингвистов: падежи личных местоимений."
       },
       "intro": {
         "sw": "Katika Kiingereza 'I' hubadilika kuwa 'me': 'I go', 'he sees me', 'give me', 'with me'. Katika Kiswahili hakuna neno hilo peke yake, lakini kuna maumbo tofauti: ni- (ninaenda), -ni- (ananiona), nami (pamoja nami), kwangu, kwa ajili yangu. Majina kama 'John' yanaulizwa kwenye mada ya nomino.",
-        "en": "In English 'I' changes into 'me': 'I go', 'he sees me', 'give me', 'with me'. Swahili has no such separate word, but it has different forms: ni- (ninaenda), -ni- (ananiona), nami (pamoja nami), kwangu, kwa ajili yangu. Names like 'John' are asked about in the nouns topic."
+        "en": "In English 'I' changes into 'me': 'I go', 'he sees me', 'give me', 'with me'. Swahili has no such separate word, but it has different forms: ni- (ninaenda), -ni- (ananiona), nami (pamoja nami), kwangu, kwa ajili yangu. Names like 'John' are asked about in the nouns topic.",
+        "ru": "В английском «I» превращается в «me»: «I go», «he sees me», «give me», «with me». В суахили нет такого отдельного слова, но есть разные формы: ni- (ninaenda), -ni- (ananiona), nami (pamoja nami), kwangu, kwa ajili yangu. Имена вроде «John» спрашиваются в теме существительных."
       },
-      "phrases": [{ "t": "pronouns", "ids": ["a1", "b1", "b35", "e1", "e6"] }],
+      "phrases": [
+        {
+          "t": "pronouns",
+          "ids": [
+            "a1",
+            "b1",
+            "b35",
+            "e1",
+            "e6"
+          ]
+        }
+      ],
       "ask": {
         "sw": "Angalia majibu matano. Kinachomaanisha 'mimi' katika sentensi hizo kinaonekana kilekile kila mahali, au kinabadilika? Kisha angalia hivyo hivyo kwa 'wewe' (a2, b2, b36, e2).",
-        "en": "Look at the five answers. Does the part that means 'I' look the same everywhere, or does it change? Then look the same way at 'you' (a2, b2, b36, e2)."
+        "en": "Look at the five answers. Does the part that means 'I' look the same everywhere, or does it change? Then look the same way at 'you' (a2, b2, b36, e2).",
+        "ru": "Посмотри пять ответов. Часть, которая значит «я», выглядит везде одинаково или меняется? Потом так же посмотри «ты» (a2, b2, b36, e2)."
       },
       "options": [
         {
           "id": "o1",
           "sw": "Ni kilekile kila mahali",
-          "en": "It is the same everywhere"
+          "en": "It is the same everywhere",
+          "ru": "Везде одинаково"
         },
         {
           "id": "o2",
@@ -328,38 +479,58 @@
           "en": "It changes with the role",
           "detail": {
             "sw": "Andika maumbo yote matano ya 'mimi' kama yanavyoonekana katika majibu (kitendo, anayeonwa, anayepewa, pamoja na, kwa ajili ya), kisha maumbo ya 'wewe'.",
-            "en": "Write all five forms of 'I' as they appear in the answers (acts, is seen, is given to, together with, for), then the forms of 'you'."
-          }
+            "en": "Write all five forms of 'I' as they appear in the answers (acts, is seen, is given to, together with, for), then the forms of 'you'.",
+            "ru": "Напиши все пять форм «я», как они выглядят в ответах (действует, его видят, ему дают, вместе с, для), потом формы «ты»."
+          },
+          "ru": "Меняется в зависимости от роли"
         }
       ]
     },
     {
       "id": "possessive",
       "old": "mq2",
-      "feeds": ["pron.possessive"],
+      "feeds": [
+        "pron.possessive"
+      ],
       "pay_tzs": 500,
       "title": {
         "sw": "'Wake' na vitu tofauti: kitabu chake, nyumba yake, ng'ombe wake…",
-        "en": "'His' with different things: his book, his house, his cow…"
+        "en": "'His' with different things: his book, his house, his cow…",
+        "ru": "«Его» с разными вещами: его книга, его дом, его корова…"
       },
       "term": {
         "sw": "Wanaisimu huita hii: upatanisho wa kimilikishi na ngeli ya nomino (possessive agreement with the noun class).",
-        "en": "Linguists call this: possessive agreement with the noun class."
+        "en": "Linguists call this: possessive agreement with the noun class.",
+        "ru": "На языке лингвистов: согласование притяжательного местоимения с классом существительного."
       },
       "intro": {
         "sw": "Katika Kiswahili 'wake' hubadilika kulingana na kitu: kitabu chake, nyumba yake, ng'ombe wake, mti wake, pesa zake. Katika Kiingereza 'his' ni lilelile kwa vitu vyote: his book, his house, his cow.",
-        "en": "In Swahili 'wake' changes with the thing: kitabu chake, nyumba yake, ng'ombe wake, mti wake, pesa zake. In English 'his' is the same for all things: his book, his house, his cow."
+        "en": "In Swahili 'wake' changes with the thing: kitabu chake, nyumba yake, ng'ombe wake, mti wake, pesa zake. In English 'his' is the same for all things: his book, his house, his cow.",
+        "ru": "В суахили «wake» меняется в зависимости от вещи: kitabu chake, nyumba yake, ng'ombe wake, mti wake, pesa zake. В английском «his» одинаково для всех вещей: his book, his house, his cow."
       },
-      "phrases": [{ "t": "pronouns", "ids": ["c2_1", "c2_2", "c2_3", "c2_4", "c2_5"] }],
+      "phrases": [
+        {
+          "t": "pronouns",
+          "ids": [
+            "c2_1",
+            "c2_2",
+            "c2_3",
+            "c2_4",
+            "c2_5"
+          ]
+        }
+      ],
       "ask": {
         "sw": "Angalia majibu matano ('ni chake / ni yake / ni wake / ni zake'). Neno la 'wake / yake' ni lilelile au linabadilika kulingana na kitu? Likibadilika, ni mwanzo wa neno, mwisho, au neno zima?",
-        "en": "Look at the five answers ('it is his'). Is the word for 'his' the same or does it change with the thing? If it changes, is it the beginning of the word, the end, or the whole word?"
+        "en": "Look at the five answers ('it is his'). Is the word for 'his' the same or does it change with the thing? If it changes, is it the beginning of the word, the end, or the whole word?",
+        "ru": "Посмотри пять ответов («это его»). Слово для «его» одинаковое или меняется в зависимости от вещи? Если меняется — это начало слова, конец или всё слово?"
       },
       "options": [
         {
           "id": "o1",
           "sw": "Ni lilelile kwa vitu vyote",
-          "en": "It is the same for all things"
+          "en": "It is the same for all things",
+          "ru": "Одинаковое для всех вещей"
         },
         {
           "id": "o2",
@@ -367,38 +538,59 @@
           "en": "It changes with the thing",
           "detail": {
             "sw": "Andika maumbo matano (kitabu, nyumba, ng'ombe, mti, pesa) na uonyeshe sehemu inayobadilika.",
-            "en": "Write the five forms (book, house, cow, tree, money) and mark the part that changes."
-          }
+            "en": "Write the five forms (book, house, cow, tree, money) and mark the part that changes.",
+            "ru": "Напиши пять форм (книга, дом, корова, дерево, деньги) и отметь изменяющуюся часть."
+          },
+          "ru": "Меняется в зависимости от вещи"
         }
       ]
     },
     {
       "id": "distance",
       "old": "mq5",
-      "feeds": ["pron.demonstrative"],
+      "feeds": [
+        "pron.demonstrative"
+      ],
       "pay_tzs": 500,
       "title": {
         "sw": "'Hiki', 'hicho', 'kile': karibu na mbali",
-        "en": "'This', 'that', 'that over there': near and far"
+        "en": "'This', 'that', 'that over there': near and far",
+        "ru": "«Этот», «тот», «вон тот»: близко и далеко"
       },
       "term": {
         "sw": "Wanaisimu huita hii: viwakilishi vya kuonyesha na viwango vya umbali (demonstratives, degrees of distance).",
-        "en": "Linguists call this: demonstratives and degrees of distance."
+        "en": "Linguists call this: demonstratives and degrees of distance.",
+        "ru": "На языке лингвистов: указательные местоимения, степени удалённости."
       },
       "intro": {
         "sw": "Tunaonyesha kitu kwa kidole. Katika Kiswahili kuna viwango vitatu: hiki (karibu nami), hicho (karibu nawe), kile (mbali na sisi wote wawili). Katika Kiingereza ni viwili: 'this' na 'that'.",
-        "en": "We point at something with a finger. In Swahili there are three levels: hiki (near me), hicho (near you), kile (far from both of us). In English there are two: 'this' and 'that'."
+        "en": "We point at something with a finger. In Swahili there are three levels: hiki (near me), hicho (near you), kile (far from both of us). In English there are two: 'this' and 'that'.",
+        "ru": "Мы показываем на предмет пальцем. В суахили три уровня: hiki (близко ко мне), hicho (близко к тебе), kile (далеко от нас обоих). В английском два: «this» и «that»."
       },
-      "phrases": [{ "t": "pronouns", "ids": ["d3", "d7", "d10", "d1", "d6", "d9"] }],
+      "phrases": [
+        {
+          "t": "pronouns",
+          "ids": [
+            "d3",
+            "d7",
+            "d10",
+            "d1",
+            "d6",
+            "d9"
+          ]
+        }
+      ],
       "ask": {
         "sw": "Angalia majibu ya kitabu (d3, d7, d10): neno la 'hiki / hicho / kile' ni moja, mawili au matatu tofauti? Linganisha neno la kuonyesha tu, si jina la 'kitabu'. Kisha angalia mwanamume (d1, d6, d9).",
-        "en": "Look at the answers for the book (d3, d7, d10): is the word for 'this / that' one, two or three different words? Compare only the pointing word, not the word 'book'. Then look at the man (d1, d6, d9)."
+        "en": "Look at the answers for the book (d3, d7, d10): is the word for 'this / that' one, two or three different words? Compare only the pointing word, not the word 'book'. Then look at the man (d1, d6, d9).",
+        "ru": "Посмотри ответы про книгу (d3, d7, d10): слово «этот / тот» одно, два или три разных? Сравнивай только указательное слово, не слово «книга». Потом посмотри мужчину (d1, d6, d9)."
       },
       "options": [
         {
           "id": "o1",
           "sw": "Neno moja kwa umbali wote",
-          "en": "One word for every distance"
+          "en": "One word for every distance",
+          "ru": "Одно слово для любого расстояния"
         },
         {
           "id": "o2",
@@ -406,8 +598,10 @@
           "en": "Two different words",
           "detail": {
             "sw": "Andika neno la kila umbali (karibu nami, karibu nawe, mbali) na tafsiri. Eleza lipi linatumika kwa umbali upi.",
-            "en": "Write the word for each distance (near me, near you, far) with the translation. Explain which word is used for which distance."
-          }
+            "en": "Write the word for each distance (near me, near you, far) with the translation. Explain which word is used for which distance.",
+            "ru": "Напиши слово для каждого расстояния (близко ко мне, близко к тебе, далеко) с переводом. Объясни, какое слово для какого расстояния."
+          },
+          "ru": "Два разных слова"
         },
         {
           "id": "o3",
@@ -415,8 +609,10 @@
           "en": "Three different words",
           "detail": {
             "sw": "Andika neno la kila umbali (karibu nami, karibu nawe, mbali) na tafsiri.",
-            "en": "Write the word for each distance (near me, near you, far) with the translation."
-          }
+            "en": "Write the word for each distance (near me, near you, far) with the translation.",
+            "ru": "Напиши слово для каждого расстояния (близко ко мне, близко к тебе, далеко) с переводом."
+          },
+          "ru": "Три разных слова"
         },
         {
           "id": "o4",
@@ -424,38 +620,47 @@
           "en": "More than three",
           "detail": {
             "sw": "Andika neno la kila kiwango na eleza kila kimoja kinamaanisha umbali gani.",
-            "en": "Write the word for each level and explain what distance each one means."
-          }
+            "en": "Write the word for each level and explain what distance each one means.",
+            "ru": "Напиши слово для каждого уровня и объясни, какое расстояние оно значит."
+          },
+          "ru": "Больше трёх"
         }
       ]
     },
     {
       "id": "visibility",
       "old": "mq4",
-      "feeds": ["pron.visibility"],
+      "feeds": [
+        "pron.visibility"
+      ],
       "pay_tzs": 500,
       "title": {
         "sw": "Kinachoonekana na kisichoonekana",
-        "en": "What can be seen and what cannot"
+        "en": "What can be seen and what cannot",
+        "ru": "Что видно и чего не видно"
       },
       "term": {
         "sw": "Wanaisimu huita hii: viashiria vinavyotofautisha kuonekana na kutoonekana (demonstratives by visibility).",
-        "en": "Linguists call this: demonstratives that tell visible from not visible."
+        "en": "Linguists call this: demonstratives that tell visible from not visible.",
+        "ru": "На языке лингвистов: указательные слова, различающие видимое и невидимое."
       },
       "intro": {
         "sw": "Fikiria hali mbili. (A) Mtu amesimama mbele yako, unamwonyesha: 'yule mtu'. (B) Unajua kwamba mtu yuko mahali pale (nyuma ya ukuta, katika nyumba nyingine), lakini humwoni sasa hivi. Katika Kiswahili 'yule' hutumika kwa zote mbili. Katika baadhi ya lugha kuna neno tofauti kwa (B).",
-        "en": "Imagine two situations. (A) A person stands in front of you and you point: 'that person'. (B) You know that a person is over there (behind a wall, in another house), but you cannot see them right now. In Swahili 'yule' is used for both. In some languages there is a different word for (B). There are no phrases for this in the topic, so you write them yourself."
+        "en": "Imagine two situations. (A) A person stands in front of you and you point: 'that person'. (B) You know that a person is over there (behind a wall, in another house), but you cannot see them right now. In Swahili 'yule' is used for both. In some languages there is a different word for (B). There are no phrases for this in the topic, so you write them yourself.",
+        "ru": "Представь две ситуации. (A) Человек стоит перед тобой, ты показываешь: «тот человек». (B) Ты знаешь, что человек там (за стеной, в другом доме), но сейчас его не видишь. В суахили «yule» используется для обоих случаев. В некоторых языках для (B) есть отдельное слово. Фраз для этого в теме нет, ты пишешь их сама."
       },
       "phrases": [],
       "ask": {
         "sw": "Katika lugha yako, kuna neno maalum kwa (B), tofauti na (A)?",
-        "en": "In your language, is there a special word for (B), different from (A)?"
+        "en": "In your language, is there a special word for (B), different from (A)?",
+        "ru": "Есть ли в твоём языке особое слово для (B), отличное от (A)?"
       },
       "options": [
         {
           "id": "o1",
           "sw": "Hapana, neno moja kwa hali zote mbili",
-          "en": "No, one word for both"
+          "en": "No, one word for both",
+          "ru": "Нет, одно слово для обоих случаев"
         },
         {
           "id": "o2",
@@ -463,38 +668,59 @@
           "en": "Yes, there is a special word for (B)",
           "detail": {
             "sw": "Andika sentensi mbili kwa lugha yako: 'Yule mtu pale (ninamwona)' na 'Yule mtu (hayuko hapa, lakini najua yupo)', pamoja na tafsiri.",
-            "en": "Write two sentences in your language: 'That person over there (I can see him)' and 'That person (he is not here, but I know he exists)', with the translation."
-          }
+            "en": "Write two sentences in your language: 'That person over there (I can see him)' and 'That person (he is not here, but I know he exists)', with the translation.",
+            "ru": "Напиши два предложения на своём языке: «Тот человек вон там (я его вижу)» и «Тот человек (его здесь нет, но я знаю, что он есть)», с переводом."
+          },
+          "ru": "Да, для (B) есть особое слово"
         }
       ]
     },
     {
       "id": "politeness",
       "old": null,
-      "feeds": ["pron.polite", "pron.politeness"],
+      "feeds": [
+        "pron.polite",
+        "pron.politeness"
+      ],
       "pay_tzs": 500,
       "title": {
         "sw": "Kuongea na mzee au mtu wa heshima",
-        "en": "Speaking to an elder or a respected person"
+        "en": "Speaking to an elder or a respected person",
+        "ru": "Разговор со старшим или уважаемым человеком"
       },
       "term": {
         "sw": "Wanaisimu huita hii: namna za heshima (politeness, honorific forms), tofauti ya 'wewe' na 'ninyi' (T–V distinction).",
-        "en": "Linguists call this: politeness or honorific forms, the 'you' (singular) versus 'you' (plural, polite) distinction (T–V distinction)."
+        "en": "Linguists call this: politeness or honorific forms, the 'you' (singular) versus 'you' (plural, polite) distinction (T–V distinction).",
+        "ru": "На языке лингвистов: вежливые формы (honorifics), различие «ты» и «вы» (T–V distinction)."
       },
       "intro": {
         "sw": "Katika Kiswahili mara nyingi 'wewe' hutumika kwa kila mtu, lakini tunaongeza heshima kwa salamu ('shikamoo') na kwa maneno ('mzee'). Baadhi ya lugha zina neno au umbo maalum kwa mzee au mtu wa heshima; nyingine hutumia 'ninyi' (wingi) kwa mtu mmoja anayeheshimiwa.",
-        "en": "In Swahili 'wewe' is often used for everyone, but respect is added with greetings ('shikamoo') and words ('mzee'). Some languages have a special word or form for an elder or a respected person; others use the plural 'you' for one respected person."
+        "en": "In Swahili 'wewe' is often used for everyone, but respect is added with greetings ('shikamoo') and words ('mzee'). Some languages have a special word or form for an elder or a respected person; others use the plural 'you' for one respected person.",
+        "ru": "В суахили «wewe» часто используется для всех, а уважение добавляется приветствием («shikamoo») и словами («mzee»). В некоторых языках есть особое слово или форма для старшего или уважаемого человека; в других для одного уважаемого человека используют «вы» (множественное)."
       },
-      "phrases": [{ "t": "pronouns", "ids": ["a2", "a20", "a29", "a30", "b17"] }],
+      "phrases": [
+        {
+          "t": "pronouns",
+          "ids": [
+            "a2",
+            "a20",
+            "a29",
+            "a30",
+            "b17"
+          ]
+        }
+      ],
       "ask": {
         "sw": "Angalia majibu ya 'wewe' kwa rika (a2), kwa mzee (a20, a29, b17) na kwa mtoto (a30). Unapoongea na mzee au mtu wa heshima, neno la 'wewe' na kitenzi ni vilevile kama unapoongea na mtoto au rika lako?",
-        "en": "Look at the answers for 'you' to a peer (a2), to an elder (a20, a29, b17) and to a child (a30). When you speak to an elder or a respected person, are the word for 'you' and the verb the same as when you speak to a child or a peer?"
+        "en": "Look at the answers for 'you' to a peer (a2), to an elder (a20, a29, b17) and to a child (a30). When you speak to an elder or a respected person, are the word for 'you' and the verb the same as when you speak to a child or a peer?",
+        "ru": "Посмотри ответы «ты» к ровеснику (a2), к старшему (a20, a29, b17) и к ребёнку (a30). Когда говоришь со старшим или уважаемым человеком, слово «ты» и глагол такие же, как для ребёнка или ровесника?"
       },
       "options": [
         {
           "id": "o1",
           "sw": "Ni vilevile kwa kila mtu",
-          "en": "It is the same for everyone"
+          "en": "It is the same for everyone",
+          "ru": "Одинаково для всех"
         },
         {
           "id": "o2",
@@ -502,8 +728,10 @@
           "en": "There is a special form for an elder or a respected person",
           "detail": {
             "sw": "Andika 'unaenda wapi?' kama ungemwambia mtoto, rika lako na mzee, pamoja na tafsiri.",
-            "en": "Write 'where are you going?' as you would say it to a child, a peer and an elder, with the translation."
-          }
+            "en": "Write 'where are you going?' as you would say it to a child, a peer and an elder, with the translation.",
+            "ru": "Напиши «куда ты идёшь?», как сказала бы ребёнку, ровеснику и старшему, с переводом."
+          },
+          "ru": "Есть особая форма для старшего или уважаемого человека"
         },
         {
           "id": "o3",
@@ -511,8 +739,10 @@
           "en": "The plural 'you' is used for one respected person",
           "detail": {
             "sw": "Andika mfano mmoja pamoja na tafsiri.",
-            "en": "Write one example with the translation."
-          }
+            "en": "Write one example with the translation.",
+            "ru": "Напиши один пример с переводом."
+          },
+          "ru": "«Вы» (множественное) используется для одного уважаемого человека"
         }
       ]
     },
@@ -525,20 +755,24 @@
       "type": "text",
       "title": {
         "sw": "Kitu kingine kuhusu viwakilishi (si lazima)",
-        "en": "Anything else about pronouns (optional)"
+        "en": "Anything else about pronouns (optional)",
+        "ru": "Что-то ещё о местоимениях (необязательно)"
       },
       "term": {
         "sw": "Wanaisimu huita hii: sifa maalum za lugha (language-specific features).",
-        "en": "Linguists call this: language-specific features."
+        "en": "Linguists call this: language-specific features.",
+        "ru": "На языке лингвистов: особенности конкретного языка."
       },
       "intro": {
         "sw": "Je, kuna kitu cha pekee au cha ajabu kuhusu viwakilishi (mimi, wewe, yeye, sisi, huyu, wake…) katika lugha yako ambacho hatukukuuliza? Ukiwa huna, acha wazi.",
-        "en": "Is there something special or unusual about pronouns (I, you, he, we, this, his…) in your language that we did not ask? If not, leave it empty."
+        "en": "Is there something special or unusual about pronouns (I, you, he, we, this, his…) in your language that we did not ask? If not, leave it empty.",
+        "ru": "Есть ли что-то особенное или необычное о местоимениях (я, ты, он, мы, этот, его…) в твоём языке, о чём мы не спросили? Если нет — оставь пустым."
       },
       "phrases": [],
       "ask": {
         "sw": "Andika unachojua, kwa maneno yako mwenyewe, pamoja na mifano na tafsiri.",
-        "en": "Write what you know, in your own words, with examples and translations."
+        "en": "Write what you know, in your own words, with examples and translations.",
+        "ru": "Напиши, что знаешь, своими словами, с примерами и переводами."
       },
       "options": []
     }

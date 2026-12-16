@@ -36,6 +36,7 @@
           <div class="lang-switcher">
             <button class="lang-switcher__btn" id="btn-sw">SW</button>
             <button class="lang-switcher__btn" id="btn-en">EN</button>
+            <button class="lang-switcher__btn" id="btn-ru">RU</button>
           </div>
           <div id="account"></div>
         </div>
@@ -52,7 +53,9 @@
   </header>
   <main class="mod-main" id="app"></main>
   <script type="module">
-import { supabase, lang, initLangSwitch, esc, session, loadWork } from './mod.js'
+import { supabase, lang as modLang, esc, session, loadWork } from './mod.js'
+let lang = 'sw'
+try { lang = ['ru','en'].includes(localStorage.getItem('lh_lang')) ? localStorage.getItem('lh_lang') : modLang } catch (e) { lang = modLang }
 
 const T = {
   sw: { loading:'Inapakia…', back:'← Sehemu zote', denied:'Ukurasa huu ni wa wasimamizi.', missing:'Maswali hayapatikani.', eyebrow:'Maswali ya sarufi',
@@ -71,6 +74,15 @@ const T = {
     unsure:'? Not sure', detail:'Your details', detailNeed:'Write the details first.', textAns:'Your answer (optional)',
     optional:'optional', answered:'Answered', finish:'Done ✓', reopen:'↩ Reopen', needAll:'Answer all the required questions first.',
     finishedMsg:'This section is done. Thank you!', failed:'Not saved. Please try again.', error:'Could not load. Please try again.', noAnswer:'no answer yet' }
+,
+  ru: { loading:'Загрузка…', back:'← Все разделы', denied:'Эта страница для модераторов.', missing:'Вопросы не найдены.', eyebrow:'Грамматические вопросы',
+    preview:'Только просмотр: ничего не сохранится.',
+    hint:'Ты не лингвист, и это нормально. У каждого вопроса простое объяснение; слова лингвистов только в скобках. Отвечай про свой язык. (Русская версия временная, только для проверки.)',
+    rule:'«Не уверена» можно, но такой вопрос не оплачивается.',
+    term:'На языке лингвистов', phrases:'Фразы темы и ответы спикеров', speaker:'Спикер', noPhrases:'Фраз для этого вопроса нет: напиши их сама.',
+    unsure:'? Не уверена', detail:'Твои пояснения', detailNeed:'Сначала напиши пояснения.', textAns:'Твой ответ (необязательно)',
+    optional:'необязательно', answered:'Отвечено', finish:'Готово ✓', reopen:'↩ Открыть снова', needAll:'Сначала ответь на все обязательные вопросы.',
+    finishedMsg:'Этот раздел завершён. Спасибо!', failed:'Не сохранилось. Попробуй ещё раз.', error:'Не удалось загрузить. Попробуй ещё раз.', noAnswer:'ответа пока нет' }
 }
 
 const app = document.getElementById('app')
@@ -180,7 +192,9 @@ app.addEventListener('focusout', async e => {
   render()
 })
 
-initLangSwitch(render)
+const paintLang = () => { for (const l of ['sw','en','ru']) document.getElementById('btn-' + l).classList.toggle('active', l === lang); document.documentElement.lang = lang }
+for (const l of ['sw','en','ru']) document.getElementById('btn-' + l).onclick = () => { lang = l; try { localStorage.setItem('lh_lang', l) } catch (e) {} paintLang(); render() }
+paintLang()
 render()
 try {
   S = await session()
