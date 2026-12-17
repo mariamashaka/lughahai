@@ -85,14 +85,55 @@
         },
         {
           "id": "o4",
-          "sw": "Inategemea",
-          "en": "It depends",
+          "sw": "Inategemea (eleza inategemea nini)",
+          "en": "It depends (explain on what)",
           "detail": {
-            "sw": "Eleza lini neno peke yake linatumika na lini halitumiki, na toa mifano miwili.",
-            "en": "Explain when the separate word is used and when it is not, and give two examples.",
-            "ru": "Объясни, когда отдельное слово используется, а когда нет, и дай два примера."
+            "sw": "Kuandika tu «inategemea» hakutoshi: tunahitaji kujua inategemea nini hasa. Jibu mistari mitatu. Ikiwa hakuna hali ya aina hiyo, andika «hakuna».",
+            "en": "Writing just “it depends” is not enough: we need to know what exactly it depends on. Answer the three lines. If there is no such case, write “none”.",
+            "ru": "Написать просто «зависит» недостаточно: нам нужно знать, от чего именно. Ответь на три строки. Если такого случая нет, напиши «нет»."
           },
-          "ru": "Зависит от ситуации"
+          "ru": "Зависит от ситуации (расскажи, от какой именно)",
+          "fields": [
+            {
+              "id": "s1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "1. Lini neno la «mimi» linasemwa lazima? Andika hali na mfano wa sentensi na tafsiri.",
+                "en": "1. When is the separate word for “I” always said? Write the situations and an example sentence with a translation.",
+                "ru": "1. Когда отдельное слово «я» говорят обязательно? Напиши случаи и пример фразы с переводом."
+              }
+            },
+            {
+              "id": "s2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "2. Lini neno la «mimi» halisemwi? Andika hali na mfano wa sentensi na tafsiri.",
+                "en": "2. When is the separate word for “I” not said? Write the situations and an example sentence with a translation.",
+                "ru": "2. Когда отдельное слово «я» не говорят? Напиши случаи и пример фразы с переводом."
+              }
+            },
+            {
+              "id": "s3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "3. Neno la «mimi» likikosekana, inajulikanaje nani anayefanya kitendo? (kwa mwisho au sehemu ya kitenzi, kwa hali, kwa njia nyingine)",
+                "en": "3. When the word for “I” is missing, how does the listener know who is acting? (by an ending or part of the verb, by the situation, in another way)",
+                "ru": "3. Когда слова «я» нет, как слушающий понимает, кто действует? (по окончанию или части глагола, по ситуации, как-то ещё)"
+              }
+            }
+          ]
         }
       ]
     },
