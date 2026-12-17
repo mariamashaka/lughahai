@@ -71,10 +71,10 @@ const T = {
     hint:'Sasa utajibu maswali kuhusu sarufi ya lugha. Tunajua kwamba wewe si mtaalamu wa lugha, na hilo ni sawa. Huhitaji kujibu kikamilifu. Tutajaribu kwa pamoja kuelewa jinsi sarufi ya lugha yako inavyojengwa. Jibu kuhusu lugha yako mwenyewe, kama unavyoijua na kama watu wanavyoizungumza.',
     how:'Kila swali lina maelezo kwa maneno rahisi. Jina la kisayansi la jambo hilo limeandikwa kwenye mabano; huhitaji kulijua. Chini ya swali utaona sentensi za mada hii na majibu ya wasemaji wa lugha: ziangalie. Kisha chagua jibu linalofaa lugha yako. Ikiwa jibu ulilochagua linahitaji maelezo, sehemu ya kuandikia itatokea chini yake: andika maneno na mifano kutoka lugha yako, na uyatafsiri kwa Kiswahili au Kiingereza.',
     rule:'Kati ya majibu kuna «Sina uhakika». Chagua jibu hili ikiwa hujui jibu. Tunakuomba uchague mara chache iwezekanavyo, kwa sababu swali lenye jibu hili halilipiwi.',
-    doneNote:'Ukimaliza kujibu maswali yote ya lazima, bonyeza «Imekamilika».',
+    doneNote:'Baada ya kila jibu bonyeza «Ndiyo, jibu liko tayari»: ndipo jibu linahesabiwa. Jibu lililothibitishwa linafungwa, unaweza kulifungua tena. Ukimaliza kujibu maswali yote ya lazima, bonyeza «Imekamilika».', confirm:'Ndiyo, jibu liko tayari',
     term:'Kwa lugha ya wanaisimu', phrases:'Sentensi za mada na majibu ya wasemaji', speaker:'Msemaji', noPhrases:'Hakuna sentensi kwa swali hili: andika mwenyewe.',
     exIn:n=>`Katika ${n}, hivi ndivyo inavyosikika:`, exMark:'Neno linalotofautiana limewekewa rangi.',
-    unsure:'? Sina uhakika', detail:'Maelezo yako', detailNeed:'Andika maelezo kwanza.', textAns:'Jibu lako (si lazima)',
+    unsure:'? Sina uhakika', expand:'Fungua', collapse:'Funga', yourAns:'Jibu lako:', detail:'Maelezo yako', detailNeed:'Andika maelezo kwanza.', textAns:'Jibu lako (si lazima)',
     optional:'si lazima', answered:'Yamejibiwa', finish:'Imekamilika ✓', reopen:'↩ Fungua tena', needAll:'Jibu maswali yote ya lazima kwanza.',
     finishedMsg:'Sehemu hii imekamilika. Asante!', failed:'Haikuhifadhiwa. Jaribu tena.', error:'Imeshindikana kupakia. Jaribu tena.', noAnswer:'hakuna jibu bado' },
   en: { loading:'Loading…', back:'← All sections', denied:'This page is for moderators.', missing:'Questions not found.', eyebrow:'Grammar questions',
@@ -82,10 +82,10 @@ const T = {
     hint:'You are now going to answer questions about the grammar of a language. We know that you are not a linguist, and that is fine. You do not need to answer perfectly. Together we will try to understand how the grammar of your language is built. Answer about your own language, as you know it and as people speak it.',
     how:'Every question has an explanation in simple words. The scientific name of the feature is written in brackets; you do not need to know it. Under the question you will see the phrases of this topic and the answers of native speakers: look at them. Then choose the answer that fits your language. If the answer you chose needs details, a writing box will appear under it: write words and examples from your language, and translate them into Swahili or English.',
     rule:'Among the answers there is "Not sure". Choose it if you do not know the answer. We ask you to choose it as rarely as possible, because a question answered this way is not paid.',
-    doneNote:'When you have answered all the required questions, press "Done".',
+    doneNote:'After each answer press "Yes, my answer is ready": only then is it counted. A confirmed answer folds up, and you can open it again. When you have answered all the required questions, press "Done".', confirm:'Yes, my answer is ready',
     term:'In linguists\' words', phrases:'Phrases from the topic and the speakers\' answers', speaker:'Speaker', noPhrases:'There are no phrases for this question: write them yourself.',
     exIn:n=>`In ${n} it sounds like this:`, exMark:'The word that differs is highlighted.',
-    unsure:'? Not sure', detail:'Your details', detailNeed:'Write the details first.', textAns:'Your answer (optional)',
+    unsure:'? Not sure', expand:'Expand', collapse:'Collapse', yourAns:'Your answer:', detail:'Your details', detailNeed:'Write the details first.', textAns:'Your answer (optional)',
     optional:'optional', answered:'Answered', finish:'Done ✓', reopen:'↩ Reopen', needAll:'Answer all the required questions first.',
     finishedMsg:'This section is done. Thank you!', failed:'Not saved. Please try again.', error:'Could not load. Please try again.', noAnswer:'no answer yet' }
 ,
@@ -94,10 +94,10 @@ const T = {
     hint:'Сейчас ты будешь отвечать на вопросы о грамматике языка. Мы знаем, что ты не лингвист, и это нормально. Отвечать идеально не нужно. Вместе мы постараемся понять, как устроена грамматика твоего языка. Отвечай про свой язык, как ты его знаешь и как на нём говорят. (Русская версия временная и видна только админу.)',
     how:'У каждого вопроса есть объяснение простыми словами. Научное название явления написано в скобках; знать его не нужно. Под вопросом ты увидишь фразы этой темы и ответы носителей языка: посмотри на них. Потом выбери вариант ответа, который подходит твоему языку. Если выбранный вариант требует пояснения, под ним появится поле для текста: напиши слова и примеры из своего языка и переведи их на суахили или английский.',
     rule:'Среди вариантов ответа есть «Не уверен(а)». Выбери его, если не знаешь ответ. Просим выбирать его как можно реже, потому что за вопрос с таким ответом оплата не начисляется.',
-    doneNote:'Когда ответишь на все обязательные вопросы, нажми «Готово».',
+    doneNote:'После каждого ответа нажимай «Да, ответ готов»: только тогда он считается. Подтверждённый ответ сворачивается, его можно развернуть. Когда ответишь на все обязательные вопросы, нажми «Готово».', confirm:'Да, ответ готов',
     term:'На языке лингвистов', phrases:'Фразы темы и ответы спикеров', speaker:'Спикер', noPhrases:'Фраз для этого вопроса нет: напиши их сама.',
     exIn:n=>`В ${n} это звучит так:`, exMark:'Слово, которым они отличаются, выделено цветом.',
-    unsure:'? Не уверен(а)', detail:'Твои пояснения', detailNeed:'Сначала напиши пояснения.', textAns:'Твой ответ (необязательно)',
+    unsure:'? Не уверен(а)', expand:'Развернуть', collapse:'Свернуть', yourAns:'Твой ответ:', detail:'Твои пояснения', detailNeed:'Сначала напиши пояснения.', textAns:'Твой ответ (необязательно)',
     optional:'необязательно', answered:'Отвечено', finish:'Готово ✓', reopen:'↩ Открыть снова', needAll:'Сначала ответь на все обязательные вопросы.',
     finishedMsg:'Этот раздел завершён. Спасибо!', failed:'Не сохранилось. Попробуй ещё раз.', error:'Не удалось загрузить. Попробуй ещё раз.', noAnswer:'ответа пока нет' }
 }
@@ -120,11 +120,15 @@ const isDone = q => {
   if (a.choice === 'unsure') return true
   return !!a.choice && (!needDetail(q, a) || (fieldsOpt(q, a) ? fieldsOk(fieldsOpt(q, a), a) : (!!(a.detail || '').trim() && !isTpl(q, a.detail))))
 }
+let openQ = null
+const expanded = new Set()
+const isConf = q => isDone(q) && ans.get(q.id)?.finished === true
 const required = () => Q.questions.filter(q => !q.optional)
 
 async function save(qid, patch) {
   const prev = ans.get(qid) || {}
   const row = { ...prev, ...patch, moderator_id: S.user.id, language_id: S.language.id, topic_id: topicId, question_id: qid, updated_at: new Date().toISOString() }
+  if (qid !== '*' && !('finished' in patch)) row.finished = false
   delete row.id
   const { error } = await supabase.from('moderator_answers').upsert(row, { onConflict: 'moderator_id,language_id,topic_id,question_id' })
   if (error) { console.warn(error); failedSave = true; return false }
@@ -158,7 +162,12 @@ function exHtml(ex) {
 function qHtml(q, i, locked) {
   const t = T[lang], a = ans.get(q.id) || {}, dis = locked || isFin() ? 'disabled' : ''
   const o = q.options.find(x => x.id === a.choice)
-  let h = `<div class="box q ${isDone(q) ? 'q--set' : ''}"><div class="q__num">${i + 1} / ${Q.questions.length}${q.optional ? ' · ' + t.optional : ''}</div>
+  const done = isDone(q), conf = isConf(q)
+  if (conf && q.id !== openQ && !expanded.has(q.id)) {
+    const sum = q.type === 'text' ? (a.detail || '').slice(0, 80) : (a.choice === 'unsure' ? t.unsure : (o ? o[lang] : ''))
+    return `<div class="box q q--set q--collapsed" data-qid="${q.id}"><div class="q__num">${i + 1} / ${Q.questions.length} ✓</div><h2>${esc(q.title[lang])}</h2><p class="muted">${t.yourAns} ${esc(sum)}</p><button class="link" data-expand="${q.id}">${t.expand}</button></div>`
+  }
+  let h = `<div class="box q ${conf ? 'q--set' : ''}" data-qid="${q.id}"><div class="q__num">${i + 1} / ${Q.questions.length}${q.optional ? ' · ' + t.optional : ''}</div>
     <h2>${esc(q.title[lang])}</h2><p class="q__term">${esc(q.term[lang])}</p><p class="q__intro">${esc(q.intro[lang])}</p>` + (q.examples || []).map(exHtml).join('')
   if (q.phrases.length) h += `<div class="legend">${t.phrases}</div>` + q.phrases.map(phraseHtml).join('')
   else if (q.type !== 'text') h += `<p class="muted">${t.noPhrases}</p>`
@@ -178,6 +187,8 @@ function qHtml(q, i, locked) {
     } else if (o && o.detail) h += `<div class="field"><label>${esc(o.detail[lang])}</label><textarea data-q="${q.id}" data-f="detail" ${dis} ${o.template ? 'rows="14"' : ''}>${esc(a.detail || (o.template ? o.template[lang] : ''))}</textarea></div>`
     else if (a.choice) h += `<div class="field"><label>${t.textAns}</label><textarea data-q="${q.id}" data-f="note" ${dis}>${esc(a.note || '')}</textarea></div>`
   }
+  if (done && !conf && !locked && !isFin()) h += `<button class="btn-done" data-confirm="${q.id}">${t.confirm}</button>`
+  if (conf) h += `<button class="link" data-collapse="${q.id}">${t.collapse}</button>`
   return h + '</div>'
 }
 
@@ -192,8 +203,9 @@ function render() {
   document.getElementById('title').textContent = Q.name[lang]
   document.getElementById('subtitle').textContent = S.language.name
   const locked = !S.canSave
-  const nDone = required().filter(isDone).length, ready = nDone === required().length
+  const nDone = required().filter(isConf).length, ready = nDone === required().length
   const active = document.activeElement
+  const anc = openQ && app.querySelector(`[data-qid="${openQ}"]`), ancTop = anc ? anc.getBoundingClientRect().top : null
   const keep = active && (active.tagName === 'TEXTAREA' || (active.tagName === 'INPUT' && active.dataset.k)) ? { q: active.dataset.q, f: active.dataset.f, k: active.dataset.k, pos: active.selectionStart } : null
   app.innerHTML = (locked ? `<div class="box box--warn">${t.preview}</div>` : '') +
     `<div class="box box--hint"><p>${esc(Q.intro[lang])}</p><p>${t.hint}</p><p>${t.how}</p><p><b>${t.rule}</b></p><p>${t.doneNote}</p></div>` +
@@ -203,12 +215,18 @@ function render() {
       ? `<div class="box box--hint" style="width:100%">${t.finishedMsg}</div>${locked ? '' : `<button class="link" data-reopen>${t.reopen}</button>`}`
       : `<button class="btn-done" data-finish ${ready && !locked ? '' : 'disabled'}>${t.finish}</button>${ready ? '' : `<span class="muted">${t.needAll}</span>`}`) +
     (failedSave ? `<div class="box box--warn" style="width:100%">${t.failed}</div>` : '') + '</div>'
+  if (ancTop !== null) { const n = app.querySelector(`[data-qid="${openQ}"]`); if (n) window.scrollBy(0, n.getBoundingClientRect().top - ancTop) }
   if (keep) { const el = keep.k ? app.querySelector(`input[data-q="${keep.q}"][data-k="${keep.k}"]`) : app.querySelector(`textarea[data-q="${keep.q}"][data-f="${keep.f}"]`); if (el) { el.focus(); el.setSelectionRange(keep.pos, keep.pos) } }
 }
 
 app.addEventListener('click', async e => {
+  const xb = e.target.closest('button'); 
+  if (xb && xb.dataset.expand) { expanded.add(xb.dataset.expand); openQ = xb.dataset.expand; render(); return }
+  if (xb && xb.dataset.collapse) { expanded.delete(xb.dataset.collapse); if (openQ === xb.dataset.collapse) openQ = null; render(); return }
   if (!S?.canSave) return
   const b = e.target.closest('button'); if (!b) return
+  if (b.dataset.confirm) { const id = b.dataset.confirm; await save(id, { finished: true }); expanded.delete(id); if (openQ === id) openQ = null; render(); return }
+  if (b.dataset.q) openQ = b.dataset.q
   if (b.dataset.o) {
     const q = Q.questions.find(x => x.id === b.dataset.q)
     const same = ans.get(q.id)?.choice === b.dataset.o
@@ -220,6 +238,7 @@ app.addEventListener('click', async e => {
     await save('*', { finished: false }); render()
   }
 })
+app.addEventListener('focusin', e => { const id = e.target.dataset && e.target.dataset.q; if (id) openQ = id })
 app.addEventListener('focusout', async e => {
   const el = e.target
   if (el.tagName === 'INPUT' && el.dataset.k && S?.canSave) {
