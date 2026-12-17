@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lugha Hai — Living Languages</title>
+  <script src="js/guard.js"></script>
   <link rel="stylesheet" href="css/style.css" />
   <style>
     .lang-switcher {
@@ -286,6 +287,7 @@
         languages = [];
       }
       filterLanguages();
+      if (languages.length && window.LHReady) LHReady();
     }
 
     // ── RENDER ────────────────────────────────────────────
