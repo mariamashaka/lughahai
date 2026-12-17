@@ -233,7 +233,7 @@ try {
     isAdmin = (await getUserRoles(S.user.id)).some(r => r.role === 'admin' && r.language_id === '*')
     document.getElementById('btn-ru').style.display = isAdmin ? '' : 'none'
     if (!isAdmin && lang === 'ru') { lang = modLang; paintLang() }
-    Q = await (await fetch('../data/moderator-questions/' + encodeURIComponent(topicId) + '.json')).json()
+    Q = await (await fetch('../data/moderator-questions/' + encodeURIComponent(topicId) + '.json?v=' + Date.now())).json()
     const needed = new Set(Q.questions.flatMap(q => q.phrases.map(p => p.t)))
     const idx = await (await fetch('../data/index.json')).json()
     const list = Array.isArray(idx) ? idx : idx.topics
