@@ -55,33 +55,169 @@
           "sw": "Kitenzi peke yake kinatosha; neno la 'mimi' tunaliongeza tu tunaposisitiza",
           "en": "The verb alone is enough; we add the word for 'I' only to stress",
           "detail": {
-            "sw": "Andika 'naenda nyumbani' bila neno la 'mimi', kisha 'Ni mimi ninayeenda, si yeye' (kusisitiza), pamoja na tafsiri ya Kiswahili.",
-            "en": "Write 'I am going home' without a word for 'I', then 'It is I who is going, not him' (stressing), with the Swahili translation.",
-            "ru": "Напиши «иду домой» без слова «я», потом «Это я иду, а не он» (акцент), с переводом на суахили."
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
           },
-          "ru": "Достаточно одного глагола; слово «я» добавляем только для акцента"
+          "ru": "Достаточно одного глагола; слово «я» добавляем только для акцента",
+          "fields": [
+            {
+              "id": "s1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Naenda nyumbani»: unavyosema katika mazungumzo ya kawaida (bila neno la «mimi»)",
+                "en": "“I am going home”: how you say it in ordinary talk (without a word for “I”)",
+                "ru": "«Я иду домой»: как ты говоришь в обычной речи (без слова «я»)"
+              }
+            },
+            {
+              "id": "s2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Ni mimi ninayeenda nyumbani, si yeye»: kwa msisitizo, neno la «mimi» limeongezwa",
+                "en": "“It is I who is going home, not him”: with stress, the word for “I” is added",
+                "ru": "«Это я иду домой, а не он»: с акцентом, слово «я» добавлено"
+              }
+            },
+            {
+              "id": "s3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Ni sehemu gani ya kitenzi inayoonyesha kuwa «mimi» ndiye anayefanya? (mwisho, mwanzo, nyingine) Ionyeshe kwenye sentensi.",
+                "en": "Which part of the verb shows that “I” is acting? (ending, beginning, other) Show it in the sentence.",
+                "ru": "Какая часть глагола показывает, что действует «я»? (окончание, начало, другое) Покажи на фразе."
+              }
+            }
+          ]
         },
         {
           "id": "o2",
           "sw": "Neno peke yake la 'mimi' linahitajika kila wakati",
           "en": "A separate word for 'I' is needed every time",
           "detail": {
-            "sw": "Andika sentensi 'mimi naenda nyumbani' na 'wewe unaenda nyumbani' kama unavyosema, pamoja na tafsiri.",
-            "en": "Write 'I am going home' and 'you are going home' as you say them, with the translation.",
-            "ru": "Напиши «я иду домой» и «ты идёшь домой», как говоришь, с переводом."
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
           },
-          "ru": "Отдельное слово «я» нужно всегда"
+          "ru": "Отдельное слово «я» нужно всегда",
+          "fields": [
+            {
+              "id": "s1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Mimi naenda nyumbani»: sentensi nzima",
+                "en": "“I am going home”: the whole sentence",
+                "ru": "«Я иду домой»: полная фраза"
+              }
+            },
+            {
+              "id": "s2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Wewe unaenda nyumbani»: sentensi nzima",
+                "en": "“You are going home”: the whole sentence",
+                "ru": "«Ты идёшь домой»: полная фраза"
+              }
+            },
+            {
+              "id": "s3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Yeye anaenda nyumbani»: sentensi nzima",
+                "en": "“He is going home”: the whole sentence",
+                "ru": "«Он идёт домой»: полная фраза"
+              }
+            },
+            {
+              "id": "s4",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Je, wakati mwingine neno la «mimi» huachwa? Andika hali na sentensi, au «hakuna».",
+                "en": "Does it ever happen that the word for “I” is left out? Write the case and a sentence, or “none”.",
+                "ru": "Бывает ли, что слово «я» всё же не говорят? Напиши случай и фразу, или «нет»."
+              }
+            }
+          ]
         },
         {
           "id": "o3",
           "sw": "Neno peke yake na sehemu ndani ya kitenzi hutumika pamoja kila wakati",
           "en": "A separate word and a part inside the verb are always used together",
           "detail": {
-            "sw": "Andika sentensi 'mimi naenda nyumbani' na uonyeshe sehemu iliyo ndani ya kitenzi, pamoja na tafsiri.",
-            "en": "Write 'I am going home' and mark the part that is inside the verb, with the translation.",
-            "ru": "Напиши «я иду домой» и отметь часть внутри глагола, с переводом."
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
           },
-          "ru": "Отдельное слово и часть внутри глагола всегда стоят вместе"
+          "ru": "Отдельное слово и часть внутри глагола всегда стоят вместе",
+          "fields": [
+            {
+              "id": "s1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Mimi naenda nyumbani»: sentensi nzima",
+                "en": "“I am going home”: the whole sentence",
+                "ru": "«Я иду домой»: полная фраза"
+              }
+            },
+            {
+              "id": "s2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Ni sehemu gani ndani ya kitenzi inayomaanisha «mimi»? Ionyeshe kwenye sentensi hii.",
+                "en": "Which part inside the verb means “I”? Show it in this sentence.",
+                "ru": "Какая часть внутри глагола значит «я»? Покажи её на этой фразе."
+              }
+            },
+            {
+              "id": "s3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Wewe unaenda nyumbani»: sentensi nzima, na ni sehemu gani ndani ya kitenzi inayomaanisha «wewe».",
+                "en": "“You are going home”: the whole sentence, and which part inside the verb means “you”.",
+                "ru": "«Ты идёшь домой»: полная фраза, и какая часть внутри глагола значит «ты»."
+              }
+            }
+          ]
         },
         {
           "id": "o4",
@@ -180,29 +316,170 @@
           "id": "o1",
           "sw": "Ni lilelile kwa mwanamume na mwanamke",
           "en": "It is the same for a man and a woman",
-          "ru": "Одинаковое для мужчины и женщины"
+          "ru": "Одинаковое для мужчины и женщины",
+          "fields": [
+            {
+              "id": "h1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Yeye anaenda nyumbani» (kuhusu mwanamume John): sentensi",
+                "en": "“He is going home” (about a man, John): the sentence",
+                "ru": "«Он идёт домой» (про мужчину Джона): фраза"
+              }
+            },
+            {
+              "id": "h2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Yeye anaenda nyumbani» (kuhusu mwanamke Anna): sentensi",
+                "en": "“She is going home” (about a woman, Anna): the sentence",
+                "ru": "«Она идёт домой» (про женщину Анну): фраза"
+              }
+            },
+            {
+              "id": "h3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Ni nini kilekile: neno la «yeye», mwanzo wa kitenzi, au vyote? Andika.",
+                "en": "What is the same: the word for “he / she”, the beginning of the verb, or both? Write it.",
+                "ru": "Что одинаково: слово «он / она», начало глагола или всё вместе? Напиши."
+              }
+            }
+          ],
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+          }
         },
         {
           "id": "o2",
           "sw": "Ni tofauti kwa mwanamume na mwanamke",
           "en": "It is different for a man and a woman",
           "detail": {
-            "sw": "Andika neno la mwanamume na neno la mwanamke, na sentensi moja kwa kila moja (kwa mfano 'John anaenda' na 'Anna anaenda'), pamoja na tafsiri.",
-            "en": "Write the word for a man and the word for a woman, and one sentence for each (for example 'John is going' and 'Anna is going'), with the translation.",
-            "ru": "Напиши слово для мужчины и слово для женщины и по одному предложению (например «John идёт» и «Anna идёт»), с переводом."
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
           },
-          "ru": "Разное для мужчины и женщины"
+          "ru": "Разное для мужчины и женщины",
+          "fields": [
+            {
+              "id": "h1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Yeye anaenda nyumbani» (kuhusu mwanamume John): sentensi",
+                "en": "“He is going home” (about a man, John): the sentence",
+                "ru": "«Он идёт домой» (про мужчину Джона): фраза"
+              }
+            },
+            {
+              "id": "h2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Yeye anaenda nyumbani» (kuhusu mwanamke Anna): sentensi",
+                "en": "“She is going home” (about a woman, Anna): the sentence",
+                "ru": "«Она идёт домой» (про женщину Анну): фраза"
+              }
+            },
+            {
+              "id": "h3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Ni nini kinachotofautiana: neno la «yeye», mwanzo wa kitenzi, au vyote? Onyesha kwenye sentensi hizi.",
+                "en": "What differs: the word for “he / she”, the beginning of the verb, or both? Show it in these sentences.",
+                "ru": "Что отличается: слово «он / она», начало глагола или оба? Покажи на этих фразах."
+              }
+            }
+          ]
         },
         {
           "id": "o3",
           "sw": "Ni tofauti kwa mwanamume, mwanamke na kitu",
           "en": "It is different for a man, a woman and a thing",
           "detail": {
-            "sw": "Andika maneno yote matatu, sentensi moja kwa kila moja, pamoja na tafsiri.",
-            "en": "Write all three words, one sentence for each, with the translation.",
-            "ru": "Напиши все три слова, по одному предложению для каждого, с переводом."
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
           },
-          "ru": "Разное для мужчины, женщины и предмета"
+          "ru": "Разное для мужчины, женщины и предмета",
+          "fields": [
+            {
+              "id": "h1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Yeye anaenda nyumbani» (kuhusu mwanamume John): sentensi",
+                "en": "“He is going home” (about a man, John): the sentence",
+                "ru": "«Он идёт домой» (про мужчину Джона): фраза"
+              }
+            },
+            {
+              "id": "h2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Yeye anaenda nyumbani» (kuhusu mwanamke Anna): sentensi",
+                "en": "“She is going home” (about a woman, Anna): the sentence",
+                "ru": "«Она идёт домой» (про женщину Анну): фраза"
+              }
+            },
+            {
+              "id": "h3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Ni kubwa» kuhusu kitu (kwa mfano nyumba): sentensi",
+                "en": "“It is big” about a thing (for example a house): the sentence",
+                "ru": "«Оно большое» про вещь (например, дом): фраза"
+              }
+            },
+            {
+              "id": "h4",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Ni nini kinachotofautiana kati ya mwanamume, mwanamke na kitu: neno, mwanzo wa kitenzi, au vyote?",
+                "en": "What differs between a man, a woman and a thing: the word, the beginning of the verb, or both?",
+                "ru": "Что отличается между мужчиной, женщиной и вещью: слово, начало глагола или оба?"
+              }
+            }
+          ]
         }
       ],
       "examples": [
@@ -380,29 +657,157 @@
           "id": "o1",
           "sw": "Neno moja la 'sisi' kwa hali zote mbili",
           "en": "One word for 'we' in both cases",
-          "ru": "Одно слово «мы» для обоих случаев"
+          "ru": "Одно слово «мы» для обоих случаев",
+          "fields": [
+            {
+              "id": "w1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "(A) «Sisi tunaenda nyumbani», wewe pia unaenda nasi: sentensi",
+                "en": "(A) “We are going home”, you are coming too: the sentence",
+                "ru": "(A) «Мы идём домой», ты тоже идёшь с нами: фраза"
+              }
+            },
+            {
+              "id": "w2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "(B) «Sisi tunaenda nyumbani», lakini wewe huendi: sentensi",
+                "en": "(B) “We are going home”, but you are not coming: the sentence",
+                "ru": "(B) «Мы идём домой», а ты не идёшь: фраза"
+              }
+            },
+            {
+              "id": "w3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Ukihitaji kufafanua, unaongeza nini? Andika maneno au «hatuongezi chochote».",
+                "en": "If you need to make it clear, what do you add? Write the words or “we add nothing”.",
+                "ru": "Если нужно уточнить, что добавляешь? Напиши слова или «ничего не добавляем»."
+              }
+            }
+          ],
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+          }
         },
         {
           "id": "o2",
           "sw": "Maneno mawili tofauti",
           "en": "Two different words",
           "detail": {
-            "sw": "Andika neno la (A) na neno la (B), kila moja ndani ya sentensi 'tunaenda nyumbani', pamoja na tafsiri.",
-            "en": "Write the word for (A) and the word for (B), each in the sentence 'we are going home', with the translation.",
-            "ru": "Напиши слово для (A) и слово для (B), каждое в предложении «мы идём домой», с переводом."
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
           },
-          "ru": "Два разных слова"
+          "ru": "Два разных слова",
+          "fields": [
+            {
+              "id": "w1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "(A) «Sisi tunaenda nyumbani», wewe pia unaenda nasi: sentensi",
+                "en": "(A) “We are going home”, you are coming too: the sentence",
+                "ru": "(A) «Мы идём домой», ты тоже идёшь с нами: фраза"
+              }
+            },
+            {
+              "id": "w2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "(B) «Sisi tunaenda nyumbani», lakini wewe huendi: sentensi",
+                "en": "(B) “We are going home”, but you are not coming: the sentence",
+                "ru": "(B) «Мы идём домой», а ты не идёшь: фраза"
+              }
+            },
+            {
+              "id": "w3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Ni neno gani linatofautiana na kila moja linamaanisha nini? (neno la «sisi pamoja nawe» na la «sisi bila wewe»)",
+                "en": "Which word differs and what does each mean? (the word for “we with you” and the word for “we without you”)",
+                "ru": "Какое слово отличается и что значит каждое? (слово для «мы с тобой» и слово для «мы без тебя»)"
+              }
+            }
+          ]
         },
         {
           "id": "o3",
           "sw": "Neno ni moja, lakini tukitaka kueleza tunaongeza maneno (kwa mfano 'sisi pamoja nawe')",
           "en": "The word is one, but to be clear we add words (for example 'we together with you')",
           "detail": {
-            "sw": "Andika jinsi mnavyoongeza maneno kwa (A) na kwa (B), pamoja na tafsiri.",
-            "en": "Write how you add words for (A) and for (B), with the translation.",
-            "ru": "Напиши, как вы добавляете слова для (A) и для (B), с переводом."
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
           },
-          "ru": "Слово одно, но для ясности добавляем слова (например «мы вместе с тобой»)"
+          "ru": "Слово одно, но для ясности добавляем слова (например «мы вместе с тобой»)",
+          "fields": [
+            {
+              "id": "w1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Sisi tunaenda nyumbani»: unavyosema kwa kawaida",
+                "en": "“We are going home”: how you say it usually",
+                "ru": "«Мы идём домой»: как говоришь обычно"
+              }
+            },
+            {
+              "id": "w2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kufafanua «sisi pamoja nawe»: unavyoongeza, sentensi nzima",
+                "en": "Making it clear “we, together with you”: how you add it, the whole sentence",
+                "ru": "Уточнение «мы вместе с тобой»: как добавляешь, полная фраза"
+              }
+            },
+            {
+              "id": "w3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kufafanua «sisi, lakini bila wewe»: sentensi nzima",
+                "en": "Making it clear “we, but without you”: the whole sentence",
+                "ru": "Уточнение «мы, но без тебя»: полная фраза"
+              }
+            }
+          ]
         }
       ],
       "examples": [
@@ -560,18 +965,144 @@
           "id": "o1",
           "sw": "Ni maneno yaleyale ya watu wengi (pamoja na neno 'wawili')",
           "en": "The same words as for many people (with the word 'two')",
-          "ru": "Те же слова, что для многих (плюс слово «два»)"
+          "ru": "Те же слова, что для многих (плюс слово «два»)",
+          "fields": [
+            {
+              "id": "d1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Sisi wawili tunaenda nyumbani»: sentensi",
+                "en": "“We two are going home”: the sentence",
+                "ru": "«Мы двое идём домой»: фраза"
+              }
+            },
+            {
+              "id": "d2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Ninyi wawili mnaenda nyumbani»: sentensi",
+                "en": "“You two are going home”: the sentence",
+                "ru": "«Вы двое идёте домой»: фраза"
+              }
+            },
+            {
+              "id": "d3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Wao wawili wanaenda nyumbani»: sentensi",
+                "en": "“They two are going home”: the sentence",
+                "ru": "«Они двое идут домой»: фраза"
+              }
+            },
+            {
+              "id": "d4",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Ni neno gani linamaanisha «wawili / mbili»? Liandike.",
+                "en": "Which word means “two”? Write it.",
+                "ru": "Какое слово значит «двое / два»? Напиши его."
+              }
+            }
+          ],
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+          }
         },
         {
           "id": "o2",
           "sw": "Kuna maneno maalum kwa watu wawili tu",
           "en": "There are special words for exactly two people",
           "detail": {
-            "sw": "Andika 'sisi wawili', 'ninyi wawili' na 'wao wawili' kwa lugha yako, pamoja na tafsiri.",
-            "en": "Write 'we two', 'you two' and 'they two' in your language, with the translation.",
-            "ru": "Напиши «мы двое», «вы двое» и «они двое» на своём языке, с переводом."
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
           },
-          "ru": "Есть особые слова для ровно двоих"
+          "ru": "Есть особые слова для ровно двоих",
+          "fields": [
+            {
+              "id": "d1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Sisi wawili tunaenda nyumbani»: sentensi",
+                "en": "“We two are going home”: the sentence",
+                "ru": "«Мы двое идём домой»: фраза"
+              }
+            },
+            {
+              "id": "d2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Ninyi wawili mnaenda nyumbani»: sentensi",
+                "en": "“You two are going home”: the sentence",
+                "ru": "«Вы двое идёте домой»: фраза"
+              }
+            },
+            {
+              "id": "d3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Wao wawili wanaenda nyumbani»: sentensi",
+                "en": "“They two are going home”: the sentence",
+                "ru": "«Они двое идут домой»: фраза"
+              }
+            },
+            {
+              "id": "d4",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Maneno yaleyale kwa wengi: «sisi (wengi)», «ninyi (wengi)», «wao (wengi)»",
+                "en": "The same words for many people: “we (many)”, “you (many)”, “they (many)”",
+                "ru": "Те же слова про многих: «мы (много людей)», «вы (много)», «они (много)»"
+              }
+            },
+            {
+              "id": "d5",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Je, kitenzi kinabadilika kwa wawili? Andika «sisi wawili tunaenda» na «sisi wote tunaenda».",
+                "en": "Does the verb change for two? Write “we two are going” and “we all are going”.",
+                "ru": "Меняется ли глагол для двоих? Напиши «мы двое идём» и «мы все идём»."
+              }
+            }
+          ]
         }
       ],
       "examples": [
@@ -791,33 +1322,221 @@
           "sw": "Kipande ndani ya kitenzi (kama Kiswahili)",
           "en": "A piece inside the verb (like Swahili)",
           "detail": {
-            "sw": "Andika vitenzi vya majibu b1, b2, b5 na b11, na uonyeshe kipande kinachomaanisha 'mimi', 'wewe', 'sisi', 'wao'.",
-            "en": "Write the verbs of answers b1, b2, b5 and b11, and mark the piece that means 'me', 'you', 'us', 'them'.",
-            "ru": "Напиши глаголы из ответов b1, b2, b5 и b11 и отметь кусочек, который значит «меня», «тебя», «нас», «их»."
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
           },
-          "ru": "Кусочек внутри глагола (как в суахили)"
+          "ru": "Кусочек внутри глагола (как в суахили)",
+          "fields": [
+            {
+              "id": "ob1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Ananiona»: sentensi nzima",
+                "en": "“He sees me”: the whole sentence",
+                "ru": "«Он видит меня»: полная фраза"
+              }
+            },
+            {
+              "id": "ob2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Anakuona wewe»: sentensi nzima",
+                "en": "“He sees you”: the whole sentence",
+                "ru": "«Он видит тебя»: полная фраза"
+              }
+            },
+            {
+              "id": "ob3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Anatuona sisi»: sentensi nzima",
+                "en": "“He sees us”: the whole sentence",
+                "ru": "«Он видит нас»: полная фраза"
+              }
+            },
+            {
+              "id": "ob4",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Anawaona wao»: sentensi nzima",
+                "en": "“He sees them”: the whole sentence",
+                "ru": "«Он видит их»: полная фраза"
+              }
+            },
+            {
+              "id": "ob5",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kwenye «ananiona» onyesha kipande ndani ya kitenzi kinachomaanisha «mimi».",
+                "en": "In “he sees me” show the piece inside the verb that means “me”.",
+                "ru": "Покажи в «он видит меня» кусочек внутри глагола, который значит «меня»."
+              }
+            }
+          ]
         },
         {
           "id": "o2",
           "sw": "Neno peke yake baada ya kitenzi (kama Kiingereza)",
           "en": "A separate word after the verb (like English)",
           "detail": {
-            "sw": "Andika maneno hayo manne ('mimi', 'wewe', 'sisi', 'wao' katika nafasi hii) na sentensi moja kama mfano.",
-            "en": "Write those four words ('me', 'you', 'us', 'them' in this position) and one sentence as an example.",
-            "ru": "Напиши эти четыре слова («меня», «тебя», «нас», «их» в этой позиции) и одно предложение как пример."
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
           },
-          "ru": "Отдельное слово после глагола (как в английском)"
+          "ru": "Отдельное слово после глагола (как в английском)",
+          "fields": [
+            {
+              "id": "ob1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Ananiona»: sentensi nzima",
+                "en": "“He sees me”: the whole sentence",
+                "ru": "«Он видит меня»: полная фраза"
+              }
+            },
+            {
+              "id": "ob2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Anakuona wewe»: sentensi nzima",
+                "en": "“He sees you”: the whole sentence",
+                "ru": "«Он видит тебя»: полная фраза"
+              }
+            },
+            {
+              "id": "ob3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Anatuona sisi»: sentensi nzima",
+                "en": "“He sees us”: the whole sentence",
+                "ru": "«Он видит нас»: полная фраза"
+              }
+            },
+            {
+              "id": "ob4",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Anawaona wao»: sentensi nzima",
+                "en": "“He sees them”: the whole sentence",
+                "ru": "«Он видит их»: полная фраза"
+              }
+            },
+            {
+              "id": "ob5",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Ni neno gani linamaanisha «mimi» na liko wapi: kabla au baada ya kitenzi?",
+                "en": "Which word means “me” and where does it stand: before or after the verb?",
+                "ru": "Какое слово значит «меня» и где оно стоит: до глагола или после?"
+              }
+            }
+          ]
         },
         {
           "id": "o3",
           "sw": "Vyote viwili",
           "en": "Both",
           "detail": {
-            "sw": "Eleza lini kipande ndani ya kitenzi kinatumika na lini neno peke yake, na toa mifano.",
-            "en": "Explain when the piece inside the verb is used and when the separate word, and give examples.",
-            "ru": "Объясни, когда используется кусочек внутри глагола, а когда отдельное слово, и дай примеры."
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
           },
-          "ru": "И то и другое"
+          "ru": "И то и другое",
+          "fields": [
+            {
+              "id": "ob1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Ananiona»: njia ya 1 (kipande ndani ya kitenzi)",
+                "en": "“He sees me”: way 1 (a piece inside the verb)",
+                "ru": "«Он видит меня»: способ 1 (кусочек внутри глагола)"
+              }
+            },
+            {
+              "id": "ob2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Ananiona»: njia ya 2 (neno tofauti)",
+                "en": "“He sees me”: way 2 (a separate word)",
+                "ru": "«Он видит меня»: способ 2 (отдельное слово)"
+              }
+            },
+            {
+              "id": "ob3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Njia ya kwanza inatumika lini na ya pili lini?",
+                "en": "When is the first way used and when the second?",
+                "ru": "Когда используют первый способ, а когда второй?"
+              }
+            },
+            {
+              "id": "ob4",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Anakuona / anatuona / anawaona»: jinsi wanavyosema mara nyingi (sentensi tatu)",
+                "en": "“He sees you / us / them”: how people say it most often (three sentences)",
+                "ru": "«Он видит тебя / нас / их»: как говорят чаще всего (три фразы)"
+              }
+            }
+          ]
         }
       ]
     },
@@ -866,18 +1585,170 @@
           "id": "o1",
           "sw": "Ni lilelile kwa vitu vyote",
           "en": "It is the same for all things",
-          "ru": "Одинаковое для всех вещей"
+          "ru": "Одинаковое для всех вещей",
+          "fields": [
+            {
+              "id": "t1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kitabu: «Ninakiona» (sentensi kuhusu kitabu)",
+                "en": "A book: “I see it” (a sentence about a book)",
+                "ru": "Книга: «Я вижу его» (фраза про книгу)"
+              }
+            },
+            {
+              "id": "t2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Nyumba: «Ninaiona» (sentensi kuhusu nyumba)",
+                "en": "A house: “I see it” (a sentence about a house)",
+                "ru": "Дом: «Я вижу его» (фраза про дом)"
+              }
+            },
+            {
+              "id": "t3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mti: «Ninauona» (sentensi kuhusu mti)",
+                "en": "A tree: “I see it” (a sentence about a tree)",
+                "ru": "Дерево: «Я вижу его» (фраза про дерево)"
+              }
+            },
+            {
+              "id": "t4",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Maji: «Ninayaona» (sentensi kuhusu maji)",
+                "en": "Water: “I see it” (a sentence about water)",
+                "ru": "Вода: «Я вижу её» (фраза про воду)"
+              }
+            },
+            {
+              "id": "t5",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Vitabu vingi: «Ninaviona» (sentensi kuhusu vitabu)",
+                "en": "Many books: “I see them” (a sentence about books)",
+                "ru": "Много книг: «Я вижу их» (фраза про книги)"
+              }
+            }
+          ],
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+          }
         },
         {
           "id": "o2",
           "sw": "Linabadilika kulingana na kitu",
           "en": "It changes with the thing",
           "detail": {
-            "sw": "Kwa kila kitu (kitabu, ng'ombe, nyumba, mti, vitabu, maji) andika kipande kinachotumika.",
-            "en": "For each thing (book, cow, house, tree, books, water) write the piece that is used.",
-            "ru": "Для каждой вещи (книга, корова, дом, дерево, книги, вода) напиши используемый кусочек."
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
           },
-          "ru": "Меняется в зависимости от вещи"
+          "ru": "Меняется в зависимости от вещи",
+          "fields": [
+            {
+              "id": "t1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kitabu: «Ninakiona» (sentensi kuhusu kitabu)",
+                "en": "A book: “I see it” (a sentence about a book)",
+                "ru": "Книга: «Я вижу его» (фраза про книгу)"
+              }
+            },
+            {
+              "id": "t2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Nyumba: «Ninaiona» (sentensi kuhusu nyumba)",
+                "en": "A house: “I see it” (a sentence about a house)",
+                "ru": "Дом: «Я вижу его» (фраза про дом)"
+              }
+            },
+            {
+              "id": "t3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mti: «Ninauona» (sentensi kuhusu mti)",
+                "en": "A tree: “I see it” (a sentence about a tree)",
+                "ru": "Дерево: «Я вижу его» (фраза про дерево)"
+              }
+            },
+            {
+              "id": "t4",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Maji: «Ninayaona» (sentensi kuhusu maji)",
+                "en": "Water: “I see it” (a sentence about water)",
+                "ru": "Вода: «Я вижу её» (фраза про воду)"
+              }
+            },
+            {
+              "id": "t5",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Vitabu vingi: «Ninaviona» (sentensi kuhusu vitabu)",
+                "en": "Many books: “I see them” (a sentence about books)",
+                "ru": "Много книг: «Я вижу их» (фраза про книги)"
+              }
+            },
+            {
+              "id": "t6",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Uchaguzi wa neno unategemea nini: jinsia, kundi la vitu, wingi, kingine? Eleza.",
+                "en": "What does the choice of the word depend on: gender, group of things, number, something else? Explain.",
+                "ru": "От чего зависит выбор слова: от рода, от группы вещей, от числа, от другого? Объясни."
+              }
+            }
+          ]
         }
       ],
       "examples": [
@@ -1005,7 +1876,144 @@
           "id": "o1",
           "sw": "Ni kilekile kila mahali",
           "en": "It is the same everywhere",
-          "ru": "Везде одинаково"
+          "ru": "Везде одинаково",
+          "fields": [
+            {
+              "id": "i1",
+              "group": {
+                "sw": "Mimi",
+                "en": "I",
+                "ru": "Я"
+              },
+              "label": {
+                "sw": "1. Kitendo: «Naenda nyumbani» (a1)",
+                "en": "1. Acts: “I am going home” (a1)",
+                "ru": "1. Действует: «Я иду домой» (a1)"
+              }
+            },
+            {
+              "id": "i2",
+              "group": {
+                "sw": "Mimi",
+                "en": "I",
+                "ru": "Я"
+              },
+              "label": {
+                "sw": "2. Ninaonwa: «John ananiona» (b1)",
+                "en": "2. Is seen: “John sees me” (b1)",
+                "ru": "2. Меня видят: «Джон видит меня» (b1)"
+              }
+            },
+            {
+              "id": "i3",
+              "group": {
+                "sw": "Mimi",
+                "en": "I",
+                "ru": "Я"
+              },
+              "label": {
+                "sw": "3. Ninapewa: «Anna ananipa kitabu» (b35)",
+                "en": "3. Is given to: “Anna gives me a book” (b35)",
+                "ru": "3. Мне дают: «Анна даёт мне книгу» (b35)"
+              }
+            },
+            {
+              "id": "i4",
+              "group": {
+                "sw": "Mimi",
+                "en": "I",
+                "ru": "Я"
+              },
+              "label": {
+                "sw": "4. Pamoja nami: «John anaenda pamoja nami» (e1)",
+                "en": "4. Together with me: “John is going with me” (e1)",
+                "ru": "4. Вместе со мной: «Джон идёт со мной» (e1)"
+              }
+            },
+            {
+              "id": "i5",
+              "group": {
+                "sw": "Mimi",
+                "en": "I",
+                "ru": "Я"
+              },
+              "label": {
+                "sw": "5. Kwa ajili yangu: «Hiki ni kwa ajili yangu» (e6)",
+                "en": "5. For me: “This is for me” (e6)",
+                "ru": "5. Для меня: «Это для меня» (e6)"
+              }
+            },
+            {
+              "id": "y1",
+              "group": {
+                "sw": "Wewe",
+                "en": "You",
+                "ru": "Ты"
+              },
+              "label": {
+                "sw": "1. Kitendo: «Unaenda nyumbani» (a2)",
+                "en": "1. Acts: “You are going home” (a2)",
+                "ru": "1. Действует: «Ты идёшь домой» (a2)"
+              }
+            },
+            {
+              "id": "y2",
+              "group": {
+                "sw": "Wewe",
+                "en": "You",
+                "ru": "Ты"
+              },
+              "label": {
+                "sw": "2. Unaonwa: «John anakuona» (b2)",
+                "en": "2. Is seen: “John sees you” (b2)",
+                "ru": "2. Тебя видят: «Джон видит тебя» (b2)"
+              }
+            },
+            {
+              "id": "y3",
+              "group": {
+                "sw": "Wewe",
+                "en": "You",
+                "ru": "Ты"
+              },
+              "label": {
+                "sw": "3. Unapewa: «Anna anakupa kitabu» (b36)",
+                "en": "3. Is given to: “Anna gives you a book” (b36)",
+                "ru": "3. Тебе дают: «Анна даёт тебе книгу» (b36)"
+              }
+            },
+            {
+              "id": "y4",
+              "group": {
+                "sw": "Wewe",
+                "en": "You",
+                "ru": "Ты"
+              },
+              "label": {
+                "sw": "4. Pamoja nawe: «John anaenda pamoja nawe» (e2)",
+                "en": "4. Together with you: “John is going with you” (e2)",
+                "ru": "4. Вместе с тобой: «Джон идёт с тобой» (e2)"
+              }
+            },
+            {
+              "id": "y5",
+              "group": {
+                "sw": "Wewe",
+                "en": "You",
+                "ru": "Ты"
+              },
+              "label": {
+                "sw": "5. Kwa ajili yako: «Hiki ni kwa ajili yako». Wazungumzaji hawana sentensi hii, iandike mwenyewe.",
+                "en": "5. For you: “This is for you”. The speakers do not have this phrase, write it yourself.",
+                "ru": "5. Для тебя: «Это для тебя». У спикеров такой фразы нет, напиши сам(а), как это скажешь ты."
+              }
+            }
+          ],
+          "detail": {
+            "sw": "Kwa kuwa umbo ni lilelile kila mahali, katika kila mstari andika umbo lilelile na sentensi nzima. Ikiwa mahali fulani linabadilika, chagua jibu la pili.",
+            "en": "Since the form is the same everywhere, write the same form in every line and the whole sentence. If it changes somewhere, choose the other answer.",
+            "ru": "Раз форма везде одинаковая, в каждой строке напиши одну и ту же форму и всю фразу. Если где-то она меняется, выбери другой ответ."
+          }
         },
         {
           "id": "o2",
@@ -2082,18 +3090,222 @@
           "id": "o1",
           "sw": "Ni lilelile kwa vitu vyote",
           "en": "It is the same for all things",
-          "ru": "Одинаковое для всех вещей"
+          "ru": "Одинаковое для всех вещей",
+          "fields": [
+            {
+              "id": "p1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Kitabu chake»",
+                "en": "“His book”",
+                "ru": "«Его книга»"
+              }
+            },
+            {
+              "id": "p2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Nyumba yake»",
+                "en": "“His house”",
+                "ru": "«Его дом»"
+              }
+            },
+            {
+              "id": "p3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Ng'ombe wake»",
+                "en": "“His cow”",
+                "ru": "«Его корова»"
+              }
+            },
+            {
+              "id": "p4",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Kitabu chake» (cha Anna)",
+                "en": "“Her book” (Anna’s book)",
+                "ru": "«Её книга» (книга Анны)"
+              }
+            },
+            {
+              "id": "p5",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Kitabu changu»",
+                "en": "“My book”",
+                "ru": "«Моя книга»"
+              }
+            },
+            {
+              "id": "p6",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Nyumba yangu»",
+                "en": "“My house”",
+                "ru": "«Мой дом»"
+              }
+            },
+            {
+              "id": "p7",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Ng'ombe wangu»",
+                "en": "“My cow”",
+                "ru": "«Моя корова»"
+              }
+            }
+          ],
+          "detail": {
+            "sw": "Andika kila mstari kama inavyosemwa katika lugha yako (maneno mawili: mmiliki + kitu), na tafsiri. Ikiwa hakuna umbo, andika «hakuna».",
+            "en": "Write each line as it is said in your language (two words: owner + thing), with a translation. If there is no such form, write “none”.",
+            "ru": "Напиши каждую строку так, как это говорится в твоём языке (два слова: чей + что), и перевод. Если такой формы нет, напиши «нет»."
+          }
         },
         {
           "id": "o2",
           "sw": "Linabadilika kulingana na kitu",
           "en": "It changes with the thing",
           "detail": {
-            "sw": "Andika maumbo matano (kitabu, nyumba, ng'ombe, mti, pesa) na uonyeshe sehemu inayobadilika.",
-            "en": "Write the five forms (book, house, cow, tree, money) and mark the part that changes.",
-            "ru": "Напиши пять форм (книга, дом, корова, дерево, деньги) и отметь изменяющуюся часть."
+            "sw": "Andika kila mstari kama inavyosemwa katika lugha yako (maneno mawili: mmiliki + kitu), na tafsiri. Ikiwa hakuna umbo, andika «hakuna».",
+            "en": "Write each line as it is said in your language (two words: owner + thing), with a translation. If there is no such form, write “none”.",
+            "ru": "Напиши каждую строку так, как это говорится в твоём языке (два слова: чей + что), и перевод. Если такой формы нет, напиши «нет»."
           },
-          "ru": "Меняется в зависимости от вещи"
+          "ru": "Меняется в зависимости от вещи",
+          "fields": [
+            {
+              "id": "p1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Kitabu chake»",
+                "en": "“His book”",
+                "ru": "«Его книга»"
+              }
+            },
+            {
+              "id": "p2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Nyumba yake»",
+                "en": "“His house”",
+                "ru": "«Его дом»"
+              }
+            },
+            {
+              "id": "p3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Ng'ombe wake»",
+                "en": "“His cow”",
+                "ru": "«Его корова»"
+              }
+            },
+            {
+              "id": "p4",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Kitabu chake» (cha Anna)",
+                "en": "“Her book” (Anna’s book)",
+                "ru": "«Её книга» (книга Анны)"
+              }
+            },
+            {
+              "id": "p5",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Kitabu changu»",
+                "en": "“My book”",
+                "ru": "«Моя книга»"
+              }
+            },
+            {
+              "id": "p6",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Nyumba yangu»",
+                "en": "“My house”",
+                "ru": "«Мой дом»"
+              }
+            },
+            {
+              "id": "p7",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Ng'ombe wangu»",
+                "en": "“My cow”",
+                "ru": "«Моя корова»"
+              }
+            },
+            {
+              "id": "p8",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Nini kinabadilika: mwanzo wa neno, mwisho au neno zima? Onyesha kwa mfano.",
+                "en": "What changes: the beginning of the word, the end or the whole word? Show it with an example.",
+                "ru": "Что меняется: начало слова, конец или всё слово? Покажи на примере."
+              }
+            }
+          ]
         }
       ]
     },
@@ -2142,40 +3354,274 @@
           "id": "o1",
           "sw": "Neno moja kwa umbali wote",
           "en": "One word for every distance",
-          "ru": "Одно слово для любого расстояния"
+          "ru": "Одно слово для любого расстояния",
+          "fields": [
+            {
+              "id": "x1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Karibu sana, mkono unafika: «kitabu hiki»",
+                "en": "Very close, within arm’s reach: “this book”",
+                "ru": "Совсем близко, рукой дотянуться: «эта книга»"
+              }
+            },
+            {
+              "id": "x2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mbali kidogo, lakini kinaonekana wazi: «kitabu hicho»",
+                "en": "A bit farther, but clearly visible: “that book”",
+                "ru": "Подальше, но чётко видно: «та книга»"
+              }
+            },
+            {
+              "id": "x3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mbali sana, unaelekeza kwa mkono tu: «kitabu kile»",
+                "en": "Far away, you can only wave a hand: “that book over there”",
+                "ru": "Далеко, только рукой махнуть: «вон та книга»"
+              }
+            },
+            {
+              "id": "x4",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Ikiwa neno ni moja, unafafanuaje umbali? (ishara, maneno kama «hapa / pale», nyingine)",
+                "en": "If there is one word, how do you make the distance clear? (a gesture, words like “here / there”, other)",
+                "ru": "Если слово одно, как ты уточняешь расстояние? (жест, слова «здесь / там», другое)"
+              }
+            }
+          ],
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+          }
         },
         {
           "id": "o2",
           "sw": "Maneno mawili tofauti",
           "en": "Two different words",
           "detail": {
-            "sw": "Andika neno la kila kiwango cha umbali (karibu sana, mbali kidogo lakini linaonekana, mbali sana) na tafsiri. Eleza lipi linatumika kwa kiwango kipi. Ikiwa neno linategemea mtu (kwa mfano «karibu nawe»), andika hivyo.",
-            "en": "Write the word for each degree of distance (very close, a bit farther but clearly visible, far away) with the translation. Explain which word is used for which degree. If a word depends on a person (for example “close to you”), say so.",
-            "ru": "Напиши слово для каждой степени удалённости (совсем близко, подальше но чётко видно, далеко) с переводом. Объясни, какое слово для какого случая. Если слово зависит от человека (например «рядом с тобой»), напиши об этом."
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
           },
-          "ru": "Два разных слова"
+          "ru": "Два разных слова",
+          "fields": [
+            {
+              "id": "x1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Karibu sana, mkono unafika: «kitabu hiki»",
+                "en": "Very close, within arm’s reach: “this book”",
+                "ru": "Совсем близко, рукой дотянуться: «эта книга»"
+              }
+            },
+            {
+              "id": "x2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mbali kidogo, lakini kinaonekana wazi: «kitabu hicho»",
+                "en": "A bit farther, but clearly visible: “that book”",
+                "ru": "Подальше, но чётко видно: «та книга»"
+              }
+            },
+            {
+              "id": "x3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mbali sana, unaelekeza kwa mkono tu: «kitabu kile»",
+                "en": "Far away, you can only wave a hand: “that book over there”",
+                "ru": "Далеко, только рукой махнуть: «вон та книга»"
+              }
+            },
+            {
+              "id": "x4",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Ni maneno gani mawili na mpaka wao uko wapi? Eleza kwa sentensi moja.",
+                "en": "Which two words and where is the border between them? Explain in one sentence.",
+                "ru": "Какие два слова и где проходит граница между ними? Объясни одной фразой."
+              }
+            }
+          ]
         },
         {
           "id": "o3",
           "sw": "Maneno matatu tofauti",
           "en": "Three different words",
           "detail": {
-            "sw": "Andika neno la kila kiwango cha umbali (karibu sana, mbali kidogo lakini linaonekana, mbali sana) na tafsiri. Eleza lipi linatumika kwa kiwango kipi. Ikiwa neno linategemea mtu (kwa mfano «karibu nawe»), andika hivyo.",
-            "en": "Write the word for each degree of distance (very close, a bit farther but clearly visible, far away) with the translation. Explain which word is used for which degree. If a word depends on a person (for example “close to you”), say so.",
-            "ru": "Напиши слово для каждой степени удалённости (совсем близко, подальше но чётко видно, далеко) с переводом. Объясни, какое слово для какого случая. Если слово зависит от человека (например «рядом с тобой»), напиши об этом."
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
           },
-          "ru": "Три разных слова"
+          "ru": "Три разных слова",
+          "fields": [
+            {
+              "id": "x1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Karibu sana, mkono unafika: «kitabu hiki»",
+                "en": "Very close, within arm’s reach: “this book”",
+                "ru": "Совсем близко, рукой дотянуться: «эта книга»"
+              }
+            },
+            {
+              "id": "x2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mbali kidogo, lakini kinaonekana wazi: «kitabu hicho»",
+                "en": "A bit farther, but clearly visible: “that book”",
+                "ru": "Подальше, но чётко видно: «та книга»"
+              }
+            },
+            {
+              "id": "x3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mbali sana, unaelekeza kwa mkono tu: «kitabu kile»",
+                "en": "Far away, you can only wave a hand: “that book over there”",
+                "ru": "Далеко, только рукой махнуть: «вон та книга»"
+              }
+            },
+            {
+              "id": "x4",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kila neno kati ya matatu linamaanisha nini? Sentensi moja kwa kila neno.",
+                "en": "What does each of the three words mean? One sentence for each.",
+                "ru": "Что значит каждое из трёх слов? Объясни одной фразой на каждое."
+              }
+            }
+          ]
         },
         {
           "id": "o4",
           "sw": "Zaidi ya matatu",
           "en": "More than three",
           "detail": {
-            "sw": "Andika neno la kila kiwango na eleza kila kimoja kinamaanisha umbali gani.",
-            "en": "Write the word for each level and explain what distance each one means.",
-            "ru": "Напиши слово для каждого уровня и объясни, какое расстояние оно значит."
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
           },
-          "ru": "Больше трёх"
+          "ru": "Больше трёх",
+          "fields": [
+            {
+              "id": "x1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Karibu sana, mkono unafika: «kitabu hiki»",
+                "en": "Very close, within arm’s reach: “this book”",
+                "ru": "Совсем близко, рукой дотянуться: «эта книга»"
+              }
+            },
+            {
+              "id": "x2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mbali kidogo, lakini kinaonekana wazi: «kitabu hicho»",
+                "en": "A bit farther, but clearly visible: “that book”",
+                "ru": "Подальше, но чётко видно: «та книга»"
+              }
+            },
+            {
+              "id": "x3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mbali sana, unaelekeza kwa mkono tu: «kitabu kile»",
+                "en": "Far away, you can only wave a hand: “that book over there”",
+                "ru": "Далеко, только рукой махнуть: «вон та книга»"
+              }
+            },
+            {
+              "id": "x4",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kiwango cha nne: neno na linatumika lini",
+                "en": "The fourth degree: the word and when it is used",
+                "ru": "Четвёртая степень: слово и когда его используют"
+              }
+            },
+            {
+              "id": "x5",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Cha tano na kuendelea (kama vipo): maneno na yanatumika lini, au «hakuna»",
+                "en": "The fifth and further (if any): the words and when they are used, or “none”",
+                "ru": "Пятая и дальше (если есть): слова и когда используют, или «нет»"
+              }
+            }
+          ]
         }
       ],
       "examples": [
@@ -2491,7 +3937,53 @@
           "id": "o1",
           "sw": "Ni lilelile kwa kitu kimoja na kwa vingi",
           "en": "The same word for one thing and for many",
-          "ru": "Одно и то же слово для одного предмета и для многих"
+          "ru": "Одно и то же слово для одного предмета и для многих",
+          "fields": [
+            {
+              "id": "n1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Karibu: «kitabu hiki» na «vitabu hivi»",
+                "en": "Near: “this book” and “these books”",
+                "ru": "Рядом: «эта книга» и «эти книги»"
+              }
+            },
+            {
+              "id": "n2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mbali kidogo: «kitabu hicho» na «vitabu hivyo»",
+                "en": "A bit farther: “that book” and “those books”",
+                "ru": "Подальше: «та книга» и «те книги»"
+              }
+            },
+            {
+              "id": "n3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mbali sana: «kitabu kile» na «vitabu vile»",
+                "en": "Far away: “that book over there” and “those books over there”",
+                "ru": "Далеко: «вон та книга» и «вон те книги»"
+              }
+            }
+          ],
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+          }
         },
         {
           "id": "o2",
@@ -2499,10 +3991,64 @@
           "en": "It changes for many",
           "ru": "Меняется для многих",
           "detail": {
-            "sw": "Andika jozi za maneno: la kitu kimoja na la vingi, kwa kila umbali (karibu sana, mbali kidogo, mbali sana), pamoja na tafsiri. Mfano: «hiki → hivi».",
-            "en": "Write pairs of words: for one thing and for many, for each distance (very close, a bit farther, far away), with the translation. Example: “hiki → hivi”.",
-            "ru": "Напиши пары слов: для одного предмета и для многих, для каждой удалённости (совсем близко, подальше, далеко), с переводом. Пример: «hiki → hivi»."
-          }
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+          },
+          "fields": [
+            {
+              "id": "n1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Karibu: «kitabu hiki» na «vitabu hivi»",
+                "en": "Near: “this book” and “these books”",
+                "ru": "Рядом: «эта книга» и «эти книги»"
+              }
+            },
+            {
+              "id": "n2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mbali kidogo: «kitabu hicho» na «vitabu hivyo»",
+                "en": "A bit farther: “that book” and “those books”",
+                "ru": "Подальше: «та книга» и «те книги»"
+              }
+            },
+            {
+              "id": "n3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mbali sana: «kitabu kile» na «vitabu vile»",
+                "en": "Far away: “that book over there” and “those books over there”",
+                "ru": "Далеко: «вон та книга» и «вон те книги»"
+              }
+            },
+            {
+              "id": "n4",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Nini kinabadilika: neno zima, mwisho au kingine? Onyesha kwa mfano.",
+                "en": "What changes: the whole word, the ending or something else? Show it with an example.",
+                "ru": "Что меняется: слово целиком, окончание или другое? Покажи на примере."
+              }
+            }
+          ]
         }
       ],
       "examples": [
@@ -2909,18 +4455,105 @@
           "id": "o1",
           "sw": "Hapana, neno moja kwa hali zote mbili",
           "en": "No, one word for both",
-          "ru": "Нет, одно слово для обоих случаев"
+          "ru": "Нет, одно слово для обоих случаев",
+          "fields": [
+            {
+              "id": "v1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "(A) Mtu amesimama mbele yako: «mtu yule anaenda nyumbani»",
+                "en": "(A) The person stands in front of you: “that person is going home”",
+                "ru": "(A) Человек стоит перед тобой: «тот человек идёт домой»"
+              }
+            },
+            {
+              "id": "v2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "(B) Mtu hawezi kuonekana sasa (nyuma ya ukuta): «mtu yule anaenda nyumbani»",
+                "en": "(B) The person cannot be seen now (behind a wall): “that person is going home”",
+                "ru": "(B) Человека сейчас не видно (за стеной): «тот человек идёт домой»"
+              }
+            },
+            {
+              "id": "v3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Ukiongeza maneno kufafanua (kwa mfano «aliye nyuma ya ukuta»), yaandike, au «hatuongezi chochote».",
+                "en": "If you add words to make it clear (for example “who is behind the wall”), write them, or “we add nothing”.",
+                "ru": "Если для ясности добавляешь слова (например «который за стеной»), напиши их, или «ничего не добавляем»."
+              }
+            }
+          ],
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+          }
         },
         {
           "id": "o2",
           "sw": "Ndiyo, kuna neno maalum kwa (B)",
           "en": "Yes, there is a special word for (B)",
           "detail": {
-            "sw": "Andika sentensi mbili kwa lugha yako: 'Yule mtu pale (ninamwona)' na 'Yule mtu (hayuko hapa, lakini najua yupo)', pamoja na tafsiri.",
-            "en": "Write two sentences in your language: 'That person over there (I can see him)' and 'That person (he is not here, but I know he exists)', with the translation.",
-            "ru": "Напиши два предложения на своём языке: «Тот человек вон там (я его вижу)» и «Тот человек (его здесь нет, но я знаю, что он есть)», с переводом."
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
           },
-          "ru": "Да, для (B) есть особое слово"
+          "ru": "Да, для (B) есть особое слово",
+          "fields": [
+            {
+              "id": "v1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "(A) Mtu amesimama mbele yako: «mtu yule anaenda nyumbani»",
+                "en": "(A) The person stands in front of you: “that person is going home”",
+                "ru": "(A) Человек стоит перед тобой: «тот человек идёт домой»"
+              }
+            },
+            {
+              "id": "v2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "(B) Mtu hawezi kuonekana sasa (nyuma ya ukuta): «mtu yule anaenda nyumbani»",
+                "en": "(B) The person cannot be seen now (behind a wall): “that person is going home”",
+                "ru": "(B) Человека сейчас не видно (за стеной): «тот человек идёт домой»"
+              }
+            },
+            {
+              "id": "v3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Neno maalum linatumika lini: nyuma ya ukuta, nyumba nyingine, mtu aliyetajwa tayari? Eleza.",
+                "en": "When is the special word used: behind a wall, in another house, someone already mentioned? Explain.",
+                "ru": "Когда используют особое слово: за стеной, в другом доме, о ком уже говорили? Объясни."
+              }
+            }
+          ]
         }
       ],
       "examples": [
@@ -3054,29 +4687,209 @@
           "id": "o1",
           "sw": "Ni vilevile kwa kila mtu",
           "en": "It is the same for everyone",
-          "ru": "Одинаково для всех"
+          "ru": "Одинаково для всех",
+          "fields": [
+            {
+              "id": "pl1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kwa rika: «Unaenda?»",
+                "en": "To a peer: “Are you going?”",
+                "ru": "Ровеснику: «Ты идёшь?»"
+              }
+            },
+            {
+              "id": "pl2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kwa mtoto: «Unaenda?»",
+                "en": "To a child: “Are you going?”",
+                "ru": "Ребёнку: «Ты идёшь?»"
+              }
+            },
+            {
+              "id": "pl3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kwa mzee au mtu mwenye heshima: «Unaenda?»",
+                "en": "To an elder or respected person: “Are you going?”",
+                "ru": "Старшему или уважаемому: «Ты идёшь?»"
+              }
+            },
+            {
+              "id": "pl4",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Ikiwa umbo ni lilelile, heshima inaonyeshwaje? (salamu, jina la heshima kama «mzee», maneno mengine)",
+                "en": "If the form is the same, how is respect shown? (a greeting, a title like “mzee”, other words)",
+                "ru": "Если форма одна, чем показывают уважение? (приветствие, обращение вроде «мзее», другие слова)"
+              }
+            }
+          ],
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+          }
         },
         {
           "id": "o2",
           "sw": "Kuna umbo maalum kwa mzee au mtu wa heshima",
           "en": "There is a special form for an elder or a respected person",
           "detail": {
-            "sw": "Andika 'unaenda wapi?' kama ungemwambia mtoto, rika lako na mzee, pamoja na tafsiri.",
-            "en": "Write 'where are you going?' as you would say it to a child, a peer and an elder, with the translation.",
-            "ru": "Напиши «куда ты идёшь?», как сказала бы ребёнку, ровеснику и старшему, с переводом."
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
           },
-          "ru": "Есть особая форма для старшего или уважаемого человека"
+          "ru": "Есть особая форма для старшего или уважаемого человека",
+          "fields": [
+            {
+              "id": "pl1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kwa rika: «Unaenda?»",
+                "en": "To a peer: “Are you going?”",
+                "ru": "Ровеснику: «Ты идёшь?»"
+              }
+            },
+            {
+              "id": "pl2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kwa mtoto: «Unaenda?»",
+                "en": "To a child: “Are you going?”",
+                "ru": "Ребёнку: «Ты идёшь?»"
+              }
+            },
+            {
+              "id": "pl3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kwa mzee au mtu mwenye heshima: «Unaenda?»",
+                "en": "To an elder or respected person: “Are you going?”",
+                "ru": "Старшему или уважаемому: «Ты идёшь?»"
+              }
+            },
+            {
+              "id": "pl4",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Nini kinatofautiana kwenye umbo la mzee: neno la «wewe», kitenzi au vyote?",
+                "en": "What differs in the form for an elder: the word for “you”, the verb or both?",
+                "ru": "Что отличается в форме для старшего: слово «ты», глагол или оба?"
+              }
+            },
+            {
+              "id": "pl5",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Umbo hili linatumika lini: kwa nani na katika hali gani?",
+                "en": "When is this form used: to whom and in what situation?",
+                "ru": "Когда используют эту форму: кому и в какой ситуации?"
+              }
+            }
+          ]
         },
         {
           "id": "o3",
           "sw": "'Ninyi' (wingi) hutumika kwa mtu mmoja anayeheshimiwa",
           "en": "The plural 'you' is used for one respected person",
           "detail": {
-            "sw": "Andika mfano mmoja pamoja na tafsiri.",
-            "en": "Write one example with the translation.",
-            "ru": "Напиши один пример с переводом."
+            "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+            "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+            "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
           },
-          "ru": "«Вы» (множественное) используется для одного уважаемого человека"
+          "ru": "«Вы» (множественное) используется для одного уважаемого человека",
+          "fields": [
+            {
+              "id": "pl1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kwa rika, mtu mmoja: «Unaenda?»",
+                "en": "To a peer, one person: “Are you going?”",
+                "ru": "Ровеснику, одному человеку: «Ты идёшь?»"
+              }
+            },
+            {
+              "id": "pl2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kwa mzee, mtu mmoja: «Mnaenda?» (kwa heshima)",
+                "en": "To an elder, one person: “Are you going?” (polite form)",
+                "ru": "Старшему, одному человеку: «Вы идёте?»"
+              }
+            },
+            {
+              "id": "pl3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kwa watu wengi: «Mnaenda?»",
+                "en": "To many people: “Are you all going?”",
+                "ru": "Многим людям: «Вы идёте?»"
+              }
+            },
+            {
+              "id": "pl4",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Ninyi» inatumika lini kwa mtu mmoja: kwa nani na katika hali gani?",
+                "en": "When is “you (plural)” used for one person: to whom and in what situation?",
+                "ru": "Когда используют «вы» для одного человека: кому и в какой ситуации?"
+              }
+            }
+          ]
         }
       ],
       "examples": [
