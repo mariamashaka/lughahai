@@ -971,16 +971,143 @@
           "sw": "Kinabadilika kulingana na nafasi",
           "en": "It changes with the role",
           "detail": {
-            "sw": "Andika kila umbo la «mimi» na «wewe» kama linavyoonekana katika majibu ya wazungumzaji, baada ya kila nukta mbili. Ikiwa umbo ni kipande ndani ya kitenzi, andika sentensi nzima na uonyeshe kipande hicho. Mfano: «3. Ninapewa: -ni- (ananipa kitabu = Anna ananipa kitabu)».",
-            "en": "After each colon write the form of “I” and “you” exactly as it appears in the speakers' answers. If the form is a piece inside the verb, write the whole sentence and point out that piece. Example: “3. Is given to: -ni- (ananipa kitabu = Anna gives me a book)”.",
-            "ru": "После каждого двоеточия напиши форму «я» и «ты» так, как она выглядит в ответах спикеров. Если форма это кусочек внутри глагола, напиши всю фразу и покажи этот кусочек. Пример: «3. Мне дают: -ni- (ananipa kitabu = Анна даёт мне книгу)»."
+            "sw": "Katika kila mstari andika jinsi inavyoonekana katika majibu ya wazungumzaji: umbo la «mimi» (au «wewe») na sentensi nzima ambamo liko. Ikiwa ni kipande ndani ya kitenzi, kionyeshe. Ikiwa hakuna umbo, andika «hakuna». Mfano wa jinsi ya kuandika: «-ni- (ananipa kitabu)».",
+            "en": "In each line write how it looks in the speakers' answers: the form of “I” (or “you”) and the whole sentence where it stands. If it is a piece inside the verb, point it out. If there is no such form, write “none”. Example of how to write it: “-ni- (ananipa kitabu)”.",
+            "ru": "В каждой строке напиши, как это выглядит в ответах спикеров: форму «я» (или «ты») и всю фразу, где она стоит. Если это кусочек внутри глагола, покажи его. Если такой формы нет, напиши «нет». Пример, как записать: «-ni- (ananipa kitabu)»."
           },
           "ru": "Меняется в зависимости от роли",
-          "template": {
-            "sw": "Mimi:\n1. Kitendo (naenda nyumbani): \n2. Ninaonwa (ananiona): \n3. Ninapewa (ananipa kitabu): \n4. Pamoja nami: \n5. Kwa ajili yangu: \n\nWewe:\n1. Kitendo (unaenda nyumbani): \n2. Unaonwa (anakuona): \n3. Unapewa (anakupa kitabu): \n4. Pamoja nawe: ",
-            "en": "I:\n1. Acts (I am going home): \n2. Is seen (he sees me): \n3. Is given to (he gives me a book): \n4. Together with me: \n5. For me: \n\nYou:\n1. Acts (you are going home): \n2. Is seen (he sees you): \n3. Is given to (he gives you a book): \n4. Together with you: ",
-            "ru": "Я:\n1. Действует (я иду домой): \n2. Меня видят (он видит меня): \n3. Мне дают (он даёт мне книгу): \n4. Вместе со мной: \n5. Для меня: \n\nТы:\n1. Действует (ты идёшь домой): \n2. Тебя видят (он видит тебя): \n3. Тебе дают (он даёт тебе книгу): \n4. Вместе с тобой: "
-          }
+          "fields": [
+            {
+              "id": "i1",
+              "group": {
+                "sw": "Mimi",
+                "en": "I",
+                "ru": "Я"
+              },
+              "label": {
+                "sw": "1. Kitendo: «Naenda nyumbani» (a1)",
+                "en": "1. Acts: “I am going home” (a1)",
+                "ru": "1. Действует: «Я иду домой» (a1)"
+              }
+            },
+            {
+              "id": "i2",
+              "group": {
+                "sw": "Mimi",
+                "en": "I",
+                "ru": "Я"
+              },
+              "label": {
+                "sw": "2. Ninaonwa: «John ananiona» (b1)",
+                "en": "2. Is seen: “John sees me” (b1)",
+                "ru": "2. Меня видят: «Джон видит меня» (b1)"
+              }
+            },
+            {
+              "id": "i3",
+              "group": {
+                "sw": "Mimi",
+                "en": "I",
+                "ru": "Я"
+              },
+              "label": {
+                "sw": "3. Ninapewa: «Anna ananipa kitabu» (b35)",
+                "en": "3. Is given to: “Anna gives me a book” (b35)",
+                "ru": "3. Мне дают: «Анна даёт мне книгу» (b35)"
+              }
+            },
+            {
+              "id": "i4",
+              "group": {
+                "sw": "Mimi",
+                "en": "I",
+                "ru": "Я"
+              },
+              "label": {
+                "sw": "4. Pamoja nami: «John anaenda pamoja nami» (e1)",
+                "en": "4. Together with me: “John is going with me” (e1)",
+                "ru": "4. Вместе со мной: «Джон идёт со мной» (e1)"
+              }
+            },
+            {
+              "id": "i5",
+              "group": {
+                "sw": "Mimi",
+                "en": "I",
+                "ru": "Я"
+              },
+              "label": {
+                "sw": "5. Kwa ajili yangu: «Hiki ni kwa ajili yangu» (e6)",
+                "en": "5. For me: “This is for me” (e6)",
+                "ru": "5. Для меня: «Это для меня» (e6)"
+              }
+            },
+            {
+              "id": "y1",
+              "group": {
+                "sw": "Wewe",
+                "en": "You",
+                "ru": "Ты"
+              },
+              "label": {
+                "sw": "1. Kitendo: «Unaenda nyumbani» (a2)",
+                "en": "1. Acts: “You are going home” (a2)",
+                "ru": "1. Действует: «Ты идёшь домой» (a2)"
+              }
+            },
+            {
+              "id": "y2",
+              "group": {
+                "sw": "Wewe",
+                "en": "You",
+                "ru": "Ты"
+              },
+              "label": {
+                "sw": "2. Unaonwa: «John anakuona» (b2)",
+                "en": "2. Is seen: “John sees you” (b2)",
+                "ru": "2. Тебя видят: «Джон видит тебя» (b2)"
+              }
+            },
+            {
+              "id": "y3",
+              "group": {
+                "sw": "Wewe",
+                "en": "You",
+                "ru": "Ты"
+              },
+              "label": {
+                "sw": "3. Unapewa: «Anna anakupa kitabu» (b36)",
+                "en": "3. Is given to: “Anna gives you a book” (b36)",
+                "ru": "3. Тебе дают: «Анна даёт тебе книгу» (b36)"
+              }
+            },
+            {
+              "id": "y4",
+              "group": {
+                "sw": "Wewe",
+                "en": "You",
+                "ru": "Ты"
+              },
+              "label": {
+                "sw": "4. Pamoja nawe: «John anaenda pamoja nawe» (e2)",
+                "en": "4. Together with you: “John is going with you” (e2)",
+                "ru": "4. Вместе с тобой: «Джон идёт с тобой» (e2)"
+              }
+            },
+            {
+              "id": "y5",
+              "group": {
+                "sw": "Wewe",
+                "en": "You",
+                "ru": "Ты"
+              },
+              "label": {
+                "sw": "5. Kwa ajili yako: «Hiki ni kwa ajili yako». Wazungumzaji hawana sentensi hii, iandike mwenyewe.",
+                "en": "5. For you: “This is for you”. The speakers do not have this phrase, write it yourself.",
+                "ru": "5. Для тебя: «Это для тебя». У спикеров такой фразы нет, напиши сам(а), как это скажешь ты."
+              }
+            }
+          ]
         }
       ],
       "examples": [
@@ -1580,12 +1707,59 @@
                 "en": "John is going with you.",
                 "ru": "Джон идёт с тобой."
               }
+            },
+            {
+              "situation": {
+                "sw": "5. Kwa ajili yako",
+                "en": "5. For you",
+                "ru": "5. Для тебя"
+              },
+              "words": [
+                {
+                  "w": "Hiki",
+                  "g": {
+                    "sw": "hiki",
+                    "en": "this",
+                    "ru": "это"
+                  }
+                },
+                {
+                  "w": "ni",
+                  "g": {
+                    "sw": "ni",
+                    "en": "is",
+                    "ru": "есть"
+                  }
+                },
+                {
+                  "w": "kwa ajili",
+                  "g": {
+                    "sw": "kwa ajili ya",
+                    "en": "for",
+                    "ru": "для"
+                  }
+                },
+                {
+                  "w": "yako",
+                  "g": {
+                    "sw": "ya wewe (kwa ajili ya wewe)",
+                    "en": "of you (for you)",
+                    "ru": "твой, для тебя"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Hiki ni kwa ajili yako.",
+                "en": "This is for you.",
+                "ru": "Это для тебя."
+              }
             }
           ],
           "note": {
-            "sw": "Maumbo: u-, -ku-, -ku-, nawe. Hakuna sentensi ya «kwa ajili yako» hapa.",
-            "en": "Forms: u-, -ku-, -ku-, nawe. There is no phrase for “for you” here.",
-            "ru": "Формы: u-, -ku-, -ku-, nawe. Фразы «для тебя» здесь нет."
+            "sw": "Maumbo: u-, -ku-, -ku-, nawe, yako. Wazungumzaji hawana sentensi ya «kwa ajili yako»: utaiandika mwenyewe.",
+            "en": "Forms: u-, -ku-, -ku-, nawe, yako. The speakers do not have a phrase for “for you”: you write it yourself.",
+            "ru": "Формы: u-, -ku-, -ku-, nawe, yako. У спикеров нет фразы «для тебя»: ты пишешь её сам(а)."
           }
         },
         {
@@ -1765,6 +1939,53 @@
                 "sw": "John anaenda pamoja nawe.",
                 "en": "John is going with you.",
                 "ru": "Джон идёт с тобой."
+              }
+            },
+            {
+              "situation": {
+                "sw": "5. Kwa ajili yako",
+                "en": "5. For you",
+                "ru": "5. Для тебя"
+              },
+              "words": [
+                {
+                  "w": "This",
+                  "g": {
+                    "sw": "hiki",
+                    "en": "this",
+                    "ru": "это"
+                  }
+                },
+                {
+                  "w": "is",
+                  "g": {
+                    "sw": "ni",
+                    "en": "is",
+                    "ru": "есть"
+                  }
+                },
+                {
+                  "w": "for",
+                  "g": {
+                    "sw": "kwa ajili ya",
+                    "en": "for",
+                    "ru": "для"
+                  }
+                },
+                {
+                  "w": "you",
+                  "g": {
+                    "sw": "wewe",
+                    "en": "you",
+                    "ru": "тебя"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Hiki ni kwa ajili yako.",
+                "en": "This is for you.",
+                "ru": "Это для тебя."
               }
             }
           ],

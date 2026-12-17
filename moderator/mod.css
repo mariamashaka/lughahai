@@ -40,6 +40,7 @@ a.topic:hover{border-color:var(--green-pale)}
 .field{display:block;font-size:.9rem;color:var(--text-mid);margin:var(--space-sm) 0}
 .field textarea,.field select{display:block;width:100%;margin-top:4px;padding:8px 12px;border:1px solid var(--cream-border);border-radius:var(--radius-sm);font-size:1rem;background:var(--white)}
 .field textarea{min-height:64px;resize:vertical}
+.field input[type=text]{display:block;width:100%;margin-top:4px;padding:8px 12px;border:1px solid var(--cream-border);border-radius:var(--radius-sm);font-size:1rem;background:var(--white)}
 .link{border:none;background:none;color:var(--terracotta);font-size:.9rem;text-decoration:underline;padding:4px 0}
 .phrase__foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--space-sm);margin-top:var(--space-md);align-items:center}
 .err{color:#922b21;font-size:.9rem}
