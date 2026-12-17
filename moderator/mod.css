@@ -53,3 +53,5 @@ a.topic:hover{border-color:var(--green-pale)}
 .phrase--done .tick{color:var(--green-deep);font-weight:700}
 .phrase--done .chev{color:var(--text-soft)}
 .q--collapsed{padding-top:12px;padding-bottom:12px}.q--collapsed h2{font-size:1.05rem;margin:2px 0}.q--collapsed .muted{margin:4px 0}
+
+.q[data-qid],.done-bar{scroll-margin-top:150px}

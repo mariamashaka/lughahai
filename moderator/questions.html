@@ -225,7 +225,13 @@ app.addEventListener('click', async e => {
   if (xb && xb.dataset.collapse) { expanded.delete(xb.dataset.collapse); if (openQ === xb.dataset.collapse) openQ = null; render(); return }
   if (!S?.canSave) return
   const b = e.target.closest('button'); if (!b) return
-  if (b.dataset.confirm) { const id = b.dataset.confirm; await save(id, { finished: true }); expanded.delete(id); if (openQ === id) openQ = null; render(); return }
+  if (b.dataset.confirm) { const id = b.dataset.confirm; await save(id, { finished: true }); expanded.delete(id)
+    const order = Q.questions, at = order.findIndex(x => x.id === id)
+    const nxt = order.slice(at + 1).concat(order.slice(0, at)).find(x => !isConf(x))
+    openQ = nxt ? nxt.id : null
+    render()
+    requestAnimationFrame(() => { const el = nxt ? app.querySelector(`[data-qid="${nxt.id}"]`) : app.querySelector('.done-bar'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }) })
+    return }
   if (b.dataset.q) openQ = b.dataset.q
   if (b.dataset.o) {
     const q = Q.questions.find(x => x.id === b.dataset.q)
