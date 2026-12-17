@@ -1853,9 +1853,9 @@
         "ru": "На языке лингвистов: указательные местоимения, степени удалённости."
       },
       "intro": {
-        "sw": "Tunaonyesha kitu kwa kidole. Katika Kiswahili kuna viwango vitatu: hiki (karibu nami), hicho (karibu nawe), kile (mbali na sisi wote wawili). Katika Kiingereza ni viwili: 'this' na 'that'.",
-        "en": "We point at something with a finger. In Swahili there are three levels: hiki (near me), hicho (near you), kile (far from both of us). In English there are two: 'this' and 'that'.",
-        "ru": "Мы показываем на предмет пальцем. В суахили три уровня: hiki (близко ко мне), hicho (близко к тебе), kile (далеко от нас обоих). В английском два: «this» и «that»."
+        "sw": "Tunaonyesha kitu kwa kidole. Katika Kiswahili kuna viwango vitatu vya umbali: hiki (karibu sana, mkono unafika), hicho (mbali kidogo, lakini kinaonekana wazi), kile (mbali sana, unaelekeza kwa mkono tu). Katika Kiingereza ni viwili: “this” na “that”. Katika baadhi ya lugha neno la kati linamaanisha «karibu na yule unayezungumza naye», si umbali.",
+        "en": "We point at something with a finger. In Swahili there are three degrees of distance: hiki (very close, within arm's reach), hicho (a bit farther, but clearly visible), kile (far away, you can only wave a hand in its direction). In English there are two: “this” and “that”. In some languages the middle word means “close to the person you are talking to”, not a distance.",
+        "ru": "Мы показываем на предмет пальцем. В суахили три степени удалённости: hiki (совсем близко, на расстоянии вытянутой руки), hicho (подальше, но чётко видно), kile (далеко, можно только махнуть рукой в ту сторону). В английском два слова: «this» и «that». В некоторых языках среднее слово значит не расстояние, а «рядом с тем, с кем ты говоришь»."
       },
       "phrases": [
         {
@@ -1887,9 +1887,9 @@
           "sw": "Maneno mawili tofauti",
           "en": "Two different words",
           "detail": {
-            "sw": "Andika neno la kila umbali (karibu nami, karibu nawe, mbali) na tafsiri. Eleza lipi linatumika kwa umbali upi.",
-            "en": "Write the word for each distance (near me, near you, far) with the translation. Explain which word is used for which distance.",
-            "ru": "Напиши слово для каждого расстояния (близко ко мне, близко к тебе, далеко) с переводом. Объясни, какое слово для какого расстояния."
+            "sw": "Andika neno la kila kiwango cha umbali (karibu sana, mbali kidogo lakini linaonekana, mbali sana) na tafsiri. Eleza lipi linatumika kwa kiwango kipi. Ikiwa neno linategemea mtu (kwa mfano «karibu nawe»), andika hivyo.",
+            "en": "Write the word for each degree of distance (very close, a bit farther but clearly visible, far away) with the translation. Explain which word is used for which degree. If a word depends on a person (for example “close to you”), say so.",
+            "ru": "Напиши слово для каждой степени удалённости (совсем близко, подальше но чётко видно, далеко) с переводом. Объясни, какое слово для какого случая. Если слово зависит от человека (например «рядом с тобой»), напиши об этом."
           },
           "ru": "Два разных слова"
         },
@@ -1898,9 +1898,9 @@
           "sw": "Maneno matatu tofauti",
           "en": "Three different words",
           "detail": {
-            "sw": "Andika neno la kila umbali (karibu nami, karibu nawe, mbali) na tafsiri.",
-            "en": "Write the word for each distance (near me, near you, far) with the translation.",
-            "ru": "Напиши слово для каждого расстояния (близко ко мне, близко к тебе, далеко) с переводом."
+            "sw": "Andika neno la kila kiwango cha umbali (karibu sana, mbali kidogo lakini linaonekana, mbali sana) na tafsiri. Eleza lipi linatumika kwa kiwango kipi. Ikiwa neno linategemea mtu (kwa mfano «karibu nawe»), andika hivyo.",
+            "en": "Write the word for each degree of distance (very close, a bit farther but clearly visible, far away) with the translation. Explain which word is used for which degree. If a word depends on a person (for example “close to you”), say so.",
+            "ru": "Напиши слово для каждой степени удалённости (совсем близко, подальше но чётко видно, далеко) с переводом. Объясни, какое слово для какого случая. Если слово зависит от человека (например «рядом с тобой»), напиши об этом."
           },
           "ru": "Три разных слова"
         },
@@ -1928,13 +1928,13 @@
               "situation": {
                 "sw": "Karibu nami",
                 "en": "Close to me",
-                "ru": "Близко ко мне"
+                "ru": "Рядом со мной"
               },
               "words": [
                 {
                   "w": "Kore",
                   "g": {
-                    "sw": "hiki (karibu nami)",
+                    "sw": "hii iliyo karibu nami",
                     "en": "this (near me)",
                     "ru": "это (рядом со мной)"
                   },
@@ -1973,17 +1973,17 @@
             },
             {
               "situation": {
-                "sw": "Karibu nawe",
-                "en": "Close to you",
-                "ru": "Близко к тебе"
+                "sw": "Karibu nawe (msikilizaji)",
+                "en": "Close to you (the listener)",
+                "ru": "Рядом с тобой (с тем, кто слушает)"
               },
               "words": [
                 {
                   "w": "Sore",
                   "g": {
-                    "sw": "hicho (karibu nawe)",
+                    "sw": "ile iliyo karibu nawe",
                     "en": "that (near you)",
-                    "ru": "это (рядом с тобой)"
+                    "ru": "это (у тебя, рядом с тобой)"
                   },
                   "mark": true
                 },
@@ -2013,8 +2013,8 @@
                 }
               ],
               "free": {
-                "sw": "Hicho ni kitabu.",
-                "en": "That is a book.",
+                "sw": "Kitabu kilicho karibu nawe.",
+                "en": "That is a book (near you).",
                 "ru": "Это (у тебя) книга."
               }
             },
@@ -2028,9 +2028,9 @@
                 {
                   "w": "Are",
                   "g": {
-                    "sw": "kile (mbali)",
-                    "en": "that (far from both)",
-                    "ru": "то (далеко от обоих)"
+                    "sw": "ile iliyo mbali",
+                    "en": "that over there (far from both)",
+                    "ru": "вон то (далеко от обоих)"
                   },
                   "mark": true
                 },
@@ -2060,16 +2060,16 @@
                 }
               ],
               "free": {
-                "sw": "Kile ni kitabu.",
+                "sw": "Kitabu kilicho mbali.",
                 "en": "That over there is a book.",
                 "ru": "Вон то — книга."
               }
             }
           ],
           "note": {
-            "sw": "Maneno matatu: kore, sore, are. Ni kama Kiswahili: hiki, hicho, kile. Kiingereza kina mawili tu: “this”, “that”.",
-            "en": "Three words: kore, sore, are. Just like Swahili: hiki, hicho, kile. English has only two: “this”, “that”.",
-            "ru": "Три слова: kore, sore, are. Как в суахили: hiki, hicho, kile. В английском только два: “this”, “that”."
+            "sw": "Maneno matatu: kore, sore, are. Lakini wazo ni tofauti na Kiswahili: katika Kijapani «sore» ni karibu na msikilizaji, si «mbali kidogo». Katika Kiswahili hiki / hicho / kile ni viwango vya umbali. Kiingereza kina viwili tu: “this”, “that”.",
+            "en": "Three words: kore, sore, are. But the idea differs from Swahili: in Japanese “sore” means close to the listener, not “a bit farther”. In Swahili hiki / hicho / kile are degrees of distance. English has only two: “this”, “that”.",
+            "ru": "Три слова: kore, sore, are. Но принцип другой, чем в суахили: в японском «sore» значит «рядом со слушающим», а не «чуть подальше». В суахили hiki / hicho / kile это степени удалённости. В английском только два: “this”, “that”."
           }
         },
         {
@@ -2112,9 +2112,9 @@
             },
             {
               "situation": {
-                "sw": "Karibu nawe",
-                "en": "Close to you",
-                "ru": "Близко к тебе"
+                "sw": "Karibu nawe, au umbali wa kati",
+                "en": "Close to you, or at a middle distance",
+                "ru": "Рядом с тобой или на среднем расстоянии"
               },
               "words": [
                 {
@@ -2174,9 +2174,9 @@
             }
           ],
           "note": {
-            "sw": "Hapa pia maneno matatu: este, ese, aquel.",
-            "en": "Here again there are three words: este, ese, aquel.",
-            "ru": "Здесь тоже три слова: este, ese, aquel."
+            "sw": "Hapa pia maneno matatu: este, ese, aquel. «Ese» ni karibu na msikilizaji au umbali wa kati.",
+            "en": "Here again three words: este, ese, aquel. “Ese” means close to the listener or a middle distance.",
+            "ru": "Здесь тоже три слова: este, ese, aquel. «Ese» значит рядом со слушающим или средняя дальность."
           }
         }
       ]
