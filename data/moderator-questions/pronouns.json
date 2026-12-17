@@ -163,6 +163,139 @@
           },
           "ru": "Разное для мужчины, женщины и предмета"
         }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kijerumani",
+            "en": "German",
+            "ru": "немецком языке"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Mwanamume au mwanamke",
+                "en": "A man or a woman",
+                "ru": "Мужчина или женщина"
+              },
+              "words": [
+                {
+                  "w": "Er",
+                  "g": {
+                    "sw": "yeye (mwanamume)",
+                    "en": "he",
+                    "ru": "он (мужчина)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "geht",
+                  "g": {
+                    "sw": "anaenda",
+                    "en": "goes",
+                    "ru": "идёт"
+                  }
+                },
+                {
+                  "w": "nach Hause",
+                  "g": {
+                    "sw": "nyumbani",
+                    "en": "home",
+                    "ru": "домой"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Yeye (mwanamume) anaenda nyumbani.",
+                "en": "He goes home.",
+                "ru": "Он идёт домой."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Mwanamke",
+                "en": "A woman",
+                "ru": "Женщина"
+              },
+              "words": [
+                {
+                  "w": "Sie",
+                  "g": {
+                    "sw": "yeye (mwanamke)",
+                    "en": "she",
+                    "ru": "она (женщина)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "geht",
+                  "g": {
+                    "sw": "anaenda",
+                    "en": "goes",
+                    "ru": "идёт"
+                  }
+                },
+                {
+                  "w": "nach Hause",
+                  "g": {
+                    "sw": "nyumbani",
+                    "en": "home",
+                    "ru": "домой"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Yeye (mwanamke) anaenda nyumbani.",
+                "en": "She goes home.",
+                "ru": "Она идёт домой."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Kitu (nyumba)",
+                "en": "A thing (a house)",
+                "ru": "Вещь (дом)"
+              },
+              "words": [
+                {
+                  "w": "Es",
+                  "g": {
+                    "sw": "hiyo (kitu)",
+                    "en": "it",
+                    "ru": "оно (вещь)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "ist",
+                  "g": {
+                    "sw": "ni",
+                    "en": "is",
+                    "ru": "есть"
+                  }
+                },
+                {
+                  "w": "groß",
+                  "g": {
+                    "sw": "kubwa",
+                    "en": "big",
+                    "ru": "большое"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Ni kubwa (nyumba).",
+                "en": "It is big (the house).",
+                "ru": "Оно большое (дом)."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Katika Kijerumani kuna maneno matatu: mwanamume, mwanamke, kitu. Katika Kiswahili «yeye» ni moja kwa wote, katika Kiingereza ni mawili: “he”, “she”.",
+            "en": "German has three words: for a man, a woman and a thing. Swahili has one word “yeye” for all, English has two: “he”, “she”.",
+            "ru": "В немецком три слова: для мужчины, женщины и вещи. В суахили одно слово «yeye» для всех, в английском два: “he”, “she”."
+          }
+        }
       ]
     },
     {
@@ -399,6 +532,178 @@
           },
           "ru": "Есть особые слова для ровно двоих"
         }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kislovenia",
+            "en": "Slovenian",
+            "ru": "словенском языке"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Watu wengi: «sisi»",
+                "en": "Many people: “we”",
+                "ru": "Много людей: «мы»"
+              },
+              "words": [
+                {
+                  "w": "Mi",
+                  "g": {
+                    "sw": "sisi (wengi)",
+                    "en": "we (many)",
+                    "ru": "мы (много)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "gremo",
+                  "g": {
+                    "sw": "tunaenda",
+                    "en": "go (we)",
+                    "ru": "идём"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "domov",
+                  "g": {
+                    "sw": "nyumbani",
+                    "en": "home",
+                    "ru": "домой"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Sisi tunaenda nyumbani.",
+                "en": "We are going home.",
+                "ru": "Мы идём домой."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Wawili tu: «sisi wawili»",
+                "en": "Just two: “we two”",
+                "ru": "Ровно двое: «мы двое»"
+              },
+              "words": [
+                {
+                  "w": "Midva",
+                  "g": {
+                    "sw": "sisi wawili",
+                    "en": "we two",
+                    "ru": "мы двое"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "greva",
+                  "g": {
+                    "sw": "tunaenda (wawili)",
+                    "en": "go (we two)",
+                    "ru": "идём (вдвоём)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "domov",
+                  "g": {
+                    "sw": "nyumbani",
+                    "en": "home",
+                    "ru": "домой"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Sisi wawili tunaenda nyumbani.",
+                "en": "We two are going home.",
+                "ru": "Мы двое идём домой."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Mabadiliko mawili: neno «sisi» na mwisho wa kitenzi (gremo → greva). Katika Kiswahili na Kiingereza ni «sisi» / “we” pamoja na neno «wawili» / “two”.",
+            "en": "Two things change: the word “we” and the ending of the verb (gremo → greva). In Swahili and English it is “we” plus the word “two”.",
+            "ru": "Меняются две вещи: слово «мы» и окончание глагола (gremo → greva). В суахили и английском это «мы» плюс слово «два»."
+          }
+        },
+        {
+          "language": {
+            "sw": "Kihawai",
+            "en": "Hawaiian",
+            "ru": "гавайском языке"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Sisi wote (watu wengi), pamoja nawe",
+                "en": "All of us (many), including you",
+                "ru": "Мы все (много людей), с тобой"
+              },
+              "words": [
+                {
+                  "w": "E hele",
+                  "g": {
+                    "sw": "twende",
+                    "en": "let’s go",
+                    "ru": "пойдём"
+                  }
+                },
+                {
+                  "w": "kākou",
+                  "g": {
+                    "sw": "sisi wote (pamoja nawe)",
+                    "en": "we all (incl. you)",
+                    "ru": "мы все (включая тебя)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Twende, sisi wote.",
+                "en": "Let’s go, all of us.",
+                "ru": "Пойдём, все мы."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Wawili tu: wewe na mimi",
+                "en": "Just two: you and me",
+                "ru": "Только двое: ты и я"
+              },
+              "words": [
+                {
+                  "w": "E hele",
+                  "g": {
+                    "sw": "twende",
+                    "en": "let’s go",
+                    "ru": "пойдём"
+                  }
+                },
+                {
+                  "w": "kāua",
+                  "g": {
+                    "sw": "sisi wawili (wewe na mimi)",
+                    "en": "we two (you and me)",
+                    "ru": "мы двое (ты и я)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Twende, wewe na mimi.",
+                "en": "Let’s go, you and me.",
+                "ru": "Пойдём, ты и я."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Neno maalum kwa wawili tu: «kāua». Kwa wengi ni «kākou».",
+            "en": "There is a special word for exactly two: “kāua”. For many it is “kākou”.",
+            "ru": "Есть особое слово для ровно двоих: «kāua». Для многих — «kākou»."
+          }
+        }
       ]
     },
     {
@@ -532,6 +837,84 @@
             "ru": "Для каждой вещи (книга, корова, дом, дерево, книги, вода) напиши используемый кусочек."
           },
           "ru": "Меняется в зависимости от вещи"
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kihispania",
+            "en": "Spanish",
+            "ru": "испанском языке"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Kitabu (el libro)",
+                "en": "A book (el libro)",
+                "ru": "Книга (el libro)"
+              },
+              "words": [
+                {
+                  "w": "Lo",
+                  "g": {
+                    "sw": "kitabu (jina la kiume)",
+                    "en": "it (book)",
+                    "ru": "его (книгу)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "veo",
+                  "g": {
+                    "sw": "naona",
+                    "en": "I see",
+                    "ru": "вижу"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Ninakiona (kitabu).",
+                "en": "I see it (the book).",
+                "ru": "Я вижу его (книгу)."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Nyumba (la casa)",
+                "en": "A house (la casa)",
+                "ru": "Дом (la casa)"
+              },
+              "words": [
+                {
+                  "w": "La",
+                  "g": {
+                    "sw": "nyumba (jina la kike)",
+                    "en": "it (house)",
+                    "ru": "её (дом)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "veo",
+                  "g": {
+                    "sw": "naona",
+                    "en": "I see",
+                    "ru": "вижу"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Ninaiona (nyumba).",
+                "en": "I see it (the house).",
+                "ru": "Я вижу её (дом)."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Kihispania kina vipande viwili: «lo» na «la». Kiswahili kina vingi zaidi (ki-, i-, u-, vi-, ya-…). Kiingereza kina kimoja tu: “it”.",
+            "en": "Spanish has two pieces: “lo” and “la”. Swahili has many more (ki-, i-, u-, vi-, ya-…). English has just one: “it”.",
+            "ru": "В испанском два кусочка: «lo» и «la». В суахили гораздо больше (ki-, i-, u-, vi-, ya-…). В английском один: “it”."
+          }
         }
       ]
     },
@@ -735,6 +1118,270 @@
           },
           "ru": "Больше трёх"
         }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kijapani",
+            "en": "Japanese",
+            "ru": "японском языке"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Karibu nami",
+                "en": "Close to me",
+                "ru": "Близко ко мне"
+              },
+              "words": [
+                {
+                  "w": "Kore",
+                  "g": {
+                    "sw": "hiki (karibu nami)",
+                    "en": "this (near me)",
+                    "ru": "это (рядом со мной)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "wa",
+                  "g": {
+                    "sw": "(kiashiria cha mada)",
+                    "en": "(topic marker)",
+                    "ru": "(частица темы)"
+                  }
+                },
+                {
+                  "w": "hon",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "book",
+                    "ru": "книга"
+                  }
+                },
+                {
+                  "w": "desu",
+                  "g": {
+                    "sw": "ni",
+                    "en": "is",
+                    "ru": "есть"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Hiki ni kitabu.",
+                "en": "This is a book.",
+                "ru": "Это книга."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Karibu nawe",
+                "en": "Close to you",
+                "ru": "Близко к тебе"
+              },
+              "words": [
+                {
+                  "w": "Sore",
+                  "g": {
+                    "sw": "hicho (karibu nawe)",
+                    "en": "that (near you)",
+                    "ru": "это (рядом с тобой)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "wa",
+                  "g": {
+                    "sw": "(kiashiria cha mada)",
+                    "en": "(topic marker)",
+                    "ru": "(частица темы)"
+                  }
+                },
+                {
+                  "w": "hon",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "book",
+                    "ru": "книга"
+                  }
+                },
+                {
+                  "w": "desu",
+                  "g": {
+                    "sw": "ni",
+                    "en": "is",
+                    "ru": "есть"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Hicho ni kitabu.",
+                "en": "That is a book.",
+                "ru": "Это (у тебя) книга."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Mbali na sisi wote wawili",
+                "en": "Far from both of us",
+                "ru": "Далеко от нас обоих"
+              },
+              "words": [
+                {
+                  "w": "Are",
+                  "g": {
+                    "sw": "kile (mbali)",
+                    "en": "that (far from both)",
+                    "ru": "то (далеко от обоих)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "wa",
+                  "g": {
+                    "sw": "(kiashiria cha mada)",
+                    "en": "(topic marker)",
+                    "ru": "(частица темы)"
+                  }
+                },
+                {
+                  "w": "hon",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "book",
+                    "ru": "книга"
+                  }
+                },
+                {
+                  "w": "desu",
+                  "g": {
+                    "sw": "ni",
+                    "en": "is",
+                    "ru": "есть"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Kile ni kitabu.",
+                "en": "That over there is a book.",
+                "ru": "Вон то — книга."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Maneno matatu: kore, sore, are. Ni kama Kiswahili: hiki, hicho, kile. Kiingereza kina mawili tu: “this”, “that”.",
+            "en": "Three words: kore, sore, are. Just like Swahili: hiki, hicho, kile. English has only two: “this”, “that”.",
+            "ru": "Три слова: kore, sore, are. Как в суахили: hiki, hicho, kile. В английском только два: “this”, “that”."
+          }
+        },
+        {
+          "language": {
+            "sw": "Kihispania",
+            "en": "Spanish",
+            "ru": "испанском языке"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Karibu nami",
+                "en": "Close to me",
+                "ru": "Близко ко мне"
+              },
+              "words": [
+                {
+                  "w": "Este",
+                  "g": {
+                    "sw": "huyu / hiki",
+                    "en": "this",
+                    "ru": "этот"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "libro",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "book",
+                    "ru": "книга"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Kitabu hiki.",
+                "en": "This book.",
+                "ru": "Эта книга."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Karibu nawe",
+                "en": "Close to you",
+                "ru": "Близко к тебе"
+              },
+              "words": [
+                {
+                  "w": "Ese",
+                  "g": {
+                    "sw": "huyo / hicho",
+                    "en": "that",
+                    "ru": "тот (у тебя)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "libro",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "book",
+                    "ru": "книга"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Kitabu hicho.",
+                "en": "That book (near you).",
+                "ru": "Та книга (рядом с тобой)."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Mbali",
+                "en": "Far away",
+                "ru": "Далеко"
+              },
+              "words": [
+                {
+                  "w": "Aquel",
+                  "g": {
+                    "sw": "yule / kile",
+                    "en": "that over there",
+                    "ru": "вон тот"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "libro",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "book",
+                    "ru": "книга"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Kitabu kile.",
+                "en": "That book over there.",
+                "ru": "Вон та книга."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Hapa pia maneno matatu: este, ese, aquel.",
+            "en": "Here again there are three words: este, ese, aquel.",
+            "ru": "Здесь тоже три слова: este, ese, aquel."
+          }
+        }
       ]
     },
     {
@@ -782,6 +1429,91 @@
             "ru": "Напиши два предложения на своём языке: «Тот человек вон там (я его вижу)» и «Тот человек (его здесь нет, но я знаю, что он есть)», с переводом."
           },
           "ru": "Да, для (B) есть особое слово"
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kidong cha Kusini (China)",
+            "en": "Southern Dong (China)",
+            "ru": "южном дунском языке (Китай)"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "«Hiki» (naweza kukigusa)",
+                "en": "“This” (I can touch it)",
+                "ru": "«Этот» (можно потрогать)"
+              },
+              "words": [
+                {
+                  "w": "nai",
+                  "g": {
+                    "sw": "hiki (karibu sana)",
+                    "en": "this (very close)",
+                    "ru": "этот (совсем рядом)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Hiki.",
+                "en": "This.",
+                "ru": "Этот."
+              }
+            },
+            {
+              "situation": {
+                "sw": "«Kile» (naona, lakini ni mbali)",
+                "en": "“That” (I can see it, but it is far)",
+                "ru": "«Тот» (вижу, но далеко)"
+              },
+              "words": [
+                {
+                  "w": "tca",
+                  "g": {
+                    "sw": "kile (naona)",
+                    "en": "that (visible)",
+                    "ru": "тот (виден)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Kile (naona).",
+                "en": "That (I can see it).",
+                "ru": "Тот (вижу)."
+              }
+            },
+            {
+              "situation": {
+                "sw": "«Kile» (sikioni, ila siwezi kukiona)",
+                "en": "“That” (I cannot see it)",
+                "ru": "«Тот» (не виден)"
+              },
+              "words": [
+                {
+                  "w": "ja",
+                  "g": {
+                    "sw": "kile (sikioni)",
+                    "en": "that (not visible)",
+                    "ru": "тот (не виден)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Kile (sikioni).",
+                "en": "That (out of sight).",
+                "ru": "Тот (не виден)."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Neno la tatu «ja» linatumika kwa kitu ambacho hakionekani. Katika Kiswahili «yule» hutumika kwa vyote viwili. Hii ni orodha ya maneno, si sentensi.",
+            "en": "The third word “ja” is used for something that cannot be seen. In Swahili “yule” is used for both. This is a list of words, not sentences.",
+            "ru": "Третье слово «ja» используется для того, чего не видно. В суахили «yule» используется для обоих случаев. Это список слов, а не предложения."
+          }
         }
       ]
     },
@@ -854,6 +1586,154 @@
           },
           "ru": "«Вы» (множественное) используется для одного уважаемого человека"
         }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kifaransa",
+            "en": "French",
+            "ru": "французском языке"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Rafiki au mtoto",
+                "en": "A friend or a child",
+                "ru": "Друг или ребёнок"
+              },
+              "words": [
+                {
+                  "w": "Tu",
+                  "g": {
+                    "sw": "wewe",
+                    "en": "you",
+                    "ru": "ты"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "viens",
+                  "g": {
+                    "sw": "unakuja",
+                    "en": "come",
+                    "ru": "идёшь, приходишь"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Unakuja?",
+                "en": "Are you coming?",
+                "ru": "Ты придёшь?"
+              }
+            },
+            {
+              "situation": {
+                "sw": "Mzee au mtu mwenye heshima (mtu mmoja)",
+                "en": "An elder or respected person (one person)",
+                "ru": "Старший или уважаемый человек (один)"
+              },
+              "words": [
+                {
+                  "w": "Vous",
+                  "g": {
+                    "sw": "wewe (heshima); pia «ninyi»",
+                    "en": "you (polite); also “you all”",
+                    "ru": "вы (вежливо); а также «вы» во множественном числе"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "venez",
+                  "g": {
+                    "sw": "mnakuja",
+                    "en": "come",
+                    "ru": "идёте, приходите"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Unakuja? (kwa heshima).",
+                "en": "Are you coming? (polite).",
+                "ru": "Вы придёте? (вежливо)."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Mtu ni mmoja, maana ni ileile, lakini neno na kitenzi vinabadilika. «Vous» ni pia «ninyi» (wengi).",
+            "en": "It is one person and the same meaning, but the word and the verb change. “Vous” is also “you” for many people.",
+            "ru": "Человек один, смысл тот же, но слово и глагол меняются. «Vous» — это ещё и «вы» для многих людей."
+          }
+        },
+        {
+          "language": {
+            "sw": "Kijapani",
+            "en": "Japanese",
+            "ru": "японском языке"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Rafiki",
+                "en": "A friend",
+                "ru": "Друг"
+              },
+              "words": [
+                {
+                  "w": "Iku?",
+                  "g": {
+                    "sw": "unaenda?",
+                    "en": "(you) go?",
+                    "ru": "идёшь?"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Unaenda?",
+                "en": "Are you going?",
+                "ru": "Идёшь?"
+              }
+            },
+            {
+              "situation": {
+                "sw": "Mzee au mtu mwenye heshima",
+                "en": "An elder or respected person",
+                "ru": "Старший или уважаемый человек"
+              },
+              "words": [
+                {
+                  "w": "Ikimasu",
+                  "g": {
+                    "sw": "unaenda (heshima)",
+                    "en": "go (polite)",
+                    "ru": "идёте (вежливо)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "ka?",
+                  "g": {
+                    "sw": "(swali)",
+                    "en": "(question)",
+                    "ru": "(вопрос)"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Unaenda? (kwa heshima).",
+                "en": "Are you going? (polite).",
+                "ru": "Вы идёте? (вежливо)."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Hakuna neno «wewe» hata kidogo. Heshima inaonyeshwa kwa umbo la kitenzi: iku → ikimasu.",
+            "en": "There is no word for “you” at all. Respect is shown by the form of the verb: iku → ikimasu.",
+            "ru": "Слова «ты» здесь вообще нет. Уважение показано формой глагола: iku → ikimasu."
+          }
+        }
       ]
     },
     {
@@ -884,7 +1764,70 @@
         "en": "Write what you know, in your own words, with examples and translations.",
         "ru": "Напиши, что знаешь, своими словами, с примерами и переводами."
       },
-      "options": []
+      "options": [],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kiindonesia",
+            "en": "Indonesian",
+            "ru": "индонезийском языке"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Mfano wa jinsi ya kuandika",
+                "en": "An example of how to write it down",
+                "ru": "Образец, как записать"
+              },
+              "words": [
+                {
+                  "w": "Dia",
+                  "g": {
+                    "sw": "yeye",
+                    "en": "he, she",
+                    "ru": "он, она"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "pergi",
+                  "g": {
+                    "sw": "anaenda",
+                    "en": "goes",
+                    "ru": "идёт"
+                  }
+                },
+                {
+                  "w": "ke",
+                  "g": {
+                    "sw": "kwenda",
+                    "en": "to",
+                    "ru": "в, к"
+                  }
+                },
+                {
+                  "w": "pasar",
+                  "g": {
+                    "sw": "soko",
+                    "en": "market",
+                    "ru": "рынок"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Yeye anaenda sokoni.",
+                "en": "He (or she) goes to the market.",
+                "ru": "Он (или она) идёт на рынок."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Andika mfano wako hivyo: sentensi, chini ya kila neno maana yake, kisha tafsiri nzima. Weka alama kwenye neno unalotaka tuone.",
+            "en": "Write your own example in the same way: the sentence, the meaning under each word, then the whole translation. Point out the word you want us to notice.",
+            "ru": "Запиши свой пример так же: фраза, под каждым словом его значение, потом перевод целиком. Укажи слово, на которое надо обратить внимание."
+          }
+        }
+      ]
     }
   ]
 }
