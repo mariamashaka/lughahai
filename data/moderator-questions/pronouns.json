@@ -3327,9 +3327,9 @@
         "ru": "На языке лингвистов: указательные местоимения, степени удалённости."
       },
       "intro": {
-        "sw": "Tunaonyesha kitu kwa kidole. Katika Kiswahili kuna viwango vitatu vya umbali: hiki (karibu sana, mkono unafika), hicho (mbali kidogo, lakini kinaonekana wazi), kile (mbali sana, unaelekeza kwa mkono tu). Katika Kiingereza ni viwili: “this” na “that”. Katika baadhi ya lugha neno la kati linamaanisha «karibu na yule unayezungumza naye», si umbali.",
-        "en": "We point at something with a finger. In Swahili there are three degrees of distance: hiki (very close, within arm's reach), hicho (a bit farther, but clearly visible), kile (far away, you can only wave a hand in its direction). In English there are two: “this” and “that”. In some languages the middle word means “close to the person you are talking to”, not a distance.",
-        "ru": "Мы показываем на предмет пальцем. В суахили три степени удалённости: hiki (совсем близко, на расстоянии вытянутой руки), hicho (подальше, но чётко видно), kile (далеко, можно только махнуть рукой в ту сторону). В английском два слова: «this» и «that». В некоторых языках среднее слово значит не расстояние, а «рядом с тем, с кем ты говоришь»."
+        "sw": "Tunaonyesha kitu kwa kidole. Neno la «hiki / kile» linaweza kuchaguliwa kwa njia mbili. (1) Kwa umbali kutoka kwa msemaji: karibu sana, mbali kidogo, mbali sana. Hivi ndivyo ilivyo katika Kiswahili: hiki (mkono unafika), hicho (mbali kidogo, lakini kinaonekana wazi), kile (mbali sana, unaelekeza kwa mkono tu). Kiingereza kina viwili: “this”, “that”. (2) Kwa kuangalia kitu kiko karibu na nani: karibu nami, karibu nawe, au mbali na sisi wote wawili. Hivi ndivyo ilivyo katika Kijapani: kore / sore / are. Katika lugha yako inaweza kuwa njia yoyote.",
+        "en": "We point at something with a finger. The pointing word (“this / that”) can be chosen in two ways. (1) By the distance from the speaker: very close, a bit farther, far away. This is how Swahili works: hiki (within arm's reach), hicho (a bit farther, but clearly visible), kile (far away, you can only wave a hand toward it). English has two: “this”, “that”. (2) By whom the thing is close to: close to me, close to you, or far from both of us. This is how Japanese works: kore / sore / are. Your language may use either way.",
+        "ru": "Мы показываем на предмет пальцем. Слово «этот / тот» может выбираться двумя способами. (1) По расстоянию от говорящего: совсем близко, подальше, далеко. Так в суахили: hiki (на расстоянии вытянутой руки), hicho (подальше, но чётко видно), kile (далеко, можно только махнуть рукой в ту сторону). В английском два слова: «this» и «that». (2) По тому, около кого предмет: рядом со мной, рядом с тобой или далеко от нас обоих. Так в японском: kore / sore / are. В твоём языке может быть любой способ."
       },
       "phrases": [
         {
@@ -3345,9 +3345,9 @@
         }
       ],
       "ask": {
-        "sw": "Angalia majibu ya kitabu (d3, d7, d10): neno la 'hiki / hicho / kile' ni moja, mawili au matatu tofauti? Linganisha neno la kuonyesha tu, si jina la 'kitabu'. Kisha angalia mwanamume (d1, d6, d9). Kwa sasa ni kuhusu kitu kimoja tu: «hivi / vile» (vingi) tunauliza kwenye swali linalofuata.",
-        "en": "Look at the answers for the book (d3, d7, d10): is the word for 'this / that' one, two or three different words? Compare only the pointing word, not the word 'book'. Then look at the man (d1, d6, d9). For now only about one thing: “these / those” come in the next question.",
-        "ru": "Посмотри ответы про книгу (d3, d7, d10): слово «этот / тот» одно, два или три разных? Сравнивай только указательное слово, не слово «книга». Потом посмотри мужчину (d1, d6, d9). Пока только про один предмет: про «эти / те» спросим в следующем вопросе."
+        "sw": "Angalia majibu ya kitabu (d3, d7, d10) na ya mwanamume (d1, d6, d9). Linganisha neno la kuonyesha tu, si neno «kitabu». Ni neno moja, mawili, matatu au zaidi? Na linachaguliwaje: kwa umbali kutoka kwa msemaji, au kwa kuangalia kitu kiko karibu na nani (nami au nawe)? Kwa sasa ni kuhusu kitu kimoja tu: «hivi / vile» (vingi) tunauliza kwenye swali linalofuata.",
+        "en": "Look at the answers about the book (d3, d7, d10) and about the man (d1, d6, d9). Compare only the pointing word, not the word “book”. Is it one, two, three or more words? And how is the word chosen: by the distance from the speaker, or by whom the thing is close to (me or you)? For now only about one thing: “these / those” come in the next question.",
+        "ru": "Посмотри ответы про книгу (d3, d7, d10) и про мужчину (d1, d6, d9). Сравнивай только указательное слово, не слово «книга». Слов одно, два, три или больше? И по какому способу они выбираются: по расстоянию от говорящего или по тому, рядом ли предмет со мной или с тобой? Пока только про один предмет: про «эти / те» спросим в следующем вопросе."
       },
       "options": [
         {
@@ -3406,6 +3406,19 @@
                 "sw": "Ikiwa neno ni moja, unafafanuaje umbali? (ishara, maneno kama «hapa / pale», nyingine)",
                 "en": "If there is one word, how do you make the distance clear? (a gesture, words like “here / there”, other)",
                 "ru": "Если слово одно, как ты уточняешь расстояние? (жест, слова «здесь / там», другое)"
+              }
+            },
+            {
+              "id": "xp",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kitabu kiko mbele ya mtu unayezungumza naye, lakini mbali nawe. Unasemaje «kitabu kile kilicho kwake»? Andika sentensi, kisha eleza: neno linategemea umbali kutoka kwako, au kitabu kiko karibu na nani?",
+                "en": "The book lies right in front of the person you are talking to, but far from you. How do you say “that book (the one he has)”? Write the sentence, then explain: does the word depend on the distance from you, or on whom the book is close to?",
+                "ru": "Книга лежит прямо перед тем, с кем ты говоришь, но далеко от тебя. Как ты скажешь «та книга (которая у него)»? Напиши фразу и объясни: слово зависит от расстояния до тебя или от того, около кого книга?"
               }
             }
           ],
@@ -3477,6 +3490,19 @@
                 "en": "Which two words and where is the border between them? Explain in one sentence.",
                 "ru": "Какие два слова и где проходит граница между ними? Объясни одной фразой."
               }
+            },
+            {
+              "id": "xp",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kitabu kiko mbele ya mtu unayezungumza naye, lakini mbali nawe. Unasemaje «kitabu kile kilicho kwake»? Andika sentensi, kisha eleza: neno linategemea umbali kutoka kwako, au kitabu kiko karibu na nani?",
+                "en": "The book lies right in front of the person you are talking to, but far from you. How do you say “that book (the one he has)”? Write the sentence, then explain: does the word depend on the distance from you, or on whom the book is close to?",
+                "ru": "Книга лежит прямо перед тем, с кем ты говоришь, но далеко от тебя. Как ты скажешь «та книга (которая у него)»? Напиши фразу и объясни: слово зависит от расстояния до тебя или от того, около кого книга?"
+              }
             }
           ]
         },
@@ -3541,6 +3567,19 @@
                 "sw": "Kila neno kati ya matatu linamaanisha nini? Sentensi moja kwa kila neno.",
                 "en": "What does each of the three words mean? One sentence for each.",
                 "ru": "Что значит каждое из трёх слов? Объясни одной фразой на каждое."
+              }
+            },
+            {
+              "id": "xp",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kitabu kiko mbele ya mtu unayezungumza naye, lakini mbali nawe. Unasemaje «kitabu kile kilicho kwake»? Andika sentensi, kisha eleza: neno linategemea umbali kutoka kwako, au kitabu kiko karibu na nani?",
+                "en": "The book lies right in front of the person you are talking to, but far from you. How do you say “that book (the one he has)”? Write the sentence, then explain: does the word depend on the distance from you, or on whom the book is close to?",
+                "ru": "Книга лежит прямо перед тем, с кем ты говоришь, но далеко от тебя. Как ты скажешь «та книга (которая у него)»? Напиши фразу и объясни: слово зависит от расстояния до тебя или от того, около кого книга?"
               }
             }
           ]
@@ -3619,6 +3658,19 @@
                 "sw": "Cha tano na kuendelea (kama vipo): maneno na yanatumika lini, au «hakuna»",
                 "en": "The fifth and further (if any): the words and when they are used, or “none”",
                 "ru": "Пятая и дальше (если есть): слова и когда используют, или «нет»"
+              }
+            },
+            {
+              "id": "xp",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kitabu kiko mbele ya mtu unayezungumza naye, lakini mbali nawe. Unasemaje «kitabu kile kilicho kwake»? Andika sentensi, kisha eleza: neno linategemea umbali kutoka kwako, au kitabu kiko karibu na nani?",
+                "en": "The book lies right in front of the person you are talking to, but far from you. How do you say “that book (the one he has)”? Write the sentence, then explain: does the word depend on the distance from you, or on whom the book is close to?",
+                "ru": "Книга лежит прямо перед тем, с кем ты говоришь, но далеко от тебя. Как ты скажешь «та книга (которая у него)»? Напиши фразу и объясни: слово зависит от расстояния до тебя или от того, около кого книга?"
               }
             }
           ]
