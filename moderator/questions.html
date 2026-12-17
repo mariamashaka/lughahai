@@ -18,6 +18,13 @@
     .ph__t small{display:block;color:var(--text-soft);font-size:.85rem}
     .ph__a{font-size:1rem;padding:2px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
     .ph__a em{color:var(--text-soft);font-size:.8rem;font-style:normal}
+    .xl{border:1px solid var(--cream-border);border-radius:var(--radius-sm);padding:10px 12px;margin:var(--space-sm) 0;background:var(--cream)}
+    .xl__s{font-weight:600;color:var(--green-deep);margin-bottom:6px}
+    .xl__w{display:flex;flex-wrap:wrap;gap:6px 14px}
+    .xl__c{font-size:1.1rem}
+    .xl__c small{display:block;color:var(--text-soft);font-size:.8rem}
+    .xl__c.mark{background:var(--gold-light);border-radius:6px;padding:2px 8px;font-weight:700}
+    .xl__f{margin-top:6px;color:var(--text-mid)}
     .opts{display:flex;flex-direction:column;gap:8px;margin:var(--space-sm) 0}
     .opts .v{white-space:normal;text-align:left;line-height:1.4}
     .v.unsure{background:var(--gold-light);border-color:#C9A84C;color:#5c4600;font-weight:600}
@@ -66,6 +73,7 @@ const T = {
     rule:'Kati ya majibu kuna «Sina uhakika». Chagua jibu hili ikiwa hujui jibu. Tunakuomba uchague mara chache iwezekanavyo, kwa sababu swali lenye jibu hili halilipiwi.',
     doneNote:'Ukimaliza kujibu maswali yote ya lazima, bonyeza «Imekamilika».',
     term:'Kwa lugha ya wanaisimu', phrases:'Sentensi za mada na majibu ya wasemaji', speaker:'Msemaji', noPhrases:'Hakuna sentensi kwa swali hili: andika mwenyewe.',
+    exIn:n=>`Katika ${n}, hivi ndivyo inavyosikika:`, exMark:'Neno linalotofautiana limewekewa rangi.',
     unsure:'? Sina uhakika', detail:'Maelezo yako', detailNeed:'Andika maelezo kwanza.', textAns:'Jibu lako (si lazima)',
     optional:'si lazima', answered:'Yamejibiwa', finish:'Imekamilika ✓', reopen:'↩ Fungua tena', needAll:'Jibu maswali yote ya lazima kwanza.',
     finishedMsg:'Sehemu hii imekamilika. Asante!', failed:'Haikuhifadhiwa. Jaribu tena.', error:'Imeshindikana kupakia. Jaribu tena.', noAnswer:'hakuna jibu bado' },
@@ -76,6 +84,7 @@ const T = {
     rule:'Among the answers there is "Not sure". Choose it if you do not know the answer. We ask you to choose it as rarely as possible, because a question answered this way is not paid.',
     doneNote:'When you have answered all the required questions, press "Done".',
     term:'In linguists\' words', phrases:'Phrases from the topic and the speakers\' answers', speaker:'Speaker', noPhrases:'There are no phrases for this question: write them yourself.',
+    exIn:n=>`In ${n} it sounds like this:`, exMark:'The word that differs is highlighted.',
     unsure:'? Not sure', detail:'Your details', detailNeed:'Write the details first.', textAns:'Your answer (optional)',
     optional:'optional', answered:'Answered', finish:'Done ✓', reopen:'↩ Reopen', needAll:'Answer all the required questions first.',
     finishedMsg:'This section is done. Thank you!', failed:'Not saved. Please try again.', error:'Could not load. Please try again.', noAnswer:'no answer yet' }
@@ -87,6 +96,7 @@ const T = {
     rule:'Среди вариантов ответа есть «Не уверен(а)». Выбери его, если не знаешь ответ. Просим выбирать его как можно реже, потому что за вопрос с таким ответом оплата не начисляется.',
     doneNote:'Когда ответишь на все обязательные вопросы, нажми «Готово».',
     term:'На языке лингвистов', phrases:'Фразы темы и ответы спикеров', speaker:'Спикер', noPhrases:'Фраз для этого вопроса нет: напиши их сама.',
+    exIn:n=>`В ${n} это звучит так:`, exMark:'Слово, которым они отличаются, выделено цветом.',
     unsure:'? Не уверен(а)', detail:'Твои пояснения', detailNeed:'Сначала напиши пояснения.', textAns:'Твой ответ (необязательно)',
     optional:'необязательно', answered:'Отвечено', finish:'Готово ✓', reopen:'↩ Открыть снова', needAll:'Сначала ответь на все обязательные вопросы.',
     finishedMsg:'Этот раздел завершён. Спасибо!', failed:'Не сохранилось. Попробуй ещё раз.', error:'Не удалось загрузить. Попробуй ещё раз.', noAnswer:'ответа пока нет' }
@@ -131,11 +141,20 @@ function phraseHtml(ref) {
   }).join('')
 }
 
+function exHtml(ex) {
+  const t = T[lang]
+  return `<div class="legend">${t.exIn(ex.language[lang])}</div>` + ex.items.map(it =>
+    `<div class="xl"><div class="xl__s">${esc(it.situation[lang])}</div><div class="xl__w">` +
+    it.words.map(x => `<div class="xl__c ${x.mark ? 'mark' : ''}">${esc(x.w)}<small>${esc(x.g[lang])}</small></div>`).join('') +
+    `</div><div class="xl__f">${esc(it.free[lang])}</div></div>`).join('') +
+    `<p class="muted">${t.exMark} ${esc(ex.note[lang])}</p>`
+}
+
 function qHtml(q, i, locked) {
   const t = T[lang], a = ans.get(q.id) || {}, dis = locked || isFin() ? 'disabled' : ''
   const o = q.options.find(x => x.id === a.choice)
   let h = `<div class="box q ${isDone(q) ? 'q--set' : ''}"><div class="q__num">${i + 1} / ${Q.questions.length}${q.optional ? ' · ' + t.optional : ''}</div>
-    <h2>${esc(q.title[lang])}</h2><p class="q__term">${esc(q.term[lang])}</p><p class="q__intro">${esc(q.intro[lang])}</p>`
+    <h2>${esc(q.title[lang])}</h2><p class="q__term">${esc(q.term[lang])}</p><p class="q__intro">${esc(q.intro[lang])}</p>` + (q.examples || []).map(exHtml).join('')
   if (q.phrases.length) h += `<div class="legend">${t.phrases}</div>` + q.phrases.map(phraseHtml).join('')
   else if (q.type !== 'text') h += `<p class="muted">${t.noPhrases}</p>`
   h += `<p class="q__ask">${esc(q.ask[lang])}</p>`

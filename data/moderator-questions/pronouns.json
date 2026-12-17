@@ -230,6 +230,116 @@
           },
           "ru": "Слово одно, но для ясности добавляем слова (например «мы вместе с тобой»)"
         }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kiindonesia",
+            "en": "Indonesian",
+            "ru": "индонезийском языке"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "«Sisi» pamoja nawe (wewe pia unaenda)",
+                "en": "“We” including you (you are going too)",
+                "ru": "«Мы» с тобой (ты тоже идёшь)"
+              },
+              "words": [
+                {
+                  "w": "Kita",
+                  "g": {
+                    "sw": "sisi (pamoja nawe)",
+                    "en": "we (including you)",
+                    "ru": "мы (включая тебя)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "pergi",
+                  "g": {
+                    "sw": "kwenda",
+                    "en": "go",
+                    "ru": "идти"
+                  }
+                },
+                {
+                  "w": "ke",
+                  "g": {
+                    "sw": "kuelekea",
+                    "en": "to",
+                    "ru": "в, к"
+                  }
+                },
+                {
+                  "w": "pasar",
+                  "g": {
+                    "sw": "soko",
+                    "en": "market",
+                    "ru": "рынок"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Tunaenda sokoni (wewe pia unaenda pamoja nasi).",
+                "en": "We are going to the market (you are coming too).",
+                "ru": "Мы идём на рынок (ты идёшь с нами)."
+              }
+            },
+            {
+              "situation": {
+                "sw": "«Sisi» bila wewe (wewe huendi)",
+                "en": "“We” without you (you are not going)",
+                "ru": "«Мы» без тебя (ты не идёшь)"
+              },
+              "words": [
+                {
+                  "w": "Kami",
+                  "g": {
+                    "sw": "sisi (bila wewe)",
+                    "en": "we (not including you)",
+                    "ru": "мы (не включая тебя)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "pergi",
+                  "g": {
+                    "sw": "kwenda",
+                    "en": "go",
+                    "ru": "идти"
+                  }
+                },
+                {
+                  "w": "ke",
+                  "g": {
+                    "sw": "kuelekea",
+                    "en": "to",
+                    "ru": "в, к"
+                  }
+                },
+                {
+                  "w": "pasar",
+                  "g": {
+                    "sw": "soko",
+                    "en": "market",
+                    "ru": "рынок"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Tunaenda sokoni (wewe huendi).",
+                "en": "We are going to the market (you are not coming).",
+                "ru": "Мы идём на рынок (ты не идёшь)."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Kila kitu kingine ni kilekile. Neno moja tu linabadilika: «kita» (sisi pamoja nawe) na «kami» (sisi bila wewe). Katika Kiswahili na Kiingereza maneno haya mawili ni neno moja: «sisi», “we”.",
+            "en": "Everything else is the same. Only one word changes: “kita” (we, including you) and “kami” (we, without you). In Swahili and English both are one word: “sisi”, “we”.",
+            "ru": "Всё остальное одинаково. Меняется только одно слово: «kita» (мы, включая тебя) и «kami» (мы, не включая тебя). В суахили и английском оба случая выражаются одним словом: «sisi», “we”."
+          }
+        }
       ]
     },
     {
