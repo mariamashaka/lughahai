@@ -1862,14 +1862,19 @@
             "b1",
             "b35",
             "e1",
-            "e6"
+            "e6",
+            "e7",
+            "a2",
+            "b2",
+            "b36",
+            "e2"
           ]
         }
       ],
       "ask": {
-        "sw": "Angalia majibu matano ya wazungumzaji. Kinachomaanisha «mimi» katika sentensi hizo kinaonekana kilekile kila mahali, au kinabadilika? Kisha angalia hivyo hivyo kwa «wewe» (a2, b2, b36, e2).",
-        "en": "Look at the five answers. Does the part that means 'I' look the same everywhere, or does it change? Then look the same way at 'you' (a2, b2, b36, e2).",
-        "ru": "Посмотри пять ответов. Часть, которая значит «я», выглядит везде одинаково или меняется? Потом так же посмотри «ты» (a2, b2, b36, e2)."
+        "sw": "Angalia majibu matano ya wazungumzaji. Kinachomaanisha «mimi» katika sentensi hizo kinaonekana kilekile kila mahali, au kinabadilika? Kisha angalia hivyo hivyo kwa «wewe» (a2, b2, b36, e2, e7).",
+        "en": "Look at the five answers. Does the part that means 'I' look the same everywhere, or does it change? Then look the same way at 'you' (a2, b2, b36, e2, e7).",
+        "ru": "Посмотри пять ответов. Часть, которая значит «я», выглядит везде одинаково или меняется? Потом так же посмотри «ты» (a2, b2, b36, e2, e7)."
       },
       "options": [
         {
@@ -2003,9 +2008,9 @@
                 "ru": "Ты"
               },
               "label": {
-                "sw": "5. Kwa ajili yako: «Hiki ni kwa ajili yako». Wazungumzaji hawana sentensi hii, iandike mwenyewe.",
-                "en": "5. For you: “This is for you”. The speakers do not have this phrase, write it yourself.",
-                "ru": "5. Для тебя: «Это для тебя». У спикеров такой фразы нет, напиши сам(а), как это скажешь ты."
+                "sw": "5. Kwa ajili yako: «Hiki ni kwa ajili yako» (e7)",
+                "en": "5. For you: “This is for you” (e7)",
+                "ru": "5. Для тебя: «Это для тебя» (e7)"
               }
             }
           ],
@@ -2151,9 +2156,9 @@
                 "ru": "Ты"
               },
               "label": {
-                "sw": "5. Kwa ajili yako: «Hiki ni kwa ajili yako». Wazungumzaji hawana sentensi hii, iandike mwenyewe.",
-                "en": "5. For you: “This is for you”. The speakers do not have this phrase, write it yourself.",
-                "ru": "5. Для тебя: «Это для тебя». У спикеров такой фразы нет, напиши сам(а), как это скажешь ты."
+                "sw": "5. Kwa ajili yako: «Hiki ni kwa ajili yako» (e7)",
+                "en": "5. For you: “This is for you” (e7)",
+                "ru": "5. Для тебя: «Это для тебя» (e7)"
               }
             }
           ]
@@ -2806,9 +2811,9 @@
             }
           ],
           "note": {
-            "sw": "Maumbo: u-, -ku-, -ku-, nawe, yako. Wazungumzaji hawana sentensi ya «kwa ajili yako»: utaiandika mwenyewe.",
-            "en": "Forms: u-, -ku-, -ku-, nawe, yako. The speakers do not have a phrase for “for you”: you write it yourself.",
-            "ru": "Формы: u-, -ku-, -ku-, nawe, yako. У спикеров нет фразы «для тебя»: ты пишешь её сам(а)."
+            "sw": "Maumbo: u-, -ku-, -ku-, nawe, yako.",
+            "en": "Forms: u-, -ku-, -ku-, nawe, yako.",
+            "ru": "Формы: u-, -ku-, -ku-, nawe, yako."
           }
         },
         {

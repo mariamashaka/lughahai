@@ -584,6 +584,13 @@
           "en": "This is for me.",
           "ctx_sw": "",
           "ctx_en": ""
+        },
+        {
+          "id": "e7",
+          "sw": "Hiki ni kwa ajili yako.",
+          "en": "This is for you.",
+          "ctx_sw": "(wewe — mmoja)",
+          "ctx_en": "(you — one person)"
         }
       ]
     },
