@@ -2403,6 +2403,439 @@
       ]
     },
     {
+      "id": "demo-number",
+      "old": null,
+      "feeds": [
+        "pron.demonstrative"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Kitu kimoja na vingi: 'hiki' na 'hivi'",
+        "en": "One thing and many: 'this' and 'these'",
+        "ru": "Один предмет и много: «этот» и «эти»"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: viwakilishi vya kuonyesha na wingi (demonstratives, number).",
+        "en": "Linguists call this: demonstratives and number.",
+        "ru": "На языке лингвистов: указательные местоимения и число."
+      },
+      "intro": {
+        "sw": "Neno la kuonyesha linaweza kubadilika kulingana na idadi. Katika Kiingereza: “this book” → “these books”, “that book” → “those books”. Katika Kiswahili: kitabu hiki → vitabu hivi, kitabu hicho → vitabu hivyo, kitabu kile → vitabu vile. Katika baadhi ya lugha neno halibadiliki, na wingi unaonyeshwa kwenye jina tu.",
+        "en": "The pointing word can change depending on how many things there are. In English: “this book” → “these books”, “that book” → “those books”. In Swahili: kitabu hiki → vitabu hivi, kitabu hicho → vitabu hivyo, kitabu kile → vitabu vile. In some languages the word does not change, and the number is shown only on the noun.",
+        "ru": "Слово «этот / тот» может меняться в зависимости от того, один предмет или много. В английском: “this book” → “these books”, “that book” → “those books”. В суахили: kitabu hiki → vitabu hivi, kitabu hicho → vitabu hivyo, kitabu kile → vitabu vile. В некоторых языках слово не меняется, а число показано только на самом существительном."
+      },
+      "phrases": [
+        {
+          "t": "pronouns",
+          "ids": [
+            "d3",
+            "d5",
+            "d1",
+            "d4",
+            "d6",
+            "d8",
+            "d9",
+            "d11",
+            "d21"
+          ]
+        }
+      ],
+      "ask": {
+        "sw": "Linganisha sentensi za kitu kimoja na za vingi (d3 na d5, d1 na d4, d6 na d8, d9 na d11, d21). Neno la kuonyesha (si jina) ni lilelile au linabadilika?",
+        "en": "Compare the sentences about one thing and about many (d3 and d5, d1 and d4, d6 and d8, d9 and d11, d21). Is the pointing word (not the noun) the same or does it change?",
+        "ru": "Сравни фразы про один предмет и про многих (d3 и d5, d1 и d4, d6 и d8, d9 и d11, d21). Указательное слово (не существительное) то же самое или меняется?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Ni lilelile kwa kitu kimoja na kwa vingi",
+          "en": "The same word for one thing and for many",
+          "ru": "Одно и то же слово для одного предмета и для многих"
+        },
+        {
+          "id": "o2",
+          "sw": "Linabadilika kwa vingi",
+          "en": "It changes for many",
+          "ru": "Меняется для многих",
+          "detail": {
+            "sw": "Andika jozi za maneno: la kitu kimoja na la vingi, kwa kila umbali (karibu sana, mbali kidogo, mbali sana), pamoja na tafsiri. Mfano: «hiki → hivi».",
+            "en": "Write pairs of words: for one thing and for many, for each distance (very close, a bit farther, far away), with the translation. Example: “hiki → hivi”.",
+            "ru": "Напиши пары слов: для одного предмета и для многих, для каждой удалённости (совсем близко, подальше, далеко), с переводом. Пример: «hiki → hivi»."
+          }
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kiswahili",
+            "en": "Swahili",
+            "ru": "суахили"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Kitu kimoja, karibu sana",
+                "en": "One thing, very close",
+                "ru": "Один предмет, совсем близко"
+              },
+              "words": [
+                {
+                  "w": "Kitabu",
+                  "g": {
+                    "sw": "kitabu (kimoja)",
+                    "en": "book (one)",
+                    "ru": "книга (одна)"
+                  }
+                },
+                {
+                  "w": "hiki",
+                  "g": {
+                    "sw": "hiki (kimoja)",
+                    "en": "this (one)",
+                    "ru": "этот (про один)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Kitabu hiki.",
+                "en": "This book.",
+                "ru": "Эта книга."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Vitu vingi, karibu sana",
+                "en": "Many things, very close",
+                "ru": "Много предметов, совсем близко"
+              },
+              "words": [
+                {
+                  "w": "Vitabu",
+                  "g": {
+                    "sw": "vitabu (vingi)",
+                    "en": "books (many)",
+                    "ru": "книги (много)"
+                  }
+                },
+                {
+                  "w": "hivi",
+                  "g": {
+                    "sw": "hivi (vingi)",
+                    "en": "these (many)",
+                    "ru": "эти (про многих)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Vitabu hivi.",
+                "en": "These books.",
+                "ru": "Эти книги."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Kitu kimoja, mbali",
+                "en": "One thing, far away",
+                "ru": "Один предмет, далеко"
+              },
+              "words": [
+                {
+                  "w": "Kitabu",
+                  "g": {
+                    "sw": "kitabu (kimoja)",
+                    "en": "book (one)",
+                    "ru": "книга (одна)"
+                  }
+                },
+                {
+                  "w": "kile",
+                  "g": {
+                    "sw": "kile (kimoja)",
+                    "en": "that (one)",
+                    "ru": "тот (про один)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Kitabu kile.",
+                "en": "That book over there.",
+                "ru": "Вон та книга."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Vitu vingi, mbali",
+                "en": "Many things, far away",
+                "ru": "Много предметов, далеко"
+              },
+              "words": [
+                {
+                  "w": "Vitabu",
+                  "g": {
+                    "sw": "vitabu (vingi)",
+                    "en": "books (many)",
+                    "ru": "книги (много)"
+                  }
+                },
+                {
+                  "w": "vile",
+                  "g": {
+                    "sw": "vile (vingi)",
+                    "en": "those (many)",
+                    "ru": "те (про многих)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Vitabu vile.",
+                "en": "Those books over there.",
+                "ru": "Вон те книги."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Neno la kuonyesha linabadilika: hiki → hivi, kile → vile.",
+            "en": "The pointing word changes: hiki → hivi, kile → vile.",
+            "ru": "Указательное слово меняется: hiki → hivi, kile → vile."
+          }
+        },
+        {
+          "language": {
+            "sw": "Kiingereza",
+            "en": "English",
+            "ru": "английском языке"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Kitu kimoja",
+                "en": "One thing",
+                "ru": "Один предмет"
+              },
+              "words": [
+                {
+                  "w": "This",
+                  "g": {
+                    "sw": "hiki",
+                    "en": "this",
+                    "ru": "этот"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "book",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "book",
+                    "ru": "книга"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Kitabu hiki.",
+                "en": "This book.",
+                "ru": "Эта книга."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Vitu vingi",
+                "en": "Many things",
+                "ru": "Много предметов"
+              },
+              "words": [
+                {
+                  "w": "These",
+                  "g": {
+                    "sw": "hivi",
+                    "en": "these",
+                    "ru": "эти"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "books",
+                  "g": {
+                    "sw": "vitabu",
+                    "en": "books",
+                    "ru": "книги"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Vitabu hivi.",
+                "en": "These books.",
+                "ru": "Эти книги."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Kitu kimoja",
+                "en": "One thing",
+                "ru": "Один предмет"
+              },
+              "words": [
+                {
+                  "w": "That",
+                  "g": {
+                    "sw": "kile",
+                    "en": "that",
+                    "ru": "тот"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "book",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "book",
+                    "ru": "книга"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Kitabu kile.",
+                "en": "That book.",
+                "ru": "Та книга."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Vitu vingi",
+                "en": "Many things",
+                "ru": "Много предметов"
+              },
+              "words": [
+                {
+                  "w": "Those",
+                  "g": {
+                    "sw": "vile",
+                    "en": "those",
+                    "ru": "те"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "books",
+                  "g": {
+                    "sw": "vitabu",
+                    "en": "books",
+                    "ru": "книги"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Vitabu vile.",
+                "en": "Those books.",
+                "ru": "Те книги."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Kiingereza pia: this → these, that → those.",
+            "en": "English also changes: this → these, that → those.",
+            "ru": "В английском тоже меняется: this → these, that → those."
+          }
+        },
+        {
+          "language": {
+            "sw": "Kituruki",
+            "en": "Turkish",
+            "ru": "турецком языке"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Kitu kimoja",
+                "en": "One thing",
+                "ru": "Один предмет"
+              },
+              "words": [
+                {
+                  "w": "Bu",
+                  "g": {
+                    "sw": "hiki / hivi (halibadiliki)",
+                    "en": "this / these (does not change)",
+                    "ru": "этот / эти (не меняется)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "kitap",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "book",
+                    "ru": "книга"
+                  }
+                },
+                {
+                  "w": "benim",
+                  "g": {
+                    "sw": "changu",
+                    "en": "mine",
+                    "ru": "мой"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Kitabu hiki ni changu.",
+                "en": "This book is mine.",
+                "ru": "Эта книга моя."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Vitu vingi",
+                "en": "Many things",
+                "ru": "Много предметов"
+              },
+              "words": [
+                {
+                  "w": "Bu",
+                  "g": {
+                    "sw": "hiki / hivi (halibadiliki)",
+                    "en": "this / these (does not change)",
+                    "ru": "этот / эти (не меняется)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "kitaplar",
+                  "g": {
+                    "sw": "vitabu (-lar = vingi)",
+                    "en": "books (-lar = many)",
+                    "ru": "книги (-lar = много)"
+                  }
+                },
+                {
+                  "w": "benim",
+                  "g": {
+                    "sw": "changu",
+                    "en": "mine",
+                    "ru": "мои"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Vitabu hivi ni vyangu.",
+                "en": "These books are mine.",
+                "ru": "Эти книги мои."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Neno «bu» ni lilelile. Wingi unaonyeshwa tu kwenye jina: kitap → kitaplar.",
+            "en": "The word “bu” is the same. Many is shown only on the noun: kitap → kitaplar.",
+            "ru": "Слово «bu» то же самое. «Много» показано только на существительном: kitap → kitaplar."
+          }
+        }
+      ]
+    },
+    {
       "id": "visibility",
       "old": "mq4",
       "feeds": [
