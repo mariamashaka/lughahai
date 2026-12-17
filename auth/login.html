@@ -131,7 +131,7 @@
       }
     }
 
-    let currentLang = localStorage.getItem('lh_lang') || 'sw'
+    let currentLang = (localStorage.getItem('lh_lang') === 'en' ? 'en' : 'sw')
 
     window.setLang = function(lang) {
       currentLang = lang

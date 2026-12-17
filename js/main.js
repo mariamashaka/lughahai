@@ -15,7 +15,7 @@ const LH = window.LH || {};
  * Текущий язык интерфейса. Берётся из localStorage,
  * по умолчанию суахили.
  */
-LH.lang = localStorage.getItem('lh_lang') || 'sw';
+LH.lang = (localStorage.getItem('lh_lang') === 'en' ? 'en' : 'sw');
 
 /**
  * Применить язык: переключить кнопки и обновить все [data-i18n] элементы.

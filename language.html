@@ -316,7 +316,7 @@
       }
     }
 
-    let currentLang  = localStorage.getItem('lh_lang') || 'sw'
+    let currentLang  = (localStorage.getItem('lh_lang') === 'en' ? 'en' : 'sw')
     let langData     = null
     let topicsData   = []
     let currentLevel = 'A1'

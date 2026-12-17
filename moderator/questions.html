@@ -63,7 +63,7 @@
 import { getUserRoles } from '../js/supabase.js'
 import { supabase, lang as modLang, esc, session, loadWork } from './mod.js'
 let lang = 'sw'
-try { lang = ['ru','en'].includes(localStorage.getItem('lh_lang')) ? localStorage.getItem('lh_lang') : modLang } catch (e) { lang = modLang }
+try { lang = localStorage.getItem('lh_q_ru') === '1' ? 'ru' : modLang } catch (e) { lang = modLang }
 
 const T = {
   sw: { loading:'Inapakia…', back:'← Sehemu zote', denied:'Ukurasa huu ni wa wasimamizi.', missing:'Maswali hayapatikani.', eyebrow:'Maswali ya sarufi',
@@ -220,7 +220,7 @@ app.addEventListener('focusout', async e => {
 
 let isAdmin = false
 const paintLang = () => { for (const l of ['sw','en','ru']) document.getElementById('btn-' + l).classList.toggle('active', l === lang); document.documentElement.lang = lang }
-for (const l of ['sw','en','ru']) document.getElementById('btn-' + l).onclick = () => { lang = l; try { localStorage.setItem('lh_lang', l) } catch (e) {} paintLang(); render() }
+for (const l of ['sw','en','ru']) document.getElementById('btn-' + l).onclick = () => { lang = l; try { localStorage.setItem('lh_q_ru', l === 'ru' ? '1' : '0'); if (l !== 'ru') localStorage.setItem('lh_lang', l) } catch (e) {} paintLang(); render() }
 paintLang()
 render()
 try {
