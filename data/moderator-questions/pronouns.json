@@ -938,9 +938,9 @@
         "ru": "На языке лингвистов: падежи личных местоимений."
       },
       "intro": {
-        "sw": "Katika Kiingereza 'I' hubadilika kuwa 'me': 'I go', 'he sees me', 'give me', 'with me'. Katika Kiswahili hakuna neno hilo peke yake, lakini kuna maumbo tofauti: ni- (ninaenda), -ni- (ananiona), nami (pamoja nami), kwangu, kwa ajili yangu. Majina kama 'John' yanaulizwa kwenye mada ya nomino.",
-        "en": "In English 'I' changes into 'me': 'I go', 'he sees me', 'give me', 'with me'. Swahili has no such separate word, but it has different forms: ni- (ninaenda), -ni- (ananiona), nami (pamoja nami), kwangu, kwa ajili yangu. Names like 'John' are asked about in the nouns topic.",
-        "ru": "В английском «I» превращается в «me»: «I go», «he sees me», «give me», «with me». В суахили нет такого отдельного слова, но есть разные формы: ni- (ninaenda), -ni- (ananiona), nami (pamoja nami), kwangu, kwa ajili yangu. Имена вроде «John» спрашиваются в теме существительных."
+        "sw": "Neno «mimi» hubadilika kulingana na nafasi yake katika sentensi. Nafasi tano: (1) mimi nafanya kitendo, (2) ninaonwa, (3) ninapewa, (4) pamoja nami, (5) kwa ajili yangu. Katika Kiingereza ni “I” (nafasi 1) na “me” (nafasi 2–5). Katika Kiswahili «mimi» ni kipande ndani ya kitenzi au neno tofauti, na linaonekana tofauti kila mahali. Majina kama “John” yanaulizwa kwenye mada ya nomino.",
+        "en": "The word “I” changes with its role in the sentence. There are five roles: (1) I do the action, (2) someone sees me, (3) someone gives to me, (4) together with me, (5) for me. English has “I” (role 1) and “me” (roles 2–5). In Swahili “I” is a piece inside the verb or a separate word, and it looks different in each role. Names like “John” are asked about in the nouns topic.",
+        "ru": "Слово «я» меняется в зависимости от роли в предложении. Ролей пять: (1) я сам делаю действие, (2) меня видят, (3) мне дают, (4) вместе со мной, (5) для меня. В английском это «I» (роль 1) и «me» (роли 2–5). В суахили «я» это кусочек внутри глагола или отдельное слово, и в каждой роли оно выглядит по-разному. Имена вроде «John» спрашиваются в теме существительных."
       },
       "phrases": [
         {
@@ -955,7 +955,7 @@
         }
       ],
       "ask": {
-        "sw": "Angalia majibu matano. Kinachomaanisha 'mimi' katika sentensi hizo kinaonekana kilekile kila mahali, au kinabadilika? Kisha angalia hivyo hivyo kwa 'wewe' (a2, b2, b36, e2).",
+        "sw": "Angalia majibu matano ya wazungumzaji. Kinachomaanisha «mimi» katika sentensi hizo kinaonekana kilekile kila mahali, au kinabadilika? Kisha angalia hivyo hivyo kwa «wewe» (a2, b2, b36, e2).",
         "en": "Look at the five answers. Does the part that means 'I' look the same everywhere, or does it change? Then look the same way at 'you' (a2, b2, b36, e2).",
         "ru": "Посмотри пять ответов. Часть, которая значит «я», выглядит везде одинаково или меняется? Потом так же посмотри «ты» (a2, b2, b36, e2)."
       },
@@ -971,11 +971,808 @@
           "sw": "Kinabadilika kulingana na nafasi",
           "en": "It changes with the role",
           "detail": {
-            "sw": "Andika maumbo yote matano ya 'mimi' kama yanavyoonekana katika majibu (kitendo, anayeonwa, anayepewa, pamoja na, kwa ajili ya), kisha maumbo ya 'wewe'.",
-            "en": "Write all five forms of 'I' as they appear in the answers (acts, is seen, is given to, together with, for), then the forms of 'you'.",
-            "ru": "Напиши все пять форм «я», как они выглядят в ответах (действует, его видят, ему дают, вместе с, для), потом формы «ты»."
+            "sw": "Andika kila umbo la «mimi» na «wewe» kama linavyoonekana katika majibu ya wazungumzaji, baada ya kila nukta mbili. Ikiwa umbo ni kipande ndani ya kitenzi, andika sentensi nzima na uonyeshe kipande hicho. Mfano: «3. Ninapewa: -ni- (ananipa kitabu = Anna ananipa kitabu)».",
+            "en": "After each colon write the form of “I” and “you” exactly as it appears in the speakers' answers. If the form is a piece inside the verb, write the whole sentence and point out that piece. Example: “3. Is given to: -ni- (ananipa kitabu = Anna gives me a book)”.",
+            "ru": "После каждого двоеточия напиши форму «я» и «ты» так, как она выглядит в ответах спикеров. Если форма это кусочек внутри глагола, напиши всю фразу и покажи этот кусочек. Пример: «3. Мне дают: -ni- (ananipa kitabu = Анна даёт мне книгу)»."
           },
-          "ru": "Меняется в зависимости от роли"
+          "ru": "Меняется в зависимости от роли",
+          "template": {
+            "sw": "Mimi:\n1. Kitendo (naenda nyumbani): \n2. Ninaonwa (ananiona): \n3. Ninapewa (ananipa kitabu): \n4. Pamoja nami: \n5. Kwa ajili yangu: \n\nWewe:\n1. Kitendo (unaenda nyumbani): \n2. Unaonwa (anakuona): \n3. Unapewa (anakupa kitabu): \n4. Pamoja nawe: ",
+            "en": "I:\n1. Acts (I am going home): \n2. Is seen (he sees me): \n3. Is given to (he gives me a book): \n4. Together with me: \n5. For me: \n\nYou:\n1. Acts (you are going home): \n2. Is seen (he sees you): \n3. Is given to (he gives you a book): \n4. Together with you: ",
+            "ru": "Я:\n1. Действует (я иду домой): \n2. Меня видят (он видит меня): \n3. Мне дают (он даёт мне книгу): \n4. Вместе со мной: \n5. Для меня: \n\nТы:\n1. Действует (ты идёшь домой): \n2. Тебя видят (он видит тебя): \n3. Тебе дают (он даёт тебе книгу): \n4. Вместе с тобой: "
+          }
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kiswahili (maumbo ya «mimi»)",
+            "en": "Swahili (forms of “I”)",
+            "ru": "суахили (формы «я»)"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "1. Mimi nafanya kitendo",
+                "en": "1. I do the action",
+                "ru": "1. Я сам делаю действие"
+              },
+              "words": [
+                {
+                  "w": "Ninaenda",
+                  "g": {
+                    "sw": "ni- = mimi; -naenda = kwenda",
+                    "en": "ni- = I; -naenda = go",
+                    "ru": "ni- = я; -naenda = идти"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "nyumbani",
+                  "g": {
+                    "sw": "nyumbani",
+                    "en": "home",
+                    "ru": "домой"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Naenda nyumbani.",
+                "en": "I am going home.",
+                "ru": "Я иду домой."
+              }
+            },
+            {
+              "situation": {
+                "sw": "2. Ninaonwa",
+                "en": "2. Someone sees me",
+                "ru": "2. Меня видят"
+              },
+              "words": [
+                {
+                  "w": "John",
+                  "g": {
+                    "sw": "John",
+                    "en": "John",
+                    "ru": "Джон"
+                  }
+                },
+                {
+                  "w": "ananiona",
+                  "g": {
+                    "sw": "a- = yeye; -ni- = mimi; -ona = kuona",
+                    "en": "a- = he; -ni- = me; -ona = see",
+                    "ru": "a- = он; -ni- = меня; -ona = видеть"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "John ananiona.",
+                "en": "John sees me.",
+                "ru": "Джон видит меня."
+              }
+            },
+            {
+              "situation": {
+                "sw": "3. Ninapewa",
+                "en": "3. Someone gives to me",
+                "ru": "3. Мне дают"
+              },
+              "words": [
+                {
+                  "w": "Anna",
+                  "g": {
+                    "sw": "Anna",
+                    "en": "Anna",
+                    "ru": "Анна"
+                  }
+                },
+                {
+                  "w": "ananipa",
+                  "g": {
+                    "sw": "a- = yeye; -ni- = mimi; -pa = kupa",
+                    "en": "a- = she; -ni- = to me; -pa = give",
+                    "ru": "a- = она; -ni- = мне; -pa = давать"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "kitabu",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "a book",
+                    "ru": "книгу"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Anna ananipa kitabu.",
+                "en": "Anna gives me a book.",
+                "ru": "Анна даёт мне книгу."
+              }
+            },
+            {
+              "situation": {
+                "sw": "4. Pamoja nami",
+                "en": "4. Together with me",
+                "ru": "4. Вместе со мной"
+              },
+              "words": [
+                {
+                  "w": "John",
+                  "g": {
+                    "sw": "John",
+                    "en": "John",
+                    "ru": "Джон"
+                  }
+                },
+                {
+                  "w": "anaenda",
+                  "g": {
+                    "sw": "anaenda",
+                    "en": "is going",
+                    "ru": "идёт"
+                  }
+                },
+                {
+                  "w": "pamoja",
+                  "g": {
+                    "sw": "pamoja",
+                    "en": "together",
+                    "ru": "вместе"
+                  }
+                },
+                {
+                  "w": "nami",
+                  "g": {
+                    "sw": "na- = pamoja na; -mi = mimi",
+                    "en": "with me",
+                    "ru": "со мной"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "John anaenda pamoja nami.",
+                "en": "John is going with me.",
+                "ru": "Джон идёт со мной."
+              }
+            },
+            {
+              "situation": {
+                "sw": "5. Kwa ajili yangu",
+                "en": "5. For me",
+                "ru": "5. Для меня"
+              },
+              "words": [
+                {
+                  "w": "Hiki",
+                  "g": {
+                    "sw": "hiki",
+                    "en": "this",
+                    "ru": "это"
+                  }
+                },
+                {
+                  "w": "ni",
+                  "g": {
+                    "sw": "ni",
+                    "en": "is",
+                    "ru": "есть"
+                  }
+                },
+                {
+                  "w": "kwa ajili",
+                  "g": {
+                    "sw": "kwa ajili ya",
+                    "en": "for",
+                    "ru": "для"
+                  }
+                },
+                {
+                  "w": "yangu",
+                  "g": {
+                    "sw": "ya mimi (kwa ajili ya mimi)",
+                    "en": "of me (for me)",
+                    "ru": "мой, для меня"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Hiki ni kwa ajili yangu.",
+                "en": "This is for me.",
+                "ru": "Это для меня."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Katika Kiswahili maumbo ni matano tofauti: ni-, -ni-, -ni-, nami, yangu. Mawili ya kwanza yako ndani ya kitenzi, mawili ya mwisho ni maneno mengine.",
+            "en": "In Swahili the forms are: ni-, -ni-, -ni-, nami, yangu. The first three are pieces inside the verb, the last two are separate words.",
+            "ru": "В суахили формы такие: ni-, -ni-, -ni-, nami, yangu. Первые три это кусочки внутри глагола, последние два это отдельные слова."
+          }
+        },
+        {
+          "language": {
+            "sw": "Kiingereza (maumbo ya «mimi»)",
+            "en": "English (forms of “I”)",
+            "ru": "английском языке (формы «я»)"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "1. Mimi nafanya kitendo",
+                "en": "1. I do the action",
+                "ru": "1. Я сам делаю действие"
+              },
+              "words": [
+                {
+                  "w": "I",
+                  "g": {
+                    "sw": "mimi",
+                    "en": "I",
+                    "ru": "я"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "am going",
+                  "g": {
+                    "sw": "naenda",
+                    "en": "am going",
+                    "ru": "иду"
+                  }
+                },
+                {
+                  "w": "nyumbani",
+                  "g": {
+                    "sw": "nyumbani",
+                    "en": "home",
+                    "ru": "домой"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Naenda nyumbani.",
+                "en": "I am going home.",
+                "ru": "Я иду домой."
+              }
+            },
+            {
+              "situation": {
+                "sw": "2. Ninaonwa",
+                "en": "2. Someone sees me",
+                "ru": "2. Меня видят"
+              },
+              "words": [
+                {
+                  "w": "John",
+                  "g": {
+                    "sw": "John",
+                    "en": "John",
+                    "ru": "Джон"
+                  }
+                },
+                {
+                  "w": "sees",
+                  "g": {
+                    "sw": "anaona",
+                    "en": "sees",
+                    "ru": "видит"
+                  }
+                },
+                {
+                  "w": "me",
+                  "g": {
+                    "sw": "mimi",
+                    "en": "me",
+                    "ru": "меня"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "John ananiona.",
+                "en": "John sees me.",
+                "ru": "Джон видит меня."
+              }
+            },
+            {
+              "situation": {
+                "sw": "3. Ninapewa",
+                "en": "3. Someone gives to me",
+                "ru": "3. Мне дают"
+              },
+              "words": [
+                {
+                  "w": "Anna",
+                  "g": {
+                    "sw": "Anna",
+                    "en": "Anna",
+                    "ru": "Анна"
+                  }
+                },
+                {
+                  "w": "gives",
+                  "g": {
+                    "sw": "anapa",
+                    "en": "gives",
+                    "ru": "даёт"
+                  }
+                },
+                {
+                  "w": "me",
+                  "g": {
+                    "sw": "mimi",
+                    "en": "me",
+                    "ru": "мне"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "a book",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "a book",
+                    "ru": "книгу"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Anna ananipa kitabu.",
+                "en": "Anna gives me a book.",
+                "ru": "Анна даёт мне книгу."
+              }
+            },
+            {
+              "situation": {
+                "sw": "4. Pamoja nami",
+                "en": "4. Together with me",
+                "ru": "4. Вместе со мной"
+              },
+              "words": [
+                {
+                  "w": "John",
+                  "g": {
+                    "sw": "John",
+                    "en": "John",
+                    "ru": "Джон"
+                  }
+                },
+                {
+                  "w": "is going",
+                  "g": {
+                    "sw": "anaenda",
+                    "en": "is going",
+                    "ru": "идёт"
+                  }
+                },
+                {
+                  "w": "with",
+                  "g": {
+                    "sw": "pamoja na",
+                    "en": "with",
+                    "ru": "с"
+                  }
+                },
+                {
+                  "w": "me",
+                  "g": {
+                    "sw": "mimi",
+                    "en": "me",
+                    "ru": "мной"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "John anaenda pamoja nami.",
+                "en": "John is going with me.",
+                "ru": "Джон идёт со мной."
+              }
+            },
+            {
+              "situation": {
+                "sw": "5. Kwa ajili yangu",
+                "en": "5. For me",
+                "ru": "5. Для меня"
+              },
+              "words": [
+                {
+                  "w": "This",
+                  "g": {
+                    "sw": "hiki",
+                    "en": "this",
+                    "ru": "это"
+                  }
+                },
+                {
+                  "w": "is",
+                  "g": {
+                    "sw": "ni",
+                    "en": "is",
+                    "ru": "есть"
+                  }
+                },
+                {
+                  "w": "for",
+                  "g": {
+                    "sw": "kwa ajili ya",
+                    "en": "for",
+                    "ru": "для"
+                  }
+                },
+                {
+                  "w": "me",
+                  "g": {
+                    "sw": "mimi",
+                    "en": "me",
+                    "ru": "меня"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Hiki ni kwa ajili yangu.",
+                "en": "This is for me.",
+                "ru": "Это для меня."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Katika Kiingereza ni maumbo mawili tu: “I” (nafasi 1) na “me” (nafasi 2, 3, 4, 5).",
+            "en": "English has only two forms: “I” (role 1) and “me” (roles 2, 3, 4, 5).",
+            "ru": "В английском всего две формы: “I” (роль 1) и “me” (роли 2, 3, 4, 5)."
+          }
+        },
+        {
+          "language": {
+            "sw": "Kiswahili (maumbo ya «wewe»)",
+            "en": "Swahili (forms of “you”)",
+            "ru": "суахили (формы «ты»)"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "1. Wewe unafanya kitendo",
+                "en": "1. You do the action",
+                "ru": "1. Ты сам делаешь действие"
+              },
+              "words": [
+                {
+                  "w": "Unaenda",
+                  "g": {
+                    "sw": "u- = wewe; -naenda = kwenda",
+                    "en": "u- = you; -naenda = go",
+                    "ru": "u- = ты; -naenda = идти"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "nyumbani",
+                  "g": {
+                    "sw": "nyumbani",
+                    "en": "home",
+                    "ru": "домой"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Unaenda nyumbani.",
+                "en": "You are going home.",
+                "ru": "Ты идёшь домой."
+              }
+            },
+            {
+              "situation": {
+                "sw": "2. Unaonwa",
+                "en": "2. Someone sees you",
+                "ru": "2. Тебя видят"
+              },
+              "words": [
+                {
+                  "w": "John",
+                  "g": {
+                    "sw": "John",
+                    "en": "John",
+                    "ru": "Джон"
+                  }
+                },
+                {
+                  "w": "anakuona",
+                  "g": {
+                    "sw": "a- = yeye; -ku- = wewe; -ona = kuona",
+                    "en": "a- = he; -ku- = you; -ona = see",
+                    "ru": "a- = он; -ku- = тебя; -ona = видеть"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "John anakuona.",
+                "en": "John sees you.",
+                "ru": "Джон видит тебя."
+              }
+            },
+            {
+              "situation": {
+                "sw": "3. Unapewa",
+                "en": "3. Someone gives to you",
+                "ru": "3. Тебе дают"
+              },
+              "words": [
+                {
+                  "w": "Anna",
+                  "g": {
+                    "sw": "Anna",
+                    "en": "Anna",
+                    "ru": "Анна"
+                  }
+                },
+                {
+                  "w": "anakupa",
+                  "g": {
+                    "sw": "a- = yeye; -ku- = wewe; -pa = kupa",
+                    "en": "a- = she; -ku- = to you; -pa = give",
+                    "ru": "a- = она; -ku- = тебе; -pa = давать"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "kitabu",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "a book",
+                    "ru": "книгу"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Anna anakupa kitabu.",
+                "en": "Anna gives you a book.",
+                "ru": "Анна даёт тебе книгу."
+              }
+            },
+            {
+              "situation": {
+                "sw": "4. Pamoja nawe",
+                "en": "4. Together with you",
+                "ru": "4. Вместе с тобой"
+              },
+              "words": [
+                {
+                  "w": "John",
+                  "g": {
+                    "sw": "John",
+                    "en": "John",
+                    "ru": "Джон"
+                  }
+                },
+                {
+                  "w": "anaenda",
+                  "g": {
+                    "sw": "anaenda",
+                    "en": "is going",
+                    "ru": "идёт"
+                  }
+                },
+                {
+                  "w": "pamoja",
+                  "g": {
+                    "sw": "pamoja",
+                    "en": "together",
+                    "ru": "вместе"
+                  }
+                },
+                {
+                  "w": "nawe",
+                  "g": {
+                    "sw": "na- = pamoja na; -we = wewe",
+                    "en": "with you",
+                    "ru": "с тобой"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "John anaenda pamoja nawe.",
+                "en": "John is going with you.",
+                "ru": "Джон идёт с тобой."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Maumbo: u-, -ku-, -ku-, nawe. Hakuna sentensi ya «kwa ajili yako» hapa.",
+            "en": "Forms: u-, -ku-, -ku-, nawe. There is no phrase for “for you” here.",
+            "ru": "Формы: u-, -ku-, -ku-, nawe. Фразы «для тебя» здесь нет."
+          }
+        },
+        {
+          "language": {
+            "sw": "Kiingereza (maumbo ya «wewe»)",
+            "en": "English (forms of “you”)",
+            "ru": "английском языке (формы «ты»)"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "1. Wewe unafanya kitendo",
+                "en": "1. You do the action",
+                "ru": "1. Ты сам делаешь действие"
+              },
+              "words": [
+                {
+                  "w": "You",
+                  "g": {
+                    "sw": "wewe",
+                    "en": "You",
+                    "ru": "ты"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "are going",
+                  "g": {
+                    "sw": "unaenda",
+                    "en": "are going",
+                    "ru": "идёшь"
+                  }
+                },
+                {
+                  "w": "nyumbani",
+                  "g": {
+                    "sw": "nyumbani",
+                    "en": "home",
+                    "ru": "домой"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Unaenda nyumbani.",
+                "en": "You are going home.",
+                "ru": "Ты идёшь домой."
+              }
+            },
+            {
+              "situation": {
+                "sw": "2. Unaonwa",
+                "en": "2. Someone sees you",
+                "ru": "2. Тебя видят"
+              },
+              "words": [
+                {
+                  "w": "John",
+                  "g": {
+                    "sw": "John",
+                    "en": "John",
+                    "ru": "Джон"
+                  }
+                },
+                {
+                  "w": "sees",
+                  "g": {
+                    "sw": "anaona",
+                    "en": "sees",
+                    "ru": "видит"
+                  }
+                },
+                {
+                  "w": "you",
+                  "g": {
+                    "sw": "wewe",
+                    "en": "you",
+                    "ru": "тебя"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "John anakuona.",
+                "en": "John sees you.",
+                "ru": "Джон видит тебя."
+              }
+            },
+            {
+              "situation": {
+                "sw": "3. Unapewa",
+                "en": "3. Someone gives to you",
+                "ru": "3. Тебе дают"
+              },
+              "words": [
+                {
+                  "w": "Anna",
+                  "g": {
+                    "sw": "Anna",
+                    "en": "Anna",
+                    "ru": "Анна"
+                  }
+                },
+                {
+                  "w": "gives",
+                  "g": {
+                    "sw": "anapa",
+                    "en": "gives",
+                    "ru": "даёт"
+                  }
+                },
+                {
+                  "w": "you",
+                  "g": {
+                    "sw": "wewe",
+                    "en": "you",
+                    "ru": "тебе"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "a book",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "a book",
+                    "ru": "книгу"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Anna anakupa kitabu.",
+                "en": "Anna gives you a book.",
+                "ru": "Анна даёт тебе книгу."
+              }
+            },
+            {
+              "situation": {
+                "sw": "4. Pamoja nawe",
+                "en": "4. Together with you",
+                "ru": "4. Вместе с тобой"
+              },
+              "words": [
+                {
+                  "w": "John",
+                  "g": {
+                    "sw": "John",
+                    "en": "John",
+                    "ru": "Джон"
+                  }
+                },
+                {
+                  "w": "is going",
+                  "g": {
+                    "sw": "anaenda",
+                    "en": "is going",
+                    "ru": "идёт"
+                  }
+                },
+                {
+                  "w": "with",
+                  "g": {
+                    "sw": "pamoja na",
+                    "en": "with",
+                    "ru": "с"
+                  }
+                },
+                {
+                  "w": "you",
+                  "g": {
+                    "sw": "wewe",
+                    "en": "you",
+                    "ru": "тобой"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "John anaenda pamoja nawe.",
+                "en": "John is going with you.",
+                "ru": "Джон идёт с тобой."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Katika Kiingereza «wewe» ni “you” kila mahali, hakuna mabadiliko.",
+            "en": "In English “you” is the same everywhere: no change.",
+            "ru": "В английском «ты» это “you” везде, без изменений."
+          }
         }
       ]
     },

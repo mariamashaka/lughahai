@@ -108,12 +108,14 @@ let S, Q = null, work = { answers: [] }, phraseIdx = {}, ans = new Map(), drafts
 const noCyr = s => /[Ѐ-ӿ]/.test(s || '') ? '' : (s || '')
 const isFin = () => ans.get('*')?.finished === true
 const needDetail = (q, a) => { const o = q.options.find(x => x.id === a.choice); return !!(o && o.detail) }
+const tplOf = (q, id) => (q.options.find(x => x.id === id) || {}).template
+const isTpl = (q, v) => q.options.some(o => o.template && ['sw', 'en', 'ru'].some(l => (o.template[l] || '').trim() === (v || '').trim()))
 const isDone = q => {
   const a = ans.get(q.id)
   if (!a) return false
   if (q.type === 'text') return true
   if (a.choice === 'unsure') return true
-  return !!a.choice && (!needDetail(q, a) || !!(a.detail || '').trim())
+  return !!a.choice && (!needDetail(q, a) || (!!(a.detail || '').trim() && !isTpl(q, a.detail)))
 }
 const required = () => Q.questions.filter(q => !q.optional)
 
@@ -163,7 +165,7 @@ function qHtml(q, i, locked) {
   } else {
     h += '<div class="opts">' + q.options.map(x => `<button class="v ${a.choice === x.id ? 'ok' : ''}" data-q="${q.id}" data-o="${x.id}" ${dis}>${esc(x[lang])}</button>`).join('') +
       `<button class="v unsure ${a.choice === 'unsure' ? 'ok' : ''}" data-q="${q.id}" data-o="unsure" ${dis}>${t.unsure}</button></div>`
-    if (o && o.detail) h += `<div class="field"><label>${esc(o.detail[lang])}</label><textarea data-q="${q.id}" data-f="detail" ${dis}>${esc(a.detail || '')}</textarea></div>`
+    if (o && o.detail) h += `<div class="field"><label>${esc(o.detail[lang])}</label><textarea data-q="${q.id}" data-f="detail" ${dis} ${o.template ? 'rows="14"' : ''}>${esc(a.detail || (o.template ? o.template[lang] : ''))}</textarea></div>`
     else if (a.choice) h += `<div class="field"><label>${t.textAns}</label><textarea data-q="${q.id}" data-f="note" ${dis}>${esc(a.note || '')}</textarea></div>`
   }
   return h + '</div>'
@@ -213,6 +215,8 @@ app.addEventListener('focusout', async e => {
   if (el.tagName !== 'TEXTAREA' || !S?.canSave) return
   const qid = el.dataset.q, f = el.dataset.f, val = el.value
   if ((ans.get(qid)?.[f] || '') === val) return
+  const qq = Q.questions.find(x => x.id === qid)
+  if (f === 'detail' && qq && isTpl(qq, val)) return
   if (!ans.get(qid) && !val.trim()) return
   await save(qid, { [f]: val })
   render()
