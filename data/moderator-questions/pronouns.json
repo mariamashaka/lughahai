@@ -2092,9 +2092,9 @@
         }
       ],
       "ask": {
-        "sw": "Angalia majibu ya kitabu (d3, d7, d10): neno la 'hiki / hicho / kile' ni moja, mawili au matatu tofauti? Linganisha neno la kuonyesha tu, si jina la 'kitabu'. Kisha angalia mwanamume (d1, d6, d9).",
-        "en": "Look at the answers for the book (d3, d7, d10): is the word for 'this / that' one, two or three different words? Compare only the pointing word, not the word 'book'. Then look at the man (d1, d6, d9).",
-        "ru": "Посмотри ответы про книгу (d3, d7, d10): слово «этот / тот» одно, два или три разных? Сравнивай только указательное слово, не слово «книга». Потом посмотри мужчину (d1, d6, d9)."
+        "sw": "Angalia majibu ya kitabu (d3, d7, d10): neno la 'hiki / hicho / kile' ni moja, mawili au matatu tofauti? Linganisha neno la kuonyesha tu, si jina la 'kitabu'. Kisha angalia mwanamume (d1, d6, d9). Kwa sasa ni kuhusu kitu kimoja tu: «hivi / vile» (vingi) tunauliza kwenye swali linalofuata.",
+        "en": "Look at the answers for the book (d3, d7, d10): is the word for 'this / that' one, two or three different words? Compare only the pointing word, not the word 'book'. Then look at the man (d1, d6, d9). For now only about one thing: “these / those” come in the next question.",
+        "ru": "Посмотри ответы про книгу (d3, d7, d10): слово «этот / тот» одно, два или три разных? Сравнивай только указательное слово, не слово «книга». Потом посмотри мужчину (d1, d6, d9). Пока только про один предмет: про «эти / те» спросим в следующем вопросе."
       },
       "options": [
         {
