@@ -157,7 +157,7 @@
     .gloss__in { width:100%;min-width:0;padding:0.5rem 0.65rem;border:1.5px solid var(--cream-border);border-radius:var(--radius-sm);background:var(--white);color:var(--text-dark);font-size:0.92rem;font-family:var(--font-body);outline:none; }
     .gloss__in:focus { border-color:var(--green-soft); }
     .gloss__in--k { font-weight:600;background:var(--green-mist);border-color:var(--green-pale); }
-    .gloss__note { grid-column:1 / -1; }
+    .gloss__notes { grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:6px; }
     .gloss__tools { display:flex;gap:4px;justify-content:flex-end; }
     .gloss__tools button { white-space:nowrap;border:none;background:var(--cream-dark);color:var(--text-soft);border-radius:var(--radius-sm);padding:0.4rem 0.55rem;font-size:0.9rem;cursor:pointer;font-family:var(--font-body); }
     .gloss__tools button:hover { background:var(--green-mist);color:var(--green-deep); }
@@ -173,6 +173,7 @@
       .gloss__head { display:none; }
       .gloss__row { grid-template-columns:1fr 1fr; }
       .gloss__in--k { grid-column:1 / -1; }
+      .gloss__notes { grid-template-columns:1fr; }
       .gloss__tools { grid-column:1 / -1; justify-content:flex-end; }
     }
   </style>
@@ -287,10 +288,10 @@
       no_submission_banner:"⚠️ Kazi yako HAIHIFADHIWI. Rekodi ya mada haikuweza kuundwa kwenye hifadhidata. Usiendelee kuingiza data — mjulishe msimamizi na usifunge ukurasa.",
       footer_tagline:"Lugha hai, zilizohifadhiwa kwa vizazi.",
       gloss_title:"Uchambuzi wa maneno",
-      gloss_hint:"Kwa kila neno andika maana yake kwa Kiswahili na Kiingereza. Unaweza kuunganisha maneno (⤵) au kuongeza mstari. Maelezo ni hiari.",
+      gloss_hint:"Kwa kila neno andika maana yake kwa Kiswahili na Kiingereza. Unaweza kuunganisha maneno (⤵) au kuongeza mstari. Maelezo (Kiswahili na Kiingereza) ni hiari.",
       gloss_split:"Gawanya kwa maneno", gloss_resplit:"↺ Gawanya upya", gloss_add:"+ Ongeza neno",
       gloss_col_k:"Neno (lugha yako)", gloss_merge:"Unganisha na neno lifuatalo", gloss_del:"Futa mstari",
-      gloss_note_btn:"+ maelezo", gloss_note_ph:"Maelezo (si lazima)",
+      gloss_note_btn:"+ maelezo", gloss_note_ph_sw:"Maelezo kwa Kiswahili (si lazima)", gloss_note_ph_en:"Note in English (optional)",
       gloss_confirm_resplit:"Hii itafuta uchambuzi wa sasa. Endelea?",
       gloss_changed:"Tafsiri imebadilika tangu uchambuzi ufanywe. Angalia maneno.",
       gloss_save_error:"⚠️ Uchambuzi haukuhifadhiwa. Jaribu tena.",
@@ -340,10 +341,10 @@
       no_submission_banner:"⚠️ Your work is NOT being saved. The topic record could not be created in the database. Do not keep entering data — tell the admin and do not close this page.",
       footer_tagline:"Living languages, preserved for generations.",
       gloss_title:"Word-by-word breakdown",
-      gloss_hint:"For each word write its meaning in Kiswahili and in English. You can merge words (⤵) or add a row. A note is optional.",
+      gloss_hint:"For each word write its meaning in Kiswahili and in English. You can merge words (⤵) or add a row. A note (in Kiswahili and in English) is optional.",
       gloss_split:"Split into words", gloss_resplit:"↺ Split again", gloss_add:"+ Add word",
       gloss_col_k:"Word (your language)", gloss_merge:"Merge with the next word", gloss_del:"Delete row",
-      gloss_note_btn:"+ note", gloss_note_ph:"Note (optional)",
+      gloss_note_btn:"+ note", gloss_note_ph_sw:"Maelezo kwa Kiswahili (optional)", gloss_note_ph_en:"Note in English (optional)",
       gloss_confirm_resplit:"This will erase the current breakdown. Continue?",
       gloss_changed:"The translation changed since the breakdown was made. Please check the words.",
       gloss_save_error:"⚠️ Breakdown was not saved. Try again.",
@@ -674,13 +675,15 @@
   function normUnits(u) {
     if (typeof u === 'string') { try { u = JSON.parse(u); } catch(e) { u = []; } }
     if (!Array.isArray(u)) return [];
-    return u.map(x => ({ k: x.k || '', sw: x.sw || '', en: x.en || '', note: x.note || '' }));
+    return u.map(x => ({ k: x.k || '', sw: x.sw || '', en: x.en || '',
+      note_sw: x.note_sw || '', note_en: x.note_en || x.note || '' }));
   }
   // what goes to the database: no empty rows, no UI-only fields
   function cleanUnits(g) {
     return (g || [])
-      .map(u => ({ k: (u.k || '').trim(), sw: (u.sw || '').trim(), en: (u.en || '').trim(), note: (u.note || '').trim() }))
-      .filter(u => u.k || u.sw || u.en || u.note);
+      .map(u => ({ k: (u.k || '').trim(), sw: (u.sw || '').trim(), en: (u.en || '').trim(),
+        note_sw: (u.note_sw || '').trim(), note_en: (u.note_en || '').trim() }))
+      .filter(u => u.k || u.sw || u.en || u.note_sw || u.note_en);
   }
   function glossComplete(st, field) {
     const g = cleanUnits(st && st.gloss);
@@ -735,7 +738,7 @@
       cleanUnits(g).forEach(u => {
         d += `<div class="gloss-done__row"><span class="gloss-done__k">${escHtml(u.k)}</span>
           <span>${escHtml(u.sw)}${u.sw && u.en ? ' / ' : ''}${escHtml(u.en)}</span>
-          ${u.note ? `<span class="gloss-done__note">(${escHtml(u.note)})</span>` : ''}</div>`;
+          ${(u.note_sw || u.note_en) ? `<span class="gloss-done__note">(${escHtml(u.note_sw)}${u.note_sw && u.note_en ? ' / ' : ''}${escHtml(u.note_en)})</span>` : ''}</div>`;
       });
       return d + `</div></div>`;
     }
@@ -748,7 +751,7 @@
     if (glossChanged(state)) h += `<div class="gloss__warn">${t.gloss_changed}</div>`;
     h += `<div class="gloss__head"><span>${t.gloss_col_k}</span><span>Kiswahili</span><span>English</span><span></span></div>`;
     g.forEach((u, i) => {
-      const showNote = u.note || u._open;
+      const showNote = u.note_sw || u.note_en || u._open;
       h += `<div class="gloss__row">
         <input class="gloss__in gloss__in--k" value="${escAttr(u.k)}" placeholder="…"
           oninput="onGloss('${id}',${i},'k',this.value)" onchange="saveGlossNow('${id}')">
@@ -761,8 +764,12 @@
           ${i < g.length - 1 ? `<button title="${t.gloss_merge}" onclick="glossMerge('${id}',${i})">⤵</button>` : ''}
           <button title="${t.gloss_del}" onclick="glossDel('${id}',${i})">✕</button>
         </div>
-        ${showNote ? `<input class="gloss__in gloss__note" value="${escAttr(u.note)}" placeholder="${t.gloss_note_ph}"
-          oninput="onGloss('${id}',${i},'note',this.value)" onchange="saveGlossNow('${id}')">` : ''}
+        ${showNote ? `<div class="gloss__notes">
+          <input class="gloss__in" value="${escAttr(u.note_sw)}" placeholder="${t.gloss_note_ph_sw}"
+            oninput="onGloss('${id}',${i},'note_sw',this.value)" onchange="saveGlossNow('${id}')">
+          <input class="gloss__in" value="${escAttr(u.note_en)}" placeholder="${t.gloss_note_ph_en}"
+            oninput="onGloss('${id}',${i},'note_en',this.value)" onchange="saveGlossNow('${id}')">
+        </div>` : ''}
       </div>`;
     });
     h += `<div class="gloss__actions">
@@ -1016,18 +1023,18 @@
   window.saveGlossNow = function(id) { return saveGloss(id); }
   window.glossSplit = async function(id) {
     const st = phraseState[id]; if (!st) return;
-    st.gloss = splitWords(st.translation).map(w => ({ k: w, sw: '', en: '', note: '' }));
+    st.gloss = splitWords(st.translation).map(w => ({ k: w, sw: '', en: '', note_sw: '', note_en: '' }));
     await saveGloss(id);
     render();
   }
   window.glossResplit = async function(id) {
     const st = phraseState[id]; if (!st) return;
-    if (cleanUnits(st.gloss).some(u => u.sw || u.en || u.note) && !confirm(i18n[currentLang].gloss_confirm_resplit)) return;
+    if (cleanUnits(st.gloss).some(u => u.sw || u.en || u.note_sw || u.note_en) && !confirm(i18n[currentLang].gloss_confirm_resplit)) return;
     await window.glossSplit(id);
   }
   window.glossAdd = async function(id) {
     const st = phraseState[id]; if (!st) return;
-    st.gloss.push({ k: '', sw: '', en: '', note: '' });
+    st.gloss.push({ k: '', sw: '', en: '', note_sw: '', note_en: '' });
     render();
   }
   window.glossDel = async function(id, i) {
@@ -1040,7 +1047,8 @@
     const st = phraseState[id]; if (!st || !st.gloss[i] || !st.gloss[i + 1]) return;
     const a = st.gloss[i], b = st.gloss[i + 1];
     const j = (x, y) => [x, y].map(v => (v || '').trim()).filter(Boolean).join(' ');
-    st.gloss.splice(i, 2, { k: j(a.k, b.k), sw: j(a.sw, b.sw), en: j(a.en, b.en), note: j(a.note, b.note) });
+    st.gloss.splice(i, 2, { k: j(a.k, b.k), sw: j(a.sw, b.sw), en: j(a.en, b.en),
+      note_sw: j(a.note_sw, b.note_sw), note_en: j(a.note_en, b.note_en) });
     await saveGloss(id);
     render();
   }
