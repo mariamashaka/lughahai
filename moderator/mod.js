@@ -176,7 +176,7 @@ async function cultureRows(languageId) {
 }
 
 // Grammar questions: one row per topic that has a file in data/moderator-questions/
-export const QUESTION_TOPICS = ['pronouns', 'nouns']
+export const QUESTION_TOPICS = ['pronouns', 'nouns', 'pronoun-features']
 
 async function questionRows(languageId) {
   const user = await getUser()

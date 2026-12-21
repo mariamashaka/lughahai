@@ -381,6 +381,32 @@
             "ru": "В немецком три группы, и слово «the» имеет три формы: der, die, das."
           }
         }
+      ],
+      "part": [
+        {
+          "title": {
+            "sw": "Aina ya neno: jina (nomino)",
+            "en": "Part of speech: the noun",
+            "ru": "Часть речи: существительное"
+          },
+          "text": {
+            "sw": "Maneno ya lugha yamegawanywa katika aina za maneno: makundi makubwa ya maneno yanayofanana katika sarufi. Majina huitwa vitu, watu, wanyama, mahali na mawazo: «kitabu», «mama», «nyumba», «upendo». Hapa chini tunauliza jinsi maneno hayo yanavyofanya kazi katika lugha yako. Maneno yana sifa za aina mbili, za kudumu na zinazobadilika. Kila aina imeelezwa chini, kabla ya maswali yake.",
+            "en": "The words of a language are divided into parts of speech: big groups of words that behave in a similar way in grammar. Nouns name things, people, animals, places and ideas: “book”, “mother”, “house”, “love”. Below we ask how such words work in your language. Words have two kinds of features, permanent and changeable. Each kind is explained below, before its own questions.",
+            "ru": "Слова языка делятся на части речи: это большие группы слов, которые устроены в грамматике похоже. Существительные называют предметы, людей, животных, места и понятия: «книга», «мама», «дом», «любовь». Ниже мы спрашиваем, как устроены такие слова в твоём языке. У слов есть признаки двух видов, постоянные и изменяемые. Каждый вид объяснён ниже, перед своими вопросами."
+          }
+        },
+        {
+          "title": {
+            "sw": "Sifa za kudumu za jina",
+            "en": "Permanent features of the noun",
+            "ru": "Постоянные признаки существительного"
+          },
+          "text": {
+            "sw": "Sifa ya kudumu ni jambo la neno lenyewe ambalo halibadiliki hata tukilitumia kwa njia yoyote katika sentensi. Kwa Kihispania neno «libro» (kitabu) ni la kiume kila wakati na «mesa» (meza) ni la kike kila wakati: hili limo ndani ya neno, hatulichagui. Sifa za kudumu hujibu swali «neno hili liko katika kundi gani na lina sifa gani?» Neno huelezwa hivi mara moja, katika kamusi. Maswali yaliyo hapa chini yanahusu hili.",
+            "en": "A permanent feature is a property of the word itself, which does not change however we use the word in a sentence. In Spanish the word “libro” (book) is always masculine and “mesa” (table) is always feminine: this belongs to the word, we do not choose it. Permanent features answer the question “which group does the word belong to and what properties does it have?” A word is described this way once, in the dictionary. The questions below are about this.",
+            "ru": "Постоянный признак — это свойство самого слова, которое не меняется, как бы мы ни ставили слово в предложение. В испанском слово «libro» (книга) всегда мужского рода, а «mesa» (стол) всегда женского: это записано в самом слове, мы его не выбираем. Постоянные признаки отвечают на вопрос «к какой группе относится слово и какими свойствами оно обладает». Слово описывается так один раз, в словаре. Вопросы ниже про это."
+          }
+        }
       ]
     },
     {
@@ -4029,7 +4055,19 @@
             "ru": "После числительного слово остаётся тем же."
           }
         }
-      ]
+      ],
+      "part": {
+        "title": {
+          "sw": "Sifa zinazobadilika za jina",
+          "en": "Changeable features of the noun",
+          "ru": "Изменяемые признаки существительного"
+        },
+        "text": {
+          "sw": "Sifa inayobadilika ni kile kinachobadilika katika neno kulingana na tunachotaka kusema. «Libro» na «libros»: idadi imebadilika, neno ni lile lile. «Kitabu» na «cha kitabu»: nafasi ya neno katika sentensi imebadilika. Tunachagua umbo kila tunaposema. Maswali yaliyo hapa chini yanahusu hili: mabadiliko gani yapo katika lugha yako, na yanaonekanaje.",
+          "en": "A changeable feature is what changes in a word depending on what we want to say. “Libro” and “libros”: the number changed, the word is the same. “The book” and “of the book”: the role in the sentence changed. We choose the form every time we speak. The questions below are about this: which changes exist in your language at all, and what they look like.",
+          "ru": "Изменяемый признак — это то, что в слове меняется, смотря что мы хотим сказать. «Libro» и «libros»: изменилось число, слово то же самое. «El libro» и «del libro» («книга» и «книги» в роли «чьей»): изменился падеж или роль. Мы выбираем форму каждый раз, когда говорим. Вопросы ниже про это: какие изменения вообще есть в твоём языке и как они выглядят."
+        }
+      }
     },
     {
       "id": "plural-way",
