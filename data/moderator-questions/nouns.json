@@ -645,6 +645,222 @@
       ]
     },
     {
+      "id": "class-pair",
+      "old": null,
+      "feeds": [
+        "noun.class_pair"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Jozi za ngeli: umoja na wingi",
+        "en": "Class pairs: singular and plural",
+        "ru": "Пары классов: единственное и множественное"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: jozi za ngeli (class pairing).",
+        "en": "Linguists call this: class pairing.",
+        "ru": "На языке лингвистов: пары классов (class pairing)."
+      },
+      "intro": {
+        "sw": "Katika lugha zenye ngeli, jina la umoja liko katika ngeli moja na wingi wake katika ngeli nyingine. Kwa Kiswahili: «mti» → «miti», «jicho» → «macho», «mtu» → «watu». Mara nyingine jina halibadiliki: «ndizi» → «ndizi». Swali hili ni kwa lugha zenye ngeli tu; ikiwa hazipo, jibu «Hapana».",
+        "en": "In languages with noun classes the singular is in one class and its plural in another. In Swahili: “mti” → “miti”, “jicho” → “macho”, “mtu” → “watu”. Sometimes the noun does not change: “ndizi” → “ndizi”. This question is only for languages with noun classes; if you have none, answer “No”.",
+        "ru": "В языках с именными классами единственное число стоит в одном классе, а множественное в другом. В суахили: «mti» → «miti», «jicho» → «macho», «mtu» → «watu». Иногда слово не меняется: «ndizi» → «ndizi». Этот вопрос только для языков с классами; если их нет, ответь «Нет»."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, jina la umoja na wingi wake huwa katika ngeli tofauti kwa jozi (kila ngeli ina wingi wake)?",
+        "en": "In your language, is the singular and its plural in different classes, in pairs (each class has its own plural)?",
+        "ru": "Стоят ли в твоём языке единственное и множественное в разных классах, парами (у каждого класса свой множественный)?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Wingi huundwaje? Toa mfano mmoja wa umoja na wingi na tafsiri.",
+            "en": "How is the plural made? Give one example of a singular and plural with translation.",
+            "ru": "Как образуется множественное? Дай один пример единственного и множественного с переводом."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Jozi ya 1: umoja na wingi na tafsiri",
+                "en": "Pair 1: singular and plural with translation",
+                "ru": "Пара 1: единственное и множественное с переводом"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Jozi ya 2: umoja na wingi na tafsiri",
+                "en": "Pair 2: singular and plural with translation",
+                "ru": "Пара 2: единственное и множественное с переводом"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Jozi ya 3: umoja na wingi na tafsiri",
+                "en": "Pair 3: singular and plural with translation",
+                "ru": "Пара 3: единственное и множественное с переводом"
+              }
+            },
+            {
+              "id": "f4",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Je, kuna jina linalobaki sawa katika umoja na wingi? Toa mfano",
+                "en": "Is there a noun that stays the same in singular and plural? Give an example",
+                "ru": "Есть ли слово, которое одинаково в единственном и множественном? Дай пример"
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kiswahili",
+            "en": "Swahili",
+            "ru": "суахили"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Mti",
+                "en": "A tree",
+                "ru": "Дерево"
+              },
+              "words": [
+                {
+                  "w": "mti",
+                  "g": {
+                    "sw": "mti (umoja)",
+                    "en": "tree (singular)",
+                    "ru": "дерево (ед.)"
+                  }
+                },
+                {
+                  "w": "miti",
+                  "g": {
+                    "sw": "miti (wingi)",
+                    "en": "trees (plural)",
+                    "ru": "деревья (мн.)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Mti, miti.",
+                "en": "Tree, trees.",
+                "ru": "Дерево, деревья."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Jicho",
+                "en": "An eye",
+                "ru": "Глаз"
+              },
+              "words": [
+                {
+                  "w": "jicho",
+                  "g": {
+                    "sw": "jicho (umoja)",
+                    "en": "eye (singular)",
+                    "ru": "глаз (ед.)"
+                  }
+                },
+                {
+                  "w": "macho",
+                  "g": {
+                    "sw": "macho (wingi)",
+                    "en": "eyes (plural)",
+                    "ru": "глаза (мн.)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Jicho, macho.",
+                "en": "Eye, eyes.",
+                "ru": "Глаз, глаза."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Ndizi",
+                "en": "A banana",
+                "ru": "Банан"
+              },
+              "words": [
+                {
+                  "w": "ndizi",
+                  "g": {
+                    "sw": "ndizi (umoja)",
+                    "en": "banana (singular)",
+                    "ru": "банан (ед.)"
+                  }
+                },
+                {
+                  "w": "ndizi",
+                  "g": {
+                    "sw": "ndizi (wingi): hakuna mabadiliko",
+                    "en": "bananas (plural): no change",
+                    "ru": "бананы (мн.): без изменений"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Ndizi, ndizi.",
+                "en": "Banana, bananas.",
+                "ru": "Банан, бананы."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Kila jozi ina ngeli mbili: mti/miti, jicho/macho. Ndizi iko katika jozi ambapo umbo halibadiliki.",
+            "en": "Each pair has two classes: mti/miti, jicho/macho. Ndizi is in a pair where the form does not change.",
+            "ru": "У каждой пары два класса: mti/miti, jicho/macho. Слово ndizi в паре, где форма не меняется."
+          }
+        }
+      ]
+    },
+    {
       "id": "animacy",
       "old": null,
       "feeds": [
@@ -798,6 +1014,2700 @@
           }
         }
       ]
+    },
+    {
+      "id": "semantic-category",
+      "old": null,
+      "feeds": [
+        "noun.semantic_category"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Maana ya neno na sarufi: watu, wanyama, mimea, mahali, wakati",
+        "en": "Meaning and grammar: people, animals, plants, places, time",
+        "ru": "Смысл слова и грамматика: люди, животные, растения, места, время"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: kundi la maana (semantic category).",
+        "en": "Linguists call this: semantic category.",
+        "ru": "На языке лингвистов: смысловой разряд (semantic category)."
+      },
+      "intro": {
+        "sw": "Katika lugha nyingi maneno ya watu, wanyama, mimea au mahali hufuata sheria za kisarufi tofauti. Kwa Kiswahili majina ya watu huwa katika ngeli ya «m-/wa-»: «mtoto mdogo» (mtoto mdogo) lakini «kitabu kidogo» (kitabu kidogo): kiambishi cha «dogo» ni tofauti.",
+        "en": "In many languages words for people, animals, plants or places follow different grammatical rules. In Swahili words for people are in the “m-/wa-” class: “mtoto mdogo” (small child) but “kitabu kidogo” (small book): the prefix of “small” is different.",
+        "ru": "Во многих языках слова для людей, животных, растений или мест подчиняются разным грамматическим правилам. В суахили слова для людей стоят в классе «m-/wa-»: «mtoto mdogo» (маленький ребёнок), но «kitabu kidogo» (маленькая книга): приставка у слова «маленький» разная."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, maneno ya makundi fulani ya maana (watu, wanyama, mimea, mahali, wakati) hufuata sheria tofauti za sarufi?",
+        "en": "In your language, do words of some meaning groups (people, animals, plants, places, time) follow different grammar rules?",
+        "ru": "Подчиняются ли в твоём языке слова некоторых смысловых групп (люди, животные, растения, места, время) разным грамматическим правилам?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Kazi hiyo inafanywaje badala yake? Eleza kwa maneno machache.",
+            "en": "What does the language do instead? Explain in a few words.",
+            "ru": "Чем это заменяется в языке? Объясни в нескольких словах."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Makundi gani ya maana ni tofauti? (orodhesha)",
+                "en": "Which meaning groups are different? (list them)",
+                "ru": "Какие смысловые группы особые? (перечисли)"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mfano wa kundi la 1: sentensi na tafsiri",
+                "en": "Example of group 1: phrase and translation",
+                "ru": "Пример группы 1: фраза и перевод"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mfano wa kundi la 2: sentensi na tafsiri",
+                "en": "Example of group 2: phrase and translation",
+                "ru": "Пример группы 2: фраза и перевод"
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kiswahili",
+            "en": "Swahili",
+            "ru": "суахили"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Mtu",
+                "en": "A person",
+                "ru": "Человек"
+              },
+              "words": [
+                {
+                  "w": "mtoto",
+                  "g": {
+                    "sw": "mtoto",
+                    "en": "child",
+                    "ru": "ребёнок"
+                  }
+                },
+                {
+                  "w": "mdogo",
+                  "g": {
+                    "sw": "mdogo (kwa mtu)",
+                    "en": "small (for a person)",
+                    "ru": "маленький (о человеке)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Mtoto mdogo.",
+                "en": "Small child.",
+                "ru": "Маленький ребёнок."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Kitu",
+                "en": "A thing",
+                "ru": "Вещь"
+              },
+              "words": [
+                {
+                  "w": "kitabu",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "book",
+                    "ru": "книга"
+                  }
+                },
+                {
+                  "w": "kidogo",
+                  "g": {
+                    "sw": "kidogo (kwa kitu)",
+                    "en": "small (for a thing)",
+                    "ru": "маленький (о вещи)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Kitabu kidogo.",
+                "en": "Small book.",
+                "ru": "Маленькая книга."
+              }
+            }
+          ],
+          "note": {
+            "sw": "«Dogo» hubadilika kulingana na kundi la neno.",
+            "en": "“Small” changes with the group of the word.",
+            "ru": "Слово «маленький» меняется в зависимости от группы слова."
+          }
+        }
+      ]
+    },
+    {
+      "id": "classifier",
+      "old": null,
+      "feeds": [
+        "noun.classifier"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Maneno ya kuhesabu (viainishi)",
+        "en": "Counting words (classifiers)",
+        "ru": "Счётные слова (классификаторы)"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: viainishi vya kuhesabu (numeral classifiers).",
+        "en": "Linguists call this: numeral classifiers.",
+        "ru": "На языке лингвистов: счётные классификаторы (numeral classifiers)."
+      },
+      "intro": {
+        "sw": "Katika lugha nyingine hauwezi kusema «vitabu vitatu» moja kwa moja: unaongeza neno la kuhesabu linalotegemea aina ya kitu. Kwa Kichina: «三本书» (sān běn shū) ni «tatu [kipande-cha-kitabu] kitabu», na «三只猫» (sān zhī māo) ni «tatu [mnyama] paka».",
+        "en": "In some languages you cannot say “three books” directly: you add a counting word that depends on the kind of thing. In Chinese: “三本书” (sān běn shū) is “three [volume] book”, and “三只猫” (sān zhī māo) is “three [animal] cat”.",
+        "ru": "В некоторых языках нельзя сказать «три книги» напрямую: добавляется счётное слово, зависящее от вида предмета. В китайском: «三本书» (sān běn shū) — «три [том] книга», а «三只猫» (sān zhī māo) — «три [животное] кошка»."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, unahitaji neno la ziada la kuhesabu unaposema «vitabu vitatu» au «paka watatu»?",
+        "en": "In your language, do you need an extra counting word when you say “three books” or “three cats”?",
+        "ru": "Нужно ли в твоём языке дополнительное счётное слово, когда говоришь «три книги» или «три кошки»?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Unasemaje «vitabu vitatu» katika lugha yako? Andika sentensi na tafsiri.",
+            "en": "How do you say “three books” in your language? Write the phrase and translation.",
+            "ru": "Как в твоём языке сказать «три книги»? Напиши фразу и перевод."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Vitabu vitatu»: sentensi na tafsiri",
+                "en": "“three books”: phrase and translation",
+                "ru": "«три книги»: фраза и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Paka watatu»: sentensi na tafsiri",
+                "en": "“three cats”: phrase and translation",
+                "ru": "«три кошки»: фраза и перевод"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Maneno ya kuhesabu ni mangapi? (takriban)",
+                "en": "How many counting words are there? (about)",
+                "ru": "Сколько счётных слов? (примерно)"
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kichina",
+            "en": "Chinese",
+            "ru": "китайском"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Vitabu vitatu",
+                "en": "Three books",
+                "ru": "Три книги"
+              },
+              "words": [
+                {
+                  "w": "sān",
+                  "g": {
+                    "sw": "tatu",
+                    "en": "three",
+                    "ru": "три"
+                  }
+                },
+                {
+                  "w": "běn",
+                  "g": {
+                    "sw": "[neno la kuhesabu kwa vitabu]",
+                    "en": "[counting word for books]",
+                    "ru": "[счётное слово для книг]"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "shū",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "book",
+                    "ru": "книга"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Vitabu vitatu.",
+                "en": "Three books.",
+                "ru": "Три книги."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Paka watatu",
+                "en": "Three cats",
+                "ru": "Три кошки"
+              },
+              "words": [
+                {
+                  "w": "sān",
+                  "g": {
+                    "sw": "tatu",
+                    "en": "three",
+                    "ru": "три"
+                  }
+                },
+                {
+                  "w": "zhī",
+                  "g": {
+                    "sw": "[neno la kuhesabu kwa wanyama]",
+                    "en": "[counting word for animals]",
+                    "ru": "[счётное слово для животных]"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "māo",
+                  "g": {
+                    "sw": "paka",
+                    "en": "cat",
+                    "ru": "кошка"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Paka watatu.",
+                "en": "Three cats.",
+                "ru": "Три кошки."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Neno la kati hubadilika kulingana na aina ya kitu.",
+            "en": "The middle word changes with the kind of thing.",
+            "ru": "Среднее слово меняется в зависимости от вида предмета."
+          }
+        }
+      ]
+    },
+    {
+      "id": "declension",
+      "old": null,
+      "feeds": [
+        "noun.declension"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Aina za kubadilika kwa visa",
+        "en": "Declension types",
+        "ru": "Типы склонения"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: mafungu ya kuvumisha (declension classes).",
+        "en": "Linguists call this: declension classes.",
+        "ru": "На языке лингвистов: типы склонения (declension classes)."
+      },
+      "intro": {
+        "sw": "Katika lugha zenye visa, majina yamegawanywa katika vikundi vinavyobadilika kwa njia tofauti. Kwa Kirusi: «у стола» (mwisho -а) lakini «у книги» (mwisho -и): «стол» na «книга» ni vikundi viwili tofauti. Swali hili ni kwa lugha zenye visa tu.",
+        "en": "In languages with cases, nouns are divided into groups that change in different ways. In Russian: “у стола” (ending -а) but “у книги” (ending -и): “стол” and “книга” are two different groups. This question is only for languages that have cases.",
+        "ru": "В языках с падежами существительные делятся на группы, которые меняются по-разному. В русском: «у стола» (окончание -а), но «у книги» (окончание -и): «стол» и «книга» — две разные группы. Этот вопрос только для языков с падежами."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, majina hubadilika kwa njia tofauti kulingana na kundi lao (kwa visa)?",
+        "en": "In your language, do nouns change in different ways depending on their group (for cases)?",
+        "ru": "Меняются ли в твоём языке существительные по-разному в зависимости от группы (по падежам)?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Ikiwa lugha yako haina visa, andika «hakuna visa». Vinginevyo: majina yote hubadilika vipi?",
+            "en": "If your language has no cases, write “no cases”. Otherwise: how do all nouns change?",
+            "ru": "Если в твоём языке нет падежей, напиши «падежей нет». Иначе: как меняются все существительные?"
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Vikundi vingapi?",
+                "en": "How many groups?",
+                "ru": "Сколько групп?"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kundi la 1: mifano miwili ya majina na maumbo yao",
+                "en": "Group 1: two example nouns and their forms",
+                "ru": "Группа 1: два примера слов и их формы"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kundi la 2: mifano miwili ya majina na maumbo yao",
+                "en": "Group 2: two example nouns and their forms",
+                "ru": "Группа 2: два примера слов и их формы"
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kirusi",
+            "en": "Russian",
+            "ru": "русском"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Meza",
+                "en": "A table",
+                "ru": "Стол"
+              },
+              "words": [
+                {
+                  "w": "у",
+                  "g": {
+                    "sw": "karibu na",
+                    "en": "near",
+                    "ru": "у"
+                  }
+                },
+                {
+                  "w": "стола",
+                  "g": {
+                    "sw": "meza (mwisho -а)",
+                    "en": "table (ending -а)",
+                    "ru": "стол (окончание -а)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Karibu na meza.",
+                "en": "Near the table.",
+                "ru": "Возле стола."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Kitabu",
+                "en": "A book",
+                "ru": "Книга"
+              },
+              "words": [
+                {
+                  "w": "у",
+                  "g": {
+                    "sw": "karibu na",
+                    "en": "near",
+                    "ru": "у"
+                  }
+                },
+                {
+                  "w": "книги",
+                  "g": {
+                    "sw": "kitabu (mwisho -и)",
+                    "en": "book (ending -и)",
+                    "ru": "книга (окончание -и)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Karibu na kitabu.",
+                "en": "Near the book.",
+                "ru": "Возле книги."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Maneno mawili yanabadilika tofauti kwa sababu ni vikundi viwili.",
+            "en": "The two words change differently because they are two groups.",
+            "ru": "Два слова меняются по-разному, потому что это две группы."
+          }
+        }
+      ]
+    },
+    {
+      "id": "stem-type",
+      "old": null,
+      "feeds": [
+        "noun.stem_type"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Sauti ya mwisho wa neno na viambishi",
+        "en": "The last sound of the word and its endings",
+        "ru": "Последний звук слова и окончания"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: aina ya shina (stem type).",
+        "en": "Linguists call this: stem type.",
+        "ru": "На языке лингвистов: тип основы (stem type)."
+      },
+      "intro": {
+        "sw": "Katika lugha nyingine kiambishi hutegemea sauti ya mwisho wa neno. Kwa Kituruki wingi ni «-ler» baada ya «ev» (nyumba) na «-lar» baada ya «kitap» (kitabu): «evler», «kitaplar».",
+        "en": "In some languages the ending depends on the last sound of the word. In Turkish the plural is “-ler” after “ev” (house) and “-lar” after “kitap” (book): “evler”, “kitaplar”.",
+        "ru": "В некоторых языках окончание зависит от последнего звука слова. В турецком множественное «-ler» после «ev» (дом) и «-lar» после «kitap» (книга): «evler», «kitaplar»."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, kiambishi cha jina hutegemea sauti ya mwisho au ya ndani ya neno?",
+        "en": "In your language, does the ending of a noun depend on its last or inner sound?",
+        "ru": "Зависит ли в твоём языке окончание существительного от его последнего или внутреннего звука?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Kazi hiyo inafanywaje badala yake? Eleza kwa maneno machache.",
+            "en": "What does the language do instead? Explain in a few words.",
+            "ru": "Чем это заменяется в языке? Объясни в нескольких словах."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mfano wa 1: neno na umbo lake lililobadilishwa, na tafsiri",
+                "en": "Example 1: a word and its changed form, with translation",
+                "ru": "Пример 1: слово и его изменённая форма, с переводом"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mfano wa 2 (sauti nyingine): neno na umbo lake, na tafsiri",
+                "en": "Example 2 (another sound): a word and its form, with translation",
+                "ru": "Пример 2 (другой звук): слово и его форма, с переводом"
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kituruki",
+            "en": "Turkish",
+            "ru": "турецком"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Nyumba",
+                "en": "A house",
+                "ru": "Дом"
+              },
+              "words": [
+                {
+                  "w": "ev",
+                  "g": {
+                    "sw": "nyumba",
+                    "en": "house",
+                    "ru": "дом"
+                  }
+                },
+                {
+                  "w": "evler",
+                  "g": {
+                    "sw": "nyumba (wingi)",
+                    "en": "houses",
+                    "ru": "дома"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Nyumba, nyumba (wingi).",
+                "en": "House, houses.",
+                "ru": "Дом, дома."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Kitabu",
+                "en": "A book",
+                "ru": "Книга"
+              },
+              "words": [
+                {
+                  "w": "kitap",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "book",
+                    "ru": "книга"
+                  }
+                },
+                {
+                  "w": "kitaplar",
+                  "g": {
+                    "sw": "vitabu",
+                    "en": "books",
+                    "ru": "книги"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Kitabu, vitabu.",
+                "en": "Book, books.",
+                "ru": "Книга, книги."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Kiambishi ni «-ler» au «-lar» kulingana na sauti ya ndani ya neno.",
+            "en": "The ending is “-ler” or “-lar” depending on the vowel inside the word.",
+            "ru": "Окончание «-ler» или «-lar» зависит от гласной внутри слова."
+          }
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "tone",
+      "old": null,
+      "feeds": [
+        "noun.tone_pattern"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Toni: je, toni inatofautisha maneno?",
+        "en": "Tone: does pitch tell words apart?",
+        "ru": "Тон: различает ли высота голоса слова?"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: toni (tone).",
+        "en": "Linguists call this: tone.",
+        "ru": "На языке лингвистов: тон (tone)."
+      },
+      "intro": {
+        "sw": "Katika lugha za toni, urefu wa sauti (juu, chini) hubadilisha maana ya neno hata kama herufi ni zile zile. Kwa Kichina «mā» (mama) na «mǎ» (farasi) ni maneno mawili tofauti kwa toni tu. Lugha nyingi za Kibantu pia zina toni.",
+        "en": "In tonal languages the pitch of the voice (high, low) changes the meaning of a word even when the letters are the same. In Chinese “mā” (mother) and “mǎ” (horse) are two different words by tone alone. Many Bantu languages also have tones.",
+        "ru": "В тональных языках высота голоса (высокий, низкий) меняет значение слова, даже если буквы те же. В китайском «mā» (мама) и «mǎ» (лошадь) — два разных слова только по тону. Во многих языках банту тоже есть тоны."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, toni (juu au chini) hubadilisha maana ya neno?",
+        "en": "In your language, does tone (high or low) change the meaning of a word?",
+        "ru": "Меняет ли в твоём языке тон (высокий или низкий) значение слова?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana: hakuna toni",
+          "en": "No: there is no tone",
+          "ru": "Нет: тона нет",
+          "detail": {
+            "sw": "Kuna mkazo (neno linasisitizwa)? Andika mfano.",
+            "en": "Is there stress (a syllable is stressed)? Write an example.",
+            "ru": "Есть ли ударение (слог выделяется)? Напиши пример."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo: toni hutofautisha maneno",
+          "en": "Yes: tone tells words apart",
+          "ru": "Да: тон различает слова",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Jozi ya maneno yanayotofautiana kwa toni tu: neno la 1 na tafsiri",
+                "en": "A pair of words that differ only in tone: word 1 and translation",
+                "ru": "Пара слов, различающихся только тоном: слово 1 и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Neno la 2 na tafsiri",
+                "en": "Word 2 and translation",
+                "ru": "Слово 2 и перевод"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kuna toni ngapi? (takriban)",
+                "en": "How many tones are there? (about)",
+                "ru": "Сколько тонов? (примерно)"
+              }
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "sw": "Ndiyo: toni pia hubadilisha sarufi (umoja / wingi, wakati)",
+          "en": "Yes: tone also changes grammar (singular / plural, tense)",
+          "ru": "Да: тон также меняет грамматику (единственное / множественное, время)",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mfano wa maneno mawili yanayotofautiana kwa toni, na maana yake ya kisarufi",
+                "en": "Two words that differ by tone, and their grammatical meaning",
+                "ru": "Два слова, различающихся тоном, и их грамматическое значение"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mfano wa pili",
+                "en": "A second example",
+                "ru": "Второй пример"
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kichina",
+            "en": "Chinese",
+            "ru": "китайском"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Mama",
+                "en": "Mother",
+                "ru": "Мама"
+              },
+              "words": [
+                {
+                  "w": "mā",
+                  "g": {
+                    "sw": "mama (toni ya juu)",
+                    "en": "mother (high tone)",
+                    "ru": "мама (высокий тон)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Mama.",
+                "en": "Mother.",
+                "ru": "Мама."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Farasi",
+                "en": "Horse",
+                "ru": "Лошадь"
+              },
+              "words": [
+                {
+                  "w": "mǎ",
+                  "g": {
+                    "sw": "farasi (toni inayoshuka na kupanda)",
+                    "en": "horse (falling-rising tone)",
+                    "ru": "лошадь (нисходяще-восходящий тон)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Farasi.",
+                "en": "Horse.",
+                "ru": "Лошадь."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Herufi ni zile zile, toni inabadilisha maana.",
+            "en": "The letters are the same, the tone changes the meaning.",
+            "ru": "Буквы те же, тон меняет значение."
+          }
+        }
+      ]
+    },
+    {
+      "id": "stress",
+      "old": null,
+      "feeds": [
+        "noun.stress_pattern"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Mkazo wa neno: je, unabaki mahali pamoja?",
+        "en": "Word stress: does it stay in one place?",
+        "ru": "Ударение: остаётся ли оно на одном месте?"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: mkazo (stress).",
+        "en": "Linguists call this: stress.",
+        "ru": "На языке лингвистов: ударение (stress)."
+      },
+      "intro": {
+        "sw": "Katika lugha nyingi sehemu moja ya neno hutamkwa kwa nguvu zaidi. Kwa Kiswahili mkazo huwa karibu na mwisho wa neno (sehemu ya pili kutoka mwisho). Kwa Kirusi mkazo unaweza kuhama: «рука́», «ру́ку», «на руке́».",
+        "en": "In many languages one part of a word is pronounced more strongly. In Swahili the stress is almost always on the second-to-last syllable. In Russian the stress can move: “рука́”, “ру́ку”, “на руке́”.",
+        "ru": "Во многих языках одна часть слова произносится сильнее. В суахили ударение почти всегда на предпоследнем слоге. В русском ударение может переходить: «рука́», «ру́ку», «на руке́»."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, mkazo uko wapi katika neno, na huhama neno linapobadilika?",
+        "en": "In your language, where is the stress in a word, and does it move when the word changes?",
+        "ru": "Где в твоём языке стоит ударение и переходит ли оно, когда слово меняется?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hakuna mkazo wa neno (kuna toni au urefu tu)",
+          "en": "No word stress (only tone or length)",
+          "ru": "Ударения нет (только тон или долгота)"
+        },
+        {
+          "id": "o2",
+          "sw": "Mkazo uko mahali pamoja kila wakati",
+          "en": "Stress is always in the same place",
+          "ru": "Ударение всегда на одном месте",
+          "detail": {
+            "sw": "Unasema wapi? (kwa mfano «sehemu ya pili kutoka mwisho»). Toa mifano miwili.",
+            "en": "Where is it? (for example “second-to-last syllable”). Give two examples.",
+            "ru": "Где оно? (например, «предпоследний слог»). Дай два примера."
+          }
+        },
+        {
+          "id": "o3",
+          "sw": "Mkazo hubadilika mahali (hutegemea neno)",
+          "en": "Stress moves (depends on the word)",
+          "ru": "Ударение меняет место (зависит от слова)",
+          "detail": {
+            "sw": "Toa neno moja na maumbo yake mawili yenye mkazo tofauti, na tafsiri.",
+            "en": "Give one word with two forms where the stress is different, with translation.",
+            "ru": "Дай одно слово и две его формы с разным ударением, с переводом."
+          }
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kirusi",
+            "en": "Russian",
+            "ru": "русском"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Mkono",
+                "en": "A hand",
+                "ru": "Рука"
+              },
+              "words": [
+                {
+                  "w": "рука́",
+                  "g": {
+                    "sw": "mkono (mkazo mwishoni)",
+                    "en": "hand (stress at the end)",
+                    "ru": "рука (ударение на конце)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Mkono.",
+                "en": "Hand.",
+                "ru": "Рука."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Naona mkono",
+                "en": "I see a hand",
+                "ru": "Я вижу руку"
+              },
+              "words": [
+                {
+                  "w": "ру́ку",
+                  "g": {
+                    "sw": "mkono (mkazo mwanzoni)",
+                    "en": "hand (stress at the start)",
+                    "ru": "руку (ударение в начале)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Mkono (anayetendewa).",
+                "en": "Hand (object).",
+                "ru": "Руку (вин. падеж)."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Mkazo huhama kutoka sehemu moja hadi nyingine neno linapobadilika.",
+            "en": "The stress moves from one syllable to another when the word changes.",
+            "ru": "Ударение переходит с одного слога на другой, когда слово меняется."
+          }
+        }
+      ]
+    },
+    {
+      "id": "countability",
+      "old": null,
+      "feeds": [
+        "noun.countability"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Vinavyohesabika na visivyohesabika",
+        "en": "Countable and uncountable",
+        "ru": "Исчисляемое и неисчисляемое"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: nomino zinazohesabika na zisizohesabika (countable / mass nouns).",
+        "en": "Linguists call this: countable and mass nouns.",
+        "ru": "На языке лингвистов: исчисляемые и неисчисляемые существительные (countable / mass nouns)."
+      },
+      "intro": {
+        "sw": "Vitu vingine vinahesabika moja moja: «vitabu vitatu». Vingine ni wingi usiogawanyika: «maji», «mchele». Kwa Kiingereza husemi «three waters» bali «three glasses of water»: unahitaji kipimo.",
+        "en": "Some things are counted one by one: “three books”. Others are a mass: “water”, “rice”. In English you say “three glasses of water”, not “three waters”: you need a measure.",
+        "ru": "Одни вещи считаются поштучно: «три книги». Другие — масса: «вода», «рис». В английском говорят “three glasses of water”, а не “three waters”: нужна мера."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, vitu kama maji au mchele vinahitaji kipimo (kikombe, kilo) unapovihesabu, tofauti na vitabu?",
+        "en": "In your language, do things like water or rice need a measure (a cup, a kilo) when you count them, unlike books?",
+        "ru": "Нужна ли в твоём языке мера (чашка, килограмм), когда считаешь такие вещи, как вода или рис, в отличие от книг?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Unasemaje «maji matatu»? Andika sentensi na tafsiri.",
+            "en": "How do you say “three waters”? Write the phrase and translation.",
+            "ru": "Как сказать «три воды»? Напиши фразу и перевод."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Vitabu vitatu»: sentensi na tafsiri",
+                "en": "“three books”: phrase and translation",
+                "ru": "«три книги»: фраза и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Glasi tatu za maji» (au «maji matatu» kama inawezekana): sentensi na tafsiri",
+                "en": "“three glasses of water” (or “three waters” if you can say that): phrase and translation",
+                "ru": "«три стакана воды» (или «три воды», если так можно): фраза и перевод"
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kiingereza",
+            "en": "English",
+            "ru": "английском"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Vitabu vitatu",
+                "en": "Three books",
+                "ru": "Три книги"
+              },
+              "words": [
+                {
+                  "w": "three",
+                  "g": {
+                    "sw": "tatu",
+                    "en": "three",
+                    "ru": "три"
+                  }
+                },
+                {
+                  "w": "books",
+                  "g": {
+                    "sw": "vitabu",
+                    "en": "books",
+                    "ru": "книги"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Vitabu vitatu.",
+                "en": "Three books.",
+                "ru": "Три книги."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Glasi tatu za maji",
+                "en": "Three glasses of water",
+                "ru": "Три стакана воды"
+              },
+              "words": [
+                {
+                  "w": "three",
+                  "g": {
+                    "sw": "tatu",
+                    "en": "three",
+                    "ru": "три"
+                  }
+                },
+                {
+                  "w": "glasses",
+                  "g": {
+                    "sw": "glasi",
+                    "en": "glasses",
+                    "ru": "стакана"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "of",
+                  "g": {
+                    "sw": "za",
+                    "en": "of",
+                    "ru": "из"
+                  }
+                },
+                {
+                  "w": "water",
+                  "g": {
+                    "sw": "maji",
+                    "en": "water",
+                    "ru": "вода"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Glasi tatu za maji.",
+                "en": "Three glasses of water.",
+                "ru": "Три стакана воды."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Kitabu kinahesabika moja moja; maji yanahitaji «glasi».",
+            "en": "A book is counted one by one; water needs “glasses”.",
+            "ru": "Книги считаются поштучно; воде нужны «стаканы»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "inherent-number",
+      "old": null,
+      "feeds": [
+        "noun.inherent_number"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Maneno ya wingi tu au umoja tu",
+        "en": "Words that are only plural or only singular",
+        "ru": "Слова только во множественном или только в единственном"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: nomino za wingi tu na umoja tu (plurale tantum / singulare tantum).",
+        "en": "Linguists call this: plural-only and singular-only nouns (plurale tantum / singulare tantum).",
+        "ru": "На языке лингвистов: pluralia tantum и singularia tantum."
+      },
+      "intro": {
+        "sw": "Maneno mengine hayana umbo la umoja: kwa Kiingereza «scissors» (mkasi), kwa Kirusi «очки» (miwani), «ножницы» (mkasi). Mengine hayana wingi: «milk» (maziwa).",
+        "en": "Some words have no singular form: English “scissors”, Russian “очки” (glasses), “ножницы” (scissors). Others have no plural: “milk”.",
+        "ru": "У некоторых слов нет формы единственного числа: английское “scissors”, русские «очки», «ножницы». У других нет множественного: “milk” (молоко)."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, kuna maneno yanayotumika katika wingi tu au umoja tu?",
+        "en": "In your language, are there words used only in the plural or only in the singular?",
+        "ru": "Есть ли в твоём языке слова, которые используются только во множественном или только в единственном числе?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Unasemaje «mkasi» au «miwani»? Andika neno na tafsiri, na ikiwa lina umoja, andika umoja.",
+            "en": "How do you say “scissors” or “glasses”? Write the word and translation, and if it has a singular, write it.",
+            "ru": "Как сказать «ножницы» или «очки»? Напиши слово и перевод, и если есть единственное число, напиши его."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Neno la wingi tu: neno na tafsiri",
+                "en": "A plural-only word: the word and translation",
+                "ru": "Слово только во множественном: слово и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Neno la umoja tu: neno na tafsiri",
+                "en": "A singular-only word: the word and translation",
+                "ru": "Слово только в единственном: слово и перевод"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mengine (kama yapo): maneno na tafsiri",
+                "en": "Others (if any): the words and translation",
+                "ru": "Другие (если есть): слова и перевод"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "collective",
+      "old": null,
+      "feeds": [
+        "noun.collective"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Maneno ya kikundi: neno moja kwa wengi",
+        "en": "Collective words: one word for a group",
+        "ru": "Собирательные слова: одно слово для группы"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: nomino za jumla (collective nouns).",
+        "en": "Linguists call this: collective nouns.",
+        "ru": "На языке лингвистов: собирательные существительные (collective nouns)."
+      },
+      "intro": {
+        "sw": "Neno moja linaweza kumaanisha kikundi: kwa Kirusi «листва» (majani yote ya mti), «молодёжь» (vijana). Katika Kiwelisi «coed» ni «miti» na «coeden» ni «mti mmoja»: kikundi ni neno la msingi, na moja hutengenezwa kutoka kwake.",
+        "en": "One word can mean a whole group: in Russian “листва” (all the leaves of a tree), “молодёжь” (young people). In Welsh “coed” is “trees” and “coeden” is “one tree”: the group is the basic word, and the single one is made from it.",
+        "ru": "Одно слово может означать целую группу: в русском «листва» (все листья дерева), «молодёжь». В валлийском «coed» — «деревья», а «coeden» — «одно дерево»: группа — основное слово, а единичное образуется от неё."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, kuna maneno yanayomaanisha kikundi kizima (kama «majani yote», «vijana»), na je, kuna umbo la «moja kati yake»?",
+        "en": "In your language, are there words that mean a whole group (like “all the leaves”, “young people”), and is there a form for “one of them”?",
+        "ru": "Есть ли в твоём языке слова, означающие целую группу (вроде «вся листва», «молодёжь»), и есть ли форма «один из них»?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Unasemaje «majani yote ya mti» au «vijana»? Andika neno na tafsiri.",
+            "en": "How do you say “all the leaves of a tree” or “young people”? Write the word and translation.",
+            "ru": "Как сказать «вся листва» или «молодёжь»? Напиши слово и перевод."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Neno la kikundi na tafsiri",
+                "en": "A group word and translation",
+                "ru": "Слово-группа и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Je, kuna umbo la «moja»? Neno na tafsiri (au «hakuna»)",
+                "en": "Is there a form for “one”? The word and translation (or “none”)",
+                "ru": "Есть ли форма «один»? Слово и перевод (или «нет»)"
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kiwelisi",
+            "en": "Welsh",
+            "ru": "валлийском"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Miti (kikundi)",
+                "en": "Trees (group)",
+                "ru": "Деревья (группа)"
+              },
+              "words": [
+                {
+                  "w": "coed",
+                  "g": {
+                    "sw": "miti, msitu (kikundi)",
+                    "en": "trees, wood (group)",
+                    "ru": "деревья, лес (группа)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Miti.",
+                "en": "Trees.",
+                "ru": "Деревья."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Mti mmoja",
+                "en": "One tree",
+                "ru": "Одно дерево"
+              },
+              "words": [
+                {
+                  "w": "coeden",
+                  "g": {
+                    "sw": "mti mmoja",
+                    "en": "one tree",
+                    "ru": "одно дерево"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Mti mmoja.",
+                "en": "One tree.",
+                "ru": "Одно дерево."
+              }
+            }
+          ],
+          "note": {
+            "sw": "«Moja» hutengenezwa kutoka neno la kikundi kwa kiambishi «-en».",
+            "en": "The single one is made from the group word with the ending “-en”.",
+            "ru": "Единичное образуется от слова-группы с окончанием «-en»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "proper-names",
+      "old": null,
+      "feeds": [
+        "noun.proper"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Majina ya watu na mahali ni tofauti na majina ya kawaida?",
+        "en": "Names of people and places differ from ordinary nouns?",
+        "ru": "Имена людей и названия мест отличаются от обычных существительных?"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: majina maalum (proper names).",
+        "en": "Linguists call this: proper names.",
+        "ru": "На языке лингвистов: имена собственные (proper names)."
+      },
+      "intro": {
+        "sw": "Katika lugha nyingi majina ya watu hayafuati kanuni zote za majina ya kawaida. Kwa Kiingereza «the book» lakini «John» (si «the John»): jina la mtu halitumii «the».",
+        "en": "In many languages names of people do not follow all the rules of ordinary nouns. In English “the book” but “John” (not “the John”): a personal name does not use “the”.",
+        "ru": "Во многих языках имена людей не подчиняются всем правилам обычных существительных. В английском “the book”, но “John” (не “the John”): имя не употребляется с “the”."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, majina ya watu au mahali yanatendewa tofauti kisarufi (kiambishi, ngeli, au neno la ziada)?",
+        "en": "In your language, are names of people or places treated differently by grammar (a prefix, a class, or an extra word)?",
+        "ru": "Обращается ли твой язык с именами людей или названиями мест иначе, чем с обычными словами (приставка, класс или лишнее слово)?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Andika sentensi moja yenye jina la mtu na tafsiri.",
+            "en": "Write one sentence with a personal name and translation.",
+            "ru": "Напиши одну фразу с именем человека и переводом."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Sentensi yenye jina la mtu (kwa mfano «Juma amekuja») na tafsiri",
+                "en": "A sentence with a personal name (for example “Juma has come”) and translation",
+                "ru": "Фраза с именем человека (например «Джума пришёл») и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Sentensi yenye jina la kawaida (kwa mfano «mtoto amekuja») na tafsiri",
+                "en": "A sentence with an ordinary noun (for example “the child has come”) and translation",
+                "ru": "Фраза с обычным существительным (например «ребёнок пришёл») и перевод"
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kiingereza",
+            "en": "English",
+            "ru": "английском"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Kitu",
+                "en": "A thing",
+                "ru": "Вещь"
+              },
+              "words": [
+                {
+                  "w": "the",
+                  "g": {
+                    "sw": "(kiambishi)",
+                    "en": "(article)",
+                    "ru": "(артикль)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "book",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "book",
+                    "ru": "книга"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Kitabu.",
+                "en": "The book.",
+                "ru": "Книга."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Jina la mtu",
+                "en": "A person’s name",
+                "ru": "Имя человека"
+              },
+              "words": [
+                {
+                  "w": "John",
+                  "g": {
+                    "sw": "Yohana",
+                    "en": "John",
+                    "ru": "Джон"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Yohana (bila «the»).",
+                "en": "John (no “the”).",
+                "ru": "Джон (без “the”)."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Jina la mtu halipati «the».",
+            "en": "A personal name does not take “the”.",
+            "ru": "Имя не берёт “the”."
+          }
+        }
+      ]
+    },
+    {
+      "id": "abstract-nouns",
+      "old": null,
+      "feeds": [
+        "noun.abstract"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Maneno ya dhana (upendo, utoto) yana kiambishi chake?",
+        "en": "Abstract words (love, childhood) have their own marker?",
+        "ru": "У абстрактных слов (любовь, детство) есть свой показатель?"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: nomino za dhahania (abstract nouns).",
+        "en": "Linguists call this: abstract nouns.",
+        "ru": "На языке лингвистов: абстрактные существительные (abstract nouns)."
+      },
+      "intro": {
+        "sw": "Maneno ya dhana (kitu usichoweza kugusa) mara nyingi yana kiambishi maalum au ngeli yao. Kwa Kiswahili «utoto» (maisha ya mtoto), «upendo» (kupenda), «uzuri» (kuwa mzuri): yote yanaanza na «u-».",
+        "en": "Words for ideas (something you cannot touch) often have their own marker or class. In Swahili “utoto” (childhood), “upendo” (love), “uzuri” (beauty): all start with “u-”.",
+        "ru": "Слова для понятий (того, что нельзя потрогать) часто имеют свой показатель или класс. В суахили «utoto» (детство), «upendo» (любовь), «uzuri» (красота): все начинаются с «u-»."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, maneno ya dhana (upendo, utoto, uzuri) yana kiambishi au umbo maalum?",
+        "en": "In your language, do words for ideas (love, childhood, beauty) have a special marker or form?",
+        "ru": "Есть ли в твоём языке особый показатель или форма у слов-понятий (любовь, детство, красота)?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Unasemaje «upendo» na «utoto»? Andika maneno na tafsiri.",
+            "en": "How do you say “love” and “childhood”? Write the words and translation.",
+            "ru": "Как сказать «любовь» и «детство»? Напиши слова и перевод."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Upendo»: neno na tafsiri",
+                "en": "“love”: the word and translation",
+                "ru": "«любовь»: слово и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Utoto»: neno na tafsiri",
+                "en": "“childhood”: the word and translation",
+                "ru": "«детство»: слово и перевод"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kiambishi ni kipi?",
+                "en": "What is the marker?",
+                "ru": "Какой это показатель?"
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kiswahili",
+            "en": "Swahili",
+            "ru": "суахили"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Upendo",
+                "en": "Love",
+                "ru": "Любовь"
+              },
+              "words": [
+                {
+                  "w": "upendo",
+                  "g": {
+                    "sw": "upendo (dhana)",
+                    "en": "love (idea)",
+                    "ru": "любовь (понятие)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Upendo.",
+                "en": "Love.",
+                "ru": "Любовь."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Utoto",
+                "en": "Childhood",
+                "ru": "Детство"
+              },
+              "words": [
+                {
+                  "w": "utoto",
+                  "g": {
+                    "sw": "utoto (dhana)",
+                    "en": "childhood (idea)",
+                    "ru": "детство (понятие)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Utoto.",
+                "en": "Childhood.",
+                "ru": "Детство."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Maneno ya dhana yanaanza na «u-».",
+            "en": "Words for ideas start with “u-”.",
+            "ru": "Слова-понятия начинаются с «u-»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "special-types",
+      "old": null,
+      "feeds": [
+        "noun.special_type"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Makundi maalum: jamaa, mahali, wakati, vipimo",
+        "en": "Special groups: relatives, places, times, measures",
+        "ru": "Особые группы: родственники, места, время, меры"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: nomino za kipekee (relational, locative, temporal nouns).",
+        "en": "Linguists call this: special noun types (relational, locative, temporal nouns).",
+        "ru": "На языке лингвистов: особые разряды существительных (relational, locative, temporal nouns)."
+      },
+      "intro": {
+        "sw": "Katika lugha nyingi maneno ya jamaa (baba, mama), mahali (nyumbani, kijijini), wakati (jana, asubuhi) au vipimo (kilo, lita) hufuata sheria tofauti na maneno mengine. Kwa mfano yanaweza kukosa wingi, au kutumia kiambishi maalum.",
+        "en": "In many languages words for relatives (father, mother), places (at home, in the village), time (yesterday, morning) or measures (kilo, litre) follow different rules from other words. For example they may have no plural or use a special marker.",
+        "ru": "Во многих языках слова для родственников (отец, мать), мест (дома, в деревне), времени (вчера, утро) или мер (килограмм, литр) подчиняются другим правилам, чем остальные. Например, у них может не быть множественного числа или быть особый показатель."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, maneno ya jamaa, mahali, wakati au vipimo yanafuata sheria tofauti za sarufi?",
+        "en": "In your language, do words for relatives, places, time or measures follow different grammar rules?",
+        "ru": "Подчиняются ли в твоём языке слова для родственников, мест, времени или мер другим грамматическим правилам?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Kazi hiyo inafanywaje badala yake? Eleza kwa maneno machache.",
+            "en": "What does the language do instead? Explain in a few words.",
+            "ru": "Чем это заменяется в языке? Объясни в нескольких словах."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Makundi gani ni tofauti? (orodhesha)",
+                "en": "Which groups are different? (list)",
+                "ru": "Какие группы особые? (перечисли)"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mfano wa kundi la 1: neno, sheria, tafsiri",
+                "en": "Example of group 1: the word, the rule, translation",
+                "ru": "Пример группы 1: слово, правило, перевод"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mfano wa kundi la 2: neno, sheria, tafsiri",
+                "en": "Example of group 2: the word, the rule, translation",
+                "ru": "Пример группы 2: слово, правило, перевод"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "possession-type",
+      "old": null,
+      "feeds": [
+        "noun.possession_type"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "«Changu» kwa kitu unachoweza kutoa na kwa kisichoweza",
+        "en": "“Mine” for things you can give away and things you cannot",
+        "ru": "«Мой» для того, что можно отдать, и для того, что нельзя"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: umiliki unaoweza na usioweza kutengwa (alienable / inalienable possession).",
+        "en": "Linguists call this: alienable and inalienable possession.",
+        "ru": "На языке лингвистов: отчуждаемая и неотчуждаемая принадлежность (alienable / inalienable possession)."
+      },
+      "intro": {
+        "sw": "Katika lugha nyingine «nyumba yangu» (unaweza kuiuza) na «mkono wangu» au «baba yangu» (hauwezi kutenganishwa nawe) husemwa kwa njia tofauti: kwa mfano, katika kimoja kiambishi huungana na neno, katika kingine ni neno tofauti.",
+        "en": "In some languages “my house” (you can sell it) and “my hand” or “my father” (cannot be separated from you) are said in different ways: for example, in one the ending joins the word, in the other it is a separate word.",
+        "ru": "В некоторых языках «мой дом» (его можно продать) и «моя рука» или «мой отец» (неотделимо от тебя) говорятся по-разному: например, в одном случае окончание присоединяется к слову, в другом это отдельное слово."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, «nyumba yangu» na «mkono wangu» / «baba yangu» husemwa kwa njia tofauti?",
+        "en": "In your language, are “my house” and “my hand” / “my father” said in different ways?",
+        "ru": "Говорятся ли в твоём языке «мой дом» и «моя рука» / «мой отец» по-разному?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Andika «nyumba yangu», «mkono wangu» na «baba yangu» na tafsiri, ili tuone.",
+            "en": "Write “my house”, “my hand” and “my father” with translation, so we can see.",
+            "ru": "Напиши «мой дом», «моя рука» и «мой отец» с переводом, чтобы мы увидели."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Nyumba yangu»: sentensi na tafsiri",
+                "en": "“my house”: the phrase and translation",
+                "ru": "«мой дом»: фраза и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Mkono wangu»: sentensi na tafsiri",
+                "en": "“my hand”: the phrase and translation",
+                "ru": "«моя рука»: фраза и перевод"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Baba yangu»: sentensi na tafsiri",
+                "en": "“my father”: the phrase and translation",
+                "ru": "«мой отец»: фраза и перевод"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "possession-class",
+      "old": null,
+      "feeds": [
+        "noun.possession_class"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Maneno tofauti ya «changu» kwa chakula, kinywaji, vitu",
+        "en": "Different words for “my” for food, drink, things",
+        "ru": "Разные слова «мой» для еды, питья, вещей"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: ngeli za umiliki (possessive classes).",
+        "en": "Linguists call this: possessive classes.",
+        "ru": "На языке лингвистов: классы принадлежности (possessive classes)."
+      },
+      "intro": {
+        "sw": "Katika lugha nyingine za visiwa vya Pasifiki «changu» kwa chakula («chakula changu»), kwa kinywaji na kwa vitu vingine huwa na neno tofauti. Lugha nyingi duniani zina neno moja tu.",
+        "en": "In some languages of the Pacific islands “my” for food (“my food”), for drink and for other things is a different word. Most languages of the world have only one.",
+        "ru": "В некоторых языках островов Тихого океана «мой» для еды («моя еда»), для питья и для других вещей — разные слова. В большинстве языков мира только одно."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, kuna maneno tofauti ya «changu» kulingana na aina ya kitu (chakula, kinywaji, vitu)?",
+        "en": "In your language, are there different words for “my” depending on the kind of thing (food, drink, objects)?",
+        "ru": "Есть ли в твоём языке разные слова «мой» в зависимости от вида предмета (еда, питьё, вещи)?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Kazi hiyo inafanywaje badala yake? Eleza kwa maneno machache.",
+            "en": "What does the language do instead? Explain in a few words.",
+            "ru": "Чем это заменяется в языке? Объясни в нескольких словах."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Chakula changu»: sentensi na tafsiri",
+                "en": "“my food”: phrase and translation",
+                "ru": "«моя еда»: фраза и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Kinywaji changu»: sentensi na tafsiri",
+                "en": "“my drink”: phrase and translation",
+                "ru": "«моё питьё»: фраза и перевод"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Kitu changu» (kwa mfano kitabu): sentensi na tafsiri",
+                "en": "“my thing” (for example a book): phrase and translation",
+                "ru": "«моя вещь» (например книга): фраза и перевод"
+              }
+            }
+          ]
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "honorific",
+      "old": null,
+      "feeds": [
+        "noun.honorific"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Maneno ya heshima",
+        "en": "Words of respect",
+        "ru": "Слова почтения"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: heshima ya kisarufi (honorifics).",
+        "en": "Linguists call this: honorifics.",
+        "ru": "На языке лингвистов: почтительные формы (honorifics)."
+      },
+      "intro": {
+        "sw": "Katika lugha nyingine mtu mmoja mzee au mwenye heshima huitwa kwa wingi. Kwa Kiswahili: «Baba amekuja» (baba amefika) lakini «Baba wamekuja» (baba, kwa heshima). Mara nyingi hutumika kwa wazee na viongozi.",
+        "en": "In some languages one respected or elderly person is spoken of in the plural. In Swahili: “Baba amekuja” (father has come) but “Baba wamekuja” (father, with respect). It is often used for elders and leaders.",
+        "ru": "В некоторых языках об одном уважаемом или пожилом человеке говорят во множественном числе. В суахили: «Baba amekuja» (отец пришёл), но «Baba wamekuja» (отец, с почтением). Так часто говорят о старших и руководителях."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, kuna umbo maalum la heshima kwa wazee (kwa mfano wingi kwa mtu mmoja)?",
+        "en": "In your language, is there a special respectful form for elders (for example a plural for one person)?",
+        "ru": "Есть ли в твоём языке особая форма почтения к старшим (например, множественное число для одного человека)?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Kazi hiyo inafanywaje badala yake? Eleza kwa maneno machache.",
+            "en": "What does the language do instead? Explain in a few words.",
+            "ru": "Чем это заменяется в языке? Объясни в нескольких словах."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Sentensi ya kawaida («Baba amekuja») na tafsiri",
+                "en": "A plain sentence (“Father has come”) and translation",
+                "ru": "Обычная фраза («Отец пришёл») и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Sentensi ya heshima (yule yule baba) na tafsiri",
+                "en": "The respectful sentence (the same father) and translation",
+                "ru": "Почтительная фраза (тот же отец) и перевод"
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kiswahili",
+            "en": "Swahili",
+            "ru": "суахили"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Kawaida",
+                "en": "Plain",
+                "ru": "Обычно"
+              },
+              "words": [
+                {
+                  "w": "Baba",
+                  "g": {
+                    "sw": "baba",
+                    "en": "father",
+                    "ru": "отец"
+                  }
+                },
+                {
+                  "w": "amekuja",
+                  "g": {
+                    "sw": "amekuja (yeye mmoja)",
+                    "en": "has come (he, one)",
+                    "ru": "пришёл (он, один)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Baba amekuja.",
+                "en": "Father has come.",
+                "ru": "Отец пришёл."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Kwa heshima",
+                "en": "With respect",
+                "ru": "С почтением"
+              },
+              "words": [
+                {
+                  "w": "Baba",
+                  "g": {
+                    "sw": "baba",
+                    "en": "father",
+                    "ru": "отец"
+                  }
+                },
+                {
+                  "w": "wamekuja",
+                  "g": {
+                    "sw": "wamekuja (wingi kwa heshima)",
+                    "en": "have come (plural for respect)",
+                    "ru": "пришли (мн. из почтения)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Baba (kwa heshima) amekuja.",
+                "en": "Father (respectfully) has come.",
+                "ru": "Отец (почтительно) пришёл."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Mtu ni mmoja tu, lakini kitenzi kiko katika wingi kwa heshima.",
+            "en": "The person is one, but the verb is in the plural out of respect.",
+            "ru": "Человек один, но глагол во множественном числе из почтения."
+          }
+        }
+      ]
+    },
+    {
+      "id": "invariable",
+      "old": null,
+      "feeds": [
+        "noun.invariable"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Maneno yasiyobadilika kamwe",
+        "en": "Words that never change",
+        "ru": "Слова, которые никогда не меняются"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: nomino zisizobadilika (indeclinable nouns).",
+        "en": "Linguists call this: indeclinable nouns.",
+        "ru": "На языке лингвистов: несклоняемые существительные (indeclinable nouns)."
+      },
+      "intro": {
+        "sw": "Katika lugha zenye mabadiliko ya maneno, kuna maneno machache yasiyobadilika, mara nyingi ya kuazima. Kwa Kirusi «пальто» (koti) na «кофе» (kahawa): «новое пальто», «в новом пальто» (neno «пальто» halibadiliki, bali «новое» ndilo).",
+        "en": "In languages where words change, a few words never change, often borrowed ones. In Russian “пальто” (coat) and “кофе” (coffee): “новое пальто”, “в новом пальто” (“пальто” does not change, only “новое” does).",
+        "ru": "В языках, где слова меняются, есть слова, которые не меняются совсем, часто заимствованные. В русском «пальто» и «кофе»: «новое пальто», «в новом пальто» (слово «пальто» не меняется, меняется только «новое»)."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, kuna maneno ambayo hayabadiliki hata kidogo (hayana wingi wala viambishi)?",
+        "en": "In your language, are there words that never change at all (no plural, no endings)?",
+        "ru": "Есть ли в твоём языке слова, которые не меняются совсем (ни множественного числа, ни окончаний)?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Kazi hiyo inafanywaje badala yake? Eleza kwa maneno machache.",
+            "en": "What does the language do instead? Explain in a few words.",
+            "ru": "Чем это заменяется в языке? Объясни в нескольких словах."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Neno la 1 lisilobadilika, na tafsiri",
+                "en": "A word that never changes, with translation",
+                "ru": "Неизменяемое слово 1 и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Sentensi yenye neno hilo, na tafsiri",
+                "en": "A sentence with that word, and translation",
+                "ru": "Фраза с этим словом и перевод"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mara nyingi ni maneno ya aina gani? (kwa mfano ya kuazima)",
+                "en": "What kind of words are they usually? (for example borrowed)",
+                "ru": "Какие это обычно слова? (например, заимствованные)"
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kirusi",
+            "en": "Russian",
+            "ru": "русском"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Koti jipya",
+                "en": "A new coat",
+                "ru": "Новое пальто"
+              },
+              "words": [
+                {
+                  "w": "новое",
+                  "g": {
+                    "sw": "jipya",
+                    "en": "new",
+                    "ru": "новое"
+                  }
+                },
+                {
+                  "w": "пальто",
+                  "g": {
+                    "sw": "koti (halibadiliki)",
+                    "en": "coat (does not change)",
+                    "ru": "пальто (не меняется)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Koti jipya.",
+                "en": "A new coat.",
+                "ru": "Новое пальто."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Katika koti jipya",
+                "en": "In a new coat",
+                "ru": "В новом пальто"
+              },
+              "words": [
+                {
+                  "w": "в",
+                  "g": {
+                    "sw": "katika",
+                    "en": "in",
+                    "ru": "в"
+                  }
+                },
+                {
+                  "w": "новом",
+                  "g": {
+                    "sw": "jipya (limebadilika)",
+                    "en": "new (changed)",
+                    "ru": "новом (изменилось)"
+                  }
+                },
+                {
+                  "w": "пальто",
+                  "g": {
+                    "sw": "koti (halibadiliki)",
+                    "en": "coat (does not change)",
+                    "ru": "пальто (не меняется)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Katika koti jipya.",
+                "en": "In a new coat.",
+                "ru": "В новом пальто."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Neno «пальто» ni lile lile; maneno yaliyo karibu yanabadilika.",
+            "en": "The word “пальто” stays the same; the words around it change.",
+            "ru": "Слово «пальто» то же самое; слова рядом меняются."
+          }
+        }
+      ]
+    },
+    {
+      "id": "regularity",
+      "old": null,
+      "feeds": [
+        "noun.regularity"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Maneno ya kawaida na yasiyo ya kawaida",
+        "en": "Regular and irregular nouns",
+        "ru": "Правильные и неправильные существительные"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: nomino za kawaida na zisizo za kawaida (regular / irregular).",
+        "en": "Linguists call this: regular and irregular nouns.",
+        "ru": "На языке лингвистов: правильные и неправильные существительные (regular / irregular)."
+      },
+      "intro": {
+        "sw": "Maneno mengi hufuata kanuni moja: Kiingereza «book» → «books». Machache hubadilika kwa njia ya pekee: «foot» → «feet», «child» → «children». Kwa Kirusi «человек» → «люди».",
+        "en": "Most words follow one rule: English “book” → “books”. A few change in their own special way: “foot” → “feet”, “child” → “children”. In Russian “человек” → “люди”.",
+        "ru": "Большинство слов подчиняются одному правилу: английское “book” → “books”. Некоторые меняются особым образом: “foot” → “feet”, “child” → “children”. В русском «человек» → «люди»."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, kuna maneno machache yanayobadilika kwa njia ya pekee, isiyofuata kanuni ya kawaida?",
+        "en": "In your language, are there a few words that change in a special way, not following the usual rule?",
+        "ru": "Есть ли в твоём языке слова, которые меняются особым образом, не по общему правилу?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Kazi hiyo inafanywaje badala yake? Eleza kwa maneno machache.",
+            "en": "What does the language do instead? Explain in a few words.",
+            "ru": "Чем это заменяется в языке? Объясни в нескольких словах."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Neno la 1: umoja na wingi (au maumbo mengine), na tafsiri",
+                "en": "Word 1: singular and plural (or other forms), with translation",
+                "ru": "Слово 1: единственное и множественное (или другие формы), с переводом"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Neno la 2: umoja na wingi, na tafsiri",
+                "en": "Word 2: singular and plural, with translation",
+                "ru": "Слово 2: единственное и множественное, с переводом"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Maneno kama haya ni mengi au machache?",
+                "en": "Are such words many or few?",
+                "ru": "Таких слов много или мало?"
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kiingereza",
+            "en": "English",
+            "ru": "английском"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Kawaida",
+                "en": "Regular",
+                "ru": "Правильное"
+              },
+              "words": [
+                {
+                  "w": "book",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "book",
+                    "ru": "книга"
+                  }
+                },
+                {
+                  "w": "books",
+                  "g": {
+                    "sw": "vitabu",
+                    "en": "books",
+                    "ru": "книги"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Kitabu, vitabu.",
+                "en": "Book, books.",
+                "ru": "Книга, книги."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Isiyo ya kawaida",
+                "en": "Irregular",
+                "ru": "Неправильное"
+              },
+              "words": [
+                {
+                  "w": "child",
+                  "g": {
+                    "sw": "mtoto",
+                    "en": "child",
+                    "ru": "ребёнок"
+                  }
+                },
+                {
+                  "w": "children",
+                  "g": {
+                    "sw": "watoto",
+                    "en": "children",
+                    "ru": "дети"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Mtoto, watoto.",
+                "en": "Child, children.",
+                "ru": "Ребёнок, дети."
+              }
+            }
+          ],
+          "note": {
+            "sw": "«Books» hufuata kanuni ya «-s»; «children» hapana.",
+            "en": "“books” follows the “-s” rule; “children” does not.",
+            "ru": "«books» следует правилу «-s»; «children» нет."
+          }
+        }
+      ]
+    },
+    {
+      "id": "derivation",
+      "old": null,
+      "feeds": [
+        "noun.derivation"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Majina yanayotengenezwa kutoka maneno mengine",
+        "en": "Nouns made from other words",
+        "ru": "Существительные, образованные от других слов"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: uundaji wa maneno (derivation).",
+        "en": "Linguists call this: derivation.",
+        "ru": "На языке лингвистов: словообразование (derivation)."
+      },
+      "intro": {
+        "sw": "Katika lugha nyingi majina hutengenezwa kutoka vitenzi au vivumishi kwa kiambishi. Kwa Kiswahili: «kuimba» (kuimba) → «mwimbaji» (mtu anayeimba); «-zuri» (nzuri) → «uzuri» (urembo).",
+        "en": "In many languages nouns are made from verbs or adjectives with an affix. In Swahili: “kuimba” (to sing) → “mwimbaji” (a singer); “-zuri” (good, beautiful) → “uzuri” (beauty).",
+        "ru": "Во многих языках существительные образуются от глаголов или прилагательных с помощью аффикса. В суахили: «kuimba» (петь) → «mwimbaji» (певец); «-zuri» (красивый) → «uzuri» (красота)."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, majina yanatengenezwa kutoka vitenzi au vivumishi kwa viambishi?",
+        "en": "In your language, are nouns made from verbs or adjectives with affixes?",
+        "ru": "Образуются ли в твоём языке существительные от глаголов или прилагательных с помощью аффиксов?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Kazi hiyo inafanywaje badala yake? Eleza kwa maneno machache.",
+            "en": "What does the language do instead? Explain in a few words.",
+            "ru": "Чем это заменяется в языке? Объясни в нескольких словах."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kitenzi «kuimba» na mtu anayeimba: maneno na tafsiri",
+                "en": "The verb “to sing” and the person who sings: the words and translation",
+                "ru": "Глагол «петь» и тот, кто поёт: слова и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kivumishi «-zuri» na jina la ubora: maneno na tafsiri",
+                "en": "The adjective “beautiful” and the noun of the quality: the words and translation",
+                "ru": "Прилагательное «красивый» и существительное качества: слова и перевод"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Viambishi ni vipi?",
+                "en": "What are the affixes?",
+                "ru": "Какие это аффиксы?"
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kiswahili",
+            "en": "Swahili",
+            "ru": "суахили"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Mwimbaji",
+                "en": "A singer",
+                "ru": "Певец"
+              },
+              "words": [
+                {
+                  "w": "kuimba",
+                  "g": {
+                    "sw": "kuimba",
+                    "en": "to sing",
+                    "ru": "петь"
+                  }
+                },
+                {
+                  "w": "mwimbaji",
+                  "g": {
+                    "sw": "mwimbaji (mtu anayeimba)",
+                    "en": "singer (a person who sings)",
+                    "ru": "певец (тот, кто поёт)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Kuimba, mwimbaji.",
+                "en": "To sing, a singer.",
+                "ru": "Петь, певец."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Uzuri",
+                "en": "Beauty",
+                "ru": "Красота"
+              },
+              "words": [
+                {
+                  "w": "-zuri",
+                  "g": {
+                    "sw": "-zuri",
+                    "en": "beautiful",
+                    "ru": "красивый"
+                  }
+                },
+                {
+                  "w": "uzuri",
+                  "g": {
+                    "sw": "uzuri (jina)",
+                    "en": "beauty (noun)",
+                    "ru": "красота (сущ.)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Mzuri, uzuri.",
+                "en": "Beautiful, beauty.",
+                "ru": "Красивый, красота."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Viambishi «mw-…-ji» na «u-» vinatengeneza majina.",
+            "en": "The affixes “mw-…-ji” and “u-” make nouns.",
+            "ru": "Аффиксы «mw-…-ji» и «u-» образуют существительные."
+          }
+        }
+      ],
+      "optional": true
     },
     {
       "id": "number",
@@ -1122,6 +4032,254 @@
       ]
     },
     {
+      "id": "plural-way",
+      "old": null,
+      "feeds": [
+        "noun.number.way"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Wingi huundwaje?",
+        "en": "How is the plural made?",
+        "ru": "Как образуется множественное число?"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: njia ya kuunda wingi (marking strategy).",
+        "en": "Linguists call this: how the plural is marked.",
+        "ru": "На языке лингвистов: способ образования множественного числа (marking strategy)."
+      },
+      "intro": {
+        "sw": "Lugha zina njia tofauti za kuunda wingi: kiambishi mwishoni («book» → «books»), kiambishi mwanzoni («kitabu» → «vitabu»), kubadilisha sauti ndani («foot» → «feet»), kurudia neno (Kimalei «orang» → «orang-orang» ni «watu»), neno la ziada («wengi»), au toni.",
+        "en": "Languages make the plural in different ways: an ending (“book” → “books”), a prefix (“kitabu” → “vitabu”), a change inside the word (“foot” → “feet”), repeating the word (Malay “orang” → “orang-orang”, “people”), an extra word (“many”), or tone.",
+        "ru": "Языки образуют множественное по-разному: окончанием («book» → «books»), приставкой («kitabu» → «vitabu»), изменением звука внутри слова («foot» → «feet»), повтором слова (малайское «orang» → «orang-orang», «люди»), дополнительным словом («много») или тоном."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Wingi huundwaje katika lugha yako (njia kuu)?",
+        "en": "How is the plural made in your language (the main way)?",
+        "ru": "Как образуется множественное в твоём языке (основной способ)?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Kiambishi mwishoni (mwisho wa neno)",
+          "en": "An ending (at the end of the word)",
+          "ru": "Окончание (в конце слова)",
+          "detail": {
+            "sw": "Toa mfano mmoja na tafsiri.",
+            "en": "Give one example with translation.",
+            "ru": "Дай один пример с переводом."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Kiambishi mwanzoni (kabla ya neno)",
+          "en": "A prefix (before the word)",
+          "ru": "Приставка (перед словом)",
+          "detail": {
+            "sw": "Toa mfano mmoja na tafsiri.",
+            "en": "Give one example with translation.",
+            "ru": "Дай один пример с переводом."
+          }
+        },
+        {
+          "id": "o3",
+          "sw": "Kubadilisha sauti ndani ya neno",
+          "en": "A change of sound inside the word",
+          "ru": "Изменение звука внутри слова",
+          "detail": {
+            "sw": "Toa mfano mmoja na tafsiri.",
+            "en": "Give one example with translation.",
+            "ru": "Дай один пример с переводом."
+          }
+        },
+        {
+          "id": "o4",
+          "sw": "Kurudia neno",
+          "en": "Repeating the word",
+          "ru": "Повтор слова",
+          "detail": {
+            "sw": "Toa mfano mmoja na tafsiri.",
+            "en": "Give one example with translation.",
+            "ru": "Дай один пример с переводом."
+          }
+        },
+        {
+          "id": "o5",
+          "sw": "Neno la ziada (kama «wengi»)",
+          "en": "An extra word (like “many”)",
+          "ru": "Дополнительное слово (вроде «много»)",
+          "detail": {
+            "sw": "Toa mfano mmoja na tafsiri.",
+            "en": "Give one example with translation.",
+            "ru": "Дай один пример с переводом."
+          }
+        },
+        {
+          "id": "o6",
+          "sw": "Toni",
+          "en": "Tone",
+          "ru": "Тон",
+          "detail": {
+            "sw": "Toa mfano mmoja na tafsiri.",
+            "en": "Give one example with translation.",
+            "ru": "Дай один пример с переводом."
+          }
+        },
+        {
+          "id": "o7",
+          "sw": "Njia nyingi (hutegemea neno)",
+          "en": "Several ways (depends on the word)",
+          "ru": "Несколько способов (зависит от слова)",
+          "detail": {
+            "sw": "Eleza njia mbili kuu kwa mifano miwili.",
+            "en": "Describe the two main ways with two examples.",
+            "ru": "Опиши два основных способа с двумя примерами."
+          }
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Lugha mbalimbali",
+            "en": "Various languages",
+            "ru": "разных языках"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Kiambishi mwishoni (Kiingereza)",
+                "en": "An ending (English)",
+                "ru": "Окончание (английский)"
+              },
+              "words": [
+                {
+                  "w": "book",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "book",
+                    "ru": "книга"
+                  }
+                },
+                {
+                  "w": "books",
+                  "g": {
+                    "sw": "vitabu",
+                    "en": "books",
+                    "ru": "книги"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Kitabu, vitabu.",
+                "en": "Book, books.",
+                "ru": "Книга, книги."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Kiambishi mwanzoni (Kiswahili)",
+                "en": "A prefix (Swahili)",
+                "ru": "Приставка (суахили)"
+              },
+              "words": [
+                {
+                  "w": "kitabu",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "book",
+                    "ru": "книга"
+                  }
+                },
+                {
+                  "w": "vitabu",
+                  "g": {
+                    "sw": "vitabu",
+                    "en": "books",
+                    "ru": "книги"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Kitabu, vitabu.",
+                "en": "Book, books.",
+                "ru": "Книга, книги."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Sauti ndani (Kiingereza)",
+                "en": "Change inside (English)",
+                "ru": "Изменение внутри (английский)"
+              },
+              "words": [
+                {
+                  "w": "foot",
+                  "g": {
+                    "sw": "mguu",
+                    "en": "foot",
+                    "ru": "нога"
+                  }
+                },
+                {
+                  "w": "feet",
+                  "g": {
+                    "sw": "miguu",
+                    "en": "feet",
+                    "ru": "ноги"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Mguu, miguu.",
+                "en": "Foot, feet.",
+                "ru": "Нога, ноги."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Kurudia (Kimalei)",
+                "en": "Repeating (Malay)",
+                "ru": "Повтор (малайский)"
+              },
+              "words": [
+                {
+                  "w": "orang",
+                  "g": {
+                    "sw": "mtu",
+                    "en": "person",
+                    "ru": "человек"
+                  }
+                },
+                {
+                  "w": "orang-orang",
+                  "g": {
+                    "sw": "watu",
+                    "en": "people",
+                    "ru": "люди"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Mtu, watu.",
+                "en": "Person, people.",
+                "ru": "Человек, люди."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Njia nne tofauti za kuunda wingi.",
+            "en": "Four different ways of making the plural.",
+            "ru": "Четыре разных способа образования множественного числа."
+          }
+        }
+      ]
+    },
+    {
       "id": "case",
       "old": null,
       "feeds": [
@@ -1350,6 +4508,1540 @@
             "sw": "Neno la kwanza ni «Mann» katika sentensi zote mbili, lakini «der» na «den» zinaonyesha nani anamwona nani.",
             "en": "“Mann” stands first in both sentences, but “der” and “den” show who sees whom.",
             "ru": "Слово «Mann» стоит первым в обоих предложениях, но «der» и «den» показывают, кто кого видит."
+          }
+        }
+      ]
+    },
+    {
+      "id": "definiteness",
+      "old": null,
+      "feeds": [
+        "noun.definiteness"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Neno linajulikana au la: «kitabu» na «kitabu hicho»",
+        "en": "Known or not: “a book” and “the book”",
+        "ru": "Определённость: «книга» и «та самая книга»"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: ujulikanaji (definiteness), mara nyingi kwa viambishi (articles).",
+        "en": "Linguists call this: definiteness, often shown by articles.",
+        "ru": "На языке лингвистов: определённость (definiteness), часто показывается артиклями (articles)."
+      },
+      "intro": {
+        "sw": "Kwa Kiingereza kuna «a book» (kitabu kimoja, chochote) na «the book» (kitabu kinachojulikana). Kwa Kiarabu kiambishi «al-» kinaongezwa mwanzoni: «kitāb» (kitabu) na «al-kitāb» (kitabu hicho). Kwa Kibulgaria kiambishi huongezwa mwishoni: «книга» na «книгата». Kiswahili hakina.",
+        "en": "In English there is “a book” (any book) and “the book” (a known one). In Arabic “al-” is added at the start: “kitāb” (a book) and “al-kitāb” (the book). In Bulgarian it is added at the end: “книга” and “книгата”. Swahili has none.",
+        "ru": "В английском есть “a book” (любая книга) и “the book” (известная). В арабском «al-» добавляется в начале: «kitāb» (книга) и «al-kitāb» (та книга). В болгарском добавляется в конце: «книга» и «книгата». В суахили этого нет."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, kuna njia ya kusema «kitabu fulani» na «kitabu kile» (neno la ziada au kiambishi)?",
+        "en": "In your language, is there a way to say “a book” and “the book” (an extra word or an ending)?",
+        "ru": "Есть ли в твоём языке способ различить «какая-то книга» и «та самая книга» (лишнее слово или окончание)?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Unasemaje «nipe kitabu» (chochote) na «nipe kitabu kile» (kilichojulikana)? Andika sentensi na tafsiri.",
+            "en": "How do you say “give me a book” (any) and “give me the book” (the known one)? Write the phrases and translation.",
+            "ru": "Как сказать «дай мне книгу» (любую) и «дай мне ту самую книгу»? Напиши фразы и перевод."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Kitabu» (chochote): sentensi na tafsiri",
+                "en": "“a book” (any): phrase and translation",
+                "ru": "«книга» (любая): фраза и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Kitabu kile» (kinachojulikana): sentensi na tafsiri",
+                "en": "“the book” (a known one): phrase and translation",
+                "ru": "«та самая книга» (известная): фраза и перевод"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Inaonyeshwa kwa neno, kiambishi mwanzoni au mwishoni?",
+                "en": "Is it shown by a word, a prefix or an ending?",
+                "ru": "Показывается словом, приставкой или окончанием?"
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kiarabu",
+            "en": "Arabic",
+            "ru": "арабском"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Kitabu chochote",
+                "en": "Any book",
+                "ru": "Любая книга"
+              },
+              "words": [
+                {
+                  "w": "kitāb",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "book",
+                    "ru": "книга"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Kitabu.",
+                "en": "A book.",
+                "ru": "Книга."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Kitabu kinachojulikana",
+                "en": "The known book",
+                "ru": "Известная книга"
+              },
+              "words": [
+                {
+                  "w": "al-kitāb",
+                  "g": {
+                    "sw": "kitabu hicho",
+                    "en": "the book",
+                    "ru": "та книга"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Kitabu hicho.",
+                "en": "The book.",
+                "ru": "Та самая книга."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Kiambishi «al-» kinaongezwa mwanzoni.",
+            "en": "The prefix “al-” is added at the start.",
+            "ru": "Приставка «al-» добавляется в начале."
+          }
+        }
+      ]
+    },
+    {
+      "id": "specificity",
+      "old": null,
+      "feeds": [
+        "noun.specificity"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "«Kitabu fulani ninachokijua» na «kitabu chochote»",
+        "en": "“A certain book I know” and “any book”",
+        "ru": "«Определённая, но неизвестная тебе книга» и «любая книга»"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: umahususi (specificity).",
+        "en": "Linguists call this: specificity.",
+        "ru": "На языке лингвистов: конкретность (specificity)."
+      },
+      "intro": {
+        "sw": "Hii ni tofauti ndogo: «Nataka kitabu» inaweza kumaanisha kitabu chochote au kitabu fulani ninachokijua lakini wewe hukijui. Lugha chache zina njia ya kutofautisha mbili hizi kwa kiambishi au neno.",
+        "en": "This is a subtle difference: “I want a book” can mean any book, or a particular book I know and you do not. A few languages have a way to tell the two apart with an ending or a word.",
+        "ru": "Это тонкое различие: «Я хочу книгу» может значить любую книгу или определённую, которую знаю я, но не знаешь ты. В некоторых языках есть способ различать их окончанием или словом."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, kuna njia ya kutofautisha «kitabu chochote» na «kitabu fulani ninachokijua» (neno au kiambishi)?",
+        "en": "In your language, is there a way to tell “any book” from “a particular book I know” (a word or an ending)?",
+        "ru": "Есть ли в твоём языке способ различить «любая книга» и «определённая книга, которую я знаю» (слово или окончание)?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Kazi hiyo inafanywaje badala yake? Eleza kwa maneno machache.",
+            "en": "What does the language do instead? Explain in a few words.",
+            "ru": "Чем это заменяется в языке? Объясни в нескольких словах."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Nataka kitabu chochote»: sentensi na tafsiri",
+                "en": "“I want any book”: phrase and translation",
+                "ru": "«Я хочу любую книгу»: фраза и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Nataka kitabu fulani ninachokijua»: sentensi na tafsiri",
+                "en": "“I want a particular book I know”: phrase and translation",
+                "ru": "«Я хочу определённую книгу, которую знаю»: фраза и перевод"
+              }
+            }
+          ]
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "possessed-form",
+      "old": null,
+      "feeds": [
+        "noun.possessed_form"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Jina hubadilika likipewa mmiliki",
+        "en": "The noun changes when it has an owner",
+        "ru": "Существительное меняется, когда у него есть владелец"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: umbo la kumilikiwa (possessed form).",
+        "en": "Linguists call this: possessed form.",
+        "ru": "На языке лингвистов: форма с владельцем (possessed form)."
+      },
+      "intro": {
+        "sw": "Katika lugha nyingine mmiliki huungana na jina lenyewe. Kwa Kituruki: «ev» (nyumba), «evim» (nyumba yangu), «evin» (nyumba yako), «evi» (nyumba yake). Kwa Kiswahili mmiliki ni neno tofauti: «nyumba yangu».",
+        "en": "In some languages the owner joins the noun itself. In Turkish: “ev” (house), “evim” (my house), “evin” (your house), “evi” (his house). In Swahili the owner is a separate word: “nyumba yangu”.",
+        "ru": "В некоторых языках владелец присоединяется к самому слову. В турецком: «ev» (дом), «evim» (мой дом), «evin» (твой дом), «evi» (его дом). В суахили владелец — отдельное слово: «nyumba yangu»."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, «nyumba yangu», «nyumba yako», «nyumba yake» zinaundwa kwa kuongeza kiambishi kwenye neno la nyumba?",
+        "en": "In your language, are “my house”, “your house”, “his house” made by adding an ending to the word for house?",
+        "ru": "Образуются ли «мой дом», «твой дом», «его дом» добавлением окончания к слову «дом»?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "«Nyumba yangu» inaundwaje? Andika sentensi na tafsiri.",
+            "en": "How is “my house” made? Write the phrase and translation.",
+            "ru": "Как образуется «мой дом»? Напиши фразу и перевод."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Nyumba yangu»: neno na tafsiri",
+                "en": "“my house”: the word and translation",
+                "ru": "«мой дом»: слово и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Nyumba yako»: neno na tafsiri",
+                "en": "“your house”: the word and translation",
+                "ru": "«твой дом»: слово и перевод"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Nyumba yake»: neno na tafsiri",
+                "en": "“his/her house”: the word and translation",
+                "ru": "«его/её дом»: слово и перевод"
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kituruki",
+            "en": "Turkish",
+            "ru": "турецком"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Nyumba",
+                "en": "A house",
+                "ru": "Дом"
+              },
+              "words": [
+                {
+                  "w": "ev",
+                  "g": {
+                    "sw": "nyumba",
+                    "en": "house",
+                    "ru": "дом"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Nyumba.",
+                "en": "House.",
+                "ru": "Дом."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Nyumba yangu",
+                "en": "My house",
+                "ru": "Мой дом"
+              },
+              "words": [
+                {
+                  "w": "evim",
+                  "g": {
+                    "sw": "nyumba yangu (-im = yangu)",
+                    "en": "my house (-im = my)",
+                    "ru": "мой дом (-im = мой)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Nyumba yangu.",
+                "en": "My house.",
+                "ru": "Мой дом."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Nyumba yako",
+                "en": "Your house",
+                "ru": "Твой дом"
+              },
+              "words": [
+                {
+                  "w": "evin",
+                  "g": {
+                    "sw": "nyumba yako (-in = yako)",
+                    "en": "your house (-in = your)",
+                    "ru": "твой дом (-in = твой)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Nyumba yako.",
+                "en": "Your house.",
+                "ru": "Твой дом."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Mmiliki ni kiambishi kwenye neno lenyewe.",
+            "en": "The owner is an ending on the word itself.",
+            "ru": "Владелец — окончание на самом слове."
+          }
+        }
+      ]
+    },
+    {
+      "id": "construct-state",
+      "old": null,
+      "feeds": [
+        "noun.construct_state"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Umbo maalum la jina linalofuatwa na jina lingine",
+        "en": "A special form of a noun followed by another noun",
+        "ru": "Особая форма существительного перед другим существительным"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: hali ya muungano (construct state).",
+        "en": "Linguists call this: construct state.",
+        "ru": "На языке лингвистов: связанное состояние (construct state)."
+      },
+      "intro": {
+        "sw": "Katika Kiebrania «bayit» ni «nyumba», lakini «nyumba ya kitabu» (shule) ni «beit sefer»: neno la kwanza limebadilika kwa sababu linafuatwa na neno lingine. Lugha chache tu zina hili.",
+        "en": "In Hebrew “bayit” is “house”, but “house of book” (school) is “beit sefer”: the first word changed because another noun follows it. Only a few languages have this.",
+        "ru": "В иврите «bayit» — «дом», но «дом книги» (школа) — «beit sefer»: первое слово изменилось, потому что за ним идёт другое существительное. Это есть лишь в немногих языках."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, jina hubadilika umbo likifuatwa na jina lingine linalomilikiwa (kama «nyumba ya baba»)?",
+        "en": "In your language, does a noun change its form when another noun follows it as an owner (like “the father’s house”)?",
+        "ru": "Меняет ли существительное форму, когда за ним следует другое существительное-владелец (вроде «дом отца»)?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Kazi hiyo inafanywaje badala yake? Eleza kwa maneno machache.",
+            "en": "What does the language do instead? Explain in a few words.",
+            "ru": "Чем это заменяется в языке? Объясни в нескольких словах."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Nyumba» peke yake: neno na tafsiri",
+                "en": "“house” on its own: the word and translation",
+                "ru": "«дом» отдельно: слово и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Nyumba ya baba»: sentensi na tafsiri",
+                "en": "“the father’s house”: the phrase and translation",
+                "ru": "«дом отца»: фраза и перевод"
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kiebrania",
+            "en": "Hebrew",
+            "ru": "иврите"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Nyumba",
+                "en": "A house",
+                "ru": "Дом"
+              },
+              "words": [
+                {
+                  "w": "bayit",
+                  "g": {
+                    "sw": "nyumba",
+                    "en": "house",
+                    "ru": "дом"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Nyumba.",
+                "en": "House.",
+                "ru": "Дом."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Shule",
+                "en": "A school",
+                "ru": "Школа"
+              },
+              "words": [
+                {
+                  "w": "beit",
+                  "g": {
+                    "sw": "nyumba ya… (umbo limebadilika)",
+                    "en": "house of… (form changed)",
+                    "ru": "дом… (форма изменилась)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "sefer",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "book",
+                    "ru": "книга"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Shule (nyumba ya kitabu).",
+                "en": "School (house of book).",
+                "ru": "Школа (дом книги)."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Neno la kwanza lina umbo tofauti linapofuatwa na neno lingine.",
+            "en": "The first word has a different form when another word follows it.",
+            "ru": "Первое слово имеет другую форму, когда за ним идёт другое слово."
+          }
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "diminutive",
+      "old": null,
+      "feeds": [
+        "noun.diminutive"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Umbo la udogo: «nyumba ndogo»",
+        "en": "Diminutive: “a little house”",
+        "ru": "Уменьшительная форма: «домик»"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: viambishi vya udogo (diminutive).",
+        "en": "Linguists call this: diminutive.",
+        "ru": "На языке лингвистов: уменьшительные (diminutive)."
+      },
+      "intro": {
+        "sw": "Katika lugha nyingi udogo huonyeshwa kwa kiambishi au kwa kubadili ngeli. Kwa Kihispania «casa» (nyumba) → «casita» (nyumba ndogo). Kwa Kiswahili «mtoto» (mtoto) → «kitoto» (mtoto mchanga): ngeli inabadilika kuwa «ki-».",
+        "en": "In many languages smallness is shown by an ending or by changing the class. In Spanish “casa” (house) → “casita” (little house). In Swahili “mtoto” (child) → “kitoto” (baby): the class changes to “ki-”.",
+        "ru": "Во многих языках уменьшительность показывается окончанием или сменой класса. В испанском «casa» (дом) → «casita» (домик). В суахили «mtoto» (ребёнок) → «kitoto» (малыш): класс меняется на «ki-»."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, kuna umbo la kuonyesha udogo (kiambishi au mabadiliko ya ngeli) badala ya kusema «ndogo»?",
+        "en": "In your language, is there a form to show smallness (an ending or a class change) instead of saying “small”?",
+        "ru": "Есть ли в твоём языке форма для обозначения малости (окончание или смена класса) вместо слова «маленький»?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Unasemaje «nyumba ndogo» (kwa neno la «ndogo»)? Andika sentensi na tafsiri.",
+            "en": "How do you say “a small house” (with the word “small”)? Write the phrase and translation.",
+            "ru": "Как сказать «маленький дом» (со словом «маленький»)? Напиши фразу и перевод."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Nyumba» (kawaida): neno na tafsiri",
+                "en": "“house” (plain): the word and translation",
+                "ru": "«дом» (обычный): слово и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Nyumba ndogo» (umbo la udogo): neno na tafsiri",
+                "en": "“little house” (the diminutive form): the word and translation",
+                "ru": "«домик» (уменьшительная форма): слово и перевод"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Njia ni ipi? (kiambishi, kubadilisha ngeli, neno la ziada)",
+                "en": "How is it made? (an ending, a class change, an extra word)",
+                "ru": "Как это образуется? (окончание, смена класса, лишнее слово)"
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kihispania",
+            "en": "Spanish",
+            "ru": "испанском"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Nyumba",
+                "en": "A house",
+                "ru": "Дом"
+              },
+              "words": [
+                {
+                  "w": "casa",
+                  "g": {
+                    "sw": "nyumba",
+                    "en": "house",
+                    "ru": "дом"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Nyumba.",
+                "en": "House.",
+                "ru": "Дом."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Nyumba ndogo",
+                "en": "A little house",
+                "ru": "Домик"
+              },
+              "words": [
+                {
+                  "w": "casita",
+                  "g": {
+                    "sw": "nyumba ndogo (-ita = ndogo)",
+                    "en": "little house (-ita = little)",
+                    "ru": "домик (-ita = маленький)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Nyumba ndogo.",
+                "en": "A little house.",
+                "ru": "Домик."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Kiambishi «-ita» kinaongezwa.",
+            "en": "The ending “-ita” is added.",
+            "ru": "Добавляется окончание «-ita»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "augmentative",
+      "old": null,
+      "feeds": [
+        "noun.augmentative"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Umbo la ukubwa: «nyumba kubwa»",
+        "en": "Augmentative: “a big house”",
+        "ru": "Увеличительная форма: «домище»"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: viambishi vya ukubwa (augmentative).",
+        "en": "Linguists call this: augmentative.",
+        "ru": "На языке лингвистов: увеличительные (augmentative)."
+      },
+      "intro": {
+        "sw": "Kwa Kihispania «casa» → «casona» (nyumba kubwa). Kwa Kiswahili «mtu» (mtu) → «jitu» (mtu mkubwa, jitu), «nyoka» (nyoka) → «joka» (nyoka mkubwa): ngeli inabadilika kuwa «ji-».",
+        "en": "In Spanish “casa” → “casona” (a big house). In Swahili “mtu” (person) → “jitu” (a giant), “nyoka” (snake) → “joka” (a huge snake / dragon): the class changes to “ji-”.",
+        "ru": "В испанском «casa» → «casona» (большой дом). В суахили «mtu» (человек) → «jitu» (великан), «nyoka» (змея) → «joka» (огромная змея, дракон): класс меняется на «ji-»."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, kuna umbo la kuonyesha ukubwa (kiambishi au mabadiliko ya ngeli) badala ya kusema «kubwa»?",
+        "en": "In your language, is there a form to show bigness (an ending or a class change) instead of saying “big”?",
+        "ru": "Есть ли в твоём языке форма для обозначения большого размера (окончание или смена класса) вместо слова «большой»?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Unasemaje «mtu mkubwa sana» (kwa neno la «kubwa»)? Andika sentensi na tafsiri.",
+            "en": "How do you say “a huge person” (with the word “big”)? Write the phrase and translation.",
+            "ru": "Как сказать «огромный человек» (со словом «большой»)? Напиши фразу и перевод."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Mtu» na «mtu mkubwa sana» (umbo la ukubwa): maneno na tafsiri",
+                "en": "“person” and “a huge person” (the augmentative): words and translation",
+                "ru": "«человек» и «огромный человек» (увеличительная форма): слова и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mfano wa pili: maneno na tafsiri",
+                "en": "A second example: the words and translation",
+                "ru": "Второй пример: слова и перевод"
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kiswahili",
+            "en": "Swahili",
+            "ru": "суахили"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Mtu",
+                "en": "A person",
+                "ru": "Человек"
+              },
+              "words": [
+                {
+                  "w": "mtu",
+                  "g": {
+                    "sw": "mtu",
+                    "en": "person",
+                    "ru": "человек"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Mtu.",
+                "en": "Person.",
+                "ru": "Человек."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Mtu mkubwa sana",
+                "en": "A giant",
+                "ru": "Великан"
+              },
+              "words": [
+                {
+                  "w": "jitu",
+                  "g": {
+                    "sw": "jitu (ngeli ya «ji-»)",
+                    "en": "giant (class “ji-”)",
+                    "ru": "великан (класс «ji-»)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Jitu.",
+                "en": "A giant.",
+                "ru": "Великан."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Ngeli inabadilika kuwa «ji-» kuonyesha ukubwa.",
+            "en": "The class changes to “ji-” to show bigness.",
+            "ru": "Класс меняется на «ji-», чтобы показать размер."
+          }
+        }
+      ]
+    },
+    {
+      "id": "affective",
+      "old": null,
+      "feeds": [
+        "noun.affective"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Maneno ya upole au dharau: «mama» → «mamangu»",
+        "en": "Words of affection or contempt",
+        "ru": "Слова ласки или пренебрежения"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: umbo la hisia (affective / hypocoristic).",
+        "en": "Linguists call this: affective forms.",
+        "ru": "На языке лингвистов: оценочные формы (affective / hypocoristic)."
+      },
+      "intro": {
+        "sw": "Katika lugha nyingi unaweza kufanya neno liwe la upendo au la dharau kwa kiambishi. Kwa Kirusi «мама» → «мамочка» (upendo), «дом» → «домишко» (dharau). Kwa Kihispania «perro» (mbwa) → «perrito» (mbwa mdogo mpendwa).",
+        "en": "In many languages you can make a word affectionate or contemptuous with an ending. In Russian “мама” → “мамочка” (affection), “дом” → “домишко” (contempt). In Spanish “perro” (dog) → “perrito” (dear little dog).",
+        "ru": "Во многих языках слово можно сделать ласковым или пренебрежительным окончанием. В русском «мама» → «мамочка» (ласка), «дом» → «домишко» (пренебрежение). В испанском «perro» (собака) → «perrito» (милая собачка)."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, kuna viambishi vya kufanya neno liwe la upendo au la dharau?",
+        "en": "In your language, are there endings that make a word affectionate or contemptuous?",
+        "ru": "Есть ли в твоём языке окончания, делающие слово ласковым или пренебрежительным?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Kazi hiyo inafanywaje badala yake? Eleza kwa maneno machache.",
+            "en": "What does the language do instead? Explain in a few words.",
+            "ru": "Чем это заменяется в языке? Объясни в нескольких словах."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Neno la upendo: neno la kawaida na umbo la upendo, na tafsiri",
+                "en": "An affectionate word: the plain word and the affectionate form, with translation",
+                "ru": "Ласковое слово: обычное слово и ласковая форма, с переводом"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Neno la dharau (kama lipo): neno la kawaida na umbo la dharau, na tafsiri",
+                "en": "A contemptuous word (if any): the plain word and the contemptuous form, with translation",
+                "ru": "Пренебрежительное слово (если есть): обычное слово и форма, с переводом"
+              }
+            }
+          ]
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "locative",
+      "old": null,
+      "feeds": [
+        "noun.locative"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Umbo la mahali: «nyumbani»",
+        "en": "Place form: “at home”",
+        "ru": "Форма места: «дома»"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: umbo la mahali (locative).",
+        "en": "Linguists call this: locative.",
+        "ru": "На языке лингвистов: местный падеж или форма места (locative)."
+      },
+      "intro": {
+        "sw": "Katika lugha nyingine mahali huonyeshwa kwa kiambishi kwenye jina lenyewe. Kwa Kiswahili «nyumba» → «nyumbani» (nyumbani, kwenye nyumba). Kwa Kifini «talo» (nyumba) → «talossa» (ndani ya nyumba), «talosta» (kutoka nyumbani).",
+        "en": "In some languages place is shown by an ending on the noun itself. In Swahili “nyumba” → “nyumbani” (at home, in the house). In Finnish “talo” (house) → “talossa” (in the house), “talosta” (from the house).",
+        "ru": "В некоторых языках место показывается окончанием на самом существительном. В суахили «nyumba» → «nyumbani» (дома, в доме). В финском «talo» (дом) → «talossa» (в доме), «talosta» (из дома)."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, mahali huonyeshwa kwa kiambishi kwenye jina (kama «nyumbani» au «ndani ya nyumba»)?",
+        "en": "In your language, is place shown by an ending on the noun (like “nyumbani” or “in the house”)?",
+        "ru": "Показывается ли в твоём языке место окончанием на существительном (как «nyumbani» или «в доме»)?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Unasemaje «nyumbani» na «kutoka nyumbani» katika lugha yako? Andika na tafsiri.",
+            "en": "How do you say “at home” and “from home” in your language? Write them with translation.",
+            "ru": "Как в твоём языке сказать «дома» и «из дома»? Напиши с переводом."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Nyumbani» (mahali): neno na tafsiri",
+                "en": "“at home” (place): the word and translation",
+                "ru": "«дома» (место): слово и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Kutoka nyumbani» (kutoka): neno na tafsiri",
+                "en": "“from home” (from): the word and translation",
+                "ru": "«из дома» (откуда): слово и перевод"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Kwenda nyumbani» (kuelekea): neno na tafsiri",
+                "en": "“to home” (towards): the word and translation",
+                "ru": "«домой» (куда): слово и перевод"
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kifini",
+            "en": "Finnish",
+            "ru": "финском"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Nyumba",
+                "en": "A house",
+                "ru": "Дом"
+              },
+              "words": [
+                {
+                  "w": "talo",
+                  "g": {
+                    "sw": "nyumba",
+                    "en": "house",
+                    "ru": "дом"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Nyumba.",
+                "en": "House.",
+                "ru": "Дом."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Ndani ya nyumba",
+                "en": "In the house",
+                "ru": "В доме"
+              },
+              "words": [
+                {
+                  "w": "talossa",
+                  "g": {
+                    "sw": "ndani ya nyumba (-ssa = ndani)",
+                    "en": "in the house (-ssa = in)",
+                    "ru": "в доме (-ssa = в)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Ndani ya nyumba.",
+                "en": "In the house.",
+                "ru": "В доме."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Kutoka nyumbani",
+                "en": "From the house",
+                "ru": "Из дома"
+              },
+              "words": [
+                {
+                  "w": "talosta",
+                  "g": {
+                    "sw": "kutoka nyumbani (-sta = kutoka)",
+                    "en": "from the house (-sta = from)",
+                    "ru": "из дома (-sta = из)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Kutoka nyumbani.",
+                "en": "From the house.",
+                "ru": "Из дома."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Viambishi tofauti kwenye neno moja vinaonyesha mahali tofauti.",
+            "en": "Different endings on one word show different places.",
+            "ru": "Разные окончания на одном слове показывают разные места."
+          }
+        }
+      ]
+    },
+    {
+      "id": "predicative",
+      "old": null,
+      "feeds": [
+        "noun.predicative"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Jina kama kiarifu: «mimi ni daktari»",
+        "en": "A noun as a predicate: “I am a doctor”",
+        "ru": "Существительное как сказуемое: «я врач»"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: umbo la kiarifu (predicative form).",
+        "en": "Linguists call this: predicative form.",
+        "ru": "На языке лингвистов: предикативная форма (predicative form)."
+      },
+      "intro": {
+        "sw": "Kwa Kiingereza husema «I am a doctor» kwa neno «am». Kwa Kituruki «Ben doktorum»: neno la «ni» halipo, badala yake kiambishi «-um» kinaongezwa kwenye «doktor». Kwa Kiswahili «Mimi ni daktari» (neno «ni»).",
+        "en": "In English you say “I am a doctor” with the word “am”. In Turkish “Ben doktorum”: there is no word for “am”, instead an ending “-um” is added to “doktor”. In Swahili “Mimi ni daktari” (the word “ni”).",
+        "ru": "В английском говорят “I am a doctor” со словом “am”. В турецком «Ben doktorum»: слова «есть» нет, вместо него окончание «-um» на слове «doktor». В суахили «Mimi ni daktari» (слово «ni»)."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, unaposema «mimi ni daktari», kiambishi kinaongezwa kwenye jina (badala ya neno la «ni»)?",
+        "en": "In your language, when you say “I am a doctor”, is an ending added to the noun (instead of a word for “am”)?",
+        "ru": "Когда ты говоришь «я врач», добавляется ли в твоём языке окончание к существительному (вместо слова «есть»)?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Unasemaje «mimi ni daktari»? Andika sentensi na tafsiri.",
+            "en": "How do you say “I am a doctor”? Write the phrase and translation.",
+            "ru": "Как сказать «я врач»? Напиши фразу и перевод."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Mimi ni daktari»: sentensi na tafsiri",
+                "en": "“I am a doctor”: phrase and translation",
+                "ru": "«я врач»: фраза и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Wewe ni daktari»: sentensi na tafsiri",
+                "en": "“you are a doctor”: phrase and translation",
+                "ru": "«ты врач»: фраза и перевод"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Yeye ni daktari»: sentensi na tafsiri",
+                "en": "“he is a doctor”: phrase and translation",
+                "ru": "«он врач»: фраза и перевод"
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kituruki",
+            "en": "Turkish",
+            "ru": "турецком"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Mimi ni daktari",
+                "en": "I am a doctor",
+                "ru": "Я врач"
+              },
+              "words": [
+                {
+                  "w": "Ben",
+                  "g": {
+                    "sw": "mimi",
+                    "en": "I",
+                    "ru": "я"
+                  }
+                },
+                {
+                  "w": "doktorum",
+                  "g": {
+                    "sw": "daktari (-um = mimi ni)",
+                    "en": "doctor (-um = I am)",
+                    "ru": "врач (-um = я есть)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Mimi ni daktari.",
+                "en": "I am a doctor.",
+                "ru": "Я врач."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Wewe ni daktari",
+                "en": "You are a doctor",
+                "ru": "Ты врач"
+              },
+              "words": [
+                {
+                  "w": "Sen",
+                  "g": {
+                    "sw": "wewe",
+                    "en": "you",
+                    "ru": "ты"
+                  }
+                },
+                {
+                  "w": "doktorsun",
+                  "g": {
+                    "sw": "daktari (-sun = wewe ni)",
+                    "en": "doctor (-sun = you are)",
+                    "ru": "врач (-sun = ты есть)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Wewe ni daktari.",
+                "en": "You are a doctor.",
+                "ru": "Ты врач."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Kiambishi kwenye jina kinachukua nafasi ya neno «ni».",
+            "en": "An ending on the noun replaces the word “am / are”.",
+            "ru": "Окончание на существительном заменяет слово «есть»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "nominal-tense",
+      "old": null,
+      "feeds": [
+        "noun.tense"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Wakati kwenye jina: «rais wa zamani», «mke mtarajiwa»",
+        "en": "Time on the noun: “former president”, “future wife”",
+        "ru": "Время на существительном: «бывший президент», «будущая жена»"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: wakati wa nomino (nominal tense).",
+        "en": "Linguists call this: nominal tense.",
+        "ru": "На языке лингвистов: время существительного (nominal tense)."
+      },
+      "intro": {
+        "sw": "Katika lugha chache (kwa mfano Kiguarani) jina lenyewe hupata kiambishi kuonyesha «aliyekuwa» au «atakayekuwa». Katika nyingi hutumika neno la ziada: «wa zamani», «wa baadaye».",
+        "en": "In a few languages (for example Guaraní) the noun itself gets an ending meaning “former” or “future”. In most an extra word is used: “former”, “future”.",
+        "ru": "В немногих языках (например, гуарани) само существительное получает окончание «бывший» или «будущий». В большинстве используется лишнее слово: «бывший», «будущий»."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, jina linaweza kupata kiambishi kuonyesha «aliyekuwa» au «atakayekuwa» (kama «mke wa zamani»)?",
+        "en": "In your language, can a noun get an ending meaning “former” or “future” (like “ex-wife”)?",
+        "ru": "Может ли в твоём языке существительное получать окончание «бывший» или «будущий» (как «бывшая жена»)?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Unasemaje «mke wa zamani»? Andika na tafsiri.",
+            "en": "How do you say “former wife”? Write it with translation.",
+            "ru": "Как сказать «бывшая жена»? Напиши с переводом."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Mke wa zamani» (aliyekuwa): neno na tafsiri",
+                "en": "“former wife”: the word and translation",
+                "ru": "«бывшая жена»: слово и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Mke mtarajiwa» (atakayekuwa): neno na tafsiri",
+                "en": "“future wife”: the word and translation",
+                "ru": "«будущая жена»: слово и перевод"
+              }
+            }
+          ]
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "vocative",
+      "old": null,
+      "feeds": [
+        "noun.vocative"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Kuita mtu: jina hubadilika?",
+        "en": "Calling someone: does the name change?",
+        "ru": "Обращение: меняется ли имя?"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: kisa cha kuita (vocative).",
+        "en": "Linguists call this: vocative.",
+        "ru": "На языке лингвистов: звательная форма (vocative)."
+      },
+      "intro": {
+        "sw": "Katika Kilatini «Brutus» (jina) linakuwa «Brute» unapomwita: «Et tu, Brute?» (Na wewe, Brutus?). Kwa Kirusi cha mazungumzo: «мама» → «мам!». Katika lugha nyingi jina halibadiliki unapoita.",
+        "en": "In Latin “Brutus” becomes “Brute” when you call him: “Et tu, Brute?” (And you, Brutus?). In everyday Russian “мама” → “мам!”. In many languages the name does not change when you call someone.",
+        "ru": "В латыни «Brutus» превращается в «Brute», когда к нему обращаются: «Et tu, Brute?» (И ты, Брут?). В разговорном русском «мама» → «мам!». Во многих языках имя не меняется при обращении."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, jina au neno hubadilika (umbo fupi au tofauti) unapomwita mtu («Mama!», «Anna!»)?",
+        "en": "In your language, does a name or word change (a shorter or different form) when you call someone (“Mama!”, “Anna!”)?",
+        "ru": "Меняется ли в твоём языке имя или слово (короче или иначе), когда зовёшь человека («Мама!», «Анна!»)?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Unasemaje «Anna! njoo hapa» katika lugha yako? Andika na tafsiri.",
+            "en": "How do you say “Anna! come here” in your language? Write it with translation.",
+            "ru": "Как сказать «Анна! иди сюда» в твоём языке? Напиши с переводом."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Anna» (kawaida): neno na tafsiri",
+                "en": "“Anna” (plain): the word and translation",
+                "ru": "«Анна» (обычное): слово и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Anna!» (unapomwita): umbo na tafsiri",
+                "en": "“Anna!” (calling her): the form and translation",
+                "ru": "«Анна!» (зовёшь): форма и перевод"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Mama!» (unapomwita): umbo na tafsiri",
+                "en": "“Mama!” (calling her): the form and translation",
+                "ru": "«Мама!» (зовёшь): форма и перевод"
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kilatini",
+            "en": "Latin",
+            "ru": "латыни"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Jina kawaida",
+                "en": "The plain name",
+                "ru": "Обычное имя"
+              },
+              "words": [
+                {
+                  "w": "Brutus",
+                  "g": {
+                    "sw": "Brutus (kawaida)",
+                    "en": "Brutus (plain)",
+                    "ru": "Брут (обычное)"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Brutus.",
+                "en": "Brutus.",
+                "ru": "Брут."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Unapomwita",
+                "en": "Calling him",
+                "ru": "Обращение"
+              },
+              "words": [
+                {
+                  "w": "Brute",
+                  "g": {
+                    "sw": "Brutus! (unapomwita)",
+                    "en": "Brutus! (calling)",
+                    "ru": "Брут! (обращение)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Na wewe, Brutus?",
+                "en": "And you, Brutus?",
+                "ru": "И ты, Брут?"
+              }
+            }
+          ],
+          "note": {
+            "sw": "Mwisho wa jina hubadilika unapomwita.",
+            "en": "The ending of the name changes when you call him.",
+            "ru": "Окончание имени меняется при обращении."
           }
         }
       ]
