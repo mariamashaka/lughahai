@@ -719,5 +719,21 @@
         "map": null
       }
     }
+    ,{
+      "id": "russian",
+      "name": "Русский (тест)",
+      "country": "Russia",
+      "countries": ["ru"],
+      "region": "Europe",
+      "subregion": "",
+      "family": "Indo-European",
+      "speakers": "",
+      "tonal": false,
+      "status": "test",
+      "hidden": true,
+      "started": "2026-12",
+      "contributors": [],
+      "levels": { "A1": { "active": false, "topics_total": 0, "grammar": [], "vocabulary": [] } }
+    }
   ]
 }

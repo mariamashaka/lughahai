@@ -1,0 +1,1390 @@
+{
+  "topic": "nouns",
+  "section": "nouns",
+  "name": {
+    "sw": "Nomino (majina: kitabu, mtu, meza…)",
+    "en": "Nouns (book, person, table…)",
+    "ru": "Существительные (книга, человек, стол…)"
+  },
+  "intro": {
+    "sw": "Ili kuelewa vizuri sarufi ya lugha yako, hapa chini kuna maswali kuhusu majina (nomino), yaani maneno kama «kitabu», «mtu» na «meza». Hakuna majibu mabaya: tunataka kujua lugha yako ilivyo.",
+    "en": "To better understand the grammar of your language, below are questions about nouns: words such as “book”, “person” and “table”. There are no wrong answers: we want to know how your language is.",
+    "ru": "Чтобы лучше понять грамматику твоего языка, ниже вопросы о существительных, то есть о словах вроде «книга», «человек», «стол». Неправильных ответов нет: нам важно узнать, как устроен твой язык."
+  },
+  "questions": [
+    {
+      "id": "gender",
+      "old": null,
+      "feeds": [
+        "noun.gender"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Jinsia ya sarufi: je, majina yamegawanywa katika makundi?",
+        "en": "Grammatical gender: are nouns split into groups?",
+        "ru": "Грамматический род: делятся ли существительные на группы?"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: jinsia ya kisarufi (grammatical gender).",
+        "en": "Linguists call this: grammatical gender.",
+        "ru": "На языке лингвистов: грамматический род."
+      },
+      "intro": {
+        "sw": "Katika lugha nyingine kila jina liko katika kundi, na maneno yaliyo karibu nalo hubadilika kwa sababu ya kundi hilo. Kwa Kihispania «kitabu» kiko katika kundi moja na «meza» katika kundi lingine: «el libro nuevo» lakini «la mesa nueva». Kitabu na meza si vya kiume wala vya kike; lugha imevipanga hivyo tu. Kwa Kiingereza hakuna makundi kama haya: «the new book», «the new table». Usihesabu hapa makundi ya viambishi ya lugha za Kibantu (ngeli za Kiswahili): yanaulizwa katika swali linalofuata.",
+        "en": "In some languages every noun belongs to a group, and the words next to it change because of that group. In Spanish “book” is in one group and “table” is in another: “el libro nuevo” but “la mesa nueva”. Nothing about a book or a table is male or female; the language simply sorts them this way. English has no such groups: “the new book”, “the new table”. Do not count here the prefix groups of Bantu languages (Swahili ngeli): they are asked in the next question.",
+        "ru": "В некоторых языках каждое существительное относится к какой-то группе, и от этого меняются слова рядом. В испанском «книга» в одной группе, а «стол» в другой: «el libro nuevo», но «la mesa nueva». Ничего мужского или женского в книге или столе нет, язык просто так их распределил. В английском таких групп нет: “the new book”, “the new table”. Группы-приставки языков банту (суахили ngeli) здесь не считай: о них следующий вопрос."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, majina yamegawanywa katika makundi mawili au matatu kama haya (bila makundi ya viambishi kama ngeli za Kiswahili)?",
+        "en": "In your language, are nouns split into two or three such groups (not counting prefix groups like Swahili ngeli)?",
+        "ru": "Делятся ли в твоём языке существительные на две-три такие группы (группы-приставки вроде ngeli суахили не считаем)?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hakuna makundi kama haya",
+          "en": "No such groups",
+          "ru": "Таких групп нет",
+          "detail": {
+            "sw": "Ikihitajika kusema mwanamume au mwanamke, lugha yako hufanyaje? (neno la ziada, kiambishi, au hakuna). Andika kwa maneno machache.",
+            "en": "When it matters whether it is a man or a woman, what does your language do? (an extra word, an ending, or nothing). Write a few words.",
+            "ru": "Что делает твой язык, когда важно, мужчина это или женщина? (лишнее слово, окончание или ничего). Напиши в нескольких словах."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Makundi mawili",
+          "en": "Two groups",
+          "ru": "Две группы",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kundi la 1: maneno mawili ya mfano na tafsiri",
+                "en": "Group 1: two example words with translation",
+                "ru": "Группа 1: два слова-примера с переводом"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kundi la 2: maneno mawili ya mfano na tafsiri",
+                "en": "Group 2: two example words with translation",
+                "ru": "Группа 2: два слова-примера с переводом"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Ni neno gani karibu na jina linabadilika? Toa jozi moja ya sentensi (kwa mfano «mpya» kwa kila kundi)",
+                "en": "What changes next to the noun? Give one pair of phrases (for example “new” with a word of each group)",
+                "ru": "Что меняется рядом с существительным? Дай пару фраз (например «новый» со словом каждой группы)"
+              }
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "sw": "Makundi matatu",
+          "en": "Three groups",
+          "ru": "Три группы",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kundi la 1: maneno mawili ya mfano na tafsiri",
+                "en": "Group 1: two example words with translation",
+                "ru": "Группа 1: два слова-примера с переводом"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kundi la 2: maneno mawili ya mfano na tafsiri",
+                "en": "Group 2: two example words with translation",
+                "ru": "Группа 2: два слова-примера с переводом"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kundi la 3: maneno mawili ya mfano na tafsiri",
+                "en": "Group 3: two example words with translation",
+                "ru": "Группа 3: два слова-примера с переводом"
+              }
+            },
+            {
+              "id": "f4",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Ni neno gani karibu na jina linabadilika? Toa sentensi tatu, moja kwa kila kundi",
+                "en": "What changes next to the noun? Give three phrases, one for each group",
+                "ru": "Что меняется рядом с существительным? Дай три фразы, по одной на каждую группу"
+              }
+            }
+          ]
+        },
+        {
+          "id": "o4",
+          "sw": "Makundi zaidi ya matatu (si ya viambishi)",
+          "en": "More than three groups (not prefix classes)",
+          "ru": "Больше трёх групп (не приставочные классы)",
+          "detail": {
+            "sw": "Eleza kwa maneno machache: kuna makundi mangapi na yanaitwaje.",
+            "en": "Explain in a few words: how many groups and what they are called.",
+            "ru": "Объясни в нескольких словах: сколько групп и как они называются."
+          }
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kihispania",
+            "en": "Spanish",
+            "ru": "испанском"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Kitabu",
+                "en": "A book",
+                "ru": "Книга"
+              },
+              "words": [
+                {
+                  "w": "el",
+                  "g": {
+                    "sw": "the (kundi la 1)",
+                    "en": "the (group 1)",
+                    "ru": "артикль (группа 1)"
+                  }
+                },
+                {
+                  "w": "libro",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "book",
+                    "ru": "книга"
+                  }
+                },
+                {
+                  "w": "nuevo",
+                  "g": {
+                    "sw": "mpya (kundi la 1)",
+                    "en": "new (group 1)",
+                    "ru": "новый (группа 1)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Kitabu kipya.",
+                "en": "The new book.",
+                "ru": "Новая книга."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Meza",
+                "en": "A table",
+                "ru": "Стол"
+              },
+              "words": [
+                {
+                  "w": "la",
+                  "g": {
+                    "sw": "the (kundi la 2)",
+                    "en": "the (group 2)",
+                    "ru": "артикль (группа 2)"
+                  }
+                },
+                {
+                  "w": "mesa",
+                  "g": {
+                    "sw": "meza",
+                    "en": "table",
+                    "ru": "стол"
+                  }
+                },
+                {
+                  "w": "nueva",
+                  "g": {
+                    "sw": "mpya (kundi la 2)",
+                    "en": "new (group 2)",
+                    "ru": "новый (группа 2)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Meza mpya.",
+                "en": "The new table.",
+                "ru": "Новый стол."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Neno «mpya» lina maumbo mawili: «nuevo» na «nueva». Kiingereza kina «new» moja tu.",
+            "en": "The word “new” has two forms: “nuevo” and “nueva”. English has only one “new”.",
+            "ru": "У слова «новый» две формы: «nuevo» и «nueva». В английском одно «new»."
+          }
+        },
+        {
+          "language": {
+            "sw": "Kijerumani",
+            "en": "German",
+            "ru": "немецком"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Meza",
+                "en": "A table",
+                "ru": "Стол"
+              },
+              "words": [
+                {
+                  "w": "der",
+                  "g": {
+                    "sw": "the (kundi la 1)",
+                    "en": "the (group 1)",
+                    "ru": "артикль (группа 1)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "Tisch",
+                  "g": {
+                    "sw": "meza",
+                    "en": "table",
+                    "ru": "стол"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Meza.",
+                "en": "The table.",
+                "ru": "Стол."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Taa",
+                "en": "A lamp",
+                "ru": "Лампа"
+              },
+              "words": [
+                {
+                  "w": "die",
+                  "g": {
+                    "sw": "the (kundi la 2)",
+                    "en": "the (group 2)",
+                    "ru": "артикль (группа 2)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "Lampe",
+                  "g": {
+                    "sw": "taa",
+                    "en": "lamp",
+                    "ru": "лампа"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Taa.",
+                "en": "The lamp.",
+                "ru": "Лампа."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Kitabu",
+                "en": "A book",
+                "ru": "Книга"
+              },
+              "words": [
+                {
+                  "w": "das",
+                  "g": {
+                    "sw": "the (kundi la 3)",
+                    "en": "the (group 3)",
+                    "ru": "артикль (группа 3)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "Buch",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "book",
+                    "ru": "книга"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Kitabu.",
+                "en": "The book.",
+                "ru": "Книга."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Kijerumani kina makundi matatu, na neno «the» lina maumbo matatu: der, die, das.",
+            "en": "German has three groups, and the word “the” has three forms: der, die, das.",
+            "ru": "В немецком три группы, и слово «the» имеет три формы: der, die, das."
+          }
+        }
+      ]
+    },
+    {
+      "id": "noun-class",
+      "old": null,
+      "feeds": [
+        "noun.class",
+        "noun.class_pair"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Ngeli: makundi ya majina yenye viambishi",
+        "en": "Noun classes: groups of nouns marked by prefixes",
+        "ru": "Именные классы: группы существительных с приставками"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: ngeli za nomino (noun classes).",
+        "en": "Linguists call this: noun classes.",
+        "ru": "На языке лингвистов: именные классы (noun classes)."
+      },
+      "intro": {
+        "sw": "Katika Kiswahili na lugha nyingine za Kibantu kila jina liko katika kundi linaloonyeshwa na kiambishi, na maneno mengine hukubaliana nalo: «kitabu kimoja» (kitabu kimoja), «vitabu viwili» (vitabu viwili), «mtu mmoja» (mtu mmoja), «watu wawili» (watu wawili). Angalia: neno la idadi hubadilika pamoja na kiambishi cha jina. Lugha za Kibantu mara nyingi zina makundi kumi au zaidi; lugha nyingi duniani hazina.",
+        "en": "In Swahili and other Bantu languages every noun belongs to a group shown by a prefix, and other words agree with it: “kitabu kimoja” (one book), “vitabu viwili” (two books), “mtu mmoja” (one person), “watu wawili” (two people). Notice that the number word changes together with the prefix of the noun. Bantu languages usually have ten or more such groups; many languages of the world have none.",
+        "ru": "В суахили и других языках банту каждое существительное относится к группе, которую показывает приставка, и другие слова с ней согласуются: «kitabu kimoja» (одна книга), «vitabu viwili» (две книги), «mtu mmoja» (один человек), «watu wawili» (два человека). Обрати внимание: числительное меняется вместе с приставкой существительного. В языках банту обычно десять и больше таких групп; во многих языках мира их нет."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, kuna makundi ya viambishi ambapo maneno yaliyo karibu na jina hubadilika pamoja na kiambishi?",
+        "en": "In your language, are there prefix groups where the words next to the noun change together with the prefix?",
+        "ru": "Есть ли в твоём языке группы-приставки, где слова рядом с существительным меняются вместе с приставкой?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hakuna",
+          "en": "No",
+          "ru": "Нет",
+          "detail": {
+            "sw": "Unasemaje «kitabu kimoja» na «vitabu viwili» (jina moja na majina mawili) katika lugha yako? Andika sentensi na tafsiri.",
+            "en": "How do you say “one book” and “two books” in your language? Write the phrases and translation.",
+            "ru": "Как в твоём языке сказать «одна книга» и «две книги»? Напиши фразы и перевод."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo, yapo",
+          "en": "Yes, there are",
+          "ru": "Да, есть",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Takriban makundi mangapi? (nambari)",
+                "en": "About how many groups? (a number)",
+                "ru": "Примерно сколько групп? (число)"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kundi la 1: kiambishi na mfano wa umoja na wingi, na tafsiri",
+                "en": "Group 1: the prefix and an example, singular and plural, with translation",
+                "ru": "Группа 1: приставка и пример, единственное и множественное, с переводом"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kundi la 2: kiambishi na mfano wa umoja na wingi, na tafsiri",
+                "en": "Group 2: the prefix and an example, singular and plural, with translation",
+                "ru": "Группа 2: приставка и пример, единственное и множественное, с переводом"
+              }
+            },
+            {
+              "id": "f4",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kundi la 3: kiambishi na mfano wa umoja na wingi, na tafsiri",
+                "en": "Group 3: the prefix and an example, singular and plural, with translation",
+                "ru": "Группа 3: приставка и пример, единственное и множественное, с переводом"
+              }
+            },
+            {
+              "id": "f5",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Ni neno gani lingine hubadilika pamoja na jina (kivumishi, nambari, «huyu», kitenzi)? Toa sentensi moja",
+                "en": "Which other word changes together with the noun (adjective, number, “this”, verb)? Give one phrase",
+                "ru": "Какое ещё слово меняется вместе с существительным (прилагательное, числительное, «этот», глагол)? Дай одну фразу"
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kiswahili",
+            "en": "Swahili",
+            "ru": "суахили"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Kitabu kimoja",
+                "en": "One book",
+                "ru": "Одна книга"
+              },
+              "words": [
+                {
+                  "w": "kitabu",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "book",
+                    "ru": "книга"
+                  }
+                },
+                {
+                  "w": "kimoja",
+                  "g": {
+                    "sw": "kimoja",
+                    "en": "one",
+                    "ru": "один"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Kitabu kimoja.",
+                "en": "One book.",
+                "ru": "Одна книга."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Vitabu viwili",
+                "en": "Two books",
+                "ru": "Две книги"
+              },
+              "words": [
+                {
+                  "w": "vitabu",
+                  "g": {
+                    "sw": "vitabu",
+                    "en": "books",
+                    "ru": "книги"
+                  }
+                },
+                {
+                  "w": "viwili",
+                  "g": {
+                    "sw": "viwili",
+                    "en": "two",
+                    "ru": "два"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Vitabu viwili.",
+                "en": "Two books.",
+                "ru": "Две книги."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Mtu mmoja",
+                "en": "One person",
+                "ru": "Один человек"
+              },
+              "words": [
+                {
+                  "w": "mtu",
+                  "g": {
+                    "sw": "mtu",
+                    "en": "person",
+                    "ru": "человек"
+                  }
+                },
+                {
+                  "w": "mmoja",
+                  "g": {
+                    "sw": "mmoja",
+                    "en": "one",
+                    "ru": "один"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Mtu mmoja.",
+                "en": "One person.",
+                "ru": "Один человек."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Watu wawili",
+                "en": "Two people",
+                "ru": "Два человека"
+              },
+              "words": [
+                {
+                  "w": "watu",
+                  "g": {
+                    "sw": "watu",
+                    "en": "people",
+                    "ru": "люди"
+                  }
+                },
+                {
+                  "w": "wawili",
+                  "g": {
+                    "sw": "wawili",
+                    "en": "two",
+                    "ru": "два"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Watu wawili.",
+                "en": "Two people.",
+                "ru": "Два человека."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Neno «moja / mbili» hubadilika kulingana na kiambishi cha jina: ki-/vi-, m-/wa-.",
+            "en": "The number word changes with the prefix of the noun: ki-/vi-, m-/wa-.",
+            "ru": "Числительное меняется вместе с приставкой существительного: ki-/vi-, m-/wa-."
+          }
+        }
+      ]
+    },
+    {
+      "id": "animacy",
+      "old": null,
+      "feeds": [
+        "noun.animacy"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Viumbe hai na visivyo hai: je, lugha inavitofautisha?",
+        "en": "Living and non-living: does the language treat them differently?",
+        "ru": "Живое и неживое: различает ли их язык?"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: uhai wa nomino (animacy).",
+        "en": "Linguists call this: animacy.",
+        "ru": "На языке лингвистов: одушевлённость (animacy)."
+      },
+      "intro": {
+        "sw": "Katika lugha nyingine watu na wanyama hushughulikiwa kisarufi tofauti na vitu. Kwa Kihispania kabla ya mtu huwekwa «a»: «Veo a mi hermano» (naona kaka yangu), lakini «Veo la mesa» (naona meza), bila «a». Kwa Kirusi mwisho wa neno hubadilika kwa kiumbe hai: «Я вижу брата» (brat → brata), lakini kwa kitu haubadiliki: «Я вижу стол».",
+        "en": "In some languages people and animals are treated differently by the grammar than things. In Spanish a person gets a small word “a” before it: “Veo a mi hermano” (I see my brother), but “Veo la mesa” (I see the table), without “a”. In Russian the ending changes for a living being: “Я вижу брата” (брат → брата), but not for a thing: “Я вижу стол”.",
+        "ru": "В некоторых языках людей и животных грамматика обрабатывает иначе, чем вещи. В испанском перед человеком ставится слово «a»: «Veo a mi hermano» (я вижу моего брата), но «Veo la mesa» (я вижу стол), без «a». В русском у живого меняется окончание: «Я вижу брата» (брат → брата), а у вещи нет: «Я вижу стол»."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, watu au wanyama hushughulikiwa tofauti na vitu (mwisho wa neno, neno la ziada au maneno mengine yaliyo karibu)?",
+        "en": "In your language, are people or animals treated differently from things (the ending of the word, an extra word, or other words next to it)?",
+        "ru": "Обращается ли твой язык с людьми или животными иначе, чем с вещами (окончание слова, лишнее слово или другие слова рядом)?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hakuna tofauti",
+          "en": "No difference",
+          "ru": "Разницы нет"
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo: watu ni tofauti na wengine wote",
+          "en": "Yes: people are different from everything else",
+          "ru": "Да: люди отличаются от всего остального",
+          "detail": {
+            "sw": "Toa jozi moja ya sentensi: moja na mtu, moja na kitu, na tafsiri.",
+            "en": "Give one pair of phrases: one with a person, one with a thing, with translation.",
+            "ru": "Дай пару фраз: одну с человеком, одну с вещью, с переводом."
+          }
+        },
+        {
+          "id": "o3",
+          "sw": "Ndiyo: watu na wanyama ni tofauti na vitu",
+          "en": "Yes: people and animals are different from things",
+          "ru": "Да: люди и животные отличаются от вещей",
+          "detail": {
+            "sw": "Toa jozi moja ya sentensi: moja na mtu au mnyama, moja na kitu, na tafsiri.",
+            "en": "Give one pair of phrases: one with a person or animal, one with a thing, with translation.",
+            "ru": "Дай пару фраз: одну с человеком или животным, одну с вещью, с переводом."
+          }
+        },
+        {
+          "id": "o4",
+          "sw": "Ndiyo: kuna viwango zaidi (watu, wanyama, mimea, vitu)",
+          "en": "Yes: there are more levels (people, animals, plants, things)",
+          "ru": "Да: уровней больше (люди, животные, растения, вещи)",
+          "detail": {
+            "sw": "Eleza kwa maneno machache viwango ni vipi, na toa mfano mmoja kwa kila kimoja.",
+            "en": "Explain in a few words what the levels are, and give one example for each.",
+            "ru": "Объясни в нескольких словах, какие уровни, и дай по одному примеру на каждый."
+          }
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kihispania",
+            "en": "Spanish",
+            "ru": "испанском"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Mtu",
+                "en": "A person",
+                "ru": "Человек"
+              },
+              "words": [
+                {
+                  "w": "Veo",
+                  "g": {
+                    "sw": "naona",
+                    "en": "I see",
+                    "ru": "я вижу"
+                  }
+                },
+                {
+                  "w": "a",
+                  "g": {
+                    "sw": "(neno la ziada kabla ya mtu)",
+                    "en": "(extra word before a person)",
+                    "ru": "(лишнее слово перед человеком)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "mi hermano",
+                  "g": {
+                    "sw": "kaka yangu",
+                    "en": "my brother",
+                    "ru": "мой брат"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Naona kaka yangu.",
+                "en": "I see my brother.",
+                "ru": "Я вижу моего брата."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Kitu",
+                "en": "A thing",
+                "ru": "Вещь"
+              },
+              "words": [
+                {
+                  "w": "Veo",
+                  "g": {
+                    "sw": "naona",
+                    "en": "I see",
+                    "ru": "я вижу"
+                  }
+                },
+                {
+                  "w": "la mesa",
+                  "g": {
+                    "sw": "meza",
+                    "en": "the table",
+                    "ru": "стол"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Naona meza.",
+                "en": "I see the table.",
+                "ru": "Я вижу стол."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Kabla ya mtu neno «a» linaongezwa; kabla ya kitu halipo.",
+            "en": "Before a person the word “a” is added; before a thing it is not.",
+            "ru": "Перед человеком добавляется слово «a», перед вещью нет."
+          }
+        }
+      ]
+    },
+    {
+      "id": "number",
+      "old": null,
+      "feeds": [
+        "noun.number",
+        "noun.number_values"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Idadi: je, lugha ina maumbo mangapi?",
+        "en": "Number: how many forms does the noun have?",
+        "ru": "Число: сколько форм у существительного?"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: idadi (number): umoja, wingi, na wakati mwingine uwili (dual).",
+        "en": "Linguists call this: number: singular, plural, and sometimes dual.",
+        "ru": "На языке лингвистов: число (number): единственное, множественное, иногда двойственное (dual)."
+      },
+      "intro": {
+        "sw": "Lugha nyingi zina maumbo mawili: «kitabu» (kimoja) na «vitabu» (vingi). Lakini kuna lugha zenye umbo maalum kwa «mbili tu» (uwili), na zingine hazitofautishi moja na wengi hata kidogo. Kwa Kislovenia: «knjiga» (moja), «dve knjigi» (mbili), «tri knjige» (tatu au zaidi): maumbo matatu. Kwa Kituruki: «bir kitap» (kitabu kimoja), «iki kitap» (vitabu viwili): baada ya nambari neno halibadiliki.",
+        "en": "Most languages have two forms: “book” (one) and “books” (many). But some languages have a special form for exactly two (dual), and some do not tell one from many at all. In Slovenian: “knjiga” (one), “dve knjigi” (two), “tri knjige” (three or more): three forms. In Turkish: “bir kitap” (one book), “iki kitap” (two books): after a number the word does not change.",
+        "ru": "В большинстве языков две формы: «книга» (одна) и «книги» (много). Но есть языки с особой формой для ровно двух (двойственное число) и такие, где «один» и «много» вообще не различаются. В словенском: «knjiga» (одна), «dve knjigi» (две), «tri knjige» (три и больше): три формы. В турецком: «bir kitap» (одна книга), «iki kitap» (две книги): после числительного слово не меняется."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, jina lina maumbo gani kwa idadi?",
+        "en": "In your language, what forms does a noun have for number?",
+        "ru": "Какие формы числа есть у существительного в твоём языке?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Mbili: moja na wingi",
+          "en": "Two: one and many",
+          "ru": "Две: один и много",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Kitabu kimoja»: sentensi na tafsiri",
+                "en": "“one book”: the phrase and translation",
+                "ru": "«одна книга»: фраза и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Vitabu vingi» (vitano): sentensi na tafsiri",
+                "en": "“many books” (five): the phrase and translation",
+                "ru": "«много книг» (пять): фраза и перевод"
+              }
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "sw": "Tatu: moja, mbili tu (uwili), wingi",
+          "en": "Three: one, exactly two (dual), many",
+          "ru": "Три: один, ровно два (двойственное), много",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Kitabu kimoja»: sentensi na tafsiri",
+                "en": "“one book”: the phrase and translation",
+                "ru": "«одна книга»: фраза и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Vitabu viwili»: sentensi na tafsiri",
+                "en": "“two books”: the phrase and translation",
+                "ru": "«две книги»: фраза и перевод"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Vitabu vitano»: sentensi na tafsiri",
+                "en": "“five books”: the phrase and translation",
+                "ru": "«пять книг»: фраза и перевод"
+              }
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "sw": "Zaidi ya tatu (kwa mfano «chache» ni umbo maalum)",
+          "en": "More than three (for example “a few” is a separate form)",
+          "ru": "Больше трёх (например, «несколько» — отдельная форма)",
+          "detail": {
+            "sw": "Eleza maumbo yote na toa mfano mmoja kwa kila moja.",
+            "en": "Explain all the forms and give one example for each.",
+            "ru": "Объясни все формы и дай по одному примеру на каждую."
+          }
+        },
+        {
+          "id": "o4",
+          "sw": "Neno halibadiliki: idadi haionyeshwi kwenye jina",
+          "en": "The noun does not change: number is not marked on the noun",
+          "ru": "Слово не меняется: число на существительном не показывается",
+          "detail": {
+            "sw": "Idadi inaonyeshwaje basi? (neno la ziada, nambari, muktadha). Toa mfano wa «kitabu kimoja» na «vitabu vingi».",
+            "en": "How is number shown then? (an extra word, a numeral, context). Give an example of “one book” and “many books”.",
+            "ru": "Как тогда показывается число? (лишнее слово, числительное, контекст). Дай пример «одна книга» и «много книг»."
+          }
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kislovenia",
+            "en": "Slovenian",
+            "ru": "словенском"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Moja",
+                "en": "One",
+                "ru": "Одна"
+              },
+              "words": [
+                {
+                  "w": "knjiga",
+                  "g": {
+                    "sw": "kitabu (moja)",
+                    "en": "book (one)",
+                    "ru": "книга (одна)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Kitabu kimoja.",
+                "en": "One book.",
+                "ru": "Одна книга."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Mbili",
+                "en": "Two",
+                "ru": "Две"
+              },
+              "words": [
+                {
+                  "w": "dve",
+                  "g": {
+                    "sw": "mbili",
+                    "en": "two",
+                    "ru": "две"
+                  }
+                },
+                {
+                  "w": "knjigi",
+                  "g": {
+                    "sw": "vitabu (uwili)",
+                    "en": "books (dual)",
+                    "ru": "книги (двойственное)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Vitabu viwili.",
+                "en": "Two books.",
+                "ru": "Две книги."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Tatu",
+                "en": "Three",
+                "ru": "Три"
+              },
+              "words": [
+                {
+                  "w": "tri",
+                  "g": {
+                    "sw": "tatu",
+                    "en": "three",
+                    "ru": "три"
+                  }
+                },
+                {
+                  "w": "knjige",
+                  "g": {
+                    "sw": "vitabu (wingi)",
+                    "en": "books (plural)",
+                    "ru": "книги (множественное)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Vitabu vitatu.",
+                "en": "Three books.",
+                "ru": "Три книги."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Maumbo matatu tofauti: «knjiga», «knjigi», «knjige».",
+            "en": "Three different forms: “knjiga”, “knjigi”, “knjige”.",
+            "ru": "Три разные формы: «knjiga», «knjigi», «knjige»."
+          }
+        },
+        {
+          "language": {
+            "sw": "Kituruki",
+            "en": "Turkish",
+            "ru": "турецком"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Moja",
+                "en": "One",
+                "ru": "Одна"
+              },
+              "words": [
+                {
+                  "w": "bir",
+                  "g": {
+                    "sw": "moja",
+                    "en": "one",
+                    "ru": "один"
+                  }
+                },
+                {
+                  "w": "kitap",
+                  "g": {
+                    "sw": "kitabu",
+                    "en": "book",
+                    "ru": "книга"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Kitabu kimoja.",
+                "en": "One book.",
+                "ru": "Одна книга."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Mbili",
+                "en": "Two",
+                "ru": "Две"
+              },
+              "words": [
+                {
+                  "w": "iki",
+                  "g": {
+                    "sw": "mbili",
+                    "en": "two",
+                    "ru": "два"
+                  }
+                },
+                {
+                  "w": "kitap",
+                  "g": {
+                    "sw": "kitabu (halibadiliki)",
+                    "en": "book (unchanged)",
+                    "ru": "книга (не меняется)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Vitabu viwili.",
+                "en": "Two books.",
+                "ru": "Две книги."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Baada ya nambari neno linabaki lile lile.",
+            "en": "After a number the word stays the same.",
+            "ru": "После числительного слово остаётся тем же."
+          }
+        }
+      ]
+    },
+    {
+      "id": "case",
+      "old": null,
+      "feeds": [
+        "noun.case"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Viambishi vya nafasi ya neno: «nani anamfanyia nani»",
+        "en": "Case: who does what to whom",
+        "ru": "Падежи: кто что кому делает"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: kisa (case).",
+        "en": "Linguists call this: case.",
+        "ru": "На языке лингвистов: падеж (case)."
+      },
+      "intro": {
+        "sw": "Katika sentensi «Kaka anamwona dada» na «Dada anamwona kaka» kila mtu anajua nani anamwona nani. Lugha nyingine huonyesha hilo kwa mwisho wa neno (kisa), si kwa mpangilio wa maneno. Kwa Kijerumani: «Der Mann sieht den Hund» (mwanamume anamwona mbwa) na «Den Mann sieht der Hund» (mbwa anamwona mwanamume): maneno yanahamia, lakini «der» na «den» zinaonyesha nani ni nani. Kwa Kiswahili na Kiingereza huonyeshwa kwa mpangilio na kiambishi ndani ya kitenzi.",
+        "en": "In “The brother sees the sister” and “The sister sees the brother” everyone knows who sees whom. Some languages show it by the ending of the word (case), not by word order. In German: “Der Mann sieht den Hund” (the man sees the dog) and “Den Mann sieht der Hund” (the dog sees the man): the words move, but “der” and “den” show who is who. In Swahili and English it is shown by word order and by a prefix inside the verb.",
+        "ru": "В предложениях «Брат видит сестру» и «Сестра видит брата» всем ясно, кто кого видит. Некоторые языки показывают это окончанием слова (падежом), а не порядком слов. В немецком: «Der Mann sieht den Hund» (мужчина видит собаку) и «Den Mann sieht der Hund» (собака видит мужчину): слова меняются местами, но «der» и «den» показывают, кто есть кто. В суахили и английском это показывается порядком слов и приставкой в глаголе."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Katika lugha yako, je, mwisho wa jina hubadilika kuonyesha nani anamfanyia nani?",
+        "en": "In your language, does the ending of the noun change to show who does what to whom?",
+        "ru": "Меняется ли в твоём языке окончание существительного, чтобы показать, кто что кому делает?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana: inaonyeshwa kwa mpangilio wa maneno, neno dogo, au kiambishi cha kitenzi",
+          "en": "No: it is shown by word order, a small word or a prefix on the verb",
+          "ru": "Нет: это показывается порядком слов, маленьким словом или приставкой на глаголе",
+          "detail": {
+            "sw": "Inaonyeshwaje? Toa sentensi mbili: «kaka anamwona dada» na «dada anamwona kaka», na tafsiri.",
+            "en": "How is it shown? Give two sentences: “the brother sees the sister” and “the sister sees the brother”, with translation.",
+            "ru": "Как это показывается? Дай два предложения: «брат видит сестру» и «сестра видит брата», с переводом."
+          }
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo: jina hubadilika",
+          "en": "Yes: the noun changes",
+          "ru": "Да: существительное меняется",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kuna visa vingapi? (nambari takriban)",
+                "en": "How many cases are there? (a number, about)",
+                "ru": "Сколько падежей? (число, примерно)"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Kaka anamwona dada»: sentensi na tafsiri",
+                "en": "“The brother sees the sister”: the sentence and translation",
+                "ru": "«Брат видит сестру»: фраза и перевод"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "«Dada anamwona kaka»: sentensi na tafsiri",
+                "en": "“The sister sees the brother”: the sentence and translation",
+                "ru": "«Сестра видит брата»: фраза и перевод"
+              }
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "sw": "Kidogo tu: viwakilishi pekee (kwa mfano «yeye / naye»)",
+          "en": "A little: only pronouns (for example “he / him”)",
+          "ru": "Немного: только местоимения (например «he / him»)",
+          "detail": {
+            "sw": "Toa mfano mmoja: «yeye» kama mtendaji na kama anayetendewa, na tafsiri.",
+            "en": "Give one example: “he” as the doer and as the one it is done to, with translation.",
+            "ru": "Дай один пример: «он» как делающий и как тот, с кем делают, с переводом."
+          }
+        }
+      ],
+      "examples": [
+        {
+          "language": {
+            "sw": "Kijerumani",
+            "en": "German",
+            "ru": "немецком"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Mwanamume anamwona mbwa",
+                "en": "The man sees the dog",
+                "ru": "Мужчина видит собаку"
+              },
+              "words": [
+                {
+                  "w": "Der",
+                  "g": {
+                    "sw": "the (mtendaji)",
+                    "en": "the (doer)",
+                    "ru": "артикль (делающий)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "Mann",
+                  "g": {
+                    "sw": "mwanamume",
+                    "en": "man",
+                    "ru": "мужчина"
+                  }
+                },
+                {
+                  "w": "sieht",
+                  "g": {
+                    "sw": "anamwona",
+                    "en": "sees",
+                    "ru": "видит"
+                  }
+                },
+                {
+                  "w": "den",
+                  "g": {
+                    "sw": "the (anayetendewa)",
+                    "en": "the (done to)",
+                    "ru": "артикль (тот, кого видят)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "Hund",
+                  "g": {
+                    "sw": "mbwa",
+                    "en": "dog",
+                    "ru": "собака"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Mwanamume anamwona mbwa.",
+                "en": "The man sees the dog.",
+                "ru": "Мужчина видит собаку."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Mbwa anamwona mwanamume",
+                "en": "The dog sees the man",
+                "ru": "Собака видит мужчину"
+              },
+              "words": [
+                {
+                  "w": "Den",
+                  "g": {
+                    "sw": "the (anayetendewa)",
+                    "en": "the (done to)",
+                    "ru": "артикль (тот, кого видят)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "Mann",
+                  "g": {
+                    "sw": "mwanamume",
+                    "en": "man",
+                    "ru": "мужчина"
+                  }
+                },
+                {
+                  "w": "sieht",
+                  "g": {
+                    "sw": "anamwona",
+                    "en": "sees",
+                    "ru": "видит"
+                  }
+                },
+                {
+                  "w": "der",
+                  "g": {
+                    "sw": "the (mtendaji)",
+                    "en": "the (doer)",
+                    "ru": "артикль (делающий)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "Hund",
+                  "g": {
+                    "sw": "mbwa",
+                    "en": "dog",
+                    "ru": "собака"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Mbwa anamwona mwanamume.",
+                "en": "The dog sees the man.",
+                "ru": "Собака видит мужчину."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Neno la kwanza ni «Mann» katika sentensi zote mbili, lakini «der» na «den» zinaonyesha nani anamwona nani.",
+            "en": "“Mann” stands first in both sentences, but “der” and “den” show who sees whom.",
+            "ru": "Слово «Mann» стоит первым в обоих предложениях, но «der» и «den» показывают, кто кого видит."
+          }
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "old": null,
+      "feeds": [
+        "noun.other"
+      ],
+      "pay_tzs": 500,
+      "title": {
+        "sw": "Kitu kingine kuhusu majina",
+        "en": "Anything else about nouns",
+        "ru": "Что-то ещё о существительных"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: mambo mengine ya nomino.",
+        "en": "Linguists call this: other features of nouns.",
+        "ru": "На языке лингвистов: прочие свойства существительных."
+      },
+      "intro": {
+        "sw": "Lugha ya kila watu ina mambo yake. Kama kuna kitu kuhusu majina (maneno yanayoitwa vitu, watu, mahali) kinachotofautisha lugha yako na Kiswahili au Kiingereza, andika hapa, hata kama hujui kiitwaje.",
+        "en": "Every language has its own things. If something about nouns (words for things, people, places) makes your language different from Swahili or English, write it here, even if you do not know what it is called.",
+        "ru": "У каждого языка свои особенности. Если что-то в существительных (словах для вещей, людей, мест) отличает твой язык от суахили или английского, напиши здесь, даже если не знаешь, как это называется."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Je, kuna kitu kingine kuhusu majina kinachostahili kutajwa?",
+        "en": "Is there anything else about nouns worth mentioning?",
+        "ru": "Есть ли что-то ещё о существительных, что стоит упомянуть?"
+      },
+      "options": [],
+      "type": "text",
+      "optional": true
+    }
+  ]
+}

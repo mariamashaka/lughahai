@@ -257,7 +257,7 @@
       try {
         const res  = await fetch('data/languages.json');
         const data = await res.json();
-        languages = data.languages.map(l => {
+        languages = data.languages.filter(l => !l.hidden).map(l => {
           const a1 = l.levels && l.levels.A1;
           const allTopics = a1
             ? [...(a1.grammar||[]), ...(a1.vocabulary||[]), ...(a1.phonetics||[])]
