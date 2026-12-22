@@ -691,15 +691,17 @@
   // ---------- звук и мимика Анны ----------
   let audio = null, talkTimer = null
   function setFace(name) { $('portrait').src = npcFaceBase() + name + '.png' }
-  function setHeroFace() { $('portrait').src = heroGender() === 'm' ? 'assets/hero_m_face.png' : heroBase() + 'face.png' }
-  function stopAudio() { if (audio) { audio.pause(); audio = null } clearInterval(talkTimer); $('b-audio').classList.remove('playing'); if (!$('bubble').classList.contains('you')) setFace('smile') }
+  function setHeroFace(name = 'smile') { $('portrait').src = heroGender() === 'm' ? 'assets/hero_m_face.png' : heroBase() + 'face/' + name + '.png' }
+  const setSpeakerFace = name => $('bubble').classList.contains('you') ? setHeroFace(name) : setFace(name)
+  setInterval(() => { if (!talkTimer && $('bubble').classList.contains('you')) { setHeroFace('blink'); setTimeout(() => { if (!talkTimer && $('bubble').classList.contains('you')) setHeroFace() }, 140) } }, 3200)
+  function stopAudio() { if (audio) { audio.pause(); audio = null } clearInterval(talkTimer); talkTimer = null; $('b-audio').classList.remove('playing'); setSpeakerFace('smile') }
   function play(url, talking) {
     stopAudio()
     if (!url) return
     try {
       audio = new Audio(url)
       $('b-audio').classList.add('playing')
-      if (talking) { let k = 0; talkTimer = setInterval(() => setFace(k++ % 2 ? 'talk1' : 'talk2'), 140) }
+      if (talking) { let k = 0; talkTimer = setInterval(() => setSpeakerFace(k++ % 2 ? 'talk1' : 'talk2'), 140) }
       const done = () => stopAudio()
       audio.onended = done; audio.onerror = done
       audio.play().catch(done)
@@ -1387,7 +1389,7 @@
   $('sounds').onclick = toggleSounds
   $('b-rec').onclick = toggleRecording
   $('b-mine').onclick = playMine
-  $('b-audio').onclick = () => { const t = currentText(LESSON[idx]); play(t.audio, LESSON[idx].who === 'anna') }
+  $('b-audio').onclick = () => { const t = currentText(LESSON[idx]); play(t.audio, LESSON[idx].who === 'anna' || LESSON[idx].who === 'you') }
   $('e-again').onclick = again
   $('e-village').onclick = () => {
     const n = nextLesson()
