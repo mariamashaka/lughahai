@@ -435,6 +435,17 @@
       topicData.blocks.forEach(b => { b.phrases = (b.phrases || []).filter(p => !p.covered_by); });
       topicData.blocks = topicData.blocks.filter(b => b.phrases.length > 0);
       topicEntry = entry;
+      // Игровая тема Анны/Джона: показываем только то, что этому персонажу нужно записать в этом языке.
+      // Основной ведущий (guide_lead) записывает всё; второй персонаж только блоки «bound» (мытьё, туалет, сон, одежда).
+      // Блоки без номера урока показываем всем. ?all=1: показать всё (админ).
+      if ((entry.role === 'anna' || entry.role === 'john') && params.get('all') !== '1') {
+        try {
+          const { data: gl } = await supabase.rpc('get_guide_lead', { p_language: languageId });
+          const rows = (gl || []).slice().sort((a, b) => b.from_lesson - a.from_lesson);
+          const leadFor = n => { const r = rows.find(x => x.from_lesson <= n); return r ? r.lead : 'anna'; };
+          topicData.blocks = topicData.blocks.filter(b => b.lesson == null || b.bound || leadFor(b.lesson) === entry.role);
+        } catch (e) { console.warn('get_guide_lead', e); }
+      }
       blocksFull = JSON.parse(JSON.stringify(topicData.blocks));
     } catch(e) {
       document.getElementById('mainContainer').innerHTML =

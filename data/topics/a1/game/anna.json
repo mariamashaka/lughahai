@@ -20,6 +20,7 @@
         "sw": "Siku ya 1, somo la 2: Nina kiu",
         "en": "Day 1, lesson 2: I'm thirsty"
       },
+      "lesson": 2,
       "phrases": [
         {
           "id": "gm2_chukua",
@@ -78,6 +79,7 @@
         "sw": "Siku ya 1, somo la 3: Nina njaa",
         "en": "Day 1, lesson 3: I'm hungry"
       },
+      "lesson": 3,
       "phrases": [
         {
           "id": "gm3_nyumbani_chakula",
@@ -234,6 +236,8 @@
         "sw": "Siku ya 1, somo la 4: Nataka kuoga",
         "en": "Day 1, lesson 4: I want to wash"
       },
+      "lesson": 4,
+      "bound": true,
       "phrases": [
         {
           "id": "gm4_nataka_kuoga",
@@ -327,6 +331,8 @@
         "sw": "Siku ya 1, somo la 5: Choo kiko wapi?",
         "en": "Day 1, lesson 5: Where is the toilet?"
       },
+      "lesson": 5,
+      "bound": true,
       "phrases": [
         {
           "id": "gm5_nataka_chooni",
@@ -357,6 +363,8 @@
         "sw": "Siku ya 1, somo la 6: Nina usingizi",
         "en": "Day 1, lesson 6: I'm sleepy"
       },
+      "lesson": 6,
+      "bound": true,
       "phrases": [
         {
           "id": "gm6_hiki_kitanda",
@@ -415,6 +423,7 @@
         "sw": "Siku ya 2, somo la 1: Mzee",
         "en": "Day 2, lesson 1: The elder"
       },
+      "lesson": 8,
       "phrases": [
         {
           "id": "d2_twende_mzee",
@@ -438,6 +447,7 @@
         "sw": "Siku ya 2, somo la 2: Unakaa nasi",
         "en": "Day 2, lesson 2: You stay with us"
       },
+      "lesson": 9,
       "phrases": [
         {
           "id": "d2_twende_dukani",
@@ -454,6 +464,7 @@
         "sw": "Siku ya 2, somo la 3: Mkate",
         "en": "Day 2, lesson 3: Bread"
       },
+      "lesson": 10,
       "phrases": [
         {
           "id": "d2_bibi_grace",
@@ -477,6 +488,8 @@
         "sw": "Siku ya 3, somo la 1: Nguo zetu",
         "en": "Day 3, lesson 1: Our clothes"
       },
+      "lesson": 11,
+      "bound": true,
       "phrases": [
         {
           "id": "d3_tisheti_yangu",
@@ -528,6 +541,7 @@
         "sw": "Siku ya 3, somo la 2: Kikombe",
         "en": "Day 3, lesson 2: The cup"
       },
+      "lesson": 12,
       "phrases": [
         {
           "id": "d3_hakuna_kikombe",

@@ -20,6 +20,7 @@
         "sw": "Siku ya 1, somo la 2: Nina kiu",
         "en": "Day 1, lesson 2: I'm thirsty"
       },
+      "lesson": 2,
       "phrases": [
         {
           "id": "jn_twende_kisima",
@@ -64,6 +65,7 @@
         "sw": "Siku ya 1, somo la 3: Nina njaa",
         "en": "Day 1, lesson 3: I'm hungry"
       },
+      "lesson": 3,
       "phrases": [
         {
           "id": "jn_nyumbani_chakula",
@@ -164,6 +166,8 @@
         "sw": "Siku ya 1, somo la 4: Nataka kuoga",
         "en": "Day 1, lesson 4: I want to wash"
       },
+      "lesson": 4,
+      "bound": true,
       "phrases": [
         {
           "id": "jn_bafu_hapa",
@@ -201,6 +205,8 @@
         "sw": "Siku ya 1, somo la 5: Choo kiko wapi?",
         "en": "Day 1, lesson 5: Where is the toilet?"
       },
+      "lesson": 5,
+      "bound": true,
       "phrases": [
         {
           "id": "jn_choo_pale",
@@ -217,6 +223,8 @@
         "sw": "Siku ya 1, somo la 6: Nyumbani kwa Johni",
         "en": "Day 1, lesson 6: John's home"
       },
+      "lesson": 6,
+      "bound": true,
       "phrases": [
         {
           "id": "jn_karibu_nyumbani",
@@ -247,6 +255,7 @@
         "sw": "Siku ya 2, somo la 1: Mzee (salamu)",
         "en": "Day 2, lesson 1: The elder (greetings)"
       },
+      "lesson": 8,
       "phrases": [
         {
           "id": "jn_habari_za_asubuhi",
@@ -277,6 +286,7 @@
         "sw": "Siku ya 2, somo la 2: Twende dukani",
         "en": "Day 2, lesson 2: Let's go to the shop"
       },
+      "lesson": 9,
       "phrases": [
         {
           "id": "jn_twende_dukani",
@@ -293,6 +303,7 @@
         "sw": "Siku ya 2, somo la 3: Mkate",
         "en": "Day 2, lesson 3: Bread"
       },
+      "lesson": 10,
       "phrases": [
         {
           "id": "jn_huyu_bibi_grace",
@@ -316,6 +327,8 @@
         "sw": "Siku ya 3, somo la 1: Nguo zetu",
         "en": "Day 3, lesson 1: Our clothes"
       },
+      "lesson": 11,
+      "bound": true,
       "phrases": [
         {
           "id": "jn_tisheti_yangu",
@@ -367,6 +380,7 @@
         "sw": "Siku ya 3, somo la 2: Kikombe",
         "en": "Day 3, lesson 2: The cup"
       },
+      "lesson": 12,
       "phrases": [
         {
           "id": "jn_kikombe_changu",
