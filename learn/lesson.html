@@ -21,7 +21,7 @@
     #mworld .mdoor { position:absolute; width:7px; height:7px; margin:-3.5px 0 0 -3.5px; background:url(assets/ui/map_door.png) center/100% 100% no-repeat; image-rendering:pixelated; pointer-events:none; }
     #mworld .mdoor.active { background-image:url(assets/ui/map_door_on.png); }
     #mworld .mpin.active { filter:drop-shadow(0 0 1px #ffd54a) drop-shadow(0 0 2px #ffd54a); }
-    #mhero { position:absolute; width:11.5px; height:15.3px; margin:-14.7px 0 0 -5.75px; image-rendering:pixelated; pointer-events:none; }
+    #mhero { position:absolute; width:13px; height:21px; margin:-20px 0 0 -6.5px; image-rendering:pixelated; pointer-events:none; }
     #marrow { position:absolute; z-index:6; width:11px; height:7px; margin:-22px 0 0 -5.5px; background:url(assets/ui/map_arrow.png) center/100% 100% no-repeat; image-rendering:pixelated; animation:mbob .7s ease-in-out infinite; pointer-events:none; }
     @keyframes mbob { 50% { transform:translateY(5px); opacity:.55; } }
     #medge { position:absolute; z-index:20; width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:50%; background:rgba(24,34,29,.88); border:2px solid #FFD54A; display:none; align-items:center; justify-content:center; animation:mblink 1s ease-in-out infinite; cursor:pointer; }
@@ -588,6 +588,8 @@
   }
   const mPlaceAt = (p, r) => { let best = null; Object.keys(MAPD.places).forEach(id => { const d = mdist(p, MAPD.nodes[id]); if (d < r && (!best || d < best.d)) best = { id, d } }); return best && best.id }
 
+  // маленькая фигурка на карте: 0 стоит, 1 и 2 шаг
+  const mheroSrc = n => 'assets/map_hero/' + (heroGender() === 'm' ? 'm' : 'f_' + heroLook()) + '_' + n + '.png'
   function openMap(target, done) {
     const L = lang, world = $('mworld')
     world.innerHTML = ''
@@ -602,7 +604,8 @@
     })
     const arrow = document.createElement('div'); arrow.id = 'marrow'; world.appendChild(arrow)
     const hero = document.createElement('img'); hero.id = 'mhero'; hero.alt = ''
-    hero.src = heroGender() === 'm' ? 'assets/hero_m_idle.png' : heroBase() + 'idle0.png'; world.appendChild(hero)
+    hero.src = mheroSrc(0); world.appendChild(hero)
+    ;[1, 2].forEach(n => { new Image().src = mheroSrc(n) })     // кадры шага заранее
     world.style.width = MAPD.w + 'px'; world.style.height = MAPD.h + 'px'; img.style.width = MAPD.w + 'px'; img.style.height = MAPD.h + 'px'
     M = { target, done, pos: (MAPD.nodes[mapAt] || MAPD.nodes.gate).slice(), path: [], moving: null, pan: null, drag: null, facing: 'r', last: performance.now(), S: 2, hero, arrow, raf: 0 }
     $('mgoal').textContent = MAPD.goto[L] + MAPD.places[target].name[L]
@@ -641,6 +644,8 @@
       }
       if (!M.path.length) { const id = M.moving.placeId || mPlaceAt(M.pos, 3); M.moving = null; if (id) mArrived(id) }
     }
+    const frame = M.moving ? [1, 0, 2, 0][Math.floor(ts / 140) % 4] : 0
+    if (frame !== M.frame) { M.frame = frame; M.hero.src = mheroSrc(frame) }
     const [cx, cy] = mCam(), S = M.S
     $('mworld').style.transform = `translate(${cx}px,${cy}px) scale(${S})`
     M.hero.style.left = M.pos[0] + 'px'; M.hero.style.top = M.pos[1] + 'px'; M.hero.style.transform = M.facing === 'l' ? 'scaleX(-1)' : ''; M.hero.style.zIndex = Math.round(M.pos[1])
