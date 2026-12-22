@@ -198,6 +198,13 @@ def palm(x, base, h, lean):
         d.ellipse((tx-3, ty, tx+1, ty+4), fill=hexa('#7A5230')); d.ellipse((tx, ty+1, tx+4, ty+5), fill=hexa('#7A5230'))
     return f
 
+PASTEL = (0.7, 0.18)     # (насыщенность x, доля кремового); герои и карты остаются яркими
+def pastel(im, sat=PASTEL[0], mix=PASTEL[1]):
+    h, s_, v = im.convert('RGB').convert('HSV').split()
+    s_ = s_.point(lambda p: int(p * sat))
+    im = Image.merge('HSV', (h, s_, v)).convert('RGB')
+    return Image.blend(im, Image.new('RGB', im.size, (247, 243, 236)), mix)
+
 def scene_kikurya():
     im = Image.new('RGB', (W, H), SKY)
     im.paste(FAR.crop((200, FAR.height-H, 200+W, FAR.height)), (0, 0))
@@ -284,16 +291,18 @@ def scene_kisukuma():        # берег озера Виктория, коро�
     d.rectangle((0, 59, W, 60), fill=hexa('#DCD2B4'))                # узкая полоска песка
     d.rectangle((0, 61, W, H), fill=hexa('#86A957'))
     speckle(d, (0, 62, W, G), ['#6F9446', '#A5C16A', '#C7C97A'], 260, 23)
-    thing(im, canoe(64, 52))
-    for x in (8, 104, 116, 160): thing(im, papyrus(x, 62, 7 + x % 4))
-    thing(im, cow(62, 71, '#E6D8BC', '#8A5A3C')); thing(im, cow(84, 75)); thing(im, cow(102, 70))
+    thing(im, canoe(88, 52))
+    for x in (6, 84, 122, 160): thing(im, papyrus(x, 62, 7 + x % 4))
+    thing(im, cow(96, 71, '#E6D8BC', '#8A5A3C')); thing(im, cow(108, 76)); thing(im, cow(86, 77))
     for x in range(128, 176, 13): thing(im, cotton(x, 69))
     for x in range(121, 176, 13): thing(im, cotton(x, 76))
     return ground(im, '#B07A4E')
 
 if __name__ == '__main__':
-    only = sys.argv[2:] or None          # например: python3 tools/build_cards.py <геоданные> kisukuma kimakonde
-    maps(only)
+    args = sys.argv[2:]                   # например: python3 tools/build_cards.py <геоданные> kisukuma kimakonde
+    scenes_only = '--scenes' in args      # --scenes: пересобрать только пейзажи, карты не трогать
+    only = [a for a in args if a != '--scenes'] or None
+    if not scenes_only: maps(only)
     for name in ('kikurya', 'kisukuma', 'kigogo', 'kinyamwezi', 'kimakonde', 'kingurimi'):
         if only is None or name in only:
-            globals()['scene_'+name]().save(f'assets/cards/scene_{name}.png', optimize=False)
+            pastel(globals()['scene_'+name]()).save(f'assets/cards/scene_{name}.png', optimize=False)

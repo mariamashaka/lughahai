@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lugha Hai — Living Languages</title>
   <script src="js/guard.js"></script>
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261222" />
   <style>
     .lang-switcher {
       display: flex;
@@ -307,10 +307,14 @@
       grid.innerHTML = data.map(lang => {
         const c = lang.card;
         const layer = (src, cls) => src ? `<img src="${src}" class="${cls}" alt="">` : '';
+        // герой из двух кадров: рисунок-лист, кадры меняет CSS (css/style.css, .lang-card__hero--anim)
+        const hero = c.hero && c.hero_frames > 1
+          ? `<div class="lang-card__hero lang-card__hero--anim" aria-hidden="true" style="background-image:url(${c.hero});--w:${c.hero_size[0]};--h:${c.hero_size[1]};--ms:${c.hero_ms || 1200}ms"></div>`
+          : layer(c.hero, 'lang-card__hero');
         return `
           <a href="language.html?id=${lang.id}" class="lang-card">
             <div class="lang-card__scene">
-              ${layer(c.scene, 'lang-card__bg')}${layer(c.hero, 'lang-card__hero')}${layer(c.map, 'lang-card__minimap')}
+              ${layer(c.scene, 'lang-card__bg')}${hero}${layer(c.map, 'lang-card__minimap')}
             </div>
             <div class="lang-card__body">
               <div class="lang-card__name">${lang.name}</div>

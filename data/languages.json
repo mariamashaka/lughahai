@@ -2,7 +2,7 @@
   "languages": [
     {
       "id": "kikurya",
-      "card": { "scene": "assets/cards/scene_kikurya.png", "map": "assets/cards/map_kikurya.png", "hero": "assets/cards/hero_kikurya.png" },
+      "card": { "scene": "assets/cards/scene_kikurya.png", "map": "assets/cards/map_kikurya.png", "hero": "assets/cards/hero_kikurya_anim.png", "hero_frames": 2, "hero_size": [37, 87], "hero_ms": 2600 },
       "name": "Kikurya",
       "country": "Tanzania",
       "countries": [
@@ -317,7 +317,11 @@
       "id": "kisukuma",
       "card": {
         "scene": "assets/cards/scene_kisukuma.png",
-        "map": "assets/cards/map_kisukuma.png"
+        "map": "assets/cards/map_kisukuma.png",
+        "hero": "assets/cards/hero_kisukuma.png",
+        "hero_frames": 2,
+        "hero_size": [61, 87],
+        "hero_ms": 1100
       },
       "name": "Kisukuma",
       "country": "Tanzania",

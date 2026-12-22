@@ -859,6 +859,9 @@ tbody td         { padding: 0.75rem 1rem; color: var(--text-mid); }
 .lang-card__scene img { position: absolute; display: block; max-width: none; image-rendering: pixelated; }
 .lang-card__bg { left: 0; top: 0; width: 100%; height: 100%; }
 .lang-card__hero { left: 6.7%; bottom: 7.7%; height: 83.6%; }
+.lang-card__scene .lang-card__hero--anim { position: absolute; aspect-ratio: var(--w) / var(--h); background-repeat: no-repeat; background-size: 200% 100%; image-rendering: pixelated; animation: lc-frames var(--ms, 1200ms) steps(1, end) infinite; }
+@keyframes lc-frames { 0%, 54.99% { background-position: 0 0; } 55%, 100% { background-position: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .lang-card__scene .lang-card__hero--anim { animation: none; } }
 .lang-card__scene .lang-card__minimap { right: 2.2%; top: 3.8%; width: 31.5%; border: 2px solid #FFF8EA; }
 .lang-card__meta { font-size: 0.95rem; color: var(--text-soft); }
 
