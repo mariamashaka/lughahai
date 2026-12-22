@@ -409,10 +409,10 @@
   let LEAD = 'anna', BOUND = false
   const otherOf = n => n === 'anna' ? 'john' : 'anna'
   const heroGender = () => (P && P.gender === 'm') ? 'm' : 'f'
-  // внешность героини выбирается в index.html (P.look)
+  // внешность героя и героини выбирается в index.html (P.look)
   const HERO_F = ['dark', 'blond', 'black']
   const heroLook = () => HERO_F[(P && P.look) || 0] || 'dark'
-  const heroBase = () => heroGender() === 'm' ? 'assets/hero_m/' : 'assets/hero_f_' + heroLook() + '/'
+  const heroBase = () => 'assets/hero_' + heroGender() + '_' + heroLook() + '/'
   const hostNpc = () => (BOUND && NPC_GENDER[LEAD] !== heroGender()) ? otherOf(LEAD) : LEAD
   const guideNpc = hostNpc
   async function loadLead(lessonNum) {
@@ -494,7 +494,7 @@
     curProps = sig
     document.querySelectorAll('.prop').forEach(e => e.remove())
     act.forEach(p => {
-      const el = document.createElement('img'); el.className = 'prop'; el.alt = ''; el.src = (heroLook() !== 'dark' && p.img.endsWith('/sleep_f.png')) ? p.img.replace('.png', '_' + heroLook() + '.png') : p.img
+      const el = document.createElement('img'); el.className = 'prop'; el.alt = ''; el.src = (heroLook() !== 'dark' && /\/sleep_[fm]\.png$/.test(p.img)) ? p.img.replace('.png', '_' + heroLook() + '.png') : p.img
       el.dataset.w = p.w || 24; el.dataset.x = p.x || 0; el.dataset.y = p.y || 0
       if (p.back) el.style.zIndex = 1
       el.onerror = () => el.remove(); placeProp(el); $('stage').appendChild(el)
@@ -589,7 +589,7 @@
   const mPlaceAt = (p, r) => { let best = null; Object.keys(MAPD.places).forEach(id => { const d = mdist(p, MAPD.nodes[id]); if (d < r && (!best || d < best.d)) best = { id, d } }); return best && best.id }
 
   // маленькая фигурка на карте: 0 стоит, 1 и 2 шаг
-  const mheroSrc = n => 'assets/map_hero/' + (heroGender() === 'm' ? 'm' : 'f_' + heroLook()) + '_' + n + '.png'
+  const mheroSrc = n => 'assets/map_hero/' + heroGender() + '_' + heroLook() + '_' + n + '.png'
   function openMap(target, done) {
     const L = lang, world = $('mworld')
     world.innerHTML = ''
@@ -691,7 +691,7 @@
   // ---------- звук и мимика Анны ----------
   let audio = null, talkTimer = null
   function setFace(name) { $('portrait').src = npcFaceBase() + name + '.png' }
-  function setHeroFace(name = 'smile') { $('portrait').src = heroGender() === 'm' ? 'assets/hero_m_face.png' : heroBase() + 'face/' + name + '.png' }
+  function setHeroFace(name = 'smile') { $('portrait').src = heroBase() + 'face/' + name + '.png' }
   const setSpeakerFace = name => $('bubble').classList.contains('you') ? setHeroFace(name) : setFace(name)
   setInterval(() => { if (!talkTimer && $('bubble').classList.contains('you')) { setHeroFace('blink'); setTimeout(() => { if (!talkTimer && $('bubble').classList.contains('you')) setHeroFace() }, 140) } }, 3200)
   function stopAudio() { if (audio) { audio.pause(); audio = null } clearInterval(talkTimer); talkTimer = null; $('b-audio').classList.remove('playing'); setSpeakerFace('smile') }

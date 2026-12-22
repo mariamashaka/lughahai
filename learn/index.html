@@ -211,7 +211,7 @@
   let current = 'screen-welcome'
   const AGE_KEYS = ['u12', '12-17', '18-29', '30-49', '50+'], GENDER_KEYS = ['m', 'f'], REASON_KEYS = ['roots', 'interest']
   const HERO_F = ['dark', 'blond', 'black']   // порядок совпадает с подписями looks
-  const heroImg = (g, i) => g === 'm' ? 'assets/hero_m_idle.png' : 'assets/hero_f_' + HERO_F[i] + '/idle0.png'
+  const heroImg = (g, i) => 'assets/hero_' + g + '_' + HERO_F[i] + '/idle0.png'
   const $ = id => document.getElementById(id)
 
   function fill(str) {
@@ -255,13 +255,11 @@
     $('l-title').textContent = t.l_title; $('l-back').textContent = t.l_back; $('l-next').textContent = t.l_next
     const box = $('l-looks'); box.innerHTML = ''
     t.looks.forEach((cap, i) => {
-      const ready = P.gender === 'f' || i === 0
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'look' + (P.look === i ? ' sel' : ''); b.disabled = !ready
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'look' + (P.look === i ? ' sel' : '')
       const g = P.gender === 'f' ? 'f' : 'm'
-      b.innerHTML = '<div class="pic">' + (ready ? '<img alt="" src="' + heroImg(g, i) + '">' : '<span class="q">?</span>') + '</div>'
+      b.innerHTML = '<div class="pic"><img alt="" src="' + heroImg(g, i) + '"></div>'
                   + '<div class="cap"></div>'
       b.querySelector('.cap').textContent = cap
-      if (!ready) { const sp = document.createElement('span'); sp.className = 'soon'; sp.textContent = t.soon; b.querySelector('.cap').appendChild(sp) }
       b.onclick = () => { P.look = i; render() }
       box.appendChild(b)
     })
