@@ -227,6 +227,23 @@
       </div>
     </div>
 
+    <!-- MAIN GUIDE PER LANGUAGE -->
+    <div class="speaker-card" id="guidePanel" style="margin-bottom:var(--space-xl);">
+      <div class="form-section-title" style="margin-top:0;">Main guide / Mwongozaji mkuu</div>
+      <div style="font-size:0.9rem;opacity:.8;margin-bottom:var(--space-md);">Mwongozaji mkuu (Anna au John) anaongoza masomo yote ya lugha hii kuanzia somo lililotajwa. Kuoga, choo, kulala na nguo: kila mara anaongoza mtu wa jinsia moja na shujaa (mwingine anaingia na maneno machache ya kukabidhi).<br>The main guide (Anna or John) leads every lesson of this language from the lesson shown. Bath, toilet, sleeping and clothes are always led by the guide of the hero's sex (the other one steps in with a short hand-over). No setting = Anna.</div>
+      <div style="display:flex;gap:var(--space-md);flex-wrap:wrap;align-items:center;margin-bottom:var(--space-md);">
+        <select class="form-input" id="guideLang" style="max-width:220px;" onchange="loadGuide()"></select>
+      </div>
+      <div id="guideRows"></div>
+      <div style="display:flex;gap:var(--space-sm);align-items:center;flex-wrap:wrap;margin-top:var(--space-md);">
+        <span>From lesson / Kuanzia somo</span>
+        <input type="number" class="form-input" id="guideFrom" min="1" value="1" style="width:90px;" />
+        <select class="form-input" id="guideLead" style="width:120px;"><option value="anna">Anna</option><option value="john">John</option></select>
+        <button class="btn btn--primary" onclick="addGuide()">+ Add / Ongeza</button>
+      </div>
+      <div id="guideMsg" style="margin-top:var(--space-sm);font-size:0.9rem;"></div>
+    </div>
+
     <!-- SPEAKERS LIST -->
     <div id="speakersList">
       <div class="loading-state"><img src="../assets/icons/loading.png" class="ico ico--wait" alt=""> Inapakia wasemaji...</div>
@@ -460,8 +477,44 @@ window.deleteSpeaker = async function(id) {
   loadSpeakers();
 }
 
+// ---------- Main guide per language (table guide_lead) ----------
+function guideInit() {
+  const sel = document.getElementById('guideLang');
+  sel.innerHTML = allLangs.map(l => `<option value="${l.id}">${l.name}</option>`).join('');
+  loadGuide();
+}
+window.loadGuide = async function() {
+  const lang = document.getElementById('guideLang').value;
+  const { data, error } = await supabase.from('guide_lead').select('from_lesson, lead').eq('language_id', lang).order('from_lesson');
+  const box = document.getElementById('guideRows');
+  if (error) { box.textContent = '❌ ' + error.message; return; }
+  const rows = data || [];
+  box.innerHTML = rows.length ? rows.map(r => `<div style="display:flex;gap:var(--space-md);align-items:center;margin-bottom:6px;">
+    <span>Lesson ${r.from_lesson}+ </span><strong>${r.lead === 'john' ? 'John' : 'Anna'}</strong>
+    <button class="btn btn--ghost" onclick="delGuide(${r.from_lesson})">✕</button></div>`).join('')
+    : '<div style="opacity:.7">Default: Anna leads all lessons.</div>';
+}
+window.addGuide = async function() {
+  const lang = document.getElementById('guideLang').value;
+  const from = parseInt(document.getElementById('guideFrom').value, 10);
+  const lead = document.getElementById('guideLead').value;
+  const msg = document.getElementById('guideMsg');
+  if (!(from >= 1)) { msg.textContent = '❌ Lesson number must be 1 or more'; return; }
+  const { error } = await supabase.from('guide_lead').upsert({ language_id: lang, from_lesson: from, lead, updated_at: new Date().toISOString() }, { onConflict: 'language_id,from_lesson' });
+  msg.style.color = error ? 'var(--terracotta)' : 'var(--green-deep)';
+  msg.textContent = error ? '❌ ' + error.message : '✅ Imehifadhiwa! / Saved!';
+  loadGuide();
+}
+window.delGuide = async function(from) {
+  const lang = document.getElementById('guideLang').value;
+  const { error } = await supabase.from('guide_lead').delete().eq('language_id', lang).eq('from_lesson', from);
+  document.getElementById('guideMsg').textContent = error ? '❌ ' + error.message : '';
+  loadGuide();
+}
+
 await loadLanguages();
 await loadAssistants();
+guideInit();
 loadSpeakers();
 </script>
 </body>
