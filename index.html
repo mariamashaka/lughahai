@@ -79,19 +79,19 @@
     <div class="container">
       <div class="grid grid--4" style="text-align:center;">
         <div>
-          <div style="font-family:var(--font-body); font-size:2rem; color:var(--cream); font-weight:600;">1</div>
-          <div style="font-size:0.9rem; color:var(--green-pale); margin-top:4px;" data-i18n="stat1">Lugha inayoendelea</div>
+          <div style="font-family:var(--font-body); font-size:2rem; color:var(--cream); font-weight:600;" id="statLanguages">–</div>
+          <div style="font-size:0.9rem; color:var(--green-pale); margin-top:4px;" data-i18n="stat1">Lugha zinazoendelea</div>
         </div>
         <div>
-          <div style="font-family:var(--font-body); font-size:2rem; color:var(--cream); font-weight:600;">41</div>
-          <div style="font-size:0.9rem; color:var(--green-pale); margin-top:4px;" data-i18n="stat2">Mada zilizopangwa (A1)</div>
+          <div style="font-family:var(--font-body); font-size:2rem; color:var(--cream); font-weight:600;" id="statLearners">–</div>
+          <div style="font-size:0.9rem; color:var(--green-pale); margin-top:4px;" data-i18n="stat2">Wanaojifunza</div>
         </div>
         <div>
-          <div style="font-family:var(--font-body); font-size:2rem; color:var(--cream); font-weight:600;">3</div>
-          <div style="font-size:0.9rem; color:var(--green-pale); margin-top:4px;" data-i18n="stat3">Wazungumzaji</div>
+          <div style="font-family:var(--font-body); font-size:2rem; color:var(--cream); font-weight:600;" id="statTeam">–</div>
+          <div style="font-size:0.9rem; color:var(--green-pale); margin-top:4px;" data-i18n="stat3">Timu ya kuhifadhi lugha</div>
         </div>
         <div>
-          <div style="font-family:var(--font-body); font-size:2rem; color:var(--cream); font-weight:600;">∞</div>
+          <div style="font-family:var(--font-body); font-size:2rem; color:var(--cream); font-weight:600;" >∞</div>
           <div style="font-size:0.9rem; color:var(--green-pale); margin-top:4px;" data-i18n="stat4">Lugha za kuhifadhi</div>
         </div>
       </div>
@@ -181,7 +181,7 @@
         hero_title_1: "Kila lugha ni", hero_title_em: "ulimwengu hai",
         hero_subtitle: "Lugha Hai ni jukwaa wazi la kuandika, kuhifadhi na kufundisha lugha za urithi — lililojengwa na jamii, kwa jamii.",
         hero_btn1: "Gundua lugha", hero_btn2: "Jinsi inavyofanya kazi",
-        stat1: "Lugha inayoendelea", stat2: "Mada zilizopangwa (A1)", stat3: "Wazungumzaji", stat4: "Lugha za kuhifadhi",
+        stat1: "Lugha zinazoendelea", stat2: "Wanaojifunza", stat3: "Timu ya kuhifadhi lugha", stat4: "Lugha za kuhifadhi",
         langs_label: "Lugha za urithi", langs_title: "Gundua lugha",
         search_placeholder: "Tafuta lugha...", filter_all: "Mikoa yote",
         how_label: "Jinsi inavyofanya kazi", how_title: "Imejengwa na jamii",
@@ -206,7 +206,7 @@
         hero_title_1: "Every language is a", hero_title_em: "living world",
         hero_subtitle: "Lugha Hai is an open platform to document, preserve and teach heritage languages — built by communities, for communities.",
         hero_btn1: "Explore languages", hero_btn2: "How it works",
-        stat1: "Language in progress", stat2: "Topics planned (A1)", stat3: "Speakers", stat4: "Languages to preserve",
+        stat1: "Languages in progress", stat2: "People learning", stat3: "People in the language-saving team", stat4: "Languages to preserve",
         langs_label: "Heritage languages", langs_title: "Explore languages",
         search_placeholder: "Search languages...", filter_all: "All regions",
         how_label: "How it works", how_title: "Built by communities",
@@ -248,6 +248,24 @@
 
       filterLanguages();
     }
+
+    const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdlb2diYW5jY3VtZGNheW1oa2RiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0MDk4MjgsImV4cCI6MjA5MTk4NTgyOH0.BL1np5CpfddNE_S7x_bmHBqTHG-L7xn8PE5Jk3XIUx0'
+
+    // ── STATS (числа из базы; если база не ответила, остаются прочерки) ──
+    async function loadStats() {
+      try {
+        const res = await fetch('https://geogbanccumdcaymhkdb.supabase.co/rest/v1/rpc/site_stats', {
+          method: 'POST',
+          headers: { apikey: SB_ANON, Authorization: 'Bearer ' + SB_ANON, 'Content-Type': 'application/json' },
+          body: '{}'
+        });
+        if (!res.ok) throw new Error(res.status);
+        const st = await res.json();
+        const put = (id, v) => { const el = document.getElementById(id); if (el && Number.isFinite(v)) el.textContent = v; };
+        put('statLanguages', st.languages); put('statLearners', st.learners); put('statTeam', st.team);
+      } catch (e) { console.warn('stats', e); }
+    }
+    loadStats();
 
     // ── DATA ──────────────────────────────────────────────
     // -- DATA loaded from languages.json --
