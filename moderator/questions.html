@@ -69,7 +69,7 @@ let lang = 'sw'
 try { lang = localStorage.getItem('lh_q_ru') === '1' ? 'ru' : modLang } catch (e) { lang = modLang }
 
 const T = {
-  sw: { loading:'Inapakia…', back:'← Sehemu zote', denied:'Ukurasa huu ni wa wasimamizi.', missing:'Maswali hayapatikani.', eyebrow:'Maswali ya sarufi',
+  sw: { loading:'Inapakia…', back:'← Sehemu zote', denied:'Ukurasa huu ni wa wasimamizi.', missing:'Maswali hayapatikani.', eyebrow:'Maswali ya sarufi kwa kuandaa mwongozo', eyebrowSetup:'Mipangilio ya sehemu za sarufi za kamusi',
     preview:'Unatazama tu: hakuna kitakachohifadhiwa.',
     hint:'Sasa utajibu maswali kuhusu sarufi ya lugha. Tunajua kwamba wewe si mtaalamu wa lugha, na hilo ni sawa. Huhitaji kujibu kikamilifu. Tutajaribu kwa pamoja kuelewa jinsi sarufi ya lugha yako inavyojengwa. Jibu kuhusu lugha yako mwenyewe, kama unavyoijua na kama watu wanavyoizungumza.',
     how:'Kila swali lina maelezo kwa maneno rahisi. Jina la kisayansi la jambo hilo limeandikwa kwenye mabano; huhitaji kulijua. Chini ya swali utaona sentensi za mada hii na majibu ya wasemaji wa lugha: ziangalie. Kisha chagua jibu linalofaa lugha yako. Ikiwa jibu ulilochagua linahitaji maelezo, sehemu ya kuandikia itatokea chini yake: andika maneno na mifano kutoka lugha yako, na uyatafsiri kwa Kiswahili au Kiingereza.',
@@ -80,7 +80,7 @@ const T = {
     unsure:'? Sina uhakika', expand:'Fungua', collapse:'Funga', yourAns:'Jibu lako:', detail:'Maelezo yako', detailNeed:'Andika maelezo kwanza.', textAns:'Jibu lako (si lazima)',
     optional:'si lazima', answered:'Yamejibiwa', finish:'Imekamilika ✓', reopen:'↩ Fungua tena', needAll:'Jibu maswali yote ya lazima kwanza.',
     finishedMsg:'Sehemu hii imekamilika. Asante!', failed:'Haikuhifadhiwa. Jaribu tena.', error:'Imeshindikana kupakia. Jaribu tena.', noAnswer:'hakuna jibu bado' },
-  en: { loading:'Loading…', back:'← All sections', denied:'This page is for moderators.', missing:'Questions not found.', eyebrow:'Grammar questions',
+  en: { loading:'Loading…', back:'← All sections', denied:'This page is for moderators.', missing:'Questions not found.', eyebrow:'Grammar questions for preparing the reference', eyebrowSetup:'Setting up the dictionary’s grammar fields',
     preview:'View only: nothing will be saved.',
     hint:'You are now going to answer questions about the grammar of a language. We know that you are not a linguist, and that is fine. You do not need to answer perfectly. Together we will try to understand how the grammar of your language is built. Answer about your own language, as you know it and as people speak it.',
     how:'Every question has an explanation in simple words. The scientific name of the feature is written in brackets; you do not need to know it. Under the question you will see the phrases of this topic and the answers of native speakers: look at them. Then choose the answer that fits your language. If the answer you chose needs details, a writing box will appear under it: write words and examples from your language, and translate them into Swahili or English.',
@@ -92,7 +92,7 @@ const T = {
     optional:'optional', answered:'Answered', finish:'Done ✓', reopen:'↩ Reopen', needAll:'Answer all the required questions first.',
     finishedMsg:'This section is done. Thank you!', failed:'Not saved. Please try again.', error:'Could not load. Please try again.', noAnswer:'no answer yet' }
 ,
-  ru: { loading:'Загрузка…', back:'← Все разделы', denied:'Эта страница для модераторов.', missing:'Вопросы не найдены.', eyebrow:'Грамматические вопросы',
+  ru: { loading:'Загрузка…', back:'← Все разделы', denied:'Эта страница для модераторов.', missing:'Вопросы не найдены.', eyebrow:'Грамматические вопросы для подготовки справочника', eyebrowSetup:'Настройка грамматических полей словаря',
     preview:'Только просмотр: ничего не сохранится.',
     hint:'Сейчас ты будешь отвечать на вопросы о грамматике языка. Мы знаем, что ты не лингвист, и это нормально. Отвечать идеально не нужно. Вместе мы постараемся понять, как устроена грамматика твоего языка. Отвечай про свой язык, как ты его знаешь и как на нём говорят. (Русская версия временная и видна только админу.)',
     how:'У каждого вопроса есть объяснение простыми словами. Научное название явления написано в скобках; знать его не нужно. Под вопросом ты увидишь фразы этой темы и ответы носителей языка: посмотри на них. Потом выбери вариант ответа, который подходит твоему языку. Если выбранный вариант требует пояснения, под ним появится поле для текста: напиши слова и примеры из своего языка и переведи их на суахили или английский.',
@@ -204,7 +204,7 @@ function render() {
   const t = T[lang]
   document.getElementById('back').textContent = t.back
   document.getElementById('back').href = 'index.html?lang=' + encodeURIComponent(S?.language?.id || '')
-  document.getElementById('eyebrow').textContent = t.eyebrow
+  document.getElementById('eyebrow').textContent = ['nouns','pronoun-features'].includes(Q && Q.topic) ? t.eyebrowSetup : t.eyebrow
   if (failedLoad) { app.innerHTML = `<div class="box box--warn">${t.error}</div>`; return }
   if (!S || !Q) { app.innerHTML = `<p class="muted">${t.loading}</p>`; return }
   if (S.denied) { app.innerHTML = `<div class="box box--warn">${t.denied}</div>`; return }

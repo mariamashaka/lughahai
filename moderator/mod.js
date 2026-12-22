@@ -176,15 +176,21 @@ async function cultureRows(languageId) {
 }
 
 // Grammar questions: one row per topic that has a file in data/moderator-questions/
-export const QUESTION_TOPICS = ['pronouns', 'nouns', 'pronoun-features']
+// Two groups: grammar questions that prepare the reference, and setup of the dictionary's grammar fields.
+export const QUESTION_TOPICS = ['pronouns']
+export const FIELD_SETUP_TOPICS = ['nouns', 'pronoun-features']
+export const ALL_QUESTION_TOPICS = [...QUESTION_TOPICS, ...FIELD_SETUP_TOPICS]
 
-async function questionRows(languageId) {
+const questionRows = languageId => rowsFor(QUESTION_TOPICS, languageId)
+const fieldSetupRows = languageId => rowsFor(FIELD_SETUP_TOPICS, languageId)
+
+async function rowsFor(topics, languageId) {
   const user = await getUser()
   const { data, error } = await supabase.from('moderator_answers')
     .select('topic_id, question_id, choice, finished').eq('language_id', languageId).eq('moderator_id', user.id)
   if (error) throw error
   const rows = []
-  for (const id of QUESTION_TOPICS) {
+  for (const id of topics) {
     const res = await fetch('../data/moderator-questions/' + id + '.json')
     if (!res.ok) continue
     const q = await res.json()
@@ -203,8 +209,9 @@ async function questionRows(languageId) {
 const dictionaryRows = async () => []
 
 export const EXTRA_GROUPS = [
-  { key: 'questions',  title: { sw: 'Maswali ya sarufi', en: 'Grammar questions' }, load: questionRows },
-  { key: 'reference',  title: { sw: 'Mwongozo wa sarufi', en: 'Grammar reference' }, load: referenceRows },
+  { key: 'questions',  title: { sw: 'Maswali ya sarufi kwa kuandaa mwongozo', en: 'Grammar questions for preparing the reference', ru: 'Грамматические вопросы для подготовки справочника' }, load: questionRows },
+  { key: 'fieldsetup', title: { sw: 'Mipangilio ya sehemu za sarufi za kamusi', en: 'Setting up the dictionary’s grammar fields', ru: 'Настройка грамматических полей словаря' }, load: fieldSetupRows },
+  { key: 'reference',  title: { sw: 'Ukaguzi wa mwongozo uliokamilika', en: 'Checking the finished reference', ru: 'Проверка готового справочника' }, load: referenceRows },
   { key: 'dictionary', title: { sw: 'Kamusi', en: 'Dictionary' },                    load: dictionaryRows },
   { key: 'culture',    title: { sw: 'Utamaduni', en: 'Culture' },                    load: cultureRows }
 ]
