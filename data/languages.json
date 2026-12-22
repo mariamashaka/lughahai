@@ -314,6 +314,209 @@
       }
     },
     {
+      "id": "kisukuma",
+      "card": {
+        "scene": "assets/cards/scene_kisukuma.png",
+        "map": "assets/cards/map_kisukuma.png"
+      },
+      "name": "Kisukuma",
+      "country": "Tanzania",
+      "countries": [
+        "tz"
+      ],
+      "region": "East Africa",
+      "subregion": "Mwanza Region",
+      "family": "Bantu",
+      "speakers": "~5,500,000",
+      "tonal": null,
+      "status": "active",
+      "started": "2026-12",
+      "contributors": [],
+      "moderator": null,
+      "levels": {
+        "A1": {
+          "active": true,
+          "topics_total": 12,
+          "grammar": [
+            {
+              "id": "pronouns",
+              "status": "pending"
+            },
+            {
+              "id": "nouns",
+              "status": "pending"
+            },
+            {
+              "id": "verb-tenses",
+              "status": "pending"
+            },
+            {
+              "id": "agreement",
+              "status": "pending"
+            },
+            {
+              "id": "being-having",
+              "status": "pending"
+            },
+            {
+              "id": "questions",
+              "status": "pending"
+            }
+          ],
+          "vocabulary": [
+            {
+              "id": "communication",
+              "status": "pending"
+            },
+            {
+              "id": "person-family",
+              "status": "pending"
+            },
+            {
+              "id": "health-emotions",
+              "status": "pending"
+            },
+            {
+              "id": "home-food",
+              "status": "pending"
+            },
+            {
+              "id": "nature-world",
+              "status": "pending"
+            },
+            {
+              "id": "words",
+              "status": "pending"
+            }
+          ],
+          "phonetics": []
+        },
+        "A2": {
+          "active": false,
+          "topics_total": 0
+        },
+        "B1": {
+          "active": false,
+          "topics_total": 0
+        },
+        "B2": {
+          "active": false,
+          "topics_total": 0
+        },
+        "C1": {
+          "active": false,
+          "topics_total": 0
+        }
+      },
+      "tribe": "Sukuma",
+      "member_singular": "Msukuma",
+      "member_plural": "Wasukuma",
+      "culture": {},
+      "images": {
+        "map": null
+      }
+    },
+    {
+      "id": "kigogo",
+      "card": { "scene": "assets/cards/scene_kigogo.png", "map": "assets/cards/map_kigogo.png" },
+      "name": "Kigogo",
+      "country": "Tanzania",
+      "countries": [
+        "tz"
+      ],
+      "region": "East Africa",
+      "subregion": "Dodoma Region",
+      "family": "Bantu",
+      "speakers": "~1,400,000",
+      "tonal": null,
+      "status": "active",
+      "started": "2026-08",
+      "contributors": [],
+      "moderator": null,
+      "levels": {
+        "A1": {
+          "active": true,
+          "topics_total": 12,
+          "grammar": [
+            {
+              "id": "pronouns",
+              "status": "pending"
+            },
+            {
+              "id": "nouns",
+              "status": "pending"
+            },
+            {
+              "id": "verb-tenses",
+              "status": "pending"
+            },
+            {
+              "id": "agreement",
+              "status": "pending"
+            },
+            {
+              "id": "being-having",
+              "status": "pending"
+            },
+            {
+              "id": "questions",
+              "status": "pending"
+            }
+          ],
+          "vocabulary": [
+            {
+              "id": "communication",
+              "status": "pending"
+            },
+            {
+              "id": "person-family",
+              "status": "pending"
+            },
+            {
+              "id": "health-emotions",
+              "status": "pending"
+            },
+            {
+              "id": "home-food",
+              "status": "pending"
+            },
+            {
+              "id": "nature-world",
+              "status": "pending"
+            },
+            {
+              "id": "words",
+              "status": "pending"
+            }
+          ],
+          "phonetics": []
+        },
+        "A2": {
+          "active": false,
+          "topics_total": 0
+        },
+        "B1": {
+          "active": false,
+          "topics_total": 0
+        },
+        "B2": {
+          "active": false,
+          "topics_total": 0
+        },
+        "C1": {
+          "active": false,
+          "topics_total": 0
+        }
+      },
+      "tribe": "Gogo",
+      "member_singular": "Mgogo",
+      "member_plural": "Wagogo",
+      "culture": {},
+      "images": {
+        "map": null
+      }
+    },
+    {
       "id": "kinyamwezi",
       "card": { "scene": "assets/cards/scene_kinyamwezi.png", "map": "assets/cards/map_kinyamwezi.png" },
       "name": "Kinyamwezi",
@@ -416,106 +619,6 @@
       "culture": {},
       "images": {
         "map": "https://res.cloudinary.com/diwfef3hg/image/upload/lughahai/image/nyamwezi_2_uzxdyl"
-      }
-    },
-    {
-      "id": "kigogo",
-      "card": { "scene": "assets/cards/scene_kigogo.png", "map": "assets/cards/map_kigogo.png" },
-      "name": "Kigogo",
-      "country": "Tanzania",
-      "countries": [
-        "tz"
-      ],
-      "region": "East Africa",
-      "subregion": "Dodoma Region",
-      "family": "Bantu",
-      "speakers": "~1,400,000",
-      "tonal": null,
-      "status": "active",
-      "started": "2026-08",
-      "contributors": [],
-      "moderator": null,
-      "levels": {
-        "A1": {
-          "active": true,
-          "topics_total": 12,
-          "grammar": [
-            {
-              "id": "pronouns",
-              "status": "pending"
-            },
-            {
-              "id": "nouns",
-              "status": "pending"
-            },
-            {
-              "id": "verb-tenses",
-              "status": "pending"
-            },
-            {
-              "id": "agreement",
-              "status": "pending"
-            },
-            {
-              "id": "being-having",
-              "status": "pending"
-            },
-            {
-              "id": "questions",
-              "status": "pending"
-            }
-          ],
-          "vocabulary": [
-            {
-              "id": "communication",
-              "status": "pending"
-            },
-            {
-              "id": "person-family",
-              "status": "pending"
-            },
-            {
-              "id": "health-emotions",
-              "status": "pending"
-            },
-            {
-              "id": "home-food",
-              "status": "pending"
-            },
-            {
-              "id": "nature-world",
-              "status": "pending"
-            },
-            {
-              "id": "words",
-              "status": "pending"
-            }
-          ],
-          "phonetics": []
-        },
-        "A2": {
-          "active": false,
-          "topics_total": 0
-        },
-        "B1": {
-          "active": false,
-          "topics_total": 0
-        },
-        "B2": {
-          "active": false,
-          "topics_total": 0
-        },
-        "C1": {
-          "active": false,
-          "topics_total": 0
-        }
-      },
-      "tribe": "Gogo",
-      "member_singular": "Mgogo",
-      "member_plural": "Wagogo",
-      "culture": {},
-      "images": {
-        "map": null
       }
     },
     {

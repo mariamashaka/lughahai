@@ -1,6 +1,6 @@
 """Картинки карточек языков: пейзаж (178x104) и маленькая карта (56x56).
 
-Запуск из корня репозитория:  python3 tools/build_cards.py <папка с геоданными>
+Запуск из корня репозитория:  python3 tools/build_cards.py <папка с геоданными> [языки через пробел]
 В папке: ne_10m_admin_0_countries.json, ne_10m_admin_1_states_provinces.json,
 ne_10m_lakes.json (Natural Earth), tza2.json (geoBoundaries TZA ADM2).
 Ареалы ПРЕДВАРИТЕЛЬНЫЕ: их должны проверить носители.
@@ -18,7 +18,8 @@ C = load('ne_10m_admin_0_countries.json')
 A1 = load('ne_10m_admin_1_states_provinces.json')
 LAKES = [f for f in load('ne_10m_lakes.json')
          if f['properties'].get('name') in ('Lake Victoria', 'Lake Tanganyika', 'Lake Malawi', 'Lake Nyasa', 'Lake Turkana', 'Lake Rukwa')]
-D2 = load('tza2.json')
+import os
+D2 = load('tza2.json') if os.path.exists(GEO + 'tza2.json') and os.path.getsize(GEO + 'tza2.json') > 5000 else []  # районы нужны только для Кингурими
 
 def country(code): return [f for f in C if f['properties'].get('ADM0_A3') == code]
 def region(code, name):
@@ -64,19 +65,19 @@ def kurya_from_region_map(ext):
         out.append(big)
     return out
 
-def make_map(codes, ext, core, second=None):
+def make_map(codes, ext, core, second=None, tint2=None):
     img = np.zeros((N, N, 3), np.uint8); img[:] = hexa('#B4CBC2')
     allc = mask(C, ext)
     img[allc] = hexa('#E4D8C0')
     home = np.zeros((N, N), bool)
-    for c in codes:
+    for i, c in enumerate(codes):
         m = mask(country(c), ext)
-        img[m] = hexa('#E6BFA6'); home |= m
+        img[m] = hexa('#E6BFA6' if (i == 0 or not tint2) else tint2); home |= m
     lakes = mask(LAKES, ext)
     # границы
-    for c in codes:
+    for i, c in enumerate(codes):
         m = mask(country(c), ext)
-        img[grow(m) & ~m & allc] = hexa('#9C8F76')
+        img[grow(m) & ~m & allc] = hexa('#9C8F76' if not tint2 else '#6F6049')
     img[lakes] = hexa('#B4CBC2')
     area = core | (second if second is not None else False)
     edge = grow(area) & ~area
@@ -85,17 +86,27 @@ def make_map(codes, ext, core, second=None):
     img[core & ~lakes] = hexa('#A8442F')
     return Image.fromarray(img)
 
-def maps():
+def maps(only=None):
+    want = lambda n: only is None or n in only
     ke = square(35.4, -3.2, 12.4)
-    core, sec = kurya_from_region_map(ke)
-    make_map(['TZA', 'KEN'], ke, core, sec).save('assets/cards/map_kikurya.png')
     tz = square(34.9, -6.4, 12.4)
-    make_map(['TZA'], tz, mask(region('TZA', 'Tabora'), tz)).save('assets/cards/map_kinyamwezi.png')
-    make_map(['TZA'], tz, mask(region('TZA', 'Dodoma'), tz)).save('assets/cards/map_kigogo.png')
-    make_map(['TZA'], tz, mask(district('Serengeti'), tz, .3)).save('assets/cards/map_kingurimi.png')
-    mz = square(36.5, -8.8, 17.0)
-    make_map(['TZA', 'MOZ'], mz, mask(region('TZA', 'Mtwara'), mz),
-             mask(region('MOZ', 'Cabo Delgado'), mz)).save('assets/cards/map_kimakonde.png')
+    if want('kikurya'):
+        core, sec = kurya_from_region_map(ke)
+        make_map(['TZA', 'KEN'], ke, core, sec).save('assets/cards/map_kikurya.png')
+    if want('kinyamwezi'):
+        make_map(['TZA'], tz, mask(region('TZA', 'Tabora'), tz)).save('assets/cards/map_kinyamwezi.png')
+    if want('kigogo'):
+        make_map(['TZA'], tz, mask(region('TZA', 'Dodoma'), tz)).save('assets/cards/map_kigogo.png')
+    if want('kisukuma'):   # Мванза, Геита, Шиньянга, Симиюу: ПРЕДВАРИТЕЛЬНО, проверяют носители
+        sk = np.zeros((N, N), bool)
+        for r in ('Mwanza', 'Geita', 'Shinyanga', 'Simiyu'): sk |= mask(region('TZA', r), tz)
+        make_map(['TZA'], tz, sk).save('assets/cards/map_kisukuma.png')
+    if want('kingurimi'):
+        make_map(['TZA'], tz, mask(district('Serengeti'), tz, .3)).save('assets/cards/map_kingurimi.png')
+    if want('kimakonde'):  # вся Танзания в кадре, граница с Мозамбиком хорошо видна
+        mz = square(36.0, -8.2, 15.0)
+        make_map(['TZA', 'MOZ'], mz, mask(region('TZA', 'Mtwara'), mz),
+                 mask(region('MOZ', 'Cabo Delgado'), mz), tint2='#EDCDB6').save('assets/cards/map_kimakonde.png')
 
 # ---------------- пейзажи ----------------
 W, H, G = 178, 104, 77          # G: верх полосы земли
@@ -233,7 +244,56 @@ def scene_kingurimi():       # равнины Серенгети, зонтичн
         for k in (-2, 0, 2): d.line((x, 78, x+k, 72), fill=hexa('#8F7A2C'))
     return ground(im, '#B47440')
 
+def papyrus(x, base, h):
+    def f(d):
+        g, l = hexa('#4F7D3A'), hexa('#7FAE55')
+        for dx in (-3, -1, 0, 2, 3):
+            d.line((x+dx, base, x+dx*2, base-h), fill=g if dx % 2 else l, width=1)
+        for dx in (-6, -3, 0, 4, 6):
+            d.line((x+dx*2//1, base-h, x+dx*2+dx, base-h-3), fill=l)
+    return f
+
+def canoe(x, y):
+    def f(d):
+        d.polygon([(x, y-1), (x+30, y-1), (x+26, y+4), (x+5, y+4)], fill=hexa('#7A5233'))
+        d.line((x+3, y+1, x+27, y+1), fill=hexa('#A87C4F'))
+        d.line((x+9, y-1, x+22, y-6), fill=hexa('#5B3F2C'))              # шест
+        d.ellipse((x+21, y-8, x+24, y-5), fill=hexa('#5B3F2C'))
+    return f
+
+def cow(x, base, col='#8A5A3C', spot='#EADFC4'):
+    def f(d):
+        d.ellipse((x, base-5, x+9, base-1), fill=hexa(col)); d.ellipse((x+2, base-5, x+5, base-3), fill=hexa(spot))
+        d.rectangle((x+8, base-6, x+11, base-3), fill=hexa(col))
+        d.line((x+9, base-7, x+8, base-9), fill=hexa('#EFE6CF')); d.line((x+11, base-7, x+12, base-9), fill=hexa('#EFE6CF'))
+        d.line((x+1, base-1, x+1, base+1), fill=hexa('#4A3020')); d.line((x+7, base-1, x+7, base+1), fill=hexa('#4A3020'))
+    return f
+
+def cotton(x, base):
+    def f(d):
+        d.ellipse((x-4, base-8, x+4, base), fill=hexa('#4F8250'))
+        d.arc((x-4, base-8, x+4, base), 200, 340, fill=hexa('#7FAE55'))
+        for dx, dy in ((-3, -7), (1, -6), (-1, -4), (3, -3), (-3, -2), (1, -1)): d.rectangle((x+dx, base+dy, x+dx+1, base+dy+1), fill=hexa('#FAF6EA'))
+    return f
+
+def scene_kisukuma():        # берег озера Виктория, коровы, хлопковое поле (Мванза)
+    im, d = sky()
+    hill(d, 44, 2, '#9DBBB2', 21)                                   # дальний берег в дымке
+    d.rectangle((0, 46, W, 59), fill=hexa('#4E9AA0')); d.line((0, 46, W, 46), fill=hexa('#A9D6D4'))
+    speckle(d, (0, 48, W, 58), ['#78BDBD', '#A9D6D4', '#3F878F'], 110, 22)
+    d.rectangle((0, 59, W, 60), fill=hexa('#DCD2B4'))                # узкая полоска песка
+    d.rectangle((0, 61, W, H), fill=hexa('#86A957'))
+    speckle(d, (0, 62, W, G), ['#6F9446', '#A5C16A', '#C7C97A'], 260, 23)
+    thing(im, canoe(64, 52))
+    for x in (8, 104, 116, 160): thing(im, papyrus(x, 62, 7 + x % 4))
+    thing(im, cow(62, 71, '#E6D8BC', '#8A5A3C')); thing(im, cow(84, 75)); thing(im, cow(102, 70))
+    for x in range(128, 176, 13): thing(im, cotton(x, 69))
+    for x in range(121, 176, 13): thing(im, cotton(x, 76))
+    return ground(im, '#B07A4E')
+
 if __name__ == '__main__':
-    maps()
-    for name in ('kikurya', 'kigogo', 'kinyamwezi', 'kimakonde', 'kingurimi'):
-        globals()['scene_'+name]().save(f'assets/cards/scene_{name}.png', optimize=False)
+    only = sys.argv[2:] or None          # например: python3 tools/build_cards.py <геоданные> kisukuma kimakonde
+    maps(only)
+    for name in ('kikurya', 'kisukuma', 'kigogo', 'kinyamwezi', 'kimakonde', 'kingurimi'):
+        if only is None or name in only:
+            globals()['scene_'+name]().save(f'assets/cards/scene_{name}.png', optimize=False)
