@@ -269,11 +269,20 @@ def canoe(x, y):
     return f
 
 def cow(x, base, col='#8A5A3C', spot='#EADFC4'):
+    """Зебу сбоку, мордой вправо: горб, изогнутые рога, четыре ноги, хвост с кисточкой (около 22x15 пикселей)."""
     def f(d):
-        d.ellipse((x, base-5, x+9, base-1), fill=hexa(col)); d.ellipse((x+2, base-5, x+5, base-3), fill=hexa(spot))
-        d.rectangle((x+8, base-6, x+11, base-3), fill=hexa(col))
-        d.line((x+9, base-7, x+8, base-9), fill=hexa('#EFE6CF')); d.line((x+11, base-7, x+12, base-9), fill=hexa('#EFE6CF'))
-        d.line((x+1, base-1, x+1, base+1), fill=hexa('#4A3020')); d.line((x+7, base-1, x+7, base+1), fill=hexa('#4A3020'))
+        C, S, D, H = hexa(col), hexa(spot), hexa('#4A3020'), hexa('#EFE6CF')
+        R = lambda x0, y0, x1, y1, c: d.rectangle((x+x0, base+y0, x+x1, base+y1), fill=c)
+        R(0, -11, 0, -5, D); R(-1, -5, 0, -4, D)                         # хвост с кисточкой
+        R(3, -4, 4, 0, D); R(12, -4, 13, 0, D)                           # дальние ноги
+        R(1, -10, 15, -4, C); R(0, -9, 0, -6, C)                         # туловище
+        R(10, -13, 14, -10, C); R(11, -14, 13, -14, C)                   # горб
+        R(3, -8, 6, -6, S); R(9, -7, 12, -5, S)                          # пятна
+        R(2, -4, 3, 0, C); R(6, -4, 7, 0, C); R(11, -4, 12, 0, C); R(14, -4, 15, 0, C)    # ноги
+        R(15, -9, 18, -5, C); R(18, -7, 20, -5, S)                       # шея, голова, морда
+        R(15, -10, 15, -10, C)                                           # ухо
+        R(17, -12, 17, -10, H); R(18, -13, 19, -13, H); R(19, -14, 19, -14, H)   # рог
+        R(15, -12, 15, -11, H); R(14, -13, 14, -13, H)                   # второй рог
     return f
 
 def cotton(x, base):
@@ -293,9 +302,9 @@ def scene_kisukuma():        # берег озера Виктория, коро�
     speckle(d, (0, 62, W, G), ['#6F9446', '#A5C16A', '#C7C97A'], 260, 23)
     thing(im, canoe(88, 52))
     for x in (6, 84, 122, 160): thing(im, papyrus(x, 62, 7 + x % 4))
-    thing(im, cow(96, 71, '#E6D8BC', '#8A5A3C')); thing(im, cow(108, 76)); thing(im, cow(86, 77))
-    for x in range(128, 176, 13): thing(im, cotton(x, 69))
-    for x in range(121, 176, 13): thing(im, cotton(x, 76))
+    thing(im, cow(82, 75)); thing(im, cow(105, 77, '#E6D8BC', '#8A5A3C'))
+    for x in range(137, 176, 13): thing(im, cotton(x, 69))
+    for x in range(130, 176, 13): thing(im, cotton(x, 76))
     return ground(im, '#B07A4E')
 
 if __name__ == '__main__':
