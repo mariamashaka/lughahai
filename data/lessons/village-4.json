@@ -6,6 +6,10 @@
     {
       "topic": "game-anna",
       "json": "data/topics/a1/game/anna.json"
+    },
+    {
+      "topic": "game-john",
+      "json": "data/topics/a1/game/john.json"
     }
   ],
   "scenes": {
@@ -27,6 +31,27 @@
     },
     {
       "who": "anna",
+      "npc": "lead",
+      "id": "gm4_rafiki_johni",
+      "j": "jn_rafiki_anna",
+      "switch": true,
+      "pose": {
+        "anna": "point"
+      }
+    },
+    {
+      "who": "anna",
+      "npc": "partner",
+      "id": "gm4_mimi_ni_anna",
+      "j": "jn_mimi_ni_johni",
+      "switch": true,
+      "anim": "wave",
+      "pose": {
+        "anna": null
+      }
+    },
+    {
+      "who": "anna",
       "id": "wy6",
       "anim": "wave"
     },
@@ -44,14 +69,16 @@
       "id": "gm4_bafu_hapa",
       "pose": {
         "anna": "point"
-      }
+      },
+      "j": "jn_bafu_hapa"
     },
     {
       "who": "anna",
       "id": "gm4_moto_au_baridi",
       "pose": {
         "anna": null
-      }
+      },
+      "j": "jn_moto_au_baridi"
     },
     {
       "who": "you",
@@ -72,7 +99,8 @@
     {
       "who": "anna",
       "id": "gm3_sawa",
-      "scene": "bath"
+      "scene": "bath",
+      "j": "jn_sawa"
     },
     {
       "who": "you",
@@ -84,7 +112,8 @@
       "pose": {
         "anna": "give"
       },
-      "props": []
+      "props": [],
+      "j": "jn_chukua"
     },
     {
       "who": "you",
@@ -93,7 +122,8 @@
     {
       "who": "anna",
       "id": "gm2_chukua",
-      "props": []
+      "props": [],
+      "j": "jn_chukua"
     },
     {
       "who": "you",
@@ -113,7 +143,8 @@
     },
     {
       "who": "anna",
-      "id": "gm4_vizuri"
+      "id": "gm4_vizuri",
+      "j": "jn_vizuri"
     },
     {
       "who": "anna",
@@ -158,5 +189,6 @@
       "po11",
       "po10"
     ]
-  ]
+  ],
+  "bound": true
 }

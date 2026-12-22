@@ -6,6 +6,10 @@
     {
       "topic": "game-anna",
       "json": "data/topics/a1/game/anna.json"
+    },
+    {
+      "topic": "game-john",
+      "json": "data/topics/a1/game/john.json"
     }
   ],
   "scenes": {
@@ -22,7 +26,8 @@
     },
     {
       "who": "anna",
-      "id": "gm3_sawa"
+      "id": "gm3_sawa",
+      "j": "jn_sawa"
     },
     {
       "who": "you",
@@ -34,14 +39,16 @@
       "id": "gm5_choo_pale",
       "pose": {
         "anna": "point"
-      }
+      },
+      "j": "jn_choo_pale"
     },
     {
       "who": "anna",
       "id": "gm3_nawa_mikono",
       "pose": {
         "anna": null
-      }
+      },
+      "j": "jn_nawa_mikono"
     },
     {
       "who": "you",
@@ -52,7 +59,8 @@
       "id": "gm2_chukua",
       "pose": {
         "anna": "give"
-      }
+      },
+      "j": "jn_chukua"
     },
     {
       "who": "you",
@@ -67,7 +75,8 @@
       "id": "gm4_vizuri",
       "pose": {
         "hero": null
-      }
+      },
+      "j": "jn_vizuri"
     },
     {
       "who": "anna",
@@ -111,5 +120,6 @@
       "po11",
       "po10"
     ]
-  ]
+  ],
+  "bound": true
 }

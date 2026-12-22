@@ -355,19 +355,22 @@
       } catch (e) {}
     }
     const ids = a => [...new Set(LESSON.filter(l => l.who === a && l.id).map(l => l.id))]
+    const idsBy = f => [...new Set(LESSON.filter(l => l.who === 'anna' && l.id && f(l)).map(l => l.id))]
     const choiceIds = []
     LESSON.forEach(l => { if (l.choice) l.choice.options.forEach(o => choiceIds.push(o.id)) })
     const cand = [...extraIds, ...Object.keys(texts).filter(i => !/^mq/.test(i))]
     EXTRA = [...new Set(cand)].filter(i => !PRACTICE.includes(i)).slice(0, 14)
     const poolIds = [...new Set([...PRACTICE, ...EXTRA, ...Object.values(ANSWER_OF)])]
-    const [ra, ry, rp] = await Promise.all([
-      resolveMany(ids('anna'), 'anna'),
+    const [ra, rj, ry, rp] = await Promise.all([
+      resolveMany(idsBy(l => l.npc !== 'john'), 'anna'),
+      resolveMany(idsBy(l => l.npc === 'john'), 'john'),
       resolveMany([...new Set([...ids('you'), ...choiceIds])], null),
       resolveMany(poolIds, null)
     ])
     if (!rp.length && poolIds.length) { console.warn('[lh] pool empty, retrying'); (await resolveMany(poolIds, null)).forEach(r => rows['pool|' + r.phrase_id] = r) }
     rp.forEach(r => rows['pool|' + r.phrase_id] = r)
     ra.forEach(r => rows['anna|' + r.phrase_id] = r)
+    rj.forEach(r => rows['anna|' + r.phrase_id] = r)
     ry.forEach(r => rows['you|' + r.phrase_id] = r)
   }
 
@@ -398,10 +401,43 @@
   const NPC_OK = {}, NPC_NAME = { anna: 'Anna', john: 'John', mzee: 'Mzee', grace: 'Grace' }
   const npcBase = () => (NPC !== 'anna' && NPC_OK[NPC] && NPC_OK[NPC].sprite) ? 'assets/' + NPC + '/' : 'assets/anna/'
   const npcFaceBase = () => (NPC !== 'anna' && NPC_OK[NPC] && NPC_OK[NPC].face) ? 'assets/' + NPC + '_face/' : 'assets/anna_face/'
-  const npcName = n => NPC_NAME[n || nearest('npc') || 'anna'] || 'Anna'
+  const npcName = n => NPC_NAME[n || nearest('npc') || hostNpc()] || 'Anna'
   // ведущий ученика: Анна героине, Джон герою (Мзее и Грейс ведущими не бывают)
-  const guideNpc = () => (P && P.gender === 'm') ? 'john' : 'anna'
-  const mapWho = () => { const n = nearest('npc') || 'anna'; return NPC_NAME[(n === 'mzee' || n === 'grace') ? guideNpc() : n] }
+  // Основной ведущий задаётся на язык и диапазон уроков (админка, таблица guide_lead). В уроках «bound» (мытьё, туалет, сон, одежда)
+  // ведёт ведущий того же пола, что и герой: если пол другой, показываются реплики передачи (line.switch).
+  const NPC_GENDER = { anna: 'f', john: 'm' }
+  let LEAD = 'anna', BOUND = false
+  const otherOf = n => n === 'anna' ? 'john' : 'anna'
+  const heroGender = () => (P && P.gender === 'm') ? 'm' : 'f'
+  const hostNpc = () => (BOUND && NPC_GENDER[LEAD] !== heroGender()) ? otherOf(LEAD) : LEAD
+  const guideNpc = hostNpc
+  async function loadLead(lessonNum) {
+    try {
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 6000)
+      const res = await fetch(SB_URL + '/rest/v1/rpc/get_guide_lead', { method: 'POST', signal: ctl.signal,
+        headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_language: langId }) })
+      clearTimeout(timer)
+      if (!res.ok) return
+      const rows = (await res.json()).filter(r => r.from_lesson <= lessonNum).sort((a, b) => b.from_lesson - a.from_lesson)
+      if (rows[0] && NPC_GENDER[rows[0].lead]) LEAD = rows[0].lead
+    } catch (e) {}
+  }
+  // роли урока → конкретные персонажи: npc 'lead' | 'partner' | 'host' (по умолчанию host); line.j: фраза Джона, если говорит он
+  function applyRoles() {
+    const host = hostNpc(), partner = otherOf(LEAD), swc = host !== LEAD
+    LESSON = LESSON.filter(l => !l.switch || swc).map(l => {
+      if (l.who !== 'anna') return l
+      const x = { ...l }
+      let n = x.npc
+      if (n === 'lead') n = LEAD; else if (n === 'partner') n = partner; else if (!n || n === 'host') n = host
+      x.npc = n
+      if (n === 'john' && x.j) x.id = x.j
+      const sc = typeof x.scene === 'string' && SCENES[x.scene]
+      if (sc && sc.by_host && sc.by_host[host]) x.scene = sc.by_host[host]
+      return x
+    })
+  }
+  const mapWho = () => { const n = nearest('npc') || hostNpc(); return NPC_NAME[(n === 'mzee' || n === 'grace') ? guideNpc() : n] }
   function setSprite(who, frame) { const el = $(who); el.src = (who === 'anna' ? npcBase() : 'assets/' + (P && P.gender === 'm' ? 'hero_m/' : 'hero_f/')) + frame + '.png' }
   let waving = {}
   function wave(who, ms = 1800) {
@@ -475,7 +511,7 @@
     if (nf > 1) poseTimer[who] = setInterval(() => setSprite(who, name + (++k % nf)), 450)
   }
   function syncNpc() {
-    const npc = nearest('npc') || 'anna'
+    const npc = nearest('npc') || hostNpc()
     if (npc !== NPC) { NPC = npc; posed.anna = null; clearInterval(poseTimer.anna); setSprite('anna', 'idle0') }
   }
   function applyVisuals() {
@@ -1164,7 +1200,7 @@
 
   function shell(titleKey) {
     const L = i18n[lang]
-    $('ex-title').textContent = L[titleKey]; $('ex-prompt').innerHTML = ''; $('ex-opts').innerHTML = ''
+    $('ex-title').textContent = L[titleKey].replace('Anna', NPC_NAME[hostNpc()] || 'Anna'); $('ex-prompt').innerHTML = ''; $('ex-opts').innerHTML = ''
     $('ex-fb').textContent = ''; $('ex-fb').className = ''; $('ex-next').hidden = true; $('ex-next').textContent = L.cont
     $('ex').classList.add('active'); stopAudio(); exFace('smile')
   }
@@ -1385,6 +1421,7 @@
       const lj = await (await fetch('../data/lessons/' + encodeURIComponent(LESSON_ID) + '.json')).json()
       LESSON = lj.dialogue || []; PRACTICE = lj.practice || []; ANSWER_OF = lj.answer_of || {}; FIT_GROUPS = lj.fit_groups || []
       TOPIC = lj.topic; TOPIC_JSON = '../' + lj.topic_json; EXTRA_TOPICS = lj.extra_topics || []; SCENES = lj.scenes || {}
+      BOUND = !!lj.bound; await loadLead(parseInt((LESSON_ID.match(/(\d+)$/) || [])[1] || '1', 10)); applyRoles()
       REVIEW = lj.review || null; WRITE_IDS = new Set(lj.write || []); STEPS = lj.steps || {}
       if (REVIEW) await buildReview(REVIEW)
       initChoices()

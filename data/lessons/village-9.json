@@ -125,17 +125,6 @@
     },
     {
       "who": "anna",
-      "npc": "anna",
-      "gender": "f",
-      "say": {
-        "sw": "Vizuri sana! Unakaa nasi! Sasa nitakueleza jinsi mambo yatakavyokuwa hapa.",
-        "en": "Great, you are staying with us! Now let me explain how things will work here."
-      }
-    },
-    {
-      "who": "anna",
-      "npc": "john",
-      "gender": "m",
       "say": {
         "sw": "Vizuri sana! Unakaa nasi! Sasa nitakueleza jinsi mambo yatakavyokuwa hapa.",
         "en": "Great, you are staying with us! Now let me explain how things will work here."
@@ -147,14 +136,7 @@
     {
       "who": "anna",
       "id": "d2_twende_dukani",
-      "npc": "anna",
-      "gender": "f"
-    },
-    {
-      "who": "anna",
-      "id": "jn_twende_dukani",
-      "npc": "john",
-      "gender": "m"
+      "j": "jn_twende_dukani"
     }
   ],
   "fit_groups": [

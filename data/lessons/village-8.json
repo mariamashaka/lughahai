@@ -51,16 +51,6 @@
     {
       "who": "anna",
       "id": "gr1",
-      "npc": "anna",
-      "gender": "f",
-      "scene": "yard",
-      "anim": "wave"
-    },
-    {
-      "who": "anna",
-      "id": "gr1",
-      "npc": "john",
-      "gender": "m",
       "scene": "yard",
       "anim": "wave"
     },
@@ -71,34 +61,16 @@
     {
       "who": "anna",
       "id": "d2_twende_mzee",
-      "npc": "anna",
-      "gender": "f"
-    },
-    {
-      "who": "anna",
-      "id": "jn_twende_mzee",
-      "npc": "john",
-      "gender": "m"
+      "j": "jn_twende_mzee"
     },
     {
       "who": "anna",
       "id": "d2_huyu_mzee",
-      "npc": "anna",
-      "gender": "f",
       "pose": {
         "anna": "point"
       },
-      "scene": "baobab"
-    },
-    {
-      "who": "anna",
-      "id": "jn_huyu_mzee",
-      "npc": "john",
-      "gender": "m",
-      "pose": {
-        "anna": "show"
-      },
-      "scene": "baobab"
+      "scene": "baobab",
+      "j": "jn_huyu_mzee"
     },
     {
       "who": "you",

@@ -50,8 +50,6 @@
     {
       "who": "anna",
       "id": "d2_bibi_grace",
-      "npc": "anna",
-      "gender": "f",
       "pose": {
         "anna": "point"
       },
@@ -120,82 +118,8 @@
           "w": 22,
           "back": true
         }
-      ]
-    },
-    {
-      "who": "anna",
-      "id": "jn_huyu_bibi_grace",
-      "npc": "john",
-      "gender": "m",
-      "pose": {
-        "anna": "show"
-      },
-      "scene": "shop",
-      "props": [
-        {
-          "img": "assets/scene/shop_goods/boxes.png",
-          "x": -95,
-          "y": 148,
-          "w": 38,
-          "back": true
-        },
-        {
-          "img": "assets/scene/shop_goods/soap.png",
-          "x": -55,
-          "y": 148,
-          "w": 30,
-          "back": true
-        },
-        {
-          "img": "assets/scene/shop_goods/oil_bottles.png",
-          "x": -15,
-          "y": 148,
-          "w": 30,
-          "back": true
-        },
-        {
-          "img": "assets/scene/shop_goods/flour_sack.png",
-          "x": -105,
-          "y": 112,
-          "w": 27,
-          "back": true
-        },
-        {
-          "img": "assets/scene/shop_goods/tomatoes.png",
-          "x": -65,
-          "y": 112,
-          "w": 32,
-          "back": true
-        },
-        {
-          "img": "assets/scene/shop_goods/water_bottles.png",
-          "x": -25,
-          "y": 112,
-          "w": 22,
-          "back": true
-        },
-        {
-          "img": "assets/scene/shop_goods/bread_sliced.png",
-          "x": 10,
-          "y": 112,
-          "w": 32,
-          "back": true
-        },
-        {
-          "img": "assets/scene/shop_goods/flour_sack.png",
-          "x": -108,
-          "y": 76,
-          "w": 27,
-          "back": true
-        },
-        {
-          "img": "assets/scene/shop_goods/water_bottles.png",
-          "x": 22,
-          "y": 76,
-          "w": 22,
-          "back": true
-        }
-      ]
+      ],
+      "j": "jn_huyu_bibi_grace"
     },
     {
       "hud": "hint",
@@ -321,8 +245,6 @@
     {
       "who": "anna",
       "id": "d2_unalipa",
-      "npc": "anna",
-      "gender": "f",
       "props": [
         {
           "img": "assets/scene/shop_goods/boxes.png",
@@ -390,81 +312,8 @@
       ],
       "pose": {
         "anna": null
-      }
-    },
-    {
-      "who": "anna",
-      "id": "jn_unalipa",
-      "npc": "john",
-      "gender": "m",
-      "props": [
-        {
-          "img": "assets/scene/shop_goods/boxes.png",
-          "x": -95,
-          "y": 148,
-          "w": 38,
-          "back": true
-        },
-        {
-          "img": "assets/scene/shop_goods/soap.png",
-          "x": -55,
-          "y": 148,
-          "w": 30,
-          "back": true
-        },
-        {
-          "img": "assets/scene/shop_goods/oil_bottles.png",
-          "x": -15,
-          "y": 148,
-          "w": 30,
-          "back": true
-        },
-        {
-          "img": "assets/scene/shop_goods/flour_sack.png",
-          "x": -105,
-          "y": 112,
-          "w": 27,
-          "back": true
-        },
-        {
-          "img": "assets/scene/shop_goods/tomatoes.png",
-          "x": -65,
-          "y": 112,
-          "w": 32,
-          "back": true
-        },
-        {
-          "img": "assets/scene/shop_goods/water_bottles.png",
-          "x": -25,
-          "y": 112,
-          "w": 22,
-          "back": true
-        },
-        {
-          "img": "assets/scene/shop_goods/bread_sliced.png",
-          "x": 10,
-          "y": 112,
-          "w": 32,
-          "back": true
-        },
-        {
-          "img": "assets/scene/shop_goods/flour_sack.png",
-          "x": -108,
-          "y": 76,
-          "w": 27,
-          "back": true
-        },
-        {
-          "img": "assets/scene/shop_goods/water_bottles.png",
-          "x": 22,
-          "y": 76,
-          "w": 22,
-          "back": true
-        }
-      ],
-      "pose": {
-        "anna": null
-      }
+      },
+      "j": "jn_unalipa"
     },
     {
       "who": "you",
@@ -654,82 +503,6 @@
     },
     {
       "who": "anna",
-      "npc": "anna",
-      "gender": "f",
-      "say": {
-        "sw": "Twende kwangu. Utakaa kwangu siku chache bila kulipa. Ukipata kazi, tutaongea tena.",
-        "en": "Come to my place. You will stay with me for a few days for free. When you find a job, we will talk again."
-      },
-      "props": [
-        {
-          "img": "assets/scene/shop_goods/boxes.png",
-          "x": -95,
-          "y": 148,
-          "w": 38,
-          "back": true
-        },
-        {
-          "img": "assets/scene/shop_goods/soap.png",
-          "x": -55,
-          "y": 148,
-          "w": 30,
-          "back": true
-        },
-        {
-          "img": "assets/scene/shop_goods/oil_bottles.png",
-          "x": -15,
-          "y": 148,
-          "w": 30,
-          "back": true
-        },
-        {
-          "img": "assets/scene/shop_goods/flour_sack.png",
-          "x": -105,
-          "y": 112,
-          "w": 27,
-          "back": true
-        },
-        {
-          "img": "assets/scene/shop_goods/tomatoes.png",
-          "x": -65,
-          "y": 112,
-          "w": 32,
-          "back": true
-        },
-        {
-          "img": "assets/scene/shop_goods/water_bottles.png",
-          "x": -25,
-          "y": 112,
-          "w": 22,
-          "back": true
-        },
-        {
-          "img": "assets/scene/shop_goods/bread_sliced.png",
-          "x": 10,
-          "y": 112,
-          "w": 32,
-          "back": true
-        },
-        {
-          "img": "assets/scene/shop_goods/flour_sack.png",
-          "x": -108,
-          "y": 76,
-          "w": 27,
-          "back": true
-        },
-        {
-          "img": "assets/scene/shop_goods/water_bottles.png",
-          "x": 22,
-          "y": 76,
-          "w": 22,
-          "back": true
-        }
-      ]
-    },
-    {
-      "who": "anna",
-      "npc": "john",
-      "gender": "m",
       "say": {
         "sw": "Twende kwangu. Utakaa kwangu siku chache bila kulipa. Ukipata kazi, tutaongea tena.",
         "en": "Come to my place. You will stay with me for a few days for free. When you find a job, we will talk again."

@@ -6,6 +6,10 @@
     {
       "topic": "game-anna",
       "json": "data/topics/a1/game/anna.json"
+    },
+    {
+      "topic": "game-john",
+      "json": "data/topics/a1/game/john.json"
     }
   ],
   "dialogue": [
@@ -16,12 +20,14 @@
     },
     {
       "who": "anna",
-      "id": "gm3_nyumbani_chakula"
+      "id": "gm3_nyumbani_chakula",
+      "j": "jn_nyumbani_chakula"
     },
     {
       "who": "anna",
       "id": "gm3_karibu_ndani",
-      "scene": "room"
+      "scene": "room",
+      "j": "jn_karibu_ndani"
     },
     {
       "who": "you",
@@ -32,7 +38,8 @@
       "id": "gm3_karibu_kiti",
       "pose": {
         "hero": "sit"
-      }
+      },
+      "j": "jn_karibu_kiti"
     },
     {
       "who": "anna",
@@ -47,7 +54,8 @@
           "y": 58,
           "w": 42
         }
-      ]
+      ],
+      "j": "jn_nawa_mikono"
     },
     {
       "who": "you",
@@ -67,18 +75,21 @@
         "hero": "sit",
         "anna": null
       },
-      "props": []
+      "props": [],
+      "j": "jn_chakula_tayari"
     },
     {
       "who": "anna",
-      "id": "gm3_bibi_amepika"
+      "id": "gm3_bibi_amepika",
+      "j": "jn_bibi_amepika"
     },
     {
       "who": "anna",
       "id": "gm3_ugali_au_wali",
       "cult": [
         "ugali"
-      ]
+      ],
+      "j": "jn_ugali_au_wali"
     },
     {
       "who": "you",
@@ -121,14 +132,16 @@
       ],
       "pose": {
         "anna": "give"
-      }
+      },
+      "j": "jn_sawa"
     },
     {
       "who": "anna",
       "id": "gm3_karibu_chakula",
       "pose": {
         "anna": null
-      }
+      },
+      "j": "jn_karibu_chakula"
     },
     {
       "who": "you",
@@ -142,14 +155,16 @@
       },
       "cult": [
         "ugali"
-      ]
+      ],
+      "j": "jn_hii_ugali"
     },
     {
       "who": "anna",
       "id": "gm3_hii_wali",
       "if": {
         "food": "wali"
-      }
+      },
+      "j": "jn_hii_wali"
     },
     {
       "who": "you",
@@ -157,7 +172,8 @@
     },
     {
       "who": "anna",
-      "id": "gm3_pole_pole"
+      "id": "gm3_pole_pole",
+      "j": "jn_pole_pole"
     },
     {
       "who": "you",
@@ -168,7 +184,8 @@
     },
     {
       "who": "anna",
-      "id": "gm3_kula_kula"
+      "id": "gm3_kula_kula",
+      "j": "jn_kula_kula"
     },
     {
       "who": "you",
@@ -202,7 +219,8 @@
     },
     {
       "who": "anna",
-      "id": "gm2_chukua"
+      "id": "gm2_chukua",
+      "j": "jn_chukua"
     },
     {
       "who": "you",
@@ -214,7 +232,8 @@
     },
     {
       "who": "anna",
-      "id": "gm3_unataka_tena"
+      "id": "gm3_unataka_tena",
+      "j": "jn_unataka_tena"
     },
     {
       "who": "you",
@@ -237,14 +256,16 @@
       "id": "gm2_chukua",
       "if": {
         "more": "tena"
-      }
+      },
+      "j": "jn_chukua"
     },
     {
       "who": "anna",
       "id": "gm3_sawa",
       "if": {
         "more": "shiba"
-      }
+      },
+      "j": "jn_sawa"
     },
     {
       "who": "you",
@@ -303,7 +324,15 @@
     "room": {
       "bg": "assets/scene/room.png",
       "color": "#6b4a35",
-      "place": "anna_door"
+      "place": "anna_door",
+      "by_host": {
+        "john": "johnroom"
+      }
+    },
+    "johnroom": {
+      "bg": "assets/scene/johnroom.png",
+      "color": "#7a4a32",
+      "place": "john_door"
     }
   },
   "fit_groups": [

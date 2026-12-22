@@ -9,11 +9,208 @@
     "en": "John's game phrases"
   },
   "description": {
-    "sw": "Maneno ambayo Johni (mwalimu, mwenyeji wa shujaa wa kiume) anasema katika masomo ya mchezo (Siku 1–5).",
-    "en": "Phrases John (the teacher, host of the male hero) says in the game lessons (Days 1–5). He says the same things as Anna, in a man's voice."
+    "sw": "Maneno ambayo Johni (mwalimu) anasema katika masomo ya mchezo (Siku 1–5): yale yale ya Anna, kwa sauti ya mwanamume. Katika lugha zingine yeye ndiye mwongozaji mkuu, katika zingine anasaidia tu katika matukio ya jinsia moja (kuoga, choo, kulala, nguo).",
+    "en": "Phrases John (the teacher) says in the game lessons (Days 1–5): the same lines as Anna, in a man's voice. He is the main guide in some languages and Anna's partner for same-sex scenes (bath, toilet, sleeping, clothes) in others."
   },
   "scale": "Tanzania",
   "blocks": [
+    {
+      "id": "day1_l2",
+      "label": {
+        "sw": "Siku ya 1, somo la 2: Nina kiu",
+        "en": "Day 1, lesson 2: I'm thirsty"
+      },
+      "phrases": [
+        {
+          "id": "jn_twende_kisima",
+          "sw": "Twende kwangu, kuna kisima.",
+          "en": "Come to my place, there is a well.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_kisima_pale",
+          "sw": "Kisima kiko pale.",
+          "en": "The well is over there.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_chukua",
+          "sw": "Chukua.",
+          "en": "Here, take it.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_maji_baridi",
+          "sw": "Maji ni baridi.",
+          "en": "The water is cold.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_kitu_kingine",
+          "sw": "Unataka kitu kingine?",
+          "en": "Do you want anything else?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "day1_l3",
+      "label": {
+        "sw": "Siku ya 1, somo la 3: Nina njaa",
+        "en": "Day 1, lesson 3: I'm hungry"
+      },
+      "phrases": [
+        {
+          "id": "jn_nyumbani_chakula",
+          "sw": "Nyumbani kwangu kuna chakula.",
+          "en": "There is food at my house.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_karibu_ndani",
+          "sw": "Karibu ndani!",
+          "en": "Come in!",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_karibu_kiti",
+          "sw": "Karibu kiti.",
+          "en": "Take a seat.",
+          "ctx_sw": "",
+          "ctx_en": "(or: Karibu kukaa)"
+        },
+        {
+          "id": "jn_nawa_mikono",
+          "sw": "Nawa mikono.",
+          "en": "Wash your hands.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_chakula_tayari",
+          "sw": "Chakula tayari.",
+          "en": "The food is ready.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_bibi_amepika",
+          "sw": "Bibi amepika.",
+          "en": "Grandmother cooked.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_ugali_au_wali",
+          "sw": "Unataka ugali au wali?",
+          "en": "Do you want ugali or rice?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_karibu_chakula",
+          "sw": "Karibu chakula!",
+          "en": "Enjoy your meal!",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_hii_ugali",
+          "sw": "Hii ni ugali na nyama na mboga.",
+          "en": "This is ugali with meat and greens.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_hii_wali",
+          "sw": "Hii ni wali na nyama na mboga.",
+          "en": "This is rice with meat and greens.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_pole_pole",
+          "sw": "Pole pole.",
+          "en": "Slowly, slowly.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_kula_kula",
+          "sw": "Kula, kula!",
+          "en": "Eat, eat!",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_unataka_tena",
+          "sw": "Unataka tena?",
+          "en": "Do you want more?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "day1_l4",
+      "label": {
+        "sw": "Siku ya 1, somo la 4: Nataka kuoga",
+        "en": "Day 1, lesson 4: I want to wash"
+      },
+      "phrases": [
+        {
+          "id": "jn_bafu_hapa",
+          "sw": "Bafu iko hapa.",
+          "en": "The bathroom is here.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_moto_au_baridi",
+          "sw": "Maji ya moto au ya baridi?",
+          "en": "Hot or cold water?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_vizuri",
+          "sw": "Vizuri!",
+          "en": "Good!",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_rafiki_anna",
+          "sw": "Rafiki yangu Anna atakusaidia hapa.",
+          "en": "My friend Anna will help you here.",
+          "ctx_sw": "",
+          "ctx_en": "Optional handover: said by John when Anna takes over from him."
+        }
+      ]
+    },
+    {
+      "id": "day1_l5",
+      "label": {
+        "sw": "Siku ya 1, somo la 5: Choo kiko wapi?",
+        "en": "Day 1, lesson 5: Where is the toilet?"
+      },
+      "phrases": [
+        {
+          "id": "jn_choo_pale",
+          "sw": "Choo kiko pale.",
+          "en": "The toilet is over there.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
     {
       "id": "day1_l6",
       "label": {
@@ -27,6 +224,20 @@
           "en": "Welcome to my home!",
           "ctx_sw": "",
           "ctx_en": "You are the host who guides the male hero (the female hero is guided by Anna). John welcomes him into his house in the evening."
+        },
+        {
+          "id": "jn_hiki_chumba",
+          "sw": "Hiki ni chumba chako.",
+          "en": "This is your room.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_blanketi_mto",
+          "sw": "Hapa kuna blanketi na mto.",
+          "en": "Here are a blanket and a pillow.",
+          "ctx_sw": "",
+          "ctx_en": ""
         }
       ]
     },

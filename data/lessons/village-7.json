@@ -6,6 +6,10 @@
     {
       "topic": "game-anna",
       "json": "data/topics/a1/game/anna.json"
+    },
+    {
+      "topic": "game-john",
+      "json": "data/topics/a1/game/john.json"
     }
   ],
   "scenes": {
@@ -44,5 +48,6 @@
     }
   ],
   "practice": [],
-  "answer_of": {}
+  "answer_of": {},
+  "bound": true
 }

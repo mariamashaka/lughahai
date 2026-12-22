@@ -6,18 +6,20 @@
     {
       "topic": "game-anna",
       "json": "data/topics/a1/game/anna.json"
+    },
+    {
+      "topic": "game-john",
+      "json": "data/topics/a1/game/john.json"
     }
   ],
   "scenes": {
     "bedroom": {
       "bg": "assets/scene/bedroom.png",
       "color": "#c9ae8a",
-      "place": "anna_door"
-    },
-    "johnhouse": {
-      "bg": "assets/scene/johnhouse.png",
-      "color": "#9fc9ec",
-      "place": "john_door"
+      "place": "anna_door",
+      "by_host": {
+        "john": "johnroom"
+      }
     },
     "johnroom": {
       "bg": "assets/scene/johnroom.png",
@@ -29,8 +31,7 @@
     {
       "who": "anna",
       "id": "gr8",
-      "scene": "bedroom",
-      "gender": "f"
+      "scene": "bedroom"
     },
     {
       "who": "anna",
@@ -38,7 +39,7 @@
       "pose": {
         "anna": "show"
       },
-      "gender": "f"
+      "j": "jn_hiki_chumba"
     },
     {
       "who": "anna",
@@ -46,35 +47,30 @@
       "pose": {
         "anna": null
       },
-      "gender": "f"
+      "j": "jn_blanketi_mto"
     },
     {
       "who": "you",
       "id": "gm6_nina_usingizi",
       "pose": {
         "hero": "sit"
-      },
-      "gender": "f"
+      }
     },
     {
       "who": "you",
-      "id": "po11",
-      "gender": "f"
+      "id": "po11"
     },
     {
       "who": "anna",
-      "id": "po4",
-      "gender": "f"
+      "id": "po4"
     },
     {
       "who": "anna",
-      "id": "fw6",
-      "gender": "f"
+      "id": "fw6"
     },
     {
       "who": "you",
-      "id": "fw6",
-      "gender": "f"
+      "id": "fw6"
     },
     {
       "who": "anna",
@@ -82,7 +78,6 @@
       "pose": {
         "hero": "hide"
       },
-      "gender": "f",
       "props": [
         {
           "img": "assets/props/sleep_f.png",
@@ -95,88 +90,7 @@
     },
     {
       "who": "you",
-      "id": "gm6_nawe_pia",
-      "gender": "f"
-    },
-    {
-      "who": "anna",
-      "id": "gm6_huyu_johni",
-      "scene": "johnhouse",
-      "npc": "anna",
-      "gender": "m"
-    },
-    {
-      "who": "anna",
-      "id": "gm6_karibu_johni",
-      "npc": "john",
-      "gender": "m"
-    },
-    {
-      "who": "you",
-      "id": "po11",
-      "gender": "m"
-    },
-    {
-      "who": "anna",
-      "id": "po4",
-      "gender": "m"
-    },
-    {
-      "who": "anna",
-      "id": "gm6_hiki_chumba",
-      "scene": "johnroom",
-      "pose": {
-        "anna": "show"
-      },
-      "gender": "m"
-    },
-    {
-      "who": "anna",
-      "id": "gm6_blanketi_mto",
-      "pose": {
-        "anna": null
-      },
-      "gender": "m"
-    },
-    {
-      "who": "you",
-      "id": "gm6_nina_usingizi",
-      "pose": {
-        "hero": "sit"
-      },
-      "gender": "m"
-    },
-    {
-      "who": "anna",
-      "id": "fw6",
-      "gender": "m"
-    },
-    {
-      "who": "you",
-      "id": "fw6",
-      "gender": "m"
-    },
-    {
-      "who": "anna",
-      "id": "fw7",
-      "pose": {
-        "hero": "hide"
-      },
-      "gender": "m",
-      "props": [
-        {
-          "img": "assets/props/sleep_m.png",
-          "x": -38,
-          "y": 62,
-          "w": 110,
-          "back": true
-        }
-      ]
-    },
-    {
-      "who": "you",
-      "id": "gm6_nawe_pia",
-      "gender": "m"
+      "id": "gm6_nawe_pia"
     },
     {
       "who": "anna",
@@ -184,8 +98,7 @@
       "say": {
         "sw": "Tazama: Nina kiu, Nina njaa, Nina usingizi. Kila mara huanza na Nina. Hivi ndivyo unavyosema unavyohisi.",
         "en": "Look: Nina kiu, Nina njaa, Nina usingizi. Every time it starts with Nina. This is how you say how you feel."
-      },
-      "npc": "anna"
+      }
     },
     {
       "who": "anna",
@@ -228,5 +141,6 @@
       "po11",
       "po10"
     ]
-  ]
+  ],
+  "bound": true
 }

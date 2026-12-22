@@ -304,6 +304,20 @@
           "en": "Good!",
           "ctx_sw": "",
           "ctx_en": ""
+        },
+        {
+          "id": "gm4_rafiki_johni",
+          "sw": "Rafiki yangu Johni atakusaidia hapa.",
+          "en": "My friend John will help you here.",
+          "ctx_sw": "",
+          "ctx_en": "Optional handover: said by Anna when John takes over from her."
+        },
+        {
+          "id": "gm4_mimi_ni_anna",
+          "sw": "Habari! Mimi ni Anna.",
+          "en": "Hello! I am Anna.",
+          "ctx_sw": "",
+          "ctx_en": "Optional handover: said by Anna when she takes over from John."
         }
       ]
     },

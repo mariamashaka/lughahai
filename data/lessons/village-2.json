@@ -6,6 +6,10 @@
     {
       "topic": "game-anna",
       "json": "data/topics/a1/game/anna.json"
+    },
+    {
+      "topic": "game-john",
+      "json": "data/topics/a1/game/john.json"
     }
   ],
   "scenes": {
@@ -27,7 +31,8 @@
     },
     {
       "who": "anna",
-      "id": "gm2_twende_kisima"
+      "id": "gm2_twende_kisima",
+      "j": "jn_twende_kisima"
     },
     {
       "who": "anna",
@@ -44,7 +49,8 @@
       "pose": {
         "anna": "point",
         "hero": "pull"
-      }
+      },
+      "j": "jn_kisima_pale"
     },
     {
       "who": "you",
@@ -67,11 +73,13 @@
           "y": 40,
           "w": 13
         }
-      ]
+      ],
+      "j": "jn_chukua"
     },
     {
       "who": "anna",
-      "id": "gm2_maji_baridi"
+      "id": "gm2_maji_baridi",
+      "j": "jn_maji_baridi"
     },
     {
       "who": "you",
@@ -107,7 +115,8 @@
     },
     {
       "who": "anna",
-      "id": "gm2_kitu_kingine"
+      "id": "gm2_kitu_kingine",
+      "j": "jn_kitu_kingine"
     },
     {
       "who": "anna",
