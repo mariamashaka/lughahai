@@ -23,6 +23,13 @@
       "lesson": 1,
       "phrases": [
         {
+          "id": "jn_habari_za_asubuhi",
+          "sw": "Habari za asubuhi!",
+          "en": "Good morning!",
+          "ctx_sw": "",
+          "ctx_en": "Morning greeting. Also used in Day 5, lesson 1."
+        },
+        {
           "id": "jn_gr8",
           "sw": "Karibu!",
           "en": "Welcome!",
@@ -546,13 +553,6 @@
       },
       "lesson": 8,
       "phrases": [
-        {
-          "id": "jn_habari_za_asubuhi",
-          "sw": "Habari za asubuhi!",
-          "en": "Good morning!",
-          "ctx_sw": "",
-          "ctx_en": "Morning greeting. Also used in Day 5, lesson 1."
-        },
         {
           "id": "jn_twende_mzee",
           "sw": "Twende! Mzee anatusubiri.",
