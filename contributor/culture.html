@@ -135,6 +135,12 @@
 
   const T = {
     sw: {
+      sec_lifestyle:'Mfumo wa maisha', title_lifestyle:'Salamu', intro_lifestyle:'Andika jinsi watu wa kabila lako wanavyosalimiana. Ruka usichokijua; ongeza hali nyingine nyingi kadiri unavyotaka.',
+      your_items_lifestyle:'Ulivyoandika', add_greetings:'+ Salamu', kind_greetings:'Salamu', mg_greet:'Andika angalau salamu moja',
+      sg1:'Kwa ujumla', sg1h:'Watu wa kabila lako wanasalimianaje? Kuna desturi gani (kupiga magoti, kushikana mikono)? Si lazima.', f_sg_about:'Maelezo ya jumla',
+      sg2:'Salamu moja moja', sg2h:'Kila mstari ni hali moja: nani anamsalimia nani, anasema nini na anajibiwa nini. Tafsiri ya maneno: kwa mfano «Shikamoo» ni «nashika miguu yako». Kama salamu haina tafsiri (kama «Mambo»), acha wazi. Ruka chochote.',
+      f_sg_from:'Nani anasalimia', f_sg_to:'Anamsalimia nani', f_sg_age:'Umri', f_sg_when:'Wakati', f_sg_greet:'Salamu (kwa lugha yako)', f_sg_gm:'Maana ya maneno ya salamu (kama ipo)', f_sg_reply:'Jibu (kwa lugha yako)', f_sg_rm:'Maana ya maneno ya jibu (kama ipo)', f_sg_style:'Inasikikaje', f_sg_note:'Maelezo (saa, ishara, lini hutumika)',
+      sg_m:'Mwanaume', sg_f:'Mwanamke', sg_any:'Yeyote', sg_guest:'Mgeni', sg_host:'Mwenyeji', sg_peer:'Rika moja', sg_up:'Mdogo anamsalimia mkubwa', sg_down:'Mkubwa anamsalimia mdogo', sg_morning:'Asubuhi', sg_day:'Mchana', sg_evening:'Jioni', sg_always:'Wakati wowote', sg_respect:'Kwa heshima', sg_usual:'Kawaida', sg_familiar:'Kwa marafiki (mtaani)',
       nav_dashboard:'Dashibodi', crumb:'Utamaduni', sec_food:'Chakula cha jadi',
       title_food:'Chakula cha jadi', intro_food:'Andika mapishi ya chakula cha kabila lako ili mtu asiyewahi kukipika aweze kukipika. Sehemu zenye * ni lazima.',
       not_logged:'Tafadhali ingia kwanza.', no_lang:'Lugha haijatajwa. Fungua ukurasa huu kutoka dashibodi.',
@@ -170,6 +176,12 @@
       confirm_leave:'Una mabadiliko ambayo hayajahifadhiwa. Toka?', footer:'Lugha hai, zilizohifadhiwa kwa vizazi.'
     },
     en: {
+      sec_lifestyle:'Way of life', title_lifestyle:'Greetings', intro_lifestyle:'Write how people of your tribe greet each other. Skip what you do not know; add as many cases as you like.',
+      your_items_lifestyle:'What you have written', add_greetings:'+ Greetings', kind_greetings:'Greetings', mg_greet:'Write at least one greeting',
+      sg1:'In general', sg1h:'How do people of your tribe greet each other? Any customs (kneeling, holding hands)? Optional.', f_sg_about:'General description',
+      sg2:'Greetings one by one', sg2h:'Each row is one case: who greets whom, what they say and what the answer is. Meaning of the words: for example «Shikamoo» means "I hold your feet". If a greeting has no translation (like «Mambo»), leave it empty. Skip anything.',
+      f_sg_from:'Who greets', f_sg_to:'Whom they greet', f_sg_age:'Age', f_sg_when:'Time', f_sg_greet:'Greeting (in your language)', f_sg_gm:'What the words mean (if they do)', f_sg_reply:'Reply (in your language)', f_sg_rm:'What the reply means (if it does)', f_sg_style:'How it sounds', f_sg_note:'Notes (hours, gestures, when it is used)',
+      sg_m:'A man', sg_f:'A woman', sg_any:'Anyone', sg_guest:'A guest', sg_host:'A host', sg_peer:'Same age', sg_up:'Younger greets older', sg_down:'Older greets younger', sg_morning:'Morning', sg_day:'Afternoon', sg_evening:'Evening', sg_always:'Any time', sg_respect:'Respectful', sg_usual:'Everyday', sg_familiar:'Among friends (slang)',
       nav_dashboard:'Dashboard', crumb:'Culture', sec_food:'Traditional food',
       title_food:'Traditional food', intro_food:'Write down a dish of your tribe so that a person who has never cooked it can cook it. Fields marked * are required.',
       not_logged:'Please sign in first.', no_lang:'No language given. Open this page from the dashboard.',
@@ -851,7 +863,18 @@
         { k:'change', type:'area', l:'f_change' },
         { k:'knowledge', type:'select', req:true, l:'f_knowledge', m:'mg_know', opts:[['self','k_self'],['heard','k_heard']] } ] } ] }
   }
-  const SECTION_KINDS = { clans:['clan'], names:['custom','name'], songs:['song'], dances:['dance'], housing:['house_overview','house'], tales:['ngano','legend','proverb','idiom','riddle','blessing','other'], beliefs:['belief_overview','patron','spirit','sacred','taboo','healer'], rituals:['rite_overview','rite'] }
+  const sgOpts = a => a.map(x => [x, 'sg_' + x])
+  const SG_WHO = sgOpts(['m','f','any','guest','host'])
+  KINDS.greetings = { label:'kind_greetings', cards: [
+    { n:'sg1', col:'green', fields:[ { k:'about', type:'area', l:'f_sg_about' } ] },
+    { n:'sg2', col:'terra', fields:[ { k:'items', type:'list', cols:[
+      {k:'from',l:'f_sg_from',opts:SG_WHO},{k:'to',l:'f_sg_to',opts:SG_WHO},{k:'age',l:'f_sg_age',opts:sgOpts(['peer','up','down','any'])},{k:'when',l:'f_sg_when',opts:sgOpts(['morning','day','evening','always'])},
+      {k:'greet',l:'f_sg_greet'},{k:'greet_meaning',l:'f_sg_gm'},{k:'reply',l:'f_sg_reply'},{k:'reply_meaning',l:'f_sg_rm'},
+      {k:'style',l:'f_sg_style',opts:sgOpts(['respect','usual','familiar'])},{k:'note',l:'f_sg_note'} ] } ],
+      check:d => (d.items || []).some(sgFilled) ? null : 'mg_greet' } ] }
+  const sgFilled = r => ['greet','reply','greet_meaning','reply_meaning','note'].some(k => (r[k] || '').trim())
+  const sgSeed = () => [ {from:'m',to:'m'}, {from:'m',to:'f'}, {from:'f',to:'m'}, {from:'f',to:'f'}, {age:'up'}, {age:'down'} ]
+  const SECTION_KINDS = { lifestyle:['greetings'], clans:['clan'], names:['custom','name'], songs:['song'], dances:['dance'], housing:['house_overview','house'], tales:['ngano','legend','proverb','idiom','riddle','blessing','other'], beliefs:['belief_overview','patron','spirit','sacred','taboo','healer'], rituals:['rite_overview','rite'] }
   const GEN = SECTION !== 'food'
   const kindFields = kind => KINDS[kind].cards.flatMap(c => c.fields)
   function genEmpty(kind) {
@@ -861,6 +884,7 @@
       else if (f.type === 'media') { d.photo_url = ''; d.photo_consent = false; d.video_url = '' }
       else d[f.k] = ''
     }
+    if (kind === 'greetings') d.items = sgSeed()
     return d
   }
   const t = k => T[lang][k] ?? k
@@ -1163,6 +1187,7 @@
       if (m.length || !isYT(E.data.video_url)) { renderEditor(); window.scrollTo(0, 0); return }
     }
     if (GEN) for (const f of kindFields(E.data.kind)) if (f.type === 'list') E.data[f.k] = E.data[f.k].filter(r => Object.values(r).some(v => !blank(v)))
+    if (E.data.kind === 'greetings') E.data.items = E.data.items.filter(sgFilled)
     E.data.refs = (E.data.refs || []).filter(r => Object.values(r).some(v => !blank(v)))
     const row = {
       language_id: languageId, section: SECTION, speaker_id: E.speaker_id || null,
@@ -1177,7 +1202,7 @@
     E.id = res.data.id; E.status = res.data.status; dirty = false
     await loadEntries()
     if (submit) { toast(t('sent')); E = null; render(); window.scrollTo(0, 0) }
-    else { if (GEN) for (const f of kindFields(E.data.kind)) if (f.type === 'list' && !E.data[f.k].length) E.data[f.k] = [ {} ]; if (!E.data.refs.length) E.data.refs = [ {} ]; toast(t('saved')); renderEditor() }
+    else { if (GEN) for (const f of kindFields(E.data.kind)) if (f.type === 'list' && !E.data[f.k].length) E.data[f.k] = [ {} ]; if (!E.data.refs.length) E.data.refs = [ {} ]; if (E.data.kind === 'greetings' && E.data.items.length === 1 && !sgFilled(E.data.items[0])) E.data.items = sgSeed(); toast(t('saved')); renderEditor() }
   }
 
   // ── AUDIO (title pronunciation) ────────────────────────
