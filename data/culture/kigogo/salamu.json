@@ -1,0 +1,59 @@
+{
+  "id": "salamu",
+  "title": {
+    "sw": "Salamu za Kigogo",
+    "en": "Kigogo greetings"
+  },
+  "sections": [
+    {
+      "label": {
+        "sw": "Nani anasalimia nani",
+        "en": "Who greets whom"
+      },
+      "text": {
+        "sw": "Salamu za Kigogo zinategemea anayesalimia, anayesalimiwa na wakati wa siku.",
+        "en": "A Kigogo greeting depends on who is speaking, who is greeted and the time of day."
+      }
+    },
+    {
+      "label": {
+        "sw": "Wanawake, mwanamke na mwanaume, mgeni na mwenyeji: asubuhi",
+        "en": "Women, a woman and a man, guest and host: morning"
+      },
+      "text": {
+        "sw": "Saa 11 alfajiri hadi saa 6 mchana.\nMbukwényi. Jibu: Mbúkwa.",
+        "en": "From 5 a.m. to noon.\nMbukwényi. Reply: Mbúkwa."
+      }
+    },
+    {
+      "label": {
+        "sw": "Wanawake, mwanamke na mwanaume, mgeni na mwenyeji: mchana na jioni",
+        "en": "Women, a woman and a man, guest and host: afternoon and evening"
+      },
+      "text": {
+        "sw": "Saa 6 mchana hadi saa 4 usiku.\nMihanyényi. Jibu: Misáa.",
+        "en": "From noon to 10 p.m.\nMihanyényi. Reply: Misáa."
+      }
+    },
+    {
+      "label": {
+        "sw": "Wanaume wenyeji, kwa mtu mzima",
+        "en": "Men of the place, to an elder"
+      },
+      "text": {
+        "sw": "Asubuhi: Nzawanzíko wényu. Jibu: Weelá, nzawanzíko wényu (weelá: salama).\nMchana: Zamísi yényu (umeshindaje?). Jibu: Zamísi yényu nyénye.",
+        "en": "Morning: Nzawanzíko wényu. Reply: Weelá, nzawanzíko wényu (weelá: all is well).\nAfternoon: Zamísi yényu (how has your day been?). Reply: Zamísi yényu nyénye."
+      }
+    },
+    {
+      "label": {
+        "sw": "Wanaume wenyeji wa rika moja",
+        "en": "Men of the place of the same age"
+      },
+      "text": {
+        "sw": "Asubuhi: Gonowényu. Jibu: Gonowenyénye.\nMchana: Solowényu. Jibu: Solovenyénye.",
+        "en": "Morning: Gonowényu. Reply: Gonowenyénye.\nAfternoon: Solowényu. Reply: Solovenyénye."
+      }
+    }
+  ]
+}

@@ -13,7 +13,10 @@
     {
       "who": "anna",
       "id": "gr1",
-      "anim": "wave"
+      "anim": "wave",
+      "cult_local": [
+        "salamu"
+      ]
     },
     {
       "who": "you",

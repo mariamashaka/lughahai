@@ -853,6 +853,7 @@
     $('bubble').classList.toggle('note', !!line.note)
     $('who').textContent = line.note ? (L['n_' + line.note] || '') : you ? (P ? P.name : L.you) : npcName()
     renderCult(line, t.main)
+    localCult(line)
     $('main').hidden = !!line.choice
     $('main').classList.toggle('plain', !t.recorded)
     $('gloss').textContent = t.gloss
@@ -968,6 +969,22 @@
     })
     box.hidden = !box.childNodes.length
   }
+  // справки, которые есть только у некоторых языков (line.cult_local): кнопка появляется, если файл есть
+  async function localCult(line) {
+    for (const key of line.cult_local || []) {
+      try {
+        const r = await fetch('../data/culture/' + encodeURIComponent(langId) + '/' + encodeURIComponent(key) + '.json')
+        if (!r.ok) continue
+        const j = await r.json()
+        if (LESSON[idx] !== line) return
+        const box = $('cult'), id = 'loc-' + key
+        if (document.getElementById(id)) continue
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'cchip'; b.id = id
+        b.textContent = 'ⓘ ' + (j.title[lang] || j.title.sw); b.onclick = () => openCult(key)
+        box.appendChild(b); box.hidden = false
+      } catch (e) {}
+    }
+  }
   async function openCult(key) {
     const L = i18n[lang], card = $('sheet-card')
     let j = null
@@ -982,7 +999,7 @@
     const h = document.createElement('h2'); h.textContent = pick(j.title) || key; card.appendChild(h)
     ;(j.sections || []).forEach(sec => {
       const hh = document.createElement('h4'); hh.textContent = pick(sec.label)
-      const pp = document.createElement('p'); pp.textContent = pick(sec.text)
+      const pp = document.createElement('p'); pp.textContent = pick(sec.text); pp.style.whiteSpace = 'pre-line'
       card.appendChild(hh); card.appendChild(pp)
     })
     ;(j.images || []).forEach(im => {
