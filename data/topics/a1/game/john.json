@@ -15,6 +15,63 @@
   "scale": "Tanzania",
   "blocks": [
     {
+      "id": "day1_l1",
+      "label": {
+        "sw": "Siku ya 1, somo la 1: Salamu",
+        "en": "Day 1, lesson 1: Greetings"
+      },
+      "lesson": 1,
+      "phrases": [
+        {
+          "id": "jn_gr8",
+          "sw": "Karibu!",
+          "en": "Welcome!",
+          "ctx_sw": "(kwa mgeni anayefika)",
+          "ctx_en": "(to a guest who arrives)",
+          "twin": "gr8"
+        },
+        {
+          "id": "jn_in3",
+          "sw": "Habari yako?",
+          "en": "How are you?",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "in3"
+        },
+        {
+          "id": "jn_in4",
+          "sw": "Nzuri, asante.",
+          "en": "Fine, thank you.",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "in4"
+        },
+        {
+          "id": "jn_in5",
+          "sw": "Unaitwa nani?",
+          "en": "What is your name?",
+          "ctx_sw": "",
+          "ctx_en": "",
+          "twin": "in5"
+        },
+        {
+          "id": "jn_wy6",
+          "sw": "Twende pamoja!",
+          "en": "Let's go together!",
+          "ctx_sw": "(kumwambia mtu aje nawe)",
+          "ctx_en": "(telling someone to come with you)",
+          "twin": "wy6"
+        },
+        {
+          "id": "jn_naitwa_john",
+          "sw": "Naitwa John.",
+          "en": "My name is John.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
       "id": "day1_l2",
       "label": {
         "sw": "Siku ya 1, somo la 2: Nina kiu",
@@ -56,6 +113,62 @@
           "en": "Do you want anything else?",
           "ctx_sw": "",
           "ctx_en": ""
+        },
+        {
+          "id": "jn_nataka_maji",
+          "sw": "Nataka maji.",
+          "en": "I want water.",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "gm2_nataka_maji"
+        },
+        {
+          "id": "jn_ninahitaji_maji",
+          "sw": "Ninahitaji maji.",
+          "en": "I need water.",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "gm2_ninahitaji_maji"
+        },
+        {
+          "id": "jn_po10",
+          "sw": "Asante kwa chakula.",
+          "en": "Thank you for the food.",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "po10"
+        },
+        {
+          "id": "jn_po11",
+          "sw": "Asante sana!",
+          "en": "Thank you very much!",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "po11"
+        },
+        {
+          "id": "jn_po3",
+          "sw": "Nipe maji, tafadhali",
+          "en": "Give me some water, please",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "po3"
+        },
+        {
+          "id": "jn_po4",
+          "sw": "Karibu!",
+          "en": "You're welcome!",
+          "ctx_sw": "",
+          "ctx_en": "",
+          "twin": "po4"
+        },
+        {
+          "id": "jn_wa2",
+          "sw": "Nina kiu.",
+          "en": "I am thirsty.",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "wa2"
         }
       ]
     },
@@ -157,6 +270,70 @@
           "en": "Do you want more?",
           "ctx_sw": "",
           "ctx_en": ""
+        },
+        {
+          "id": "jn_hii_ni_nini",
+          "sw": "Hii ni nini?",
+          "en": "What is this?",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "gm3_hii_ni_nini"
+        },
+        {
+          "id": "jn_nataka_tena",
+          "sw": "Nataka tena.",
+          "en": "I want more.",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "gm3_nataka_tena"
+        },
+        {
+          "id": "jn_nataka_ugali",
+          "sw": "Nataka ugali.",
+          "en": "I want ugali.",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "gm3_nataka_ugali"
+        },
+        {
+          "id": "jn_nataka_wali",
+          "sw": "Nataka wali.",
+          "en": "I want rice.",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "gm3_nataka_wali"
+        },
+        {
+          "id": "jn_ni_moto",
+          "sw": "Ni moto!",
+          "en": "It's hot!",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "gm3_ni_moto"
+        },
+        {
+          "id": "jn_ni_tamu",
+          "sw": "Ni tamu!",
+          "en": "It's tasty!",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "gm3_ni_tamu"
+        },
+        {
+          "id": "jn_nimeshiba",
+          "sw": "Nimeshiba.",
+          "en": "I'm full.",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "gm3_nimeshiba"
+        },
+        {
+          "id": "jn_wa3",
+          "sw": "Nina njaa.",
+          "en": "I am hungry.",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "wa3"
         }
       ]
     },
@@ -196,6 +373,70 @@
           "en": "My friend Anna will help you here.",
           "ctx_sw": "",
           "ctx_en": "Optional handover: said by John when Anna takes over from him."
+        },
+        {
+          "id": "jn_bafu_wapi",
+          "sw": "Bafu iko wapi?",
+          "en": "Where is the bathroom?",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "gm4_bafu_wapi"
+        },
+        {
+          "id": "jn_maji_ya_baridi",
+          "sw": "Maji ya baridi.",
+          "en": "Cold water.",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "gm4_maji_baridi"
+        },
+        {
+          "id": "jn_maji_moto",
+          "sw": "Maji ya moto.",
+          "en": "Hot water.",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "gm4_maji_moto"
+        },
+        {
+          "id": "jn_nataka_kuoga",
+          "sw": "Nataka kuoga.",
+          "en": "I want to take a bath.",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "gm4_nataka_kuoga"
+        },
+        {
+          "id": "jn_nimemaliza",
+          "sw": "Nimemaliza.",
+          "en": "I'm finished.",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "gm4_nimemaliza"
+        },
+        {
+          "id": "jn_nipe_sabuni",
+          "sw": "Nipe sabuni, tafadhali.",
+          "en": "Give me soap, please.",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "gm4_nipe_sabuni"
+        },
+        {
+          "id": "jn_nipe_taulo",
+          "sw": "Nipe taulo, tafadhali.",
+          "en": "Give me a towel, please.",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "gm4_nipe_taulo"
+        },
+        {
+          "id": "jn_maji_kunawa",
+          "sw": "Nipe maji ya kunawa, tafadhali.",
+          "en": "Give me water to wash my hands, please.",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "gm5_maji_kunawa"
         }
       ]
     },
@@ -214,6 +455,22 @@
           "en": "The toilet is over there.",
           "ctx_sw": "",
           "ctx_en": ""
+        },
+        {
+          "id": "jn_nataka_chooni",
+          "sw": "Nataka kwenda chooni.",
+          "en": "I need to go to the toilet.",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "gm5_nataka_chooni"
+        },
+        {
+          "id": "jn_wy2",
+          "sw": "Choo kiko wapi?",
+          "en": "Where is the toilet?",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "wy2"
         }
       ]
     },
@@ -246,6 +503,38 @@
           "en": "Here are a blanket and a pillow.",
           "ctx_sw": "",
           "ctx_en": ""
+        },
+        {
+          "id": "jn_fw6",
+          "sw": "Usiku mwema!",
+          "en": "Good night!",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "fw6"
+        },
+        {
+          "id": "jn_fw7",
+          "sw": "Lala salama!",
+          "en": "Sleep well!",
+          "ctx_sw": "(kabla ya kulala)",
+          "ctx_en": "(before going to bed)",
+          "twin": "fw7"
+        },
+        {
+          "id": "jn_nawe_pia",
+          "sw": "Nawe pia.",
+          "en": "You too.",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "gm6_nawe_pia"
+        },
+        {
+          "id": "jn_nina_usingizi",
+          "sw": "Nina usingizi.",
+          "en": "I'm sleepy.",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "gm6_nina_usingizi"
         }
       ]
     },
@@ -277,6 +566,14 @@
           "en": "This is the elder.",
           "ctx_sw": "",
           "ctx_en": ""
+        },
+        {
+          "id": "jn_in1",
+          "sw": "Shikamoo!",
+          "en": "Greetings, respected one!",
+          "ctx_sw": "(salamu kwa mzee)",
+          "ctx_en": "(greeting an elder)",
+          "twin": "in1"
         }
       ]
     },
@@ -294,6 +591,22 @@
           "en": "Let's go to the shop.",
           "ctx_sw": "",
           "ctx_en": "Also used in Day 3, lesson 2."
+        },
+        {
+          "id": "jn_hr_kwaheri",
+          "sw": "Kwaheri.",
+          "en": "Goodbye.",
+          "ctx_sw": "",
+          "ctx_en": "Said to the elder (Day 2) and to Grace (Day 2); a polite goodbye.",
+          "twin": "hr_kwaheri"
+        },
+        {
+          "id": "jn_hr_ninakaa_hapa",
+          "sw": "Ninakaa hapa.",
+          "en": "I am staying here.",
+          "ctx_sw": "",
+          "ctx_en": "Said to the elder after his welcome.",
+          "twin": "hr_ninakaa_hapa"
         }
       ]
     },
@@ -318,6 +631,46 @@
           "en": "Are you paying?",
           "ctx_sw": "",
           "ctx_en": ""
+        },
+        {
+          "id": "jn_hr_asante_bibi",
+          "sw": "Asante, Bibi.",
+          "en": "Thank you, Grandmother.",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "hr_asante_bibi"
+        },
+        {
+          "id": "jn_hr_hii_hapa",
+          "sw": "Hii hapa.",
+          "en": "Here you are.",
+          "ctx_sw": "",
+          "ctx_en": "Handing over the money.",
+          "twin": "hr_hii_hapa"
+        },
+        {
+          "id": "jn_hr_mbili",
+          "sw": "Mbili.",
+          "en": "Two.",
+          "ctx_sw": "",
+          "ctx_en": "Answer to \"How many?\" (two loaves).",
+          "twin": "hr_mbili"
+        },
+        {
+          "id": "jn_hr_nipe_mkate",
+          "sw": "Nipe mkate, tafadhali.",
+          "en": "Give me bread, please.",
+          "ctx_sw": "(jibu la mwanafunzi)",
+          "ctx_en": "(the learner's reply)",
+          "twin": "hr_nipe_mkate"
+        },
+        {
+          "id": "jn_hr_shikamoo_bibi",
+          "sw": "Shikamoo, Bibi!",
+          "en": "Shikamoo, Grandmother!",
+          "ctx_sw": "",
+          "ctx_en": "Greeting an older woman. Check the form with a native speaker.",
+          "twin": "hr_shikamoo_bibi"
         }
       ]
     },

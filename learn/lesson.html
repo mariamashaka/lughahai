@@ -259,7 +259,7 @@
   let TOPIC = '', TOPIC_JSON = ''
   let EXTRA = []                // дополнительные фразы темы: варианты-обманки
   let LESSON = [], PRACTICE = [], ANSWER_OF = {}, FIT_GROUPS = []
-  let EXTRA_TOPICS = [], topicOf = {}, CHOICES = {}, CHOICE_DEFAULT = {}
+  let DISTRACTORS = '', EXTRA_TOPICS = [], topicOf = {}, CHOICES = {}, CHOICE_DEFAULT = {}
   let SCENES = {}, SCENE_BG = null, curScene = null, curProps = '', posed = {}, poseTimer = {}, poseTok = {}
   let LESSON_ID = ''
   const SPR = { w: 72, h: 96 }, SKY_H = 170, GROUND_H = 27, FEET_IN_GROUND = 8
@@ -333,7 +333,7 @@
   function collectTexts(o, tp) {
     if (Array.isArray(o)) o.forEach(x => collectTexts(x, tp))
     else if (o && typeof o === 'object') {
-      if (o.id && (o.sw || o.en)) { texts[o.id] = { sw: o.sw || '', en: o.en || '' }; topicOf[o.id] = tp }
+      if (o.id && (o.sw || o.en)) { texts[o.id] = { sw: o.sw || '', en: o.en || '', twin: !!o.twin }; topicOf[o.id] = tp }
       Object.values(o).forEach(x => collectTexts(x, tp))
     }
   }
@@ -358,7 +358,8 @@
     const idsBy = f => [...new Set(LESSON.filter(l => l.who === 'anna' && l.id && f(l)).map(l => l.id))]
     const choiceIds = []
     LESSON.forEach(l => { if (l.choice) l.choice.options.forEach(o => choiceIds.push(o.id)) })
-    const cand = [...extraIds, ...Object.keys(texts).filter(i => !/^mq/.test(i))]
+    // twin: копия фразы в игровой теме (чтобы у персонажа был свой список для записи), в обманки не берём
+    const cand = [...(DISTRACTORS === 'main' ? [] : extraIds), ...Object.keys(texts).filter(i => !/^mq/.test(i) && !(DISTRACTORS === 'main' && topicOf[i] !== TOPIC))].filter(i => !texts[i].twin)
     EXTRA = [...new Set(cand)].filter(i => !PRACTICE.includes(i)).slice(0, 14)
     const poolIds = [...new Set([...PRACTICE, ...EXTRA, ...Object.values(ANSWER_OF)])]
     const [ra, rj, ry, rp] = await Promise.all([
@@ -428,18 +429,23 @@
   }
   // роли урока → конкретные персонажи: npc 'lead' | 'partner' | 'host' (по умолчанию host); line.j: фраза Джона, если говорит он
   function applyRoles() {
-    const host = hostNpc(), partner = otherOf(LEAD), swc = host !== LEAD
+    const host = hostNpc(), partner = otherOf(LEAD), swc = host !== LEAD, swaps = {}
     LESSON = LESSON.filter(l => !l.switch || swc).map(l => {
       if (l.who !== 'anna') return l
       const x = { ...l }
       let n = x.npc
       if (n === 'lead') n = LEAD; else if (n === 'partner') n = partner; else if (!n || n === 'host') n = host
       x.npc = n
-      if (n === 'john' && x.j) x.id = x.j
+      if (n === 'john' && x.j) { if (x.swap) swaps[x.id] = x.j; x.id = x.j }
       const sc = typeof x.scene === 'string' && SCENES[x.scene]
       if (sc && sc.by_host && sc.by_host[host]) x.scene = sc.by_host[host]
       return x
     })
+    // swap: фраза с именем ведущего («Naitwa Anna» → «Naitwa John») меняется и в репликах ученика, и в упражнениях
+    const sw = i => swaps[i] || i
+    LESSON = LESSON.map(l => l.who !== 'anna' && swaps[l.id] ? { ...l, id: swaps[l.id] } : l)
+    PRACTICE = PRACTICE.map(sw)
+    ANSWER_OF = Object.fromEntries(Object.entries(ANSWER_OF).map(([k, v]) => [sw(k), sw(v)]))
   }
   const mapWho = () => { const n = nearest('npc') || hostNpc(); return NPC_NAME[(n === 'mzee' || n === 'grace') ? guideNpc() : n] }
   function setSprite(who, frame) { const el = $(who); el.src = (who === 'anna' ? npcBase() : heroBase()) + frame + '.png' }
@@ -823,13 +829,13 @@
     const tx = texts[line.id] || { sw: line.id, en: line.id }
     if (row && row.text_value) {
       let main = row.text_value
-      if (line.withName && P) main = main.replace(/Anna/g, P.name)
+      if (line.withName && P) main = main.replace(/Anna|Johni?/g, P.name)
       let gloss = tx[lang]
-      if (line.withName && P) gloss = gloss.replace(/Anna/g, P.name)
+      if (line.withName && P) gloss = gloss.replace(/Anna|Johni?/g, P.name)
       return { main, gloss, audio: row.audio_url || null, recorded: true }
     }
     let main = tx[lang]
-    if (line.withName && P) main = main.replace(/Anna/g, P.name)
+    if (line.withName && P) main = main.replace(/Anna|Johni?/g, P.name)
     return { main, gloss: '', audio: null, recorded: false }
   }
 
@@ -1003,7 +1009,7 @@
     try { saved = JSON.parse(localStorage.getItem(reviewKey()) || 'null') } catch (e) {}
     const per = [], answer = {}, fit = []
     for (const id of r.of) {
-      try { const j = await (await fetch('../data/lessons/' + encodeURIComponent(id) + '.json')).json(); per.push(j.practice || []); Object.assign(answer, j.answer_of || {}); fit.push(...(j.fit_groups || [])) } catch (e) { per.push([]) }
+      try { const j = await (await fetch('../data/lessons/' + encodeURIComponent(id) + '.json')).json(); const swaps = {}; if (hostNpc() === 'john') (j.dialogue || []).forEach(l => { if (l.swap && l.j) swaps[l.id] = l.j }); const sw = i => swaps[i] || i; per.push((j.practice || []).map(sw)); Object.entries(j.answer_of || {}).forEach(([k, v]) => { answer[sw(k)] = sw(v) }); fit.push(...(j.fit_groups || [])) } catch (e) { per.push([]) }
     }
     ANSWER_OF = answer; FIT_GROUPS = fit
     if (saved && saved.length) { PRACTICE = saved; return }
@@ -1333,6 +1339,7 @@
     return { sec, les, day, num: list.indexOf(les) + 1, list }
   }
   const pickT = o => (o && (o[lang] || o.en || o.sw)) || ''
+  const leadName = t => LEAD === 'john' ? String(t).replace('Kutana na Anna', 'Kutana na John').replace('Meet Anna', 'Meet John') : t
   function dayTitle(sec, day) { const d = (sec.days || []).find(x => x.n === day); return d ? pickT(d.title) : (i18n[lang].day + ' ' + day) }
   function renderTrail() {
     const info = lessonInfo(); if (!info) return
@@ -1346,7 +1353,7 @@
       b.type = 'button'; b.className = 'n ' + st
       b.innerHTML = '<span class="nd"></span><span class="nl"></span>'
       b.querySelector('.nd').textContent = i + 1
-      b.querySelector('.nl').textContent = pickT(les.title); b.title = pickT(les.title)
+      b.querySelector('.nl').textContent = leadName(pickT(les.title)); b.title = leadName(pickT(les.title))
       b.style.marginTop = (i % 2 ? 6 : 0) + 'px'
       b.onclick = () => {
         if (les.id === CUR_LESSON) return
@@ -1364,7 +1371,7 @@
     const info = lessonInfo(); if (!info) return
     const L = i18n[lang]
     $('i-kicker').textContent = L.day + ' ' + info.day + ' · ' + L.lesson + ' ' + info.num
-    $('i-title').textContent = pickT(info.les.title); $('i-go').textContent = L.i_go
+    $('i-title').textContent = leadName(pickT(info.les.title)); $('i-go').textContent = L.i_go
   }
   function showIntro() { introOn = true; $('bubble').style.display = 'none'; renderIntro(); $('intro').classList.add('active') }
   function startAfterIntro() { introOn = false; $('intro').classList.remove('active'); $('bubble').style.display = 'flex'; showLine() }
@@ -1431,7 +1438,7 @@
     try {
       const lj = await (await fetch('../data/lessons/' + encodeURIComponent(LESSON_ID) + '.json')).json()
       LESSON = lj.dialogue || []; PRACTICE = lj.practice || []; ANSWER_OF = lj.answer_of || {}; FIT_GROUPS = lj.fit_groups || []
-      TOPIC = lj.topic; TOPIC_JSON = '../' + lj.topic_json; EXTRA_TOPICS = lj.extra_topics || []; SCENES = lj.scenes || {}
+      TOPIC = lj.topic; TOPIC_JSON = '../' + lj.topic_json; EXTRA_TOPICS = lj.extra_topics || []; DISTRACTORS = lj.distractors || ''; SCENES = lj.scenes || {}
       BOUND = !!lj.bound; await loadLead(parseInt((LESSON_ID.match(/(\d+)$/) || [])[1] || '1', 10)); applyRoles()
       REVIEW = lj.review || null; WRITE_IDS = new Set(lj.write || []); STEPS = lj.steps || {}
       if (REVIEW) await buildReview(REVIEW)

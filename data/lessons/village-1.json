@@ -2,6 +2,13 @@
   "id": "village-1",
   "topic": "communication",
   "topic_json": "data/topics/a1/vocabulary/communication.json",
+  "extra_topics": [
+    {
+      "topic": "game-john",
+      "json": "data/topics/a1/game/john.json"
+    }
+  ],
+  "distractors": "main",
   "dialogue": [
     {
       "who": "anna",
@@ -30,7 +37,9 @@
     },
     {
       "who": "anna",
-      "id": "in6"
+      "id": "in6",
+      "j": "jn_naitwa_john",
+      "swap": true
     },
     {
       "who": "anna",
