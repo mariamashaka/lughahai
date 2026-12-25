@@ -68,6 +68,7 @@ import { supabase, lang as modLang, esc, session, loadWork } from './mod.js'
 let lang = 'sw'
 try { lang = localStorage.getItem('lh_q_ru') === '1' ? 'ru' : modLang } catch (e) { lang = modLang }
 
+const NOTE = { sw: 'Maelezo ya ziada (si lazima)', en: 'Notes (optional)', ru: 'Заметки (не обязательно)' }
 const T = {
   sw: { loading:'Inapakia…', back:'← Sehemu zote', denied:'Ukurasa huu ni wa wasimamizi.', missing:'Maswali hayapatikani.', eyebrow:'Maswali ya sarufi kwa kuandaa mwongozo', eyebrowSetup:'Mipangilio ya sehemu za sarufi za kamusi',
     preview:'Unatazama tu: hakuna kitakachohifadhiwa.',
@@ -125,7 +126,7 @@ const fieldsOk = (o, a) => { const m = fieldMap(a); return o.fields.every(f => (
 const isDone = q => {
   const a = ans.get(q.id)
   if (!a) return false
-  if (q.type === 'text') return true
+  if (q.type === 'text') return !!(a.detail || '').trim()
   if (a.choice === 'unsure') return true
   return !!a.choice && (!needDetail(q, a) || (fieldsOpt(q, a) ? fieldsOk(fieldsOpt(q, a), a) : (!!(a.detail || '').trim() && !isTpl(q, a.detail))))
 }
@@ -206,8 +207,8 @@ function qHtml(q, i, locked) {
         h += `<div class="field"><label>${esc(f.label[lang])}</label><input type="text" data-q="${q.id}" data-k="${f.id}" ${dis} value="${esc(m[f.id] || '')}"></div>`
       }
     } else if (o && o.detail) h += `<div class="field"><label>${esc(o.detail[lang])}</label><textarea data-q="${q.id}" data-f="detail" ${dis} ${o.template ? 'rows="14"' : ''}>${esc(a.detail || (o.template ? o.template[lang] : ''))}</textarea></div>`
-    else if (a.choice) h += `<div class="field"><label>${t.textAns}</label><textarea data-q="${q.id}" data-f="note" ${dis}>${esc(a.note || '')}</textarea></div>`
   }
+  h += `<div class="field"><label>${NOTE[lang]}</label><textarea data-q="${q.id}" data-f="note" rows="2" ${dis}>${esc(a.note || '')}</textarea></div>`
   if (done && !conf && !locked && !isFin()) h += `<button class="btn-done" data-confirm="${q.id}">${t.confirm}</button>`
   if (conf) h += `<button class="link" data-collapse="${q.id}">${t.collapse}</button>`
   return h + '</div>'
@@ -294,7 +295,7 @@ app.addEventListener('focusout', async e => {
   const qq = Q.questions.find(x => x.id === qid)
   if (f === 'detail' && qq && isTpl(qq, val)) return
   if (!ans.get(qid) && !val.trim()) return
-  await save(qid, { [f]: val })
+  await save(qid, f === 'note' ? { note: val, finished: ans.get(qid)?.finished === true } : { [f]: val })
   render()
 })
 
