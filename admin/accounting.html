@@ -107,27 +107,10 @@
   </div>
 </div>
 
-<div class="modal-back hidden" id="payModal">
-  <div class="modal">
-    <h3 id="pm_title"></h3>
-    <div class="sub" id="pm_sub"></div>
-    <label id="pm_l_status"></label>
-    <select id="pm_status"></select>
-    <label id="pm_l_amount"></label>
-    <input type="number" id="pm_amount" min="0" step="500" />
-    <label id="pm_l_date"></label>
-    <input type="date" id="pm_date" />
-    <label id="pm_l_note"></label>
-    <textarea id="pm_note" rows="3"></textarea>
-    <div class="row">
-      <button class="btn btn--secondary btn--sm" id="pm_cancel"></button>
-      <button class="btn btn--primary btn--sm" id="pm_save"></button>
-    </div>
-  </div>
-</div>
-
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { UNPAID_SPEAKERS } from '../js/speaker-pay.js';
+import { computeWork } from '../js/pay-work.js';
 const supabase = createClient(
   'https://geogbanccumdcaymhkdb.supabase.co',
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdlb2diYW5jY3VtZGNheW1oa2RiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0MDk4MjgsImV4cCI6MjA5MTk4NTgyOH0.BL1np5CpfddNE_S7x_bmHBqTHG-L7xn8PE5Jk3XIUx0'
@@ -147,9 +130,9 @@ const I18N = {
   sw: {
     title: '📋 Uhasibu', all: 'Lugha zote', grammar: 'Sarufi', vocab: 'Msamiati',
     speakers: 'Wasemaji', moderators: 'Wasimamizi',
-    words: 'maneno', audio: 'sauti', paid: 'imelipwa', unpaid: 'haijalipwa', partial: 'imelipwa kiasi',
+    game: 'Mchezo', free: 'hakuna malipo', paidSum: 'Amelipwa', dueSum: 'Imebaki', words: 'maneno', audio: 'sauti', paid: 'imelipwa', unpaid: 'haijalipwa', partial: 'imelipwa kiasi',
     approved: 'imeidhinishwa', corrections: 'marekebisho', completed: 'imekamilika', vacant: 'Nafasi wazi — tafuta mtu',
-    legend: 'Kisanduku: maneno · sauti · malipo · idhini. Kijani kilichokolea = tayari, nyekundu = haijalipwa / haijaidhinishwa / marekebisho, nyeusi = inaendelea. Kisanduku chote kijani kibichi = kila kitu tayari. Tupu = haijaanza. Bonyeza kisanduku kuweka malipo. N1, N2… = namba za wasemaji (kwa wasimamizi: vishazi vingapi amekagua kwa kila msemaji).',
+    legend: 'Kisanduku: maneno · sauti · malipo · idhini. Kijani kilichokolea = tayari, nyekundu = haijalipwa / haijaidhinishwa / marekebisho, nyeusi = inaendelea. Kisanduku chote kijani kibichi = kila kitu tayari. Tupu = haijaanza. Malipo yanatoka kwenye ukurasa wa Malipo yenyewe; bonyeza kisanduku kuufungua. N1, N2… = namba za wasemaji (kwa wasimamizi: vishazi vingapi amekagua kwa kila msemaji).',
     loading: 'Inapakia…', error: 'Hitilafu ya kupakia', noLang: 'Hakuna lugha',
     pmTitle: 'Malipo', status: 'Hali', amount: 'Kiasi (TZS)', date: 'Tarehe ya malipo', note: 'Maelezo', save: 'Hifadhi', cancel: 'Ghairi',
     saveErr: 'Imeshindwa kuhifadhi', orphan: '⚠ Majibu bila kadi ya msemaji', phrases: 'vishazi', modName: 'Msimamizi'
@@ -157,9 +140,9 @@ const I18N = {
   en: {
     title: '📋 Accounting', all: 'All languages', grammar: 'Grammar', vocab: 'Vocabulary',
     speakers: 'Wasemaji (speakers)', moderators: 'Moderators',
-    words: 'words', audio: 'audio', paid: 'paid', unpaid: 'not paid', partial: 'partly paid',
+    game: 'Game', free: 'no payment', paidSum: 'Paid', dueSum: 'Still to pay', words: 'words', audio: 'audio', paid: 'paid', unpaid: 'not paid', partial: 'partly paid',
     approved: 'approved', corrections: 'corrections', completed: 'completed', vacant: 'Open place — find a person',
-    legend: 'Cell: words · audio · payment · approval. Dark green = done, red = unpaid / not approved / corrections, black = in progress. Whole cell light green = everything done. Empty cell = not started. Click a cell to record payment. N1, N2… = speaker numbers (in moderator rows: how many phrases the moderator checked for each speaker).',
+    legend: 'Cell: words · audio · payment · approval. Dark green = done, red = unpaid / not approved / corrections, black = in progress. Whole cell light green = everything done. Empty cell = not started. Payments come from the Payments page by themselves; click a cell to open it. N1, N2… = speaker numbers (in moderator rows: how many phrases the moderator checked for each speaker).',
     loading: 'Loading…', error: 'Load error', noLang: 'No languages',
     pmTitle: 'Payment', status: 'Status', amount: 'Amount (TZS)', date: 'Payment date', note: 'Note', save: 'Save', cancel: 'Cancel',
     saveErr: 'Could not save', orphan: '⚠ Answers without a speaker card', phrases: 'phrases', modName: 'Moderator'
@@ -181,9 +164,9 @@ let SPEAKERS = [];         // cards
 let SUBS = [];             // submissions
 let RESP = new Map();      // submission_id -> Map(phrase_id -> {text,audio})
 let MODS = [];             // moderations rows
-let ACC = new Map();       // `${speaker_id}|${lang}|${topic}` -> work_accounting row
+let PAY = new Map();       // `${speaker_id}|${lang}|${topic}` -> 'paid' | 'partial' | 'unpaid'
+let MONEY = new Map();     // speaker_id -> {paid, due}
 let selected = 'ALL';
-let modalCtx = null;
 
 async function fetchAll(table, cols) {
   let out = [], from = 0;
@@ -211,8 +194,10 @@ async function loadAll() {
     const lv = (lvKey && l.levels[lvKey]) || {};
     const g = (lv.grammar || []).map(x => x.id);
     const v = (lv.vocabulary || []).map(x => x.id);
-    return { id: l.id, name: l.name, grammarIds: g, vocabIds: v, topicIds: g.concat(v) };
-  }).filter(l => l.topicIds.length);
+    const games = indexRes.filter(e => e.role).map(e => e.id);
+    return { id: l.id, name: l.name, grammarIds: g, vocabIds: v, gameIds: games, topicIds: g.concat(v, games) };
+  }).filter(l => l.grammarIds.length || l.vocabIds.length);
+  indexRes.filter(e => e.role).forEach(e => { TOPIC_META[e.id] = { name: e.name }; });
 
   // phrase counts per topic: only phrases that are NOT closed as duplicates (covered_by)
   await Promise.all(indexRes.map(async e => {
@@ -220,16 +205,17 @@ async function loadAll() {
       const d = await fetch('../' + e.path).then(r => r.json());
       const ids = new Set();
       (d.blocks || []).forEach(b => (b.phrases || []).forEach(p => { if (!p.covered_by) ids.add(p.id); }));
-      TOPIC_INFO[e.id] = { total: ids.size, active: ids, pay: d.payment_tzs || null };
+      TOPIC_INFO[e.id] = { total: ids.size, active: ids };
     } catch (err) { /* topic without readable file: its column stays empty */ }
   }));
 
-  const [spk, subs, resp, mods, acc] = await Promise.all([
+  const [spk, subs, resp, mods, ans, pays] = await Promise.all([
     supabase.from('speakers').select('id, full_name, language_ids, user_id, assistant_user_id, created_at').order('created_at'),
     fetchAll('submissions', 'id, user_id, language_id, topic_id, speaker_id'),
     fetchAll('phrase_responses', 'id, submission_id, phrase_id, translation, audio_url, updated_at'),
-    fetchAll('moderations', 'id, submission_id, moderator_id, phrase_id, verdict, created_at'),
-    supabase.from('work_accounting').select('*')
+    fetchAll('moderations', 'id, submission_id, moderator_id, speaker_id, phrase_id, verdict, finished, decided_by_admin, created_at'),
+    fetchAll('moderator_answers', 'id, moderator_id, speaker_id, language_id, topic_id, question_id, choice, finished, updated_at'),
+    supabase.from('payments').select('speaker_id, amount_tzs, extra_tzs')
   ]);
   if (spk.error) throw spk.error;
   SPEAKERS = (spk.data || []).map(s => ({ ...s, language_ids: Array.isArray(s.language_ids) ? s.language_ids : [] }));
@@ -243,7 +229,27 @@ async function loadAll() {
       at: r.updated_at || null
     });
   });
-  (acc.data || []).forEach(a => ACC.set(`${a.speaker_id}|${a.language_id}|${a.topic_id}`, a));
+  if (pays.error) throw pays.error;
+
+  // payments of a person cover their work from the oldest on (the "extra" part of a payment covers nothing)
+  const qfiles = {};
+  await Promise.all([...new Set(ans.map(a => a.topic_id))].map(async id => {
+    qfiles[id] = await fetch(`../data/moderator-questions/${id}.json`).then(r => r.json()).catch(() => ({}));
+  }));
+  const { groups } = computeWork({ spk: spk.data, subs, resp, ans, mods, qfiles });
+  SPEAKERS.forEach(card => {
+    const own = pays.data.filter(p => p.speaker_id === card.id);
+    let covered = own.reduce((n, p) => n + p.amount_tzs - (p.extra_tzs || 0), 0);
+    let due = 0;
+    groups.filter(g => g.who === card.id).sort((a, b) => a.at.localeCompare(b.at)).forEach(g => {
+      const sum = [...g.items.values()].reduce((a, b) => a + b, 0);
+      const part = Math.min(sum, covered);
+      covered -= part;
+      if (!UNPAID_SPEAKERS.includes(card.id)) due += sum - part;
+      if (g.kind === 'phrases') PAY.set(`${card.id}|${g.lang}|${g.topic}`, part >= sum ? 'paid' : part > 0 ? 'partial' : 'unpaid');
+    });
+    MONEY.set(card.id, { paid: own.reduce((n, p) => n + p.amount_tzs, 0), due });
+  });
 }
 
 // ── CALCULATIONS ──────────────────────────────────────────────────
@@ -304,8 +310,9 @@ function cellData(card, langId, topicId, modIds) {
   const modAt = finished.reduce((a, p) => (p.at && (!a || p.at > a) ? p.at : a), null);
   const completedAt = (words === info.total && audio === info.total) ? lastAt : null;
   const anyReject = per.some(p => p.rejected > 0);
-  const accRow = ACC.get(`${card.id}|${langId}|${topicId}`) || null;
-  return { total: info.total, words, audio, per, doneMods, modAt, completedAt, anyReject, acc: accRow, pay: info.pay };
+  // no line of its own = the recordings were copied from another topic and are counted there
+  const pay = UNPAID_SPEAKERS.includes(card.id) ? 'free' : PAY.get(`${card.id}|${langId}|${topicId}`) || (audio ? 'paid' : 'unpaid');
+  return { total: info.total, words, audio, per, doneMods, modAt, completedAt, anyReject, pay };
 }
 
 // ── RENDER ────────────────────────────────────────────────────────
@@ -318,11 +325,11 @@ function topicName(id) {
 function renderCell(c, modSlots, cardId, langId, topicId) {
   if (!c) return `<td class="cell"></td>`;
   const wOk = c.words === c.total, aOk = c.audio === c.total;
-  const st = c.acc ? c.acc.pay_status : 'unpaid';
-  const pOk = st === 'paid';
+  const st = c.pay;
+  const pOk = st === 'paid' || st === 'free';
   const apOk = c.doneMods >= modSlots && modSlots > 0 && !c.anyReject;
   const all = wOk && aOk && pOk && apOk;
-  const payTxt = st === 'paid' ? t('paid') : st === 'partial' ? t('partial') : t('unpaid');
+  const payTxt = t(st);
   const apDate = c.doneMods > 0 && !c.anyReject ? fmtDate(c.modAt) : '';
   const apTxt = c.anyReject ? t('corrections') : `${t('approved')} ${c.doneMods}/${modSlots}${apDate ? ' · ' + apDate : ''}`;
   const doneLine = c.completedAt ? `<div class="ln ok">${t('completed')} ${fmtDate(c.completedAt)}</div>` : '';
@@ -330,7 +337,7 @@ function renderCell(c, modSlots, cardId, langId, topicId) {
     <div class="ln ${wOk ? 'ok' : ''}">${t('words')} ${c.words}/${c.total}</div>
     <div class="ln ${aOk ? 'ok' : ''}">${t('audio')} ${c.audio}/${c.total}</div>
     ${doneLine}
-    <div class="ln ${pOk ? 'ok' : 'bad'}">${payTxt}</div>
+    <div class="ln ${st === 'free' ? '' : pOk ? 'ok' : 'bad'}">${payTxt}</div>
     <div class="ln ${apOk ? 'ok' : 'bad'}">${apTxt}</div>
   </td>`;
 }
@@ -348,6 +355,7 @@ function matrixHtml(L) {
   h += `<tr class="group"><th class="first" rowspan="2"></th>`;
   if (L.grammarIds.length) h += `<th colspan="${L.grammarIds.length}">${t('grammar')}</th>`;
   if (L.vocabIds.length) h += `<th colspan="${L.vocabIds.length}">${t('vocab')}</th>`;
+  if (L.gameIds.length) h += `<th colspan="${L.gameIds.length}">${t('game')}</th>`;
   h += `</tr><tr>`;
   L.topicIds.forEach(id => {
     const has = TOPIC_INFO[id] && TOPIC_INFO[id].total;
@@ -362,7 +370,11 @@ function matrixHtml(L) {
       h += `<tr><td class="first vacant" title="${esc(t('vacant'))}">&nbsp;</td>${'<td class="cell"></td>'.repeat(cols)}</tr>`;
       continue;
     }
-    h += `<tr><td class="first">N${i + 1} · ${esc(card.full_name || '—')}</td>`;
+    const money = MONEY.get(card.id);
+    const tzs = n => 'TZS ' + Number(n).toLocaleString('en-US');
+    const moneyLine = UNPAID_SPEAKERS.includes(card.id) ? `<small>${t('free')}</small>`
+      : money && (money.paid || money.due) ? `<small>${t('paidSum')} ${tzs(money.paid)}<br>${t('dueSum')} ${tzs(money.due)}</small>` : '';
+    h += `<tr><td class="first">N${i + 1} · ${esc(card.full_name || '—')}<br>${moneyLine}</td>`;
     L.topicIds.forEach(tid => { h += renderCell(cellData(card, L.id, tid, modIds), modSlots, card.id, L.id, tid); });
     h += `</tr>`;
   }
@@ -419,64 +431,13 @@ function render() {
   document.getElementById('matrices').innerHTML = list.map(matrixHtml).join('');
 }
 
-// ── PAYMENT DIALOG ────────────────────────────────────────────────
-function openModal(spkId, langId, topicId) {
-  const card = SPEAKERS.find(s => s.id === spkId); if (!card) return;
-  const key = `${spkId}|${langId}|${topicId}`;
-  const row = ACC.get(key) || {};
-  const info = TOPIC_INFO[topicId] || {};
-  const meta = TOPIC_META[topicId] || {};
-  modalCtx = { spkId, langId, topicId, key };
-  document.getElementById('pm_title').textContent = t('pmTitle');
-  document.getElementById('pm_sub').textContent = `${card.full_name || ''} · ${langId} · ${topicName(topicId)}`;
-  document.getElementById('pm_l_status').textContent = t('status');
-  document.getElementById('pm_l_amount').textContent = t('amount');
-  document.getElementById('pm_l_date').textContent = t('date');
-  document.getElementById('pm_l_note').textContent = t('note');
-  document.getElementById('pm_cancel').textContent = t('cancel');
-  document.getElementById('pm_save').textContent = t('save');
-  const sel = document.getElementById('pm_status');
-  sel.innerHTML = [['unpaid', t('unpaid')], ['partial', t('partial')], ['paid', t('paid')]]
-    .map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('');
-  sel.value = row.pay_status || 'unpaid';
-  document.getElementById('pm_amount').value = row.amount_tzs != null ? row.amount_tzs : (info.pay || meta.payment_tzs || '');
-  document.getElementById('pm_date').value = row.paid_at || '';
-  document.getElementById('pm_note').value = row.note || '';
-  document.getElementById('payModal').classList.remove('hidden');
-}
-function closeModal() { document.getElementById('payModal').classList.add('hidden'); modalCtx = null; }
-
-async function savePayment() {
-  if (!modalCtx) return;
-  const status = document.getElementById('pm_status').value;
-  const amt = document.getElementById('pm_amount').value;
-  let date = document.getElementById('pm_date').value || null;
-  if (status !== 'unpaid' && !date) date = new Date().toISOString().slice(0, 10);
-  const payload = {
-    speaker_id: modalCtx.spkId, language_id: modalCtx.langId, topic_id: modalCtx.topicId,
-    pay_status: status, amount_tzs: amt === '' ? null : parseInt(amt, 10),
-    paid_at: status === 'unpaid' ? null : date,
-    note: document.getElementById('pm_note').value.trim() || null,
-    updated_at: new Date().toISOString()
-  };
-  const { data, error } = await supabase.from('work_accounting')
-    .upsert(payload, { onConflict: 'speaker_id,language_id,topic_id' }).select().single();
-  if (error) { alert(t('saveErr') + ': ' + error.message); return; }
-  ACC.set(modalCtx.key, data);
-  closeModal();
-  render();
-}
-
 // ── EVENTS ────────────────────────────────────────────────────────
 document.addEventListener('click', e => {
   const pick = e.target.closest('[data-pick]');
   if (pick) { selected = pick.dataset.pick; render(); return; }
   const cell = e.target.closest('td.cell.has');
-  if (cell) { openModal(cell.dataset.spk, cell.dataset.lang, cell.dataset.topic); return; }
-  if (e.target.id === 'payModal') closeModal();
+  if (cell) location.href = 'payments.html';
 });
-document.getElementById('pm_cancel').addEventListener('click', closeModal);
-document.getElementById('pm_save').addEventListener('click', savePayment);
 ['sw', 'en'].forEach(l => document.getElementById('btn-' + l).addEventListener('click', () => {
   lang = l; try { localStorage.setItem('lh_lang', l); } catch (e) {}
   render();
