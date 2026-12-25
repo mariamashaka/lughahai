@@ -16,20 +16,8 @@
       "tonal": true,
       "status": "active",
       "started": "2026-04",
-      "contributors": [
-        {
-          "name": "Priska Morara",
-          "initials": "PM"
-        },
-        {
-          "name": "Chaha Gesase",
-          "initials": "CG"
-        }
-      ],
-      "moderator": {
-        "name": "Ayeke Gesase",
-        "initials": "AG"
-      },
+      "contributors": [],
+      "moderator": null,
       "levels": {
         "A1": {
           "active": true,
@@ -535,12 +523,7 @@
       "tonal": null,
       "status": "active",
       "started": "2026-04",
-      "contributors": [
-        {
-          "name": "Shabani",
-          "initials": "SH"
-        }
-      ],
+      "contributors": [],
       "moderator": null,
       "levels": {
         "A1": {
