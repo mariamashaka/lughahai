@@ -198,7 +198,7 @@ async function rowsFor(topics, languageId) {
     if (!res.ok) continue
     const q = await res.json()
     const mine = (data || []).filter(a => a.topic_id === id)
-    const answered = mine.filter(a => a.question_id !== '*' && a.choice && a.finished).length
+    const answered = mine.filter(a => a.question_id !== '*' && a.finished).length
     const done = mine.some(a => a.question_id === '*' && a.finished)
     const total = q.questions.length
     rows.push({ id, name: q.name, unit: { sw: 'maswali', en: 'questions' },

@@ -75,22 +75,22 @@ const T = {
     hint:'Sasa utajibu maswali kuhusu sarufi ya lugha. Tunajua kwamba wewe si mtaalamu wa lugha, na hilo ni sawa. Huhitaji kujibu kikamilifu. Tutajaribu kwa pamoja kuelewa jinsi sarufi ya lugha yako inavyojengwa. Jibu kuhusu lugha yako mwenyewe, kama unavyoijua na kama watu wanavyoizungumza.',
     how:'Kila swali lina maelezo kwa maneno rahisi. Jina la kisayansi la jambo hilo limeandikwa kwenye mabano; huhitaji kulijua. Chini ya swali utaona sentensi za mada hii na majibu ya wasemaji wa lugha: ziangalie. Kisha chagua jibu linalofaa lugha yako. Ikiwa jibu ulilochagua linahitaji maelezo, sehemu ya kuandikia itatokea chini yake: andika maneno na mifano kutoka lugha yako, na uyatafsiri kwa Kiswahili au Kiingereza.',
     rule:'Kati ya majibu kuna «Sina uhakika». Chagua jibu hili ikiwa hujui jibu. Tunakuomba uchague mara chache iwezekanavyo, kwa sababu swali lenye jibu hili halilipiwi.',
-    doneNote:'Baada ya kila jibu bonyeza «Ndiyo, jibu liko tayari»: ndipo jibu linahesabiwa. Jibu lililothibitishwa linafungwa, unaweza kulifungua tena. Ukimaliza kujibu maswali yote ya lazima, bonyeza «Imekamilika».', confirm:'Ndiyo, jibu liko tayari',
+    doneNote:'Baada ya kila jibu bonyeza «Imekamilika»: ndipo jibu linahesabiwa. Swali lililokamilika linafungwa, unaweza kulifungua tena. Ukimaliza kujibu maswali yote ya lazima, bonyeza «Nimemaliza maswali yote».', confirm:'Imekamilika ✓',
     term:'Kwa lugha ya wanaisimu', phrases:'Sentensi za mada na majibu ya wasemaji', speaker:'Msemaji', noPhrases:'Hakuna sentensi kwa swali hili: andika mwenyewe.',
     exIn:n=>`Katika ${n}, hivi ndivyo inavyosikika:`, exMark:'Neno linalotofautiana limewekewa rangi.',
     unsure:'? Sina uhakika', expand:'Fungua', collapse:'Funga', yourAns:'Jibu lako:', detail:'Maelezo yako', detailNeed:'Andika maelezo kwanza.', textAns:'Jibu lako (si lazima)',
-    optional:'si lazima', answered:'Yamejibiwa', finish:'Imekamilika ✓', reopen:'↩ Fungua tena', needAll:'Jibu maswali yote ya lazima kwanza.',
+    optional:'si lazima', answered:'Yamejibiwa', finish:'Nimemaliza maswali yote ✓', reopen:'↩ Fungua tena', needAll:'Jibu maswali yote ya lazima kwanza.',
     finishedMsg:'Sehemu hii imekamilika. Asante!', failed:'Haikuhifadhiwa. Jaribu tena.', error:'Imeshindikana kupakia. Jaribu tena.', noAnswer:'hakuna jibu bado' },
   en: { loading:'Loading…', back:'← All sections', denied:'This page is for moderators.', missing:'Questions not found.', eyebrow:'Grammar questions for preparing the reference', eyebrowSetup:'Setting up the dictionary’s grammar fields',
     preview:'View only: nothing will be saved.',
     hint:'You are now going to answer questions about the grammar of a language. We know that you are not a linguist, and that is fine. You do not need to answer perfectly. Together we will try to understand how the grammar of your language is built. Answer about your own language, as you know it and as people speak it.',
     how:'Every question has an explanation in simple words. The scientific name of the feature is written in brackets; you do not need to know it. Under the question you will see the phrases of this topic and the answers of native speakers: look at them. Then choose the answer that fits your language. If the answer you chose needs details, a writing box will appear under it: write words and examples from your language, and translate them into Swahili or English.',
     rule:'Among the answers there is "Not sure". Choose it if you do not know the answer. We ask you to choose it as rarely as possible, because a question answered this way is not paid.',
-    doneNote:'After each answer press "Yes, my answer is ready": only then is it counted. A confirmed answer folds up, and you can open it again. When you have answered all the required questions, press "Done".', confirm:'Yes, my answer is ready',
+    doneNote:'After each answer press "Completed": only then is it counted. A confirmed answer folds up, and you can open it again. When you have answered all the required questions, press "All questions done".', confirm:'Completed ✓',
     term:'In linguists\' words', phrases:'Phrases from the topic and the speakers\' answers', speaker:'Speaker', noPhrases:'There are no phrases for this question: write them yourself.',
     exIn:n=>`In ${n} it sounds like this:`, exMark:'The word that differs is highlighted.',
     unsure:'? Not sure', expand:'Expand', collapse:'Collapse', yourAns:'Your answer:', detail:'Your details', detailNeed:'Write the details first.', textAns:'Your answer (optional)',
-    optional:'optional', answered:'Answered', finish:'Done ✓', reopen:'↩ Reopen', needAll:'Answer all the required questions first.',
+    optional:'optional', answered:'Answered', finish:'All questions done ✓', reopen:'↩ Reopen', needAll:'Answer all the required questions first.',
     finishedMsg:'This section is done. Thank you!', failed:'Not saved. Please try again.', error:'Could not load. Please try again.', noAnswer:'no answer yet' }
 ,
   ru: { loading:'Загрузка…', back:'← Все разделы', denied:'Эта страница для модераторов.', missing:'Вопросы не найдены.', eyebrow:'Грамматические вопросы для подготовки справочника', eyebrowSetup:'Настройка грамматических полей словаря',
@@ -98,11 +98,11 @@ const T = {
     hint:'Сейчас ты будешь отвечать на вопросы о грамматике языка. Мы знаем, что ты не лингвист, и это нормально. Отвечать идеально не нужно. Вместе мы постараемся понять, как устроена грамматика твоего языка. Отвечай про свой язык, как ты его знаешь и как на нём говорят. (Русская версия временная и видна только админу.)',
     how:'У каждого вопроса есть объяснение простыми словами. Научное название явления написано в скобках; знать его не нужно. Под вопросом ты увидишь фразы этой темы и ответы носителей языка: посмотри на них. Потом выбери вариант ответа, который подходит твоему языку. Если выбранный вариант требует пояснения, под ним появится поле для текста: напиши слова и примеры из своего языка и переведи их на суахили или английский.',
     rule:'Среди вариантов ответа есть «Не уверен(а)». Выбери его, если не знаешь ответ. Просим выбирать его как можно реже, потому что за вопрос с таким ответом оплата не начисляется.',
-    doneNote:'После каждого ответа нажимай «Да, ответ готов»: только тогда он считается. Подтверждённый ответ сворачивается, его можно развернуть. Когда ответишь на все обязательные вопросы, нажми «Готово».', confirm:'Да, ответ готов',
+    doneNote:'После каждого ответа нажимай «Вопрос закончен»: только тогда он считается. Подтверждённый ответ сворачивается, его можно развернуть. Когда ответишь на все обязательные вопросы, нажми «Всё готово».', confirm:'Вопрос закончен ✓',
     term:'На языке лингвистов', phrases:'Фразы темы и ответы спикеров', speaker:'Спикер', noPhrases:'Фраз для этого вопроса нет: напиши их сама.',
     exIn:n=>`В ${n} это звучит так:`, exMark:'Слово, которым они отличаются, выделено цветом.',
     unsure:'? Не уверен(а)', expand:'Развернуть', collapse:'Свернуть', yourAns:'Твой ответ:', detail:'Твои пояснения', detailNeed:'Сначала напиши пояснения.', textAns:'Твой ответ (необязательно)',
-    optional:'необязательно', answered:'Отвечено', finish:'Готово ✓', reopen:'↩ Открыть снова', needAll:'Сначала ответь на все обязательные вопросы.',
+    optional:'необязательно', answered:'Отвечено', finish:'Всё готово ✓', reopen:'↩ Открыть снова', needAll:'Сначала ответь на все обязательные вопросы.',
     finishedMsg:'Этот раздел завершён. Спасибо!', failed:'Не сохранилось. Попробуй ещё раз.', error:'Не удалось загрузить. Попробуй ещё раз.', noAnswer:'ответа пока нет' }
 }
 
@@ -125,10 +125,7 @@ const fieldMap = a => { const m = {}; for (const ln of (a.detail || '').split('\
 const fieldsOk = (o, a) => { const m = fieldMap(a); return o.fields.every(f => (m[f.id] || '').trim()) }
 const isDone = q => {
   const a = ans.get(q.id)
-  if (!a) return false
-  if (q.type === 'text') return !!(a.detail || '').trim()
-  if (a.choice === 'unsure') return true
-  return !!a.choice && (!needDetail(q, a) || (fieldsOpt(q, a) ? fieldsOk(fieldsOpt(q, a), a) : (!!(a.detail || '').trim() && !isTpl(q, a.detail))))
+  return !!(a && (a.choice || (a.detail || '').trim() || (a.note || '').trim()))
 }
 let openQ = null
 const expanded = new Set()
@@ -142,15 +139,18 @@ async function loadMine() {
   ans = new Map((data || []).map(r => [r.question_id, r])); openQ = null; expanded.clear()
 }
 
+let queue = Promise.resolve()
 async function save(qid, patch) {
   const prev = ans.get(qid) || {}
   const row = { ...prev, ...patch, moderator_id: S.user.id, language_id: S.language.id, topic_id: topicId, question_id: qid, speaker_id: helper?.id || null, updated_at: new Date().toISOString() }
   if (qid !== '*' && !('finished' in patch)) row.finished = false
   delete row.id
-  const { error } = await supabase.from('moderator_answers').upsert(row, { onConflict: 'moderator_id,language_id,topic_id,question_id,speaker_id' })
-  if (error) { console.warn(error); failedSave = true; return false }
-  failedSave = false
-  ans.set(qid, row)
+  ans.set(qid, row)           // at once, so that a tap made while saving sees it
+  const send = queue.then(() => supabase.from('moderator_answers').upsert(row, { onConflict: 'moderator_id,language_id,topic_id,question_id,speaker_id' }))
+  queue = send.catch(() => {})
+  const { error } = await send
+  failedSave = !!error
+  if (error) { console.warn(error); return false }
   return true
 }
 
@@ -209,7 +209,7 @@ function qHtml(q, i, locked) {
     } else if (o && o.detail) h += `<div class="field"><label>${esc(o.detail[lang])}</label><textarea data-q="${q.id}" data-f="detail" ${dis} ${o.template ? 'rows="14"' : ''}>${esc(a.detail || (o.template ? o.template[lang] : ''))}</textarea></div>`
   }
   h += `<div class="field"><label>${NOTE[lang]}</label><textarea data-q="${q.id}" data-f="note" rows="2" ${dis}>${esc(a.note || '')}</textarea></div>`
-  if (done && !conf && !locked && !isFin()) h += `<button class="btn-done" data-confirm="${q.id}">${t.confirm}</button>`
+  if (!conf && !locked && !isFin()) h += `<button class="btn-done" data-confirm="${q.id}" ${done ? '' : 'disabled'}>${t.confirm}</button>`
   if (conf) h += `<button class="link" data-collapse="${q.id}">${t.collapse}</button>`
   return h + '</div>'
 }
@@ -287,7 +287,7 @@ app.addEventListener('focusout', async e => {
     const o = qq.options.find(x => x.id === a.choice); if (!o || !o.fields) return
     const comp = o.fields.map(f => { const i = app.querySelector(`input[data-q="${qid}"][data-k="${f.id}"]`); const v = ((i && i.value) || '').replace(/\s+/g, ' ').trim(); return v ? `${f.id} ${f.label.en} => ${v}` : '' }).filter(Boolean).join('\n')
     if (comp === (a.detail || '')) return
-    await save(qid, { detail: comp }); render(); return
+    await save(qid, { detail: comp }); setTimeout(render, 300); return
   }
   if (el.tagName !== 'TEXTAREA' || !S?.canSave) return
   const qid = el.dataset.q, f = el.dataset.f, val = el.value
@@ -296,7 +296,7 @@ app.addEventListener('focusout', async e => {
   if (f === 'detail' && qq && isTpl(qq, val)) return
   if (!ans.get(qid) && !val.trim()) return
   await save(qid, f === 'note' ? { note: val, finished: ans.get(qid)?.finished === true } : { [f]: val })
-  render()
+  setTimeout(render, 300)
 })
 
 let isAdmin = false
