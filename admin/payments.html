@@ -129,24 +129,23 @@
 
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { SPEAKER_PER_PHRASE, UNPAID_SPEAKERS as FREE, isPayable } from '../js/speaker-pay.js';
 const supabase = createClient(
   'https://geogbanccumdcaymhkdb.supabase.co',
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdlb2diYW5jY3VtZGNheW1oa2RiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0MDk4MjgsImV4cCI6MjA5MTk4NTgyOH0.BL1np5CpfddNE_S7x_bmHBqTHG-L7xn8PE5Jk3XIUx0'
 );
 
 // Rates. Moderator questions take their price from the question files.
-const GAME_PER_PHRASE = 100      // speaker, game phrases
 const CHECK_PER_PHRASE = 70      // moderator, checking one phrase
-const FREE = ['a9683ec7-5361-4729-9cee-4137807e587f']   // Chacha records without pay
 
 const I18N = {
   sw: { title:'💰 Malipo', earned:'Kazi iliyofanyika', paid:'Umelipa', due:'Imebaki', over:'Umelipa zaidi', back:'Umerudishiwa', notBack:'Bado kurudishiwa',
     work:'Kazi', pays:'Malipo yaliyofanyika', none:'Bado hakuna', add:'+ Ongeza malipo', amount:'Kiasi (TZS)', date:'Tarehe', method:'Njia', ref:'Namba ya muamala', note:'Maelezo',
-    save:'Hifadhi malipo', reimb:'Nimerudishiwa pesa hizi', del:'Futa', delAsk:'Futa malipo haya?', phrases:'vishazi', questions:'maswali', checks:'ukaguzi', est:'makadirio: sehemu ya mada',
+    save:'Hifadhi malipo', reimb:'Nimerudishiwa pesa hizi', del:'Futa', delAsk:'Futa malipo haya?', phrases:'vishazi', questions:'maswali', checks:'ukaguzi',
     free:'Anarekodi bila malipo', why:'Maelezo ya malipo ya ziada', saveWhy:'Hifadhi maelezo', saved:'Imehifadhiwa', err:'Hitilafu', badAmount:'Andika kiasi', same:'Malipo ya kiasi hiki kwa tarehe hii yapo tayari. Uongeze tena?', loading:'Inapakia…', mod:'Maswali ya msimamizi' },
   en: { title:'💰 Payments', earned:'Work done', paid:'You paid', due:'Still to pay', over:'Overpaid', back:'Returned to you', notBack:'Not yet returned',
     work:'Work', pays:'Payments made', none:'None yet', add:'+ Add a payment', amount:'Amount (TZS)', date:'Date', method:'Method', ref:'Transaction number', note:'Note',
-    save:'Save payment', reimb:'This money was returned to me', del:'Delete', delAsk:'Delete this payment?', phrases:'phrases', questions:'questions', checks:'checks', est:'estimate: part of a topic',
+    save:'Save payment', reimb:'This money was returned to me', del:'Delete', delAsk:'Delete this payment?', phrases:'phrases', questions:'questions', checks:'checks',
     free:'Records without pay', why:'Explanation of overpayment', saveWhy:'Save explanation', saved:'Saved', err:'Error', badAmount:'Enter the amount', same:'A payment of this amount on this date already exists. Add it again?', loading:'Loading…', mod:'Moderator questions' }
 }
 let lang = 'sw'
@@ -205,10 +204,14 @@ async function loadWork() {
     g.items.set(item[0], item[1])
     if (at && at > g.at) g.at = at
   }
-  resp.forEach(r => {
-    const s = subById.get(r.submission_id), tp = s && topics[s.topic_id]
-    if (!tp || !tp.ids.has(r.phrase_id) || !(r.translation || '').trim() || !r.audio_url) return
-    add(s.speaker_id || byUser.get(s.user_id), `p|${s.language_id}|${s.topic_id}`, { kind:'phrases', lang: s.language_id, topic: s.topic_id }, [r.phrase_id, 1], r.updated_at)
+  const seen = new Set()                       // the same recording copied to another topic is paid once
+  ;[...resp].sort((a, b) => a.updated_at.localeCompare(b.updated_at)).forEach(r => {
+    const s = subById.get(r.submission_id)
+    if (!s || !isPayable(r)) return
+    const who = s.speaker_id || byUser.get(s.user_id)
+    if (seen.has(who + r.audio_url)) return
+    seen.add(who + r.audio_url)
+    add(who, `p|${s.language_id}|${s.topic_id}`, { kind:'phrases', lang: s.language_id, topic: s.topic_id }, [r.audio_url, SPEAKER_PER_PHRASE], r.updated_at)
   })
   ans.forEach(a => {
     if (a.question_id === '*' || !a.finished || a.choice === 'unsure') return
@@ -226,16 +229,11 @@ async function loadWork() {
     if (s && m.finished) add(m.speaker_id || byUser.get(m.moderator_id), `c|${s.language_id}|${s.topic_id}`, { kind:'checks', lang: s.language_id, topic: s.topic_id }, [s.id + m.phrase_id, CHECK_PER_PHRASE], m.created_at)
   })
   groups.forEach(g => {
-    const n = g.items.size, tp = topics[g.topic]
-    let sum, est = false
-    if (g.kind === 'phrases') {
-      if (tp.game) sum = Math.ceil(n * GAME_PER_PHRASE / 500) * 500
-      else { est = n < tp.ids.size; sum = est ? Math.ceil(tp.price * n / tp.ids.size / 500) * 500 : tp.price }
-    } else sum = [...g.items.values()].reduce((a, b) => a + b, 0)
-    const count = g.kind === 'phrases' && !tp.game ? `${n}/${tp.ids.size}` : n
+    const n = g.items.size, sum = [...g.items.values()].reduce((a, b) => a + b, 0)
     const label = g.kind === 'questions' ? `${t('mod')}: ${nameOf(g.topic)}` : nameOf(g.topic)
-    people.get(g.who).lines.push({ label, sub: `${g.lang} · ${count} ${t(g.kind)} · ${day(dar(g.at))}${est ? ' · ' + t('est') : ''}`, sum, at: g.at })
+    people.get(g.who).lines.push({ label, sub: `${g.lang} · ${n} ${t(g.kind)} · ${day(dar(g.at))}`, sum, at: g.at })
   })
+  groups.forEach(g => { if (g.kind === 'phrases') people.get(g.who).phrases = (people.get(g.who).phrases || 0) + g.items.size })
   PEOPLE = [...people.values()]
 }
 
@@ -256,6 +254,7 @@ function personHtml(p) {
   const earned = free ? 0 : sumOf(p.lines, l => l.sum), paid = sumOf(pays, x => x.amount_tzs), due = earned - paid
   return `<div class="person" data-who="${p.id}"><h3>${esc(p.full_name)}</h3>` +
     (free ? `<div class="free">${t('free')}</div>` : '') +
+    (p.phrases ? `<div class="free">${p.phrases} ${t('phrases')} × ${money(SPEAKER_PER_PHRASE)}</div>` : '') +
     `<div class="fig"><div>${t('earned')}<b>${money(earned)}</b></div><div>${t('paid')}<b>${money(paid)}</b></div>` +
     `<div>${due < 0 ? t('over') : t('due')}<b class="${due > 0 ? 'due' : ''}">${money(Math.abs(due))}</b></div></div>` +
     `<h4>${t('work')}</h4>` + (p.lines.sort((a, b) => a.at.localeCompare(b.at)).map(l =>
