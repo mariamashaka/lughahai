@@ -155,6 +155,47 @@ export const allMarked = (marks, a) => targetsOf(a).every(x => liveMark(marks, a
 
 export const money = n => n.toLocaleString('en-US') + ' TZS'
 
+// ── When a topic is open for checking ────────────────────────────────
+// Default: grammar and vocabulary after 3 speakers filled the whole topic, game after 1.
+// The admin can open any topic earlier for one moderator (table moderator_open).
+export const speakersNeeded = topic => topic.type === 'game' ? 1 : 3
+
+export function completeSpeakers(topic, answers, lead) {
+  const rows = (lead || []).slice().sort((a, b) => b.from_lesson - a.from_lesson)
+  const leadFor = n => rows.find(x => x.from_lesson <= n)?.lead || 'anna'
+  const need = topic.blocks
+    .filter(b => !['anna', 'john'].includes(topic.role) || b.lesson == null || b.bound || leadFor(b.lesson) === topic.role)
+    .flatMap(b => b.phrases.map(p => p.id))
+  const have = new Map()
+  for (const a of answers) {
+    if (a.topic_id !== topic.id || !a.translation || !a.audio_url) continue
+    if (!have.has(a.speaker)) have.set(a.speaker, new Set())
+    have.get(a.speaker).add(a.phrase_id)
+  }
+  return need.length ? [...have.values()].filter(set => need.every(id => set.has(id))).length : 0
+}
+
+export async function guideLead(languageId) {
+  const { data } = await supabase.rpc('get_guide_lead', { p_language: languageId })
+  return data || []
+}
+
+// ids opened by hand for whoever is checking now (myself or a helpee)
+export async function manualOpen(S) {
+  const [{ data: rows }, own] = await Promise.all([
+    supabase.from('moderator_open').select('topic_id, moderator_id, speaker_id').eq('language_id', S.language.id),
+    S.who ? { data: [] } : supabase.from('speakers').select('id').eq('user_id', S.user.id)
+  ])
+  const cards = new Set((own.data || []).map(s => s.id))
+  return new Set((rows || []).filter(r => S.who ? r.speaker_id === S.who : r.moderator_id === S.user.id || cards.has(r.speaker_id))
+    .map(r => r.topic_id))
+}
+
+export async function referenceFilled(languageId, sectionId) {
+  const { data } = await supabase.from('reference_fill').select('marks').eq('language_id', languageId).eq('section_id', sectionId)
+  return !!data?.length && data.every(c => (c.marks || []).some(m => m === 'moderator' || m === 'ready'))
+}
+
 // ── Check lists beyond phrases ───────────────────────────────────────
 // Each source below answers "what is waiting for this moderator" in one shape, so a new kind of
 // material only needs one more entry here. A row: { id, name:{sw,en}, unit:{sw,en}, href|null,
@@ -165,20 +206,24 @@ const CULTURE_NAMES = {
   names:  { sw: 'Majina', en: 'Names' }
 }
 
-async function referenceRows(languageId) {
+async function referenceRows(languageId, S) {
   const sections = (await (await fetch('../data/reference/sections.json')).json()).sections
   const { data, error } = await supabase.from('reference_fill').select('section_id, marks').eq('language_id', languageId)
   if (error) throw error
-  const rows = []
-  for (const s of sections) {
+  const opened = await manualOpen(S)
+  let q = supabase.from('reference_checks').select('section_id').eq('language_id', languageId)
+    .eq('moderator_id', S.user.id).eq('card_code', '*').eq('finished', true)
+  q = S.who ? q.eq('speaker_id', S.who) : q.is('speaker_id', null)
+  const done = new Set(((await q).data || []).map(r => r.section_id))
+  return sections.map(s => {
     const cards = (data || []).filter(c => c.section_id === s.id)
-    const ready = cards.filter(c => (c.marks || []).includes('ready')).length
-    const waiting = cards.filter(c => (c.marks || []).includes('moderator') && !(c.marks || []).includes('ready')).length
-    if (!ready && !waiting) continue                 // appears once the admin hands cards over
-    rows.push({ id: s.id, name: s.name, unit: { sw: 'kadi', en: 'cards' }, href: null,
-      total: ready + waiting, waiting, started: 0, checked: ready })
-  }
-  return rows
+    const filled = cards.length > 0 && cards.every(c => (c.marks || []).some(m => m === 'moderator' || m === 'ready'))
+    const open = opened.has('ref:' + s.id) || filled
+    const isDone = done.has(s.id)
+    return { id: s.id, name: s.name, unit: { sw: 'kadi', en: 'cards' },
+      href: open ? 'reference.html?lang=' + encodeURIComponent(languageId) + '&section=' + s.id : null, locked: !open,
+      total: cards.length, waiting: open && !isDone ? cards.length : 0, started: 0, checked: isDone ? cards.length : 0, done: isDone }
+  })
 }
 
 async function cultureRows(languageId) {
@@ -188,7 +233,7 @@ async function cultureRows(languageId) {
   for (const e of data || []) {
     if (e.status === 'draft') continue
     if (!bySection.has(e.section)) bySection.set(e.section, { id: e.section, name: CULTURE_NAMES[e.section] || { sw: e.section, en: e.section },
-      unit: { sw: 'makala', en: 'articles' }, href: null, total: 0, waiting: 0, started: 0, checked: 0 })
+      unit: { sw: 'makala', en: 'articles' }, href: null, total: 0, waiting: 0, started: 0, checked: 0, locked: true })
     const r = bySection.get(e.section)
     r.total++
     if (e.status === 'submitted') r.waiting++
@@ -226,13 +271,14 @@ async function rowsFor(topics, languageId) {
     const total = q.questions.length
     rows.push({ id, name: q.name, unit: { sw: 'maswali', en: 'questions' },
       href: 'questions.html?lang=' + encodeURIComponent(languageId) + '&id=' + id,
-      total, waiting: done ? 0 : total - answered, started: done ? 0 : answered, checked: done ? total : 0 })
+      total, done, waiting: done ? 0 : total - answered, started: done ? 0 : answered, checked: done ? total : 0 })
   }
   return rows
 }
 
-// The dictionary has no data source yet: the group exists, so it fills in by itself once there is one.
-const dictionaryRows = async () => []
+// The dictionary has no data source yet: one closed card until there is one.
+const dictionaryRows = async () => [{ id: 'dictionary', name: { sw: 'Kamusi', en: 'Dictionary' }, unit: { sw: 'maneno', en: 'words' },
+  href: null, locked: true, total: 0, waiting: 0, started: 0, checked: 0 }]
 
 export const EXTRA_GROUPS = [
   { key: 'questions',  title: { sw: 'Maswali ya sarufi kwa kuandaa mwongozo', en: 'Grammar questions for preparing the reference', ru: 'Грамматические вопросы для подготовки справочника' }, load: questionRows },
@@ -242,9 +288,9 @@ export const EXTRA_GROUPS = [
   { key: 'culture',    title: { sw: 'Utamaduni', en: 'Culture' },                    load: cultureRows }
 ]
 
-export async function loadExtraGroups(languageId) {
+export async function loadExtraGroups(languageId, S) {
   return Promise.all(EXTRA_GROUPS.map(async g => {
-    try { return { key: g.key, title: g.title, rows: await g.load(languageId) } }
+    try { return { key: g.key, title: g.title, rows: await g.load(languageId, S) } }
     catch (e) { console.warn(g.key, e); return { key: g.key, title: g.title, rows: [], failed: true } }
   }))
 }

@@ -31,12 +31,13 @@
   </header>
   <main class="mod-main" id="app"></main>
   <script type="module">
-import { supabase, lang, initLangSwitch, esc, session, loadTopics, loadWork, answerState, money, RATE_PER_PHRASE, loadExtraGroups, whoPicker } from './mod.js'
+import { supabase, lang, initLangSwitch, esc, session, loadTopics, loadWork, answerState, money, RATE_PER_PHRASE, loadExtraGroups, whoPicker, completeSpeakers, speakersNeeded, guideLead, manualOpen } from './mod.js'
 
 const T = {
   sw: { title:'Ukaguzi', loading:'Inapakia…', denied:'Ukurasa huu ni wa wasimamizi. Omba nafasi ya msimamizi kwenye wasifu wako.',
     preview:'Unatazama tu: huna nafasi ya msimamizi wa lugha hii, hakuna kitakachohifadhiwa.',
     hint:'Wewe si mtaalamu wa lugha, usiwe na wasiwasi. Andika unavyofikiri, tutakagua tena. Ukiona kitu si sahihi, andika.',
+    stDone:'Imekaguliwa', stStarted:'Imeanzwa', stOpen:'Inapatikana kukaguliwa', stClosed:'Haipatikani kukaguliwa', full:'wasemaji waliomaliza mada',
     waiting:'Zinasubiri', started:'Zimeanzwa', checked:'Zimekaguliwa', earned:'Thamani ya kazi yako', paid:'Umelipwa',
     unit:'Hesabu ni ya majibu: sentensi moja ya msemaji mmoja. TZS 7,000 kwa majibu 100.',
     big1:'Kupanga sarufi (hatua ya kwanza)', big2:'Kukagua wasemaji', big3:'Maswali ya mwongozo na ukaguzi wa mwisho', subG:'Sentensi za sarufi', subV:'Sentensi za kamusi (msamiati)', subM:'Sentensi za mchezo', verbs:'Vitenzi: bado vinaandaliwa.',
@@ -46,6 +47,7 @@ const T = {
   en: { title:'Review', loading:'Loading…', denied:'This page is for moderators. Request the moderator role in your profile.',
     preview:'View only: you are not a moderator of this language, nothing will be saved.',
     hint:'You are not a linguist, do not worry about that. Write what you think, we will double-check. If something seems wrong, say so.',
+    stDone:'Checked', stStarted:'Started', stOpen:'Available for checking', stClosed:'Not available for checking', full:'speakers finished the topic',
     waiting:'Waiting', started:'Started', checked:'Checked', earned:'Value of your work', paid:'Paid to you',
     unit:'Counted in answers: one phrase from one speaker. TZS 7,000 per 100 answers.',
     big1:'Setting up the grammar (first step)', big2:'Checking the speakers', big3:'Reference questions and final checks', subG:'Grammar phrases', subV:'Dictionary (vocabulary) phrases', subM:'Game phrases', verbs:'Verbs: still being prepared.',
@@ -64,23 +66,28 @@ function render() {
   if (S.denied) { app.innerHTML = `<div class="box box--warn">${t.denied}</div>`; return }
   document.getElementById('subtitle').textContent = S.language.name
   if (!S.picked) { app.innerHTML = whoPicker(S); return }
-  const sum = k => rows.reduce((n, r) => n + r[k], 0)
+  const sum = k => rows.reduce((n, r) => n + (r.locked && k !== 'checked' ? 0 : r[k]), 0)
+  const status = (done, started, locked) => {
+    const [cls, text] = done ? ['done', t.stDone] : locked ? ['closed', t.stClosed] : started ? ['started', t.stStarted] : ['open', t.stOpen]
+    return `<span class="st st--${cls}">${text}</span>`
+  }
+  const allDone = r => r.done || (r.total > 0 && r.checked === r.total)
   const picker = S.allowed.length > 1 ? `<div class="tabs">${S.allowed.map(l =>
     `<a class="tab ${l.id === S.language.id ? 'active' : ''}" href="?lang=${esc(l.id)}">${esc(l.name)}</a>`).join('')}</div>` : ''
-  const pass = r => tab === 'all' || (tab === 'todo' ? r.waiting + r.started > 0 : r.total > 0 && r.checked === r.total)
+  const pass = r => tab === 'all' || (tab === 'todo' ? !r.locked && r.waiting + r.started > 0 : r.done || (r.total > 0 && r.checked === r.total))
   const phraseBox = r => `
-      <a class="box topic" href="topic.html?lang=${esc(S.language.id)}&id=${esc(r.id)}">
-        <h3>${esc(r.name[lang])}</h3>
-        <div class="muted">${r.phrases} ${t.phrases} · ${r.speakers} ${t.speakers}<br>
+      <${r.locked ? 'div' : 'a'} class="box topic ${r.locked ? 'topic--closed' : ''}" ${r.locked ? '' : `href="topic.html?lang=${esc(S.language.id)}&id=${esc(r.id)}"`}>
+        <h3>${esc(r.name[lang])}</h3>${status(allDone(r), r.started + r.checked > 0, r.locked)}
+        <div class="muted">${r.phrases} ${t.phrases} · ${r.speakers} ${t.speakers} · ${t.full}: ${r.complete}/${r.need}<br>
           ${t.waiting}: ${r.waiting} · ${t.started}: ${r.started} · ${t.checked}: ${r.checked} · ${money(r.checked * RATE_PER_PHRASE)}</div>
         <div class="bar"><i style="width:${Math.round(r.checked / r.total * 100)}%"></i></div>
-      </a>`
+      </${r.locked ? 'div' : 'a'}>`
   const extraBox = r => `
-      <${r.href ? 'a' : 'div'} class="box topic" ${r.href ? `href="${esc(r.href)}"` : ''}>
-        <h3>${esc(r.name[lang])}</h3>
+      <${r.href ? 'a' : 'div'} class="box topic ${r.href ? '' : 'topic--closed'}" ${r.href ? `href="${esc(r.href)}"` : ''}>
+        <h3>${esc(r.name[lang])}</h3>${status(allDone(r), r.started > 0, !r.href)}
         <div class="muted">${r.total} ${r.unit[lang]}<br>
-          ${t.waiting}: ${r.waiting} · ${t.started}: ${r.started} · ${t.checked}: ${r.checked}${r.href ? '' : `<br><i>${t.checkSoon}</i>`}</div>
-        <div class="bar"><i style="width:${Math.round(r.checked / r.total * 100)}%"></i></div>
+          ${t.waiting}: ${r.waiting} · ${t.started}: ${r.started} · ${t.checked}: ${r.checked}</div>
+        <div class="bar"><i style="width:${r.total ? Math.round(r.checked / r.total * 100) : 0}%"></i></div>
       </${r.href ? 'a' : 'div'}>`
   const section = (title, items, box, failedPart) => {
     const part = items.filter(pass)
@@ -128,13 +135,16 @@ try {
         : supabase.from('moderator_payments').select('amount_tzs').eq('moderator_id', s.user.id).eq('language_id', s.language.id)
     ])
     paid = (pay.data || []).reduce((n, p) => n + p.amount_tzs, 0)
-    extra = await loadExtraGroups(s.language.id)
+    extra = await loadExtraGroups(s.language.id, s)
+    const [lead, opened] = await Promise.all([guideLead(s.language.id), manualOpen(s)])
     for (const topic of topics) {
       const ids = new Set(topic.blocks.flatMap(b => b.phrases.map(p => p.id)))
       const answers = work.answers.filter(a => a.topic_id === topic.id && ids.has(a.phrase_id))
       if (!answers.length) continue
       const r = { id: topic.id, type: topic.type, name: topic.name, waiting: 0, started: 0, checked: 0, total: answers.length,
-        phrases: new Set(answers.map(a => a.phrase_id)).size, speakers: new Set(answers.map(a => a.speaker)).size }
+        phrases: new Set(answers.map(a => a.phrase_id)).size, speakers: new Set(answers.map(a => a.speaker)).size,
+        complete: completeSpeakers(topic, answers, lead), need: speakersNeeded(topic) }
+      r.locked = r.complete < r.need && !opened.has(topic.id)
       for (const a of answers) r[answerState(work.marks, a)]++
       rows.push(r)
     }

@@ -32,11 +32,11 @@
   </header>
   <main class="mod-main" id="app"></main>
   <script type="module">
-import { whoPicker, supabase, lang, initLangSwitch, esc, session, loadTopics, loadWork, answerState, liveMark, markKey, finKey, allMarked, targetsOf, valueOf, money, RATE_PER_PHRASE } from './mod.js'
+import { completeSpeakers, speakersNeeded, guideLead, manualOpen, whoPicker, supabase, lang, initLangSwitch, esc, session, loadTopics, loadWork, answerState, liveMark, markKey, finKey, allMarked, targetsOf, valueOf, money, RATE_PER_PHRASE } from './mod.js'
 import { diffHtml } from './diff.js'
 
 const T = {
-  sw: { loading:'Inapakia…', back:'← Mada zote', denied:'Ukurasa huu ni wa wasimamizi.', missing:'Mada haikupatikana.',
+  sw: { closed:'Mada hii haijafunguliwa kwa ukaguzi: wasemaji bado hawajaimaliza.', loading:'Inapakia…', back:'← Mada zote', denied:'Ukurasa huu ni wa wasimamizi.', missing:'Mada haikupatikana.',
     preview:'Unatazama tu: hakuna kitakachohifadhiwa.', speaker:'Msemaji', text:'Maandishi', audio:'Sauti', ok:'✓ Sahihi', wrong:'✗ Si sahihi',
     play:'▶ Sikiliza', finish:'Imekamilika ✓', reopen:'↩ Fungua tena', needAll:'Kagua maandishi na sauti zote kwanza.', allok:'✓ Zote sahihi (imekamilika)', why:'Kwa nini si sahihi?', whyAudio:'Tatizo la sauti (neno si sahihi, mkazo…)',
     correct:'Sahihi ni kusema hivi', save:'Hifadhi', comment:'Maelezo (mfano: ndivyo wasemavyo katika lahaja fulani)', addComment:'+ maelezo',
@@ -45,7 +45,7 @@ const T = {
     todo:'Za kukagua', all:'Zote', done:'Zilizokaguliwa', empty:'Hakuna kitu hapa.', earned:'Mada hii',
     legend:'<span class="diff">rangi hii</span>: herufi tofauti kati ya wasemaji. <span class="tone">rangi hii</span>: mkazo au alama tofauti.',
     error:'Imeshindikana kupakia. Jaribu tena.' },
-  en: { loading:'Loading…', back:'← All topics', denied:'This page is for moderators.', missing:'Topic not found.',
+  en: { closed:'This topic is not open for checking yet: the speakers have not finished it.', loading:'Loading…', back:'← All topics', denied:'This page is for moderators.', missing:'Topic not found.',
     preview:'View only: nothing will be saved.', speaker:'Speaker', text:'Text', audio:'Audio', ok:'✓ Correct', wrong:'✗ Wrong',
     play:'▶ Listen', finish:'Done ✓', reopen:'↩ Reopen', needAll:'Mark all the text and audio first.', allok:'✓ All correct (done)', why:'Why is it wrong?', whyAudio:'What is wrong with the audio (wrong word, stress…)',
     correct:'The correct way to say it', save:'Save', comment:'Comment (for example: said this way in a particular dialect)', addComment:'+ comment',
@@ -143,6 +143,7 @@ function render() {
   document.getElementById('back').href = 'index.html?lang=' + encodeURIComponent(S.language.id)
   if (!topic) { app.innerHTML = `<div class="box box--warn">${t.missing}</div>`; return }
   document.getElementById('title').textContent = topic.name[lang]
+  if (S.closed) { document.getElementById('subtitle').textContent = S.language.name; app.innerHTML = whoPicker(S) + `<div class="box box--warn">${t.closed}</div>`; return }
 
   const withData = phrases().filter(p => answersOf(p.id).length)
   const checked = withData.flatMap(p => answersOf(p.id)).filter(a => answerState(work.marks, a) === 'checked').length
@@ -267,6 +268,8 @@ try {
     topic = topics.find(x => x.id === topicId)
     work = w
     if (topic) {
+      const [lead, opened] = await Promise.all([guideLead(s.language.id), manualOpen(s)])
+      s.closed = completeSpeakers(topic, work.answers, lead) < speakersNeeded(topic) && !opened.has(topic.id)
       for (const a of work.answers) if (a.topic_id === topic.id) {
         if (!byPhrase.has(a.phrase_id)) byPhrase.set(a.phrase_id, [])
         byPhrase.get(a.phrase_id).push(a)

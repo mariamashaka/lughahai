@@ -127,12 +127,13 @@
 <script type="module">
 import { getUser, getUserRoles } from '../js/supabase.js'
 import { supabase, fetchAll, esc, loadTopics, initLangSwitch, lang, markKey, finKey,
-         targetsOf, valueOf, liveMark, answerState, RATE_PER_PHRASE, money } from '../moderator/mod.js'
+         targetsOf, valueOf, liveMark, answerState, RATE_PER_PHRASE, money,
+         completeSpeakers, speakersNeeded, guideLead } from '../moderator/mod.js'
 import { diffHtml } from '../moderator/diff.js'
 
 const T = {
   sw: { title:'Ukaguzi wa wasimamizi', denied:'Ukurasa huu ni wa Msimamizi Mkuu tu.', loading:'Inapakia…',
-    tabSum:'Muhtasari', tabDis:'Yenye utata', tabNotes:'Maelezo', tabUrg:'Haraka', urgent:'Haraka', emptyUrg:'Hakuna cha haraka.',
+    tabAcc:'Ruhusa', helpAcc:'Kwa kawaida mada inafunguka yenyewe: sarufi na msamiati wasemaji 3 wakiimaliza, mchezo msemaji 1. Hapa unaweza kumfungulia msimamizi mmoja mapema.', accAuto:'Imefunguka yenyewe', accOpen:'Fungua', accClose:'Funga', accOpened:'Umemfungulia', accClosed:'Imefungwa', full:'wamemaliza', ref:'Mwongozo wa sarufi', tabSum:'Muhtasari', tabDis:'Yenye utata', tabNotes:'Maelezo', tabUrg:'Haraka', urgent:'Haraka', emptyUrg:'Hakuna cha haraka.',
     helpUrg:'Sentensi hizi zinahitaji uamuzi wako sasa: hazina jibu sahihi, kwa hiyo lazima zirekodiwe upya. Sentensi ya mhusika wa mchezo haiwezi kubadilishwa na sauti ya mhusika mwingine.',
     urgBar:'Zinazohitaji uamuzi wako sasa:', urgOpen:'Fungua',
     whyRerec:'Majibu yote ya wasemaji yamekataliwa, au hakuna sauti sahihi. Sentensi inahitaji kurekodiwa upya (jadili na wasimamizi).',
@@ -147,7 +148,7 @@ const T = {
     open:'Zinazosubiri uamuzi', resolved:'Zilizoamuliwa', emptyDis:'Hakuna cha kuamua.',
     text:'Maandishi', audio:'Sauti', ok:'Sahihi', wrong:'Si sahihi', says:'anasema', correct:'Njia sahihi', speaker:'Msemaji', err:'Hitilafu: ' },
   en: { title:'Moderation', denied:'This page is for the admin only.', loading:'Loading…',
-    tabSum:'Summary', tabDis:'Disputed', tabNotes:'Notes', tabUrg:'Urgent', urgent:'Urgent', emptyUrg:'Nothing urgent.',
+    tabAcc:'Access', helpAcc:'By default a topic opens by itself: grammar and vocabulary when 3 speakers finished it, game after 1. Here you can open it earlier for one moderator.', accAuto:'Open by default', accOpen:'Open', accClose:'Close', accOpened:'Opened by you', accClosed:'Closed', full:'finished', ref:'Grammar reference', tabSum:'Summary', tabDis:'Disputed', tabNotes:'Notes', tabUrg:'Urgent', urgent:'Urgent', emptyUrg:'Nothing urgent.',
     helpUrg:'These phrases need your decision now: they have no correct answer, so they must be re-recorded. A game character\'s line cannot be replaced by another character\'s voice.',
     urgBar:'Waiting for your decision now:', urgOpen:'Open',
     whyRerec:'All speakers\' answers were rejected, or there is no correct audio. The phrase has to be recorded again (talk it over with the moderators).',
@@ -193,8 +194,15 @@ async function load() {
       fetchAll(() => supabase.from('moderator_payments').select('moderator_id, amount_tzs').eq('language_id', current)),
       fetchAll(() => supabase.from('moderator_notes').select('id, moderator_id, speaker_id, topic_id, phrase_id, submission_id, kind, body, resolved, created_at').eq('language_id', current).order('created_at', { ascending: false })),
       fetchAll(() => supabase.from('hero_voices').select('hero_role, speaker_id').eq('language_id', current).order('hero_role')),
-      fetchAll(() => supabase.from('speakers').select('id, full_name').order('id'))
+      fetchAll(() => supabase.from('speakers').select('id, full_name, user_id, moderator_for').order('id'))
     ])
+    const [lead, opened, fill, sections] = await Promise.all([
+      guideLead(current),
+      supabase.from('moderator_open').select('id, topic_id, moderator_id, speaker_id').eq('language_id', current),
+      supabase.from('reference_fill').select('section_id, marks').eq('language_id', current),
+      fetch('../data/reference/sections.json').then(r => r.json())
+    ])
+    if (opened.error) throw opened.error
     const spName = Object.fromEntries(spk.map(x => [x.id, x.full_name]))
     const voices = new Map(hv.map(v => [v.hero_role, spName[v.speaker_id] || '']))
     const ids = subs.map(s => s.id)
@@ -243,7 +251,16 @@ async function load() {
     const paid = new Map()
     for (const p of payments) paid.set(p.moderator_id, (paid.get(p.moderator_id) || 0) + (p.amount_tzs || 0))
 
-    D = { topics, answers, marksBy, adminMarks, moderatorIds, paid, notes, byId, voices }
+    // who can be given access: helpee cards, and moderator accounts that are not one of those cards
+    const cards = spk.filter(x => (x.moderator_for || []).includes(current))
+    const linked = new Set(cards.map(x => x.user_id))
+    const people = [...cards.map(x => ({ key: 's:' + x.id, name: x.full_name, speaker_id: x.id })),
+      ...roles.filter(r => r.status === 'approved' && !linked.has(r.user_id))
+        .map(r => ({ key: r.user_id, name: names.get(r.user_id) || r.user_id.slice(0, 8), moderator_id: r.user_id }))]
+      .filter((x, i, all) => all.findIndex(y => y.key === x.key) === i)
+
+    D = { topics, answers, marksBy, adminMarks, moderatorIds, paid, notes, byId, voices,
+      lead, opened: opened.data, fill: fill.data || [], sections: sections.sections, people }
   } catch (e) {
     document.getElementById('main').innerHTML = `<div class="empty">${t('err')}${esc(e.message || e)}</div>`
     return
@@ -356,9 +373,10 @@ function render() {
     `<button class="chip ${tab === 'urg' ? 'active' : ''}" data-tab="urg"><span class="bang">!</span>${t('tabUrg')}${urg.length ? `<span class="n">${urg.length}</span>` : ''}</button>` +
     `<button class="chip ${tab === 'sum' ? 'active' : ''}" data-tab="sum">${t('tabSum')}</button>` +
     `<button class="chip ${tab === 'dis' ? 'active' : ''}" data-tab="dis">${t('tabDis')}${nOpen ? `<span class="n">${nOpen}</span>` : ''}</button>` +
+    `<button class="chip ${tab === 'acc' ? 'active' : ''}" data-tab="acc">${t('tabAcc')}</button>` +
     `<button class="chip ${tab === 'notes' ? 'active' : ''}" data-tab="notes">${t('tabNotes')}${nNotes ? `<span class="n">${nNotes}</span>` : ''}</button>`
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; render() })
-  if (tab === 'sum') renderSummary(dis, urg); else if (tab === 'notes') renderNotes(); else if (tab === 'urg') renderUrgent(urg); else renderDisputes(dis)
+  if (tab === 'acc') renderAccess(); else if (tab === 'sum') renderSummary(dis, urg); else if (tab === 'notes') renderNotes(); else if (tab === 'urg') renderUrgent(urg); else renderDisputes(dis)
 }
 
 function renderSummary(dis, urg) {
@@ -416,6 +434,43 @@ function renderSummary(dis, urg) {
     ${modRows ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('moderator')}</th><th>${t('checked')}</th><th>${t('started')}</th><th>${t('value')}</th><th>${t('paid')}</th><th>${t('balance')}</th></tr></thead><tbody>${modRows}</tbody></table></div>` : `<div class="muted">${t('none')}</div>`}
     <h2 class="sec">${t('byTopic')}</h2>
     <div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('topic')}</th><th>${t('answers')}</th><th>${t('checked')}</th><th>${t('started')}</th><th>${t('waiting')}</th><th>${t('disputed')}</th><th>${t('value')}</th></tr></thead><tbody>${rows}</tbody></table></div>`
+}
+
+let accWho = null
+function renderAccess() {
+  const main = document.getElementById('main')
+  const who = D.people.find(x => x.key === accWho) || D.people[0]
+  if (!who) { main.innerHTML = `<div class="empty">${t('none')}</div>`; return }
+  const mine = D.opened.filter(o => who.speaker_id ? o.speaker_id === who.speaker_id : o.moderator_id === who.moderator_id)
+  const item = (id, name, info, auto) => {
+    const row = mine.find(o => o.topic_id === id)
+    const state = auto ? t('accAuto') : row ? t('accOpened') : t('accClosed')
+    return `<div class="card"><h3>${esc(name)}</h3><div class="src">${info}</div>
+      <div class="tgt"><span class="muted">${state}</span>${auto ? '' : `<div class="dec"><button data-acc="${esc(id)}">${row ? t('accClose') : t('accOpen')}</button></div>`}</div></div>`
+  }
+  const topics = D.topics.filter(tp => D.answers.some(a => a.topic_id === tp.id)).map(tp => {
+    const n = completeSpeakers(tp, D.answers, D.lead), need = speakersNeeded(tp)
+    return item(tp.id, tp.name?.[lang] || tp.name?.sw || tp.id, `${t('full')}: ${n}/${need}`, n >= need)
+  }).join('')
+  const refs = D.sections.map(s => {
+    const cards = D.fill.filter(c => c.section_id === s.id)
+    const ready = cards.filter(c => (c.marks || []).some(m => m === 'moderator' || m === 'ready')).length
+    return item('ref:' + s.id, s.name[lang], `${ready}/${cards.length}`, cards.length > 0 && ready === cards.length)
+  }).join('')
+  main.innerHTML = `<p class="help">${t('helpAcc')}</p>
+    <div class="chips">${D.people.map(x => `<button class="chip ${x.key === who.key ? 'active' : ''}" data-accwho="${esc(x.key)}">${esc(x.name)}</button>`).join('')}</div>
+    ${topics}<h2 class="sec">${t('ref')}</h2>${refs}`
+  main.querySelectorAll('[data-accwho]').forEach(b => b.onclick = () => { accWho = b.dataset.accwho; render() })
+  main.querySelectorAll('[data-acc]').forEach(b => b.onclick = async () => {
+    b.disabled = true
+    const id = b.dataset.acc, row = mine.find(o => o.topic_id === id)
+    const res = row ? await supabase.from('moderator_open').delete().eq('id', row.id)
+      : await supabase.from('moderator_open').insert({ language_id: current, topic_id: id,
+          moderator_id: who.moderator_id || null, speaker_id: who.speaker_id || null }).select().single()
+    if (res.error) { alert(t('err') + res.error.message); b.disabled = false; return }
+    D.opened = row ? D.opened.filter(o => o.id !== row.id) : [...D.opened, res.data]
+    render()
+  })
 }
 
 function renderUrgent(urg) {

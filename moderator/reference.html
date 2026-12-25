@@ -58,7 +58,7 @@
   </header>
   <main class="mod-main" id="app"></main>
   <script type="module">
-import { whoPicker, supabase, lang, initLangSwitch, esc, session } from './mod.js'
+import { manualOpen, referenceFilled, whoPicker, supabase, lang, initLangSwitch, esc, session } from './mod.js'
 
 const T = {
   sw: { loading:'Inapakia…', back:'← Sehemu zote', denied:'Ukurasa huu ni wa wasimamizi.', missing:'Sehemu hii bado haina kadi za kukagua.',
@@ -157,6 +157,7 @@ function render() {
   const sec = sections.find(s => s.id === sectionId)
   document.getElementById('title').textContent = sec ? sec.name[lang] : sectionId
   document.getElementById('subtitle').textContent = S.language.name
+  if (S.closed) { app.innerHTML = whoPicker(S) + `<div class="box box--warn">${lang === 'sw' ? 'Sehemu hii bado haijafunguliwa kwa ukaguzi.' : 'This part is not open for checking yet.'}</div>`; return }
   const cards = allCards()
   if (!cards.length) { app.innerHTML = whoPicker(S) + `<div class="box">${t.missing}</div>`; return }
   const all = cards.flatMap(x => x.items.map(it => ({ card: x.c.code, it })))
@@ -298,6 +299,7 @@ try {
     for (const r of chk.data || []) marks.set(keyOf(r.card_code, r.item_key), r)
     for (const g of gl.data || []) if (!gloss.has(g.phrase_id)) gloss.set(g.phrase_id, g.units || [])
   }
+  if (s && !s.denied) s.closed = !(await referenceFilled(s.language.id, sectionId)) && !(await manualOpen(s)).has('ref:' + sectionId)
   S = s
 } catch (e) { console.error(e); failedLoad = true }
 render()
