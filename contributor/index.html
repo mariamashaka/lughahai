@@ -349,21 +349,7 @@
           <!-- Earnings -->
           <div class="earnings-card">
             <div class="earnings-card__title" data-i18n="earnings_title">Mapato</div>
-            <div class="earnings-card__amount">5,000 TZS</div>
-            <div class="earnings-card__sub" data-i18n="earnings_sub">mada 1 iliyokamilika</div>
-            <hr style="border:none; border-top:1px solid rgba(255,255,255,0.1); margin:var(--space-md) 0;">
-            <div class="earnings-row">
-              <span data-i18n="earn_per_topic">Kwa kila mada</span>
-              <span>5,000 – 7,500 TZS</span>
-            </div>
-            <div class="earnings-row">
-              <span data-i18n="earn_pending">Inasubiri</span>
-              <span>0 TZS</span>
-            </div>
-            <div class="earnings-row">
-              <span data-i18n="earn_total">Jumla</span>
-              <span>5,000 TZS</span>
-            </div>
+            <div id="myPay">…</div>
           </div>
 
           <!-- Progress -->
@@ -423,8 +409,7 @@
         badge_approved:"✅ Imekubaliwa", badge_review:"🔵 Ukaguzi",
         badge_progress:"🟡 Inaendelea", badge_pending:"🔘 Bado", badge_revision:"❌ Marekebisho",
         btn_continue:"Endelea", btn_start:"Anza", btn_view:"Angalia",
-        earnings_title:"Mapato", earnings_sub:"mada 1 iliyokamilika",
-        earn_per_topic:"Kwa kila mada", earn_pending:"Inasubiri", earn_total:"Jumla",
+        earnings_title:"Mapato", 
         progress_title:"Maendeleo ya A1",
         progress_note:"Unahitaji angalau mada 2 zilizopita ukaguzi ili kuanza mkusanyiko wa kamusi.",
         tips_title:"Vidokezo",
@@ -445,8 +430,7 @@
         badge_approved:"✅ Approved", badge_review:"🔵 In review",
         badge_progress:"🟡 In progress", badge_pending:"🔘 Pending", badge_revision:"❌ Needs revision",
         btn_continue:"Continue", btn_start:"Start", btn_view:"View",
-        earnings_title:"Earnings", earnings_sub:"1 topic completed",
-        earn_per_topic:"Per topic", earn_pending:"Pending", earn_total:"Total",
+        earnings_title:"Earnings", 
         progress_title:"A1 Progress",
         progress_note:"You need at least 2 moderated topics before the dictionary compilation begins.",
         tips_title:"Tips",
@@ -471,6 +455,7 @@
       });
       renderFilters();
       renderTopics();
+      if (window.paintMyPay) window.paintMyPay();
     }
 
     // ── TOPIC DATA ────────────────────────────────────────
@@ -610,6 +595,33 @@
     setLang('sw');
   </script>
 
+<script type="module">
+import { loadMyPay } from '../js/my-pay.js';
+import { SPEAKER_PER_PHRASE } from '../js/speaker-pay.js';
+let pay, failed = false;
+window.paintMyPay = () => {
+  const sw = currentLang === 'sw', el = document.getElementById('myPay');
+  const tzs = x => x.toLocaleString('en-US') + ' TZS';
+  const row = (a, b) => `<div class="earnings-row"><span>${a}</span><span>${b}</span></div>`;
+  const rate = `<div class="earnings-card__sub" style="margin-top:var(--space-md);">${tzs(SPEAKER_PER_PHRASE * 100)} ${sw ? 'kwa vishazi 100' : 'per 100 phrases'} (${tzs(SPEAKER_PER_PHRASE)} ${sw ? 'kwa kishazi kimoja' : 'per phrase'})</div>`;
+  if (failed) el.innerHTML = `<div class="earnings-card__sub">${sw ? 'Imeshindikana kupakia. Onyesha upya ukurasa.' : 'Could not load. Please refresh the page.'}</div>`;
+  else if (pay === undefined) el.textContent = '…';
+  else if (pay === null) el.innerHTML = `<div class="earnings-card__sub">${sw ? 'Ingia ili kuona mapato yako.' : 'Sign in to see your earnings.'}</div>` + rate;
+  else if (pay.free) el.innerHTML = `<div class="earnings-card__sub">${sw ? 'Hakuna malipo ya pesa.' : 'No money payment.'}</div>`;
+  else {
+    const due = pay.earned - (pay.paid - pay.extra);
+    el.innerHTML = `<div class="earnings-card__amount">${tzs(pay.earned)}</div>
+      <div class="earnings-card__sub">${sw ? 'kazi iliyofanyika' : 'work done'}</div>
+      <hr style="border:none; border-top:1px solid rgba(255,255,255,0.1); margin:var(--space-md) 0;">` +
+      row(sw ? 'Umelipwa' : 'Paid', tzs(pay.paid)) +
+      (pay.extra ? row(sw ? 'ikiwemo ziada' : 'incl. extra', tzs(pay.extra)) : '') +
+      row(due < 0 ? (sw ? 'Umelipwa zaidi' : 'Overpaid') : (sw ? 'Imebaki' : 'Remaining'), tzs(Math.abs(due))) + rate;
+  }
+};
+window.paintMyPay();
+try { pay = await loadMyPay(); } catch (e) { console.warn('my pay', e); failed = true; }
+window.paintMyPay();
+</script>
 <script type="module">import { mountAccount } from '../js/account.js'; mountAccount(document.getElementById('account'))</script>
 </body>
 </html>
