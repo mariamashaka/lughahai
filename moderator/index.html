@@ -39,6 +39,7 @@ const T = {
     hint:'Wewe si mtaalamu wa lugha, usiwe na wasiwasi. Andika unavyofikiri, tutakagua tena. Ukiona kitu si sahihi, andika.',
     waiting:'Zinasubiri', started:'Zimeanzwa', checked:'Zimekaguliwa', earned:'Thamani ya kazi yako', paid:'Umelipwa',
     unit:'Hesabu ni ya majibu: sentensi moja ya msemaji mmoja. TZS 7,000 kwa majibu 100.',
+    big1:'Kupanga sarufi (hatua ya kwanza)', big2:'Kukagua wasemaji', big3:'Maswali ya mwongozo na ukaguzi wa mwisho', subG:'Sentensi za sarufi', subV:'Sentensi za kamusi (msamiati)', subM:'Sentensi za mchezo', verbs:'Vitenzi: bado vinaandaliwa.',
     all:'Zote', todo:'Za kukagua', done:'Zilizokaguliwa', grammar:'Sarufi', vocabulary:'Msamiati', game:'Mchezo',
     speakers:'wasemaji', phrases:'sentensi', empty:'Hakuna kitu hapa bado.', soon:'Maswali ya sarufi kwa mada zingine, pamoja na ukaguzi wa marejeo, kamusi na utamaduni, vitafunguliwa baadaye.', emptyGroup:'Bado hakuna kitu cha kukagua hapa.', checkSoon:'Ukaguzi unakuja hivi karibuni', failedGroup:'Imeshindikana kupakia sehemu hii.',
     error:'Imeshindikana kupakia. Jaribu tena.' },
@@ -47,6 +48,7 @@ const T = {
     hint:'You are not a linguist, do not worry about that. Write what you think, we will double-check. If something seems wrong, say so.',
     waiting:'Waiting', started:'Started', checked:'Checked', earned:'Value of your work', paid:'Paid to you',
     unit:'Counted in answers: one phrase from one speaker. TZS 7,000 per 100 answers.',
+    big1:'Setting up the grammar (first step)', big2:'Checking the speakers', big3:'Reference questions and final checks', subG:'Grammar phrases', subV:'Dictionary (vocabulary) phrases', subM:'Game phrases', verbs:'Verbs: still being prepared.',
     all:'All', todo:'To check', done:'Checked', grammar:'Grammar', vocabulary:'Vocabulary', game:'Game',
     speakers:'speakers', phrases:'phrases', empty:'Nothing here yet.', soon:'Grammar questions for the other topics, and checking of the reference, dictionary and culture, will open later.', emptyGroup:'Nothing to check here yet.', checkSoon:'Checking opens soon', failedGroup:'Could not load this part.',
     error:'Could not load. Please try again.' }
@@ -84,12 +86,21 @@ function render() {
     return `<div class="group-title">${title}</div>` +
       (failedPart ? `<p class="muted">${t.failedGroup}</p>` : part.length ? part.map(box).join('') : `<p class="muted">${t.emptyGroup}</p>`)
   }
-  let list = ''
-  for (const type of ['grammar', 'vocabulary', 'game']) list += section(t[type], rows.filter(r => r.type === type), phraseBox)
-  for (const g of extra) list += section(g.title[lang], g.rows, extraBox, g.failed)
+  const big = (n, title) => `<h2 class="big-title"><span>${n}</span>${title}</h2>`
+  const group = key => { const g = extra.find(x => x.key === key); return g ? section(g.title[lang], g.rows, extraBox, g.failed) : '' }
+  const setup = extra.find(x => x.key === 'fieldsetup')
+  const setupRows = setup ? setup.rows.filter(pass) : []
+  let list = big(1, t.big1) +
+    (setup && setup.failed ? `<p class="muted">${t.failedGroup}</p>` : setupRows.length ? setupRows.map(extraBox).join('') : `<p class="muted">${t.emptyGroup}</p>`) +
+    `<p class="muted">${t.verbs}</p>`
+  list += big(2, t.big2)
+  for (const [type, title] of [['grammar', t.subG], ['vocabulary', t.subV], ['game', t.subM]]) list += section(title, rows.filter(r => r.type === type), phraseBox)
+  list += big(3, t.big3) + ['questions', 'reference', 'dictionary', 'culture'].map(group).join('')
   app.innerHTML = picker +
     (S.canSave ? '' : `<div class="box box--warn">${t.preview}</div>`) +
     `<div class="box box--hint">${t.hint}</div>
+    <div class="tabs">${['all', 'todo', 'done'].map(k => `<button class="tab ${tab === k ? 'active' : ''}" data-tab="${k}">${t[k]}</button>`).join('')}</div>
+    ${list}
     <div class="stats">
       <div class="stat"><b>${sum('waiting')}</b><span>${t.waiting}</span></div>
       <div class="stat"><b>${sum('started')}</b><span>${t.started}</span></div>
@@ -98,8 +109,6 @@ function render() {
       <div class="stat"><b>${money(paid)}</b><span>${t.paid}</span></div>
     </div>
     <p class="legend">${t.unit}</p>
-    <div class="tabs">${['all', 'todo', 'done'].map(k => `<button class="tab ${tab === k ? 'active' : ''}" data-tab="${k}">${t[k]}</button>`).join('')}</div>
-    ${list}
     <p class="muted">${t.soon}</p>`
 }
 
