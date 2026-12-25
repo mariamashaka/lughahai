@@ -130,7 +130,7 @@ const isDone = q => {
 let openQ = null
 const expanded = new Set()
 const isConf = q => isDone(q) && ans.get(q.id)?.finished === true
-const required = () => Q.questions.filter(q => !q.optional)
+const required = () => Q.questions
 
 async function loadMine() {
   const base = supabase.from('moderator_answers').select('*').eq('language_id', S.language.id).eq('topic_id', topicId).eq('moderator_id', S.user.id)
@@ -189,7 +189,7 @@ function qHtml(q, i, locked) {
     const sum = q.type === 'text' ? (a.detail || '').slice(0, 80) : (a.choice === 'unsure' ? t.unsure : (o ? o[lang] : ''))
     return `<div class="box q q--set q--collapsed" data-qid="${q.id}"><div class="q__num">${i + 1} / ${Q.questions.length} ✓</div><h2>${esc(q.title[lang])}</h2><p class="muted">${t.yourAns} ${esc(sum)}</p><button class="link" data-expand="${q.id}">${t.expand}</button></div>`
   }
-  let h = `<div class="box q ${conf ? 'q--set' : ''}" data-qid="${q.id}"><div class="q__num">${i + 1} / ${Q.questions.length}${q.optional ? ' · ' + t.optional : ''}</div>
+  let h = `<div class="box q ${conf ? 'q--set' : ''}" data-qid="${q.id}"><div class="q__num">${i + 1} / ${Q.questions.length}</div>
     <h2>${esc(q.title[lang])}</h2><p class="q__term">${esc(q.term[lang])}</p><p class="q__intro">${esc(q.intro[lang])}</p>` + (q.examples || []).map(exHtml).join('')
   if (q.phrases.length) h += `<div class="legend">${t.phrases}</div>` + q.phrases.map(phraseHtml).join('')
   else if (q.type !== 'text') h += `<p class="muted">${t.noPhrases}</p>`
