@@ -3,7 +3,7 @@ import { supabase, getUser, getUserRoles } from './supabase.js'
 import { fetchAll, esc, loadTopics } from '../moderator/mod.js'
 import { shell, lang } from './admin-lang.js'
 import { computeWork } from './pay-work.js'
-import { UNPAID_SPEAKERS } from './speaker-pay.js'
+import { UNPAID_SPEAKERS, markGloss } from './speaker-pay.js'
 export { supabase, esc, lang }
 
 const T = {
@@ -42,16 +42,18 @@ export const loadPeople = () => Promise.all([
 ]).then(([profiles, roles]) => ({ profiles, roles }))
 
 export async function loadAll() {
-  const [{ languages }, topics, people, spk, subs, resp, ans, mods, notes, pays] = await Promise.all([
+  const [{ languages }, topics, people, spk, subs, resp, ans, mods, notes, pays, gloss] = await Promise.all([
     json('data/languages.json'), loadTopics(), loadPeople(),
     all('speakers', 'id, full_name, user_id, language_ids'),
     all('submissions', 'id, user_id, language_id, topic_id, speaker_id'),
-    all('phrase_responses', 'id, submission_id, phrase_id, translation, audio_url, updated_at'),
+    all('phrase_responses', 'id, submission_id, phrase_id, translation, audio_url, created_at, updated_at'),
     all('moderator_answers', 'id, moderator_id, speaker_id, language_id, topic_id, question_id, choice, finished, updated_at'),
     all('moderations', 'id, submission_id, moderator_id, speaker_id, phrase_id, target, verdict, correct_text, checked_value, finished, decided_by_admin, created_at'),
     all('moderator_notes', 'id, language_id, resolved'),
-    all('payments', 'id, speaker_id, amount_tzs, extra_tzs')
+    all('payments', 'id, speaker_id, amount_tzs, extra_tzs'),
+    all('phrase_gloss', 'id, submission_id, phrase_id, done')
   ])
+  markGloss(resp, gloss)
 
   // money: the same formula as the Malipo page
   const qfiles = {}

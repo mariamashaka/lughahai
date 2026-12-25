@@ -93,7 +93,7 @@
 
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-import { UNPAID_SPEAKERS } from '../js/speaker-pay.js';
+import { UNPAID_SPEAKERS, markGloss } from '../js/speaker-pay.js';
 import { computeWork } from '../js/pay-work.js';
 import { shell, lang } from '../js/admin-lang.js';
 const supabase = createClient(
@@ -205,7 +205,7 @@ async function loadAll() {
   const [spk, subs, resp, mods, ans, pays] = await Promise.all([
     supabase.from('speakers').select('id, full_name, language_ids, user_id, assistant_user_id, created_at').order('created_at'),
     fetchAll('submissions', 'id, user_id, language_id, topic_id, speaker_id'),
-    fetchAll('phrase_responses', 'id, submission_id, phrase_id, translation, audio_url, updated_at'),
+    fetchAll('phrase_responses', 'id, submission_id, phrase_id, translation, audio_url, created_at, updated_at'),
     fetchAll('moderations', 'id, submission_id, moderator_id, speaker_id, phrase_id, verdict, finished, decided_by_admin, created_at'),
     fetchAll('moderator_answers', 'id, moderator_id, speaker_id, language_id, topic_id, question_id, choice, finished, updated_at'),
     supabase.from('payments').select('speaker_id, amount_tzs, extra_tzs')
@@ -229,6 +229,7 @@ async function loadAll() {
   await Promise.all([...new Set(ans.map(a => a.topic_id))].map(async id => {
     qfiles[id] = await fetch(`../data/moderator-questions/${id}.json`).then(r => r.json()).catch(() => ({}));
   }));
+  markGloss(resp, await fetchAll('phrase_gloss', 'id, submission_id, phrase_id, done'));
   const { groups } = computeWork({ spk: spk.data, subs, resp, ans, mods, qfiles });
   SPEAKERS.forEach(card => {
     const own = pays.data.filter(p => p.speaker_id === card.id);

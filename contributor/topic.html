@@ -14,7 +14,9 @@
     .topic-header__breadcrumb { font-size:0.9rem;color:var(--text-muted);margin-bottom:var(--space-xs); }
     .topic-header__breadcrumb a { color:var(--text-muted); }
     .topic-header__title { font-size:1.3rem;font-weight:600;color:var(--green-deep); }
-    .topic-header__payment { display:flex;align-items:center;gap:var(--space-sm);background:var(--green-mist);border-radius:var(--radius-xl);padding:6px 16px;font-size:0.9rem;color:var(--green-deep);font-weight:500; }
+    .topic-stat { position:sticky;top:72px;z-index:50;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;background:var(--green-deep);color:var(--cream);border-radius:var(--radius-lg);padding:8px 18px;margin-bottom:var(--space-lg);box-shadow:0 4px 12px var(--shadow-warm);font-size:0.9rem; }
+    .topic-stat div { display:flex;flex-wrap:wrap;gap:2px 14px; }
+    .topic-stat b { color:var(--gold-light); }
     .warning-block { background:#fffbf0;border:1px solid var(--gold);border-left:4px solid var(--gold);border-radius:var(--radius-md);padding:var(--space-lg);margin-bottom:var(--space-xl); }
     .warning-block__title { font-weight:600;color:#7a5c00;margin-bottom:var(--space-md);font-size:0.95rem; }
     .warning-block__item { display:flex;align-items:flex-start;gap:var(--space-sm);font-size:0.9rem;color:#5a4000;line-height:1.6;margin-bottom:var(--space-sm); }
@@ -209,9 +211,6 @@
           <div class="topic-header__title" id="hdr-title">...</div>
         </div>
         <div style="display:flex;align-items:center;gap:var(--space-md);flex-wrap:wrap;">
-          <div class="topic-header__payment" id="hdr-payment">
-            💰 <span id="hdr-payment-amount">5,000 TZS</span>
-          </div>
           <button class="btn btn--ghost btn--sm" onclick="saveDraft()" data-i18n="btn_save">Hifadhi</button>
           <button class="btn btn--primary" onclick="submitTopic()" data-i18n="btn_submit">Tuma kwa ukaguzi</button>
         </div>
@@ -235,7 +234,8 @@
   </footer>
 
   <script type="module">
-  import { SPEAKER_PER_PHRASE, UNPAID_SPEAKERS, payableCount } from '../js/speaker-pay.js';
+  import { SPEAKER_PER_PHRASE, UNPAID_SPEAKERS, needsGloss, markGloss } from '../js/speaker-pay.js';
+  import { computeWork } from '../js/pay-work.js';
   import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
   const supabase = createClient(
@@ -252,7 +252,7 @@
       btn_save:"Hifadhi", btn_submit:"Tuma kwa ukaguzi",
       type_grammar:"Sarufi", type_vocabulary:"Msamiati", type_game:"Mchezo",
       warning_title:"⚠️ Muhimu kujua",
-      w1:"Malipo ni kwa kazi iliyofanyika: TZS 10,000 kwa vishazi 100 (TZS 100 kwa kishazi kimoja). Kishazi kinahesabiwa kikiwa na tafsiri na sauti.",
+      w1:"Malipo ni kwa kazi iliyofanyika: TZS 10,000 kwa vishazi 100 (TZS 100 kwa kishazi kimoja). Kishazi kinahesabiwa kikiwa na tafsiri na sauti; chenye maneno mawili au zaidi kinahitaji pia uchambuzi wa maneno.",
       w3:"Lahaja si kosa.",
       w5:"Unaweza kuhifadhi kazi yako wakati wowote na kurudi baadaye.",
       field_translation:"Tafsiri (lugha yako)", field_translation_ph:"Andika tafsiri yako hapa...",
@@ -268,7 +268,8 @@
       checklist_title:"Maendeleo",
       label_translations:"Tafsiri", label_audio:"Sauti", label_done:"Zilizokamilika",
       instructions_title:"Maelekezo",
-      instructions_body:"Kwa kila sentensi: (1) Andika tafsiri kwa lugha yako. (2) Bonyeza 'Thibitisha tafsiri'. (3) Rekodi sauti — zungumza polepole. (4) Bonyeza 'Imekamilika' ukimaliza.",
+      instructions_each:"Kwa kila sentensi:",
+      steps:["Andika tafsiri kwa lugha yako.","Bonyeza 'Thibitisha tafsiri'.","Rekodi sauti — zungumza polepole.","Kama tafsiri ina maneno mawili au zaidi: bonyeza 'Gawanya kwa maneno', andika maana ya kila neno kwa Kiswahili na Kiingereza, kisha bonyeza 'Thibitisha uchambuzi'.","Bonyeza 'Imekamilika' ukimaliza."],
       status_inprogress:"Inaendelea",
       save_ok:"✓ Imehifadhiwa!", submit_ok:"✓ Imetumwa kwa ukaguzi! Asante.",
       submit_incomplete:"Tafadhali kamilisha tafsiri zote kabla ya kutuma.",
@@ -302,7 +303,7 @@
       btn_save:"Save", btn_submit:"Submit for review",
       type_grammar:"Grammar", type_vocabulary:"Vocabulary", type_game:"Game",
       warning_title:"⚠️ Important to know",
-      w1:"You are paid for the work done: TZS 10,000 per 100 phrases (TZS 100 per phrase). A phrase counts when it has both the translation and the voice recording.",
+      w1:"You are paid for the work done: TZS 10,000 per 100 phrases (TZS 100 per phrase). A phrase counts when it has the translation and the voice recording; a phrase of two words or more also needs the word-by-word breakdown.",
       w3:"Dialects are not errors.",
       w5:"You can save your work at any time and come back later.",
       field_translation:"Translation (your language)", field_translation_ph:"Type your translation here...",
@@ -318,7 +319,8 @@
       checklist_title:"Progress",
       label_translations:"Translations", label_audio:"Audio", label_done:"Completed",
       instructions_title:"Instructions",
-      instructions_body:"For each phrase: (1) Write your translation. (2) Click 'Confirm translation'. (3) Record audio — speak slowly and clearly. (4) Click 'Mark done' when finished.",
+      instructions_each:"For each phrase:",
+      steps:["Write your translation.","Click 'Confirm translation'.","Record audio — speak slowly and clearly.","If the translation has two words or more: click 'Split into words', write the meaning of each word in Kiswahili and English, then click 'Confirm breakdown'.","Click 'Mark done' when finished."],
       status_inprogress:"In progress",
       save_ok:"✓ Saved!", submit_ok:"✓ Submitted for review! Thank you.",
       submit_incomplete:"Please complete all translations before submitting.",
@@ -453,7 +455,6 @@
     const t = i18n[currentLang];
     document.getElementById('hdr-type').textContent = typeLabel(t);
     document.getElementById('hdr-title').textContent = topicData.name[currentLang];
-    document.getElementById('hdr-payment-amount').textContent = '…';
 
     // Assistant mode: does this user enter data for other speakers on this language?
     if (currentUser) {
@@ -648,55 +649,98 @@
   }
 
   // ── SAVE TO SUPABASE ──────────────────────────────────
-  // ── PAY COUNTER: all phrases of the current speaker, at 100 TZS each ──
-  let payLoaded = false, payRows = new Map(), payPaid = null, payCard = null, payFor = null
+  // ── SAVE TO SUPABASE ──────────────────────────────────
+  // ── COUNTER OF THIS TOPIC (stays on screen): done work, money, paid, remaining ──
+  let payLoaded = false, payRows = new Map(), paySubs = [], payWork = [], payPaid = null, payCard = null, payFor = null
   async function loadPay() {
-    const who = currentSpeaker ? currentSpeaker.id : 'self'
-    payLoaded = false; payFor = who; payRows = new Map(); payPaid = null; payCard = null
+    const who = (currentSpeaker ? currentSpeaker.id : 'self') + '|' + submissionId
+    payLoaded = false; payFor = who
     try {
-      if (currentSpeaker) payCard = currentSpeaker.id;
+      let card = null;
+      if (currentSpeaker) card = currentSpeaker.id;
       else {
         const { data } = await supabase.from('speakers').select('id').eq('user_id', currentUser.id).limit(1);
-        payCard = data && data[0] ? data[0].id : null;
+        card = data && data[0] ? data[0].id : null;
       }
-      let sq = supabase.from('submissions').select('id');
+      // all work of this person: payments cover the oldest work first, the same as in the admin accounting
+      let sq = supabase.from('submissions').select('id, user_id, language_id, topic_id, speaker_id');
       sq = currentSpeaker ? sq.eq('speaker_id', currentSpeaker.id) : sq.eq('user_id', currentUser.id).is('speaker_id', null);
       const { data: subs, error } = await sq;
       if (error) throw error;
-      const ids = subs.map(s => s.id), rows = [];
-      for (let from = 0; ids.length; from += 1000) {
-        const { data, error: e } = await supabase.from('phrase_responses')
-          .select('id, submission_id, phrase_id, translation, audio_url').in('submission_id', ids).order('id').range(from, from + 999);
-        if (e) throw e;
-        rows.push(...data);
-        if (data.length < 1000) break;
-      }
-      let paid = null;
-      if (payCard) {
-        const { data: p, error: pe } = await supabase.from('payments').select('amount_tzs, extra_tzs').eq('speaker_id', payCard);
+      const ids = subs.map(s => s.id);
+      const all = async (table, cols) => {
+        const out = [];
+        for (let from = 0; ids.length; from += 1000) {
+          const { data, error: e } = await supabase.from(table).select(cols).in('submission_id', ids).order('id').range(from, from + 999);
+          if (e) throw e;
+          out.push(...data);
+          if (data.length < 1000) break;
+        }
+        return out;
+      };
+      const rows = await all('phrase_responses', 'id, submission_id, phrase_id, translation, audio_url, created_at, updated_at');
+      markGloss(rows, await all('phrase_gloss', 'id, submission_id, phrase_id, done'));
+      let paid = null, work = [];
+      if (card) {
+        const { data: p, error: pe } = await supabase.from('payments').select('amount_tzs, extra_tzs').eq('speaker_id', card);
         if (!pe) paid = p.reduce((n, x) => n + x.amount_tzs - (x.extra_tzs || 0), 0);
+        // the same person may also answer moderator questions or check phrases
+        const mine = currentSpeaker ? `speaker_id.eq.${card}` : `speaker_id.eq.${card},moderator_id.eq.${currentUser.id}`;
+        const [a, m] = await Promise.all([
+          supabase.from('moderator_answers').select('moderator_id, speaker_id, language_id, topic_id, question_id, choice, finished, updated_at').or(mine),
+          supabase.from('moderations').select('submission_id, moderator_id, speaker_id, phrase_id, finished, decided_by_admin, created_at').or(mine)
+        ]);
+        const qfiles = {};
+        await Promise.all([...new Set((a.data || []).map(x => x.topic_id))].map(async id => {
+          qfiles[id] = await fetch(`../data/moderator-questions/${id}.json`).then(r => r.json()).catch(() => ({}));
+        }));
+        const cardRow = { id: card, user_id: currentSpeaker ? null : currentUser.id };
+        const otherSubs = (m.data || []).length ? (await supabase.from('submissions').select('id, user_id, language_id, topic_id, speaker_id')
+          .in('id', [...new Set(m.data.map(x => x.submission_id))])).data || [] : [];
+        work = computeWork({ spk: [cardRow], subs: otherSubs, resp: [], ans: a.data || [], mods: m.data || [], qfiles })
+          .groups.filter(g => g.who === card);
       }
       if (payFor !== who) return;   // the speaker was changed meanwhile
-      rows.forEach(r => payRows.set(r.submission_id + '|' + r.phrase_id, r));
-      payPaid = paid; payLoaded = true;
+      payRows = new Map(rows.map(r => [r.submission_id + '|' + r.phrase_id, r]));
+      paySubs = subs; payWork = work; payPaid = paid; payCard = card; payLoaded = true;
       paintPay();
     } catch(e) { console.warn('Pay counter:', e); }
   }
   function paintPay() {
-    const sw = currentLang === 'sw', n = payableCount([...payRows.values()]);
-    const free = payCard && UNPAID_SPEAKERS.includes(payCard);
+    const el = document.getElementById('topic-stat');
+    if (!el || !payLoaded) return;
+    const sw = currentLang === 'sw';
     const tzs = x => 'TZS ' + x.toLocaleString('en-US');
-    const earned = n * SPEAKER_PER_PHRASE;
-    let text = (sw ? 'Vishazi: ' : 'Phrases: ') + n;
-    if (!free) {
-      text += ' · ' + tzs(earned);
-      if (payPaid !== null) {
-        const due = earned - payPaid;
-        text += ' · ' + (sw ? 'umelipwa ' : 'paid ') + tzs(payPaid) + ' · ' +
-          (due >= 0 ? (sw ? 'imebaki ' : 'remaining ') : (sw ? 'ziada ' : 'overpaid ')) + tzs(Math.abs(due));
-      }
+    const here = [...payRows.values()].filter(r => r.submission_id === submissionId);
+    const trl = here.filter(r => (r.translation || '').trim());
+    const multi = trl.filter(r => needsGloss(r.translation));
+    const self = payCard || 'self';
+    const groups = computeWork({ spk: [{ id: self, user_id: currentUser.id }],
+      subs: paySubs.map(s => ({ ...s, speaker_id: self })), resp: [...payRows.values()], ans: [], mods: [], qfiles: {} }).groups;
+    let money = `<span>…</span>`;
+    let covered = payPaid || 0, earned = 0, paid = 0;
+    [...groups, ...payWork].sort((a, b) => a.at.localeCompare(b.at)).forEach(g => {
+      const sum = [...g.items.values()].reduce((a, b) => a + b, 0);
+      const part = Math.max(0, Math.min(sum, covered));
+      covered -= part;
+      if (g.kind === 'phrases' && g.lang === languageId && g.topic === currentTopicId) { earned = sum; paid = part; }
+    });
+    if (payCard && UNPAID_SPEAKERS.includes(payCard)) money = '';
+    else {
+      money = `<span>${sw ? 'Kwa kazi hii' : 'For this topic'}: <b>${tzs(earned)}</b></span>`;
+      if (payPaid !== null) money += `<span>${sw ? 'Umelipwa' : 'Paid'}: <b>${tzs(paid)}</b></span>` +
+        `<span>${sw ? 'Imebaki' : 'Remaining'}: <b>${tzs(earned - paid)}</b></span>`;
     }
-    document.getElementById('hdr-payment-amount').textContent = text;
+    el.innerHTML = `<div><span>${sw ? 'Tafsiri' : 'Translated'}: <b>${trl.length}</b></span>` +
+      `<span>${sw ? 'Sauti' : 'Audio'}: <b>${here.filter(r => r.audio_url).length}</b></span>` +
+      `<span>${sw ? 'Uchambuzi' : 'Breakdown'}: <b>${multi.filter(r => r.gloss_done).length}/${multi.length}</b></span></div><div>${money}</div>`;
+  }
+  // keep the counter in step with what was just saved
+  function payRow(phraseId, change) {
+    const key = submissionId + '|' + phraseId, now = new Date().toISOString();
+    const old = payRows.get(key) || { submission_id: submissionId, phrase_id: phraseId, created_at: now };
+    payRows.set(key, { ...old, ...change, updated_at: now });
+    paintPay();
   }
 
   async function saveToSupabase(phraseId) {
@@ -720,8 +764,7 @@
           updated_at:    new Date().toISOString()
         }, { onConflict: 'submission_id,phrase_id' });
       if (error) throw error;
-      payRows.set(submissionId + '|' + phraseId, { translation: state.translation, audio_url: state.audioUrl });
-      paintPay();
+      payRow(phraseId, { translation: state.translation, audio_url: state.audioUrl });
     } catch(e) {
       console.warn('Save error:', e);
       showToast(i18n[currentLang].save_error, 'error');
@@ -772,6 +815,7 @@
         const { error } = await supabase.from('phrase_gloss').delete()
           .eq('submission_id', submissionId).eq('phrase_id', phraseId);
         if (error) throw error;
+        payRow(phraseId, { gloss_done: false });
         return;
       }
       const { error } = await supabase.from('phrase_gloss').upsert({
@@ -783,6 +827,7 @@
         updated_at:    new Date().toISOString()
       }, { onConflict: 'submission_id,phrase_id' });
       if (error) throw error;
+      payRow(phraseId, { gloss_done: !!st.glossDone });
     } catch(e) {
       console.warn('Gloss save error:', e);
       showToast(i18n[currentLang].gloss_save_error, 'error');
@@ -852,7 +897,6 @@
     const ck = 'ctx_' + currentLang;
     document.getElementById('hdr-type').textContent = typeLabel(t);
     document.getElementById('hdr-title').textContent = topicData.name[currentLang];
-    if (payLoaded) paintPay();
     const allPhrases = topicData.blocks.flatMap(b => b.phrases);
     const total = allPhrases.length;
     const nTrl  = allPhrases.filter(p => phraseState[p.id]?.translationConfirmed).length;
@@ -876,7 +920,7 @@
         ${t.no_submission_banner}
       </div>` : '';
 
-    let html = saveWarning + speakerBanner + `
+    let html = `<div class="topic-stat" id="topic-stat">…</div>` + saveWarning + speakerBanner + `
       <div class="status-path">
         <div class="status-step current"><div class="status-step__dot"></div>${t.status_inprogress}</div>
         <div class="status-arrow">›</div>
@@ -885,6 +929,11 @@
       <div class="warning-block">
         <div class="warning-block__title">${t.warning_title}</div>
         ${['w1','w3','w5'].map(k=>`<div class="warning-block__item"><span>•</span><span>${t[k]}</span></div>`).join('')}
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-card__title">${t.instructions_title}</div>
+        <div style="font-size:0.9rem;color:var(--text-mid);line-height:1.75;">${t.instructions_each}
+          <ol style="margin:4px 0 0;padding-left:1.3em;">${t.steps.map(x => `<li>${x}</li>`).join('')}</ol></div>
       </div>
       <div class="topic-grid" style="display:grid;grid-template-columns:1fr 280px;gap:var(--space-xl);align-items:start;">
         <div id="phraseArea">`;
@@ -976,7 +1025,7 @@
     });
 
     html += `</div>
-        <div class="topic-sidebar" style="position:sticky;top:80px;">
+        <div class="topic-sidebar" style="position:sticky;top:150px;">
           <div class="sidebar-card">
             <div class="sidebar-card__title">${t.checklist_title}</div>
             <div style="display:flex;flex-direction:column;gap:var(--space-sm);margin-bottom:var(--space-md);">
@@ -1003,15 +1052,6 @@
             </div>
             <div class="progress"><div class="progress__fill" style="width:${pct}%;"></div></div>
           </div>
-          <div class="sidebar-card">
-            <div class="sidebar-card__title">${t.instructions_title}</div>
-            <div style="font-size:0.9rem;color:var(--text-mid);line-height:1.75;">${t.instructions_body}</div>
-          </div>
-          <div class="sidebar-card" style="background:var(--green-mist);border-color:var(--green-pale);">
-            <div class="sidebar-card__title" style="color:var(--green-deep);">${nk==='sw'?'Malipo':'Payment'}</div>
-            <div style="font-size:1.4rem;font-weight:600;color:var(--green-deep);margin-bottom:4px;">TZS ${(SPEAKER_PER_PHRASE*100).toLocaleString('en-US')} ${nk==='sw'?'kwa vishazi 100':'per 100 phrases'}</div>
-            <div style="font-size:0.9rem;color:var(--text-mid);">(TZS ${SPEAKER_PER_PHRASE} ${nk==='sw'?'kwa kishazi kimoja':'per phrase'})</div>
-          </div>
           <div style="display:flex;flex-direction:column;gap:var(--space-sm);">
             <button class="btn btn--primary w-full" style="justify-content:center;" onclick="submitTopic()">${t.btn_submit}</button>
             <button class="btn btn--ghost w-full" style="justify-content:center;" onclick="saveDraft()">${t.btn_save}</button>
@@ -1021,6 +1061,7 @@
       <div style="height:var(--space-2xl);"></div>`;
 
     document.getElementById('mainContainer').innerHTML = html;
+    paintPay();
   }
 
   // ── HELPERS ───────────────────────────────────────────

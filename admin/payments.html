@@ -113,7 +113,7 @@
 
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-import { SPEAKER_PER_PHRASE, UNPAID_SPEAKERS as FREE } from '../js/speaker-pay.js';
+import { SPEAKER_PER_PHRASE, UNPAID_SPEAKERS as FREE, markGloss } from '../js/speaker-pay.js';
 import { computeWork } from '../js/pay-work.js';
 import { shell, lang } from '../js/admin-lang.js';
 const supabase = createClient(
@@ -161,7 +161,7 @@ async function loadWork() {
     json('data/index.json'), json('data/topics.json'),
     fetchAll('speakers', 'id, full_name, user_id'),
     fetchAll('submissions', 'id, user_id, language_id, topic_id, speaker_id'),
-    fetchAll('phrase_responses', 'id, submission_id, phrase_id, translation, audio_url, updated_at'),
+    fetchAll('phrase_responses', 'id, submission_id, phrase_id, translation, audio_url, created_at, updated_at'),
     fetchAll('moderator_answers', 'id, moderator_id, speaker_id, language_id, topic_id, question_id, choice, finished, updated_at'),
     fetchAll('moderations', 'id, submission_id, moderator_id, speaker_id, phrase_id, finished, decided_by_admin, created_at')
   ])
@@ -179,6 +179,7 @@ async function loadWork() {
   await Promise.all([...new Set(ans.map(a => a.topic_id))].map(async id => { qfiles[id] = await json(`data/moderator-questions/${id}.json`) }))
   const nameOf = id => { const n = topics[id]?.name; return (typeof n === 'string' ? n : n?.[lang] || n?.sw) || id }
 
+  markGloss(resp, await fetchAll('phrase_gloss', 'id, submission_id, phrase_id, done'))
   const { people, groups } = computeWork({ spk, subs, resp, ans, mods, qfiles })
   groups.forEach(g => {
     const n = g.items.size, sum = [...g.items.values()].reduce((a, b) => a + b, 0)
