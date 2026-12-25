@@ -99,9 +99,9 @@
         missing:'Bado inakosekana:',
         m_name:'jina kamili (majina mawili au matatu)', m_phone:'simu', m_contact:'WhatsApp au barua pepe ya kuwasiliana', m_residence:'unapoishi sasa',
         m_birth:'ulipozaliwa', m_grew:'ulipokulia', m_origin:'asili ya familia (au chagua “haihusiki”)', m_lang:'lugha moja angalau pamoja na kiwango',
-        m_edu:'elimu (kwa msimamizi)', m_prof:'kazi (kwa msimamizi)',
-        s_contact:'Mawasiliano', full_name:'Jina kamili', full_name_h:'Majina mawili au matatu, kama yalivyo kwenye kitambulisho.',
-        phone:'Simu', phone_h:'Nambari ya simu, mfano +255…', whatsapp:'WhatsApp', whatsapp_h:'Mahali rahisi pa kukupata. Jaza WhatsApp au barua pepe, angalau kimoja.',
+        m_edu:'elimu', m_prof:'kazi',
+        s_contact:'Mawasiliano', s_basic:'Taarifa za msingi', s_team:'Kwa wazungumzaji na wasimamizi', birth_date:'Tarehe ya kuzaliwa', gender:'Jinsia', female:'Mwanamke', male:'Mwanaume', country:'Nchi unayotoka', m_gender:'jinsia', m_bdate:'tarehe ya kuzaliwa', m_country:'nchi', m_whatsapp:'WhatsApp', m_email:'barua pepe ya kuwasiliana', team_open:'Nataka kuwa mzungumzaji au msimamizi', full_name:'Jina kamili', full_name_h:'Majina mawili au matatu, kama yalivyo kwenye kitambulisho.',
+        phone:'Simu', phone_h:'Nambari ya simu, mfano +255…', whatsapp:'WhatsApp', whatsapp_h:'Mahali rahisi pa kukupata.',
         contact_email:'Barua pepe ya kuwasiliana',
         s_places:'Mahali', residence:'Unaishi wapi sasa', birth_place:'Ulizaliwa wapi', grew_up:'Ulikulia wapi',
         s_roots:'Asili ya familia', roots_h:'Watu au kabila ambalo familia yako inatoka (Tanzania: kabila). Andika upande wa mama na wa baba. Ongeza mistari mingi upendavyo, na ueleze ukaribu: mama, baba, bibi, babu…',
@@ -111,7 +111,7 @@
         lang_ph:'Lugha', level_ph:'Kiwango', add_lang:'+ Ongeza lugha', learned:'Nilijifunza wapi:',
         lv_none:'Sijui', lv_few_words:'Maneno machache', lv_understand:'Naelewa lakini sisemi', lv_speak_some:'Nasema kidogo', lv_speak_well:'Nasema vizuri', lv_native:'Mzungumzaji kamili (asili)',
         lf_family:'familia', lf_community:'kijiji / jamii', lf_school:'shuleni', lf_lived:'niliishi huko', lf_self:'nilijifunza mwenyewe', lf_other:'kwingine',
-        s_work:'Elimu na kazi', work_h:'Hiari. Kwa anayeomba kuwa msimamizi ni lazima.', education:'Kiwango cha elimu', profession:'Kazi / taaluma',
+        s_work:'Elimu na kazi', work_h:'Ni lazima kwa wazungumzaji na wasimamizi.', education:'Kiwango cha elimu', profession:'Kazi / taaluma',
         save:'Hifadhi', saved:'Imehifadhiwa', edit:'Hariri', cancel:'Ghairi', err:'Hitilafu: ',
         game_title:'Mchezo', game_none:'Bado hujacheza.', game_lessons:'masomo yaliyokamilika', game_hero:'Shujaa wako:',
         roles_title:'Majukumu yangu', no_roles:'Kwa sasa una jukumu la mwanafunzi tu.',
@@ -132,9 +132,9 @@
         missing:'Still missing:',
         m_name:'full name (two or three names)', m_phone:'phone', m_contact:'WhatsApp or contact email', m_residence:'where you live now',
         m_birth:'where you were born', m_grew:'where you grew up', m_origin:'family origins (or tick “not applicable”)', m_lang:'at least one language with a level',
-        m_edu:'education (for moderators)', m_prof:'profession (for moderators)',
-        s_contact:'Contact', full_name:'Full name', full_name_h:'Two or three names, as on your ID.',
-        phone:'Phone', phone_h:'Phone number, e.g. +255…', whatsapp:'WhatsApp', whatsapp_h:'Where it is easiest to reach you. Fill WhatsApp or email, at least one.',
+        m_edu:'education', m_prof:'profession',
+        s_contact:'Contact', s_basic:'Basic details', s_team:'For speakers and moderators', birth_date:'Date of birth', gender:'Gender', female:'Female', male:'Male', country:'Country you come from', m_gender:'gender', m_bdate:'date of birth', m_country:'country', m_whatsapp:'WhatsApp', m_email:'contact email', team_open:'I want to be a speaker or moderator', full_name:'Full name', full_name_h:'Two or three names, as on your ID.',
+        phone:'Phone', phone_h:'Phone number, e.g. +255…', whatsapp:'WhatsApp', whatsapp_h:'Where it is easiest to reach you.',
         contact_email:'Contact email',
         s_places:'Places', residence:'Where do you live now', birth_place:'Where were you born', grew_up:'Where did you grow up',
         s_roots:'Family origins', roots_h:'The people or tribe your family comes from (in Tanzania: the tribe). Write the mother’s side and the father’s side. Add as many rows as you like and say how close: mother, father, grandmother, grandfather…',
@@ -144,7 +144,7 @@
         lang_ph:'Language', level_ph:'Level', add_lang:'+ Add language', learned:'Where I learned it:',
         lv_none:'I don’t know it', lv_few_words:'A few words', lv_understand:'I understand but don’t speak', lv_speak_some:'I speak a little', lv_speak_well:'I speak well', lv_native:'Fully native',
         lf_family:'family', lf_community:'village / community', lf_school:'school', lf_lived:'lived there', lf_self:'self-taught', lf_other:'other',
-        s_work:'Education and work', work_h:'Optional. Required if you apply to be a moderator.', education:'Level of education', profession:'Profession / occupation',
+        s_work:'Education and work', work_h:'Required for speakers and moderators.', education:'Level of education', profession:'Profession / occupation',
         save:'Save', saved:'Saved', edit:'Edit', cancel:'Cancel', err:'Error: ',
         game_title:'Game', game_none:'You have not played yet.', game_lessons:'lessons finished', game_hero:'Your hero:',
         roles_title:'My roles', no_roles:'You are a learner only for now.',
@@ -163,7 +163,7 @@
     const t = k => i18n[lang][k]
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]))
 
-    let user = null, languages = [], roles = [], M = null, editing = true, snap = '', hasSaved = false, game = { hero: '', list: [] }     // M = editable model
+    let user = null, languages = [], roles = [], M = null, teamOpen = false, editing = true, snap = '', hasSaved = false, game = { hero: '', list: [] }     // M = editable model
 
     window.setLang = function(l) {
       lang = l
@@ -177,23 +177,34 @@
     window.handleSignOut = async () => { await signOut(); location.href = '../index.html' }
 
     // ── completeness (the database repeats this check when a role is requested) ──
-    function missing(needWork) {
+    // Everybody (players too): name, gender, age, country, languages.
+    function missingBasic() {
       const m = []
       if (M.full_name.trim().split(/\s+/).filter(Boolean).length < 2) m.push('m_name')
+      if (!M.gender) m.push('m_gender')
+      if (!M.birth_date) m.push('m_bdate')
+      if (!M.country.trim()) m.push('m_country')
+      if (!M.langs.some(l => l.language.trim() && l.level)) m.push('m_lang')
+      return m
+    }
+    // The team (speakers and moderators) also: every way to reach them, origins, education, profession.
+    function missingTeam() {
+      const m = []
       if (!M.phone.trim()) m.push('m_phone')
-      if (!M.whatsapp.trim() && !M.contact_email.trim()) m.push('m_contact')
+      if (!M.whatsapp.trim()) m.push('m_whatsapp')
+      if (!M.contact_email.trim()) m.push('m_email')
       if (!M.residence.trim()) m.push('m_residence')
       if (!M.birth_place.trim()) m.push('m_birth')
       if (!M.grew_up.trim()) m.push('m_grew')
       const hasOrigin = M.origins.mother.concat(M.origins.father).some(o => o.people.trim())
       if (!M.origin_na && !hasOrigin) m.push('m_origin')
-      if (!M.langs.some(l => l.language.trim() && l.level)) m.push('m_lang')
-      if (needWork) {
-        if (!M.education.trim()) m.push('m_edu')
-        if (!M.profession.trim()) m.push('m_prof')
-      }
+      if (!M.education.trim()) m.push('m_edu')
+      if (!M.profession.trim()) m.push('m_prof')
       return m
     }
+    const missing = () => missingBasic().concat(missingTeam())
+    const inTeam = () => roles.some(r => (r.role === 'contributor' || r.role === 'moderator') && r.language_id !== '*')
+    const teamShown = () => inTeam() || teamOpen
 
     async function init() {
       user = await getUser()
@@ -225,6 +236,7 @@
         full_name: pr.full_name || user.user_metadata?.full_name || '', phone: pr.phone || user.user_metadata?.phone || '',
         whatsapp: pr.whatsapp || '', contact_email: pr.contact_email || '',
         residence: pr.residence || '', birth_place: pr.birth_place || '', grew_up: pr.grew_up || '',
+        birth_date: pr.birth_date || '', gender: pr.gender || '', country: pr.country || '',
         education: pr.education || '', profession: pr.profession || '', photo_url: pr.photo_url || '', origin_na: !!pr.origin_na,
         origins: { mother: [], father: [] },
         langs: (l.data || []).map(x => ({ language: x.language, level: x.level, learned_from: x.learned_from || [] }))
@@ -288,11 +300,22 @@
         <div class="card" id="aboutCard">
           <div class="card__title">${t('about')}</div>
 
-          <div class="sub" style="margin-top:0">${t('s_contact')}</div>
+          <div class="sub" style="margin-top:0">${t('s_basic')}</div>
           ${fld('full_name', 'full_name', 'full_name_h', 'text', true)}
-          <div class="grid2">${fld('phone', 'phone', 'phone_h', 'tel', true)}${fld('whatsapp', 'whatsapp', '', 'text')}</div>
-          ${fld('contact_email', 'contact_email', 'whatsapp_h', 'email')}
+          <div class="grid2"><div class="fld"><label>${t('gender')} <span class="req">*</span></label>
+            <select data-f="gender"><option value=""></option><option value="female" ${M.gender === 'female' ? 'selected' : ''}>${t('female')}</option><option value="male" ${M.gender === 'male' ? 'selected' : ''}>${t('male')}</option></select></div>
+            ${fld('birth_date', 'birth_date', '', 'date', true)}</div>
+          ${fld('country', 'country', '', 'text', true)}
+          <div class="sub">${t('s_langs')} <span class="req">*</span></div>
+          <div class="hint" style="margin-bottom:8px">${t('langs_h')}</div>
+          ${langRows()}
+          <button class="btn btn--ghost btn--sm" id="addLang">${t('add_lang')}</button>
 
+          ${teamShown() ? `
+          <div class="sub">${t('s_team')}</div>
+          <div class="sub">${t('s_contact')}</div>
+          <div class="grid2">${fld('phone', 'phone', 'phone_h', 'tel', true)}${fld('whatsapp', 'whatsapp', 'whatsapp_h', 'text', true)}</div>
+          ${fld('contact_email', 'contact_email', '', 'email', true)}
           <div class="sub">${t('s_places')}</div>
           ${fld('residence', 'residence', '', 'text', true)}
           <div class="grid2">${fld('birth_place', 'birth_place', '', 'text', true)}${fld('grew_up', 'grew_up', '', 'text', true)}</div>
@@ -305,14 +328,10 @@
           <button class="btn btn--ghost btn--sm" data-oadd="father" ${M.origin_na ? 'disabled' : ''}>${t('add_row')}</button>
           <label class="check1"><input type="checkbox" id="originNa" ${M.origin_na ? 'checked' : ''}> ${t('na')}</label>
 
-          <div class="sub">${t('s_langs')} <span class="req">*</span></div>
-          <div class="hint" style="margin-bottom:8px">${t('langs_h')}</div>
-          ${langRows()}
-          <button class="btn btn--ghost btn--sm" id="addLang">${t('add_lang')}</button>
-
           <div class="sub">${t('s_work')}</div>
           <div class="hint" style="margin-bottom:8px">${t('work_h')}</div>
-          <div class="grid2">${fld('education', 'education', '', 'text')}${fld('profession', 'profession', '', 'text')}</div>
+          <div class="grid2">${fld('education', 'education', '', 'text', true)}${fld('profession', 'profession', '', 'text', true)}</div>
+          ` : `<p><button class="btn btn--ghost btn--sm" id="teamBtn">${t('team_open')}</button></p>`}
 
           <div class="savebar"><button class="btn btn--terracotta" id="saveBtn">${t('save')}</button>${hasSaved ? `<button class="btn btn--ghost" id="cancelBtn">${t('cancel')}</button>` : ''}<span class="okmsg" id="saveMsg"></span></div>
         </div>
@@ -326,8 +345,14 @@
         `<div style="margin-bottom:6px"><b>${esc(l.language)}</b> · ${esc(t('lv_' + l.level))}${l.learned_from.length ? `<div class="hint">${esc(t('learned'))} ${l.learned_from.map(v => esc(t('lf_' + v))).join(', ')}</div>` : ''}</div>`).join('')
       return `<div class="card" id="aboutCard">
         <div class="card__title" style="display:flex;justify-content:space-between;align-items:center"><span>${t('about')}</span><button class="btn btn--secondary btn--sm" id="editBtn" style="text-transform:none;letter-spacing:0">${t('edit')}</button></div>
-        <div class="sub" style="margin-top:0">${t('s_contact')}</div>
+        <div class="sub" style="margin-top:0">${t('s_basic')}</div>
         ${row('full_name', M.full_name)}
+        <div class="grid2">${row('gender', M.gender ? t(M.gender) : '')}${row('birth_date', M.birth_date)}</div>
+        ${row('country', M.country)}
+        <div class="sub">${t('s_langs')}</div>
+        ${langs || '<span class="hint">—</span>'}
+        ${teamShown() ? `
+        <div class="sub">${t('s_contact')}</div>
         <div class="grid2">${row('phone', M.phone)}${row('whatsapp', M.whatsapp)}</div>
         ${row('contact_email', M.contact_email)}
         <div class="sub">${t('s_places')}</div>
@@ -335,10 +360,8 @@
         <div class="grid2">${row('birth_place', M.birth_place)}${row('grew_up', M.grew_up)}</div>
         <div class="sub">${t('s_roots')}</div>
         ${M.origin_na ? `<div class="hint">${t('na')}</div>` : row('mother_side', side('mother')) + row('father_side', side('father'))}
-        <div class="sub">${t('s_langs')}</div>
-        ${langs || '<span class="hint">—</span>'}
         <div class="sub">${t('s_work')}</div>
-        <div class="grid2">${row('education', M.education)}${row('profession', M.profession)}</div>
+        <div class="grid2">${row('education', M.education)}${row('profession', M.profession)}</div>` : ''}
         ${M.saved_msg ? `<div class="okmsg" style="margin:0">${M.saved_msg}</div>` : ''}
       </div>`
     }
@@ -356,10 +379,10 @@
     }
 
     function render() {
-      const miss = missing(false)
+      const miss = teamShown() ? missing() : missingBasic()
       const hasApproved = roles.some(r => r.role !== 'learner' && r.status === 'approved' && r.language_id !== '*')
       const opts = languages.map(l => `<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('')
-      const canRequest = missing(false).length === 0
+      const canRequest = missing().length === 0
       document.getElementById('mainContainer').innerHTML = `
         <div class="profile-header">
           <div id="avatarBox">${avatarHtml({ full_name: M.full_name, photo_url: M.photo_url }, true)}</div>
@@ -387,7 +410,7 @@
         <div class="req-card">
           <div class="card__title">${t('request_title')}</div>
           <p class="hint" style="margin-bottom:var(--space-md)">${t('request_text')}</p>
-          ${canRequest ? '' : `<div class="banner banner--warn">${t('blocked')}</div>`}
+          ${canRequest ? '' : `<div class="banner banner--warn">${t('blocked')}</div><p><button class="btn btn--secondary btn--sm" id="teamBtn2">${t('team_open')}</button></p>`}
           <div id="requestForm" style="${canRequest ? '' : 'opacity:.5;pointer-events:none'}">
             <div class="fld"><label>${t('request_role_label')}</label>
               <select id="reqRole"><option value="contributor">${esc(t('opt_contributor'))}</option><option value="moderator">${esc(t('opt_moderator'))}</option></select></div>
@@ -420,6 +443,7 @@
         else if (b.dataset.orm) { M.origins[b.dataset.orm].splice(+b.dataset.i, 1); if (!M.origins[b.dataset.orm].length) M.origins[b.dataset.orm].push({ people: '', closeness: '' }); render() }
         else if (b.id === 'addLang') { M.langs.push({ language: '', level: '', learned_from: [] }); render() }
         else if (b.dataset.lrm) { M.langs.splice(+b.dataset.lrm, 1); if (!M.langs.length) M.langs.push({ language: '', level: '', learned_from: [] }); render() }
+        else if (b.id === 'teamBtn' || b.id === 'teamBtn2') { teamOpen = true; editing = true; render(); if (b.id === 'teamBtn2') document.getElementById('aboutCard').scrollIntoView() }
         else if (b.id === 'saveBtn') save()
         else if (b.id === 'editBtn') { M.saved_msg = ''; editing = true; render() }
         else if (b.id === 'cancelBtn') { M = JSON.parse(snap); editing = false; render() }
@@ -437,7 +461,8 @@
         const { error } = await supabase.from('profiles').update({
           full_name: clean(M.full_name), phone: clean(M.phone), whatsapp: clean(M.whatsapp), contact_email: clean(M.contact_email),
           residence: clean(M.residence), birth_place: clean(M.birth_place), grew_up: clean(M.grew_up),
-          education: clean(M.education), profession: clean(M.profession), origin_na: M.origin_na
+          education: clean(M.education), profession: clean(M.profession), origin_na: M.origin_na,
+          birth_date: M.birth_date || null, gender: M.gender || null, country: clean(M.country) || null
         }).eq('id', user.id)
         if (error) throw error
         let r = await supabase.from('profile_origins').delete().eq('user_id', user.id); if (r.error) throw r.error
@@ -457,7 +482,7 @@
     async function requestRole() {
       const msg = document.getElementById('reqMsg')
       const role = document.getElementById('reqRole').value
-      const need = missing(role === 'moderator')
+      const need = missing()
       if (need.length) { msg.textContent = t('missing') + ' ' + need.map(k => t(k)).join(', '); return }
       const { error } = await supabase.from('user_roles').upsert({
         user_id: user.id, language_id: document.getElementById('reqLang').value, role, status: 'pending',

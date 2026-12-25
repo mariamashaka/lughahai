@@ -117,7 +117,7 @@
         <div class="form-section-title">Personal / Kibinafsi</div>
         <div class="form-grid-3">
           <div class="form-group">
-            <label class="form-label">Gender / Jinsia</label>
+            <label class="form-label">Gender / Jinsia <span style="color:var(--terracotta)">*</span></label>
             <select class="form-select" id="f_gender">
               <option value="">—</option>
               <option value="female">Mwanamke / Female</option>
@@ -126,16 +126,32 @@
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label">Date of birth / Tarehe ya kuzaliwa</label>
+            <label class="form-label">Date of birth / Tarehe ya kuzaliwa <span style="color:var(--terracotta)">*</span></label>
             <input type="date" class="form-input" id="f_dob" />
           </div>
           <div class="form-group">
-            <label class="form-label">Phone / Simu</label>
+            <label class="form-label">Phone / Simu <span style="color:var(--terracotta)">*</span></label>
             <input type="text" class="form-input" id="f_phone" placeholder="+255..." />
           </div>
           <div class="form-group">
             <label class="form-label">Current location / Anaishi wapi sasa</label>
             <input type="text" class="form-input" id="f_location" placeholder="Dodoma" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp <span style="color:var(--terracotta)">*</span></label>
+            <input type="tel" class="form-input" id="f_whatsapp" placeholder="+255..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email <span style="color:var(--terracotta)">*</span></label>
+            <input type="email" class="form-input" id="f_email" placeholder="jina@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Education / Elimu <span style="color:var(--terracotta)">*</span></label>
+            <input type="text" class="form-input" id="f_edu" placeholder="Darasa la 7, Kidato cha 4, Chuo kikuu..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Profession / Kazi <span style="color:var(--terracotta)">*</span></label>
+            <input type="text" class="form-input" id="f_prof" placeholder="Mkulima, Daktari..." />
           </div>
         </div>
 
@@ -201,6 +217,14 @@
             <select class="form-select" id="f_tech">
               <option value="false">Hapana / No</option>
               <option value="true">Ndiyo / Yes</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Easy to work with? / Ni rahisi kufanya kazi naye?</label>
+            <select class="form-select" id="f_easy">
+              <option value="">—</option>
+              <option value="true">Ndiyo / Yes</option>
+              <option value="false">Hapana / No</option>
             </select>
           </div>
           <div class="form-group form-full">
@@ -347,7 +371,7 @@ window.loadSpeakers = async function() {
 
 function clearForm() {
   document.getElementById('f_id').value = '';
-  ['f_name','f_phone','f_location','f_tribe_mother','f_tribe_father','f_birthplace','f_raised','f_source','f_dialect','f_notes','f_stop'].forEach(id => document.getElementById(id).value = '');
+  ['f_name','f_phone','f_location','f_tribe_mother','f_tribe_father','f_birthplace','f_raised','f_source','f_dialect','f_notes','f_stop','f_whatsapp','f_email','f_edu','f_prof','f_easy'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('f_gender').value = '';
   document.getElementById('f_dob').value = '';
   document.getElementById('f_assistant').value = '';
@@ -392,6 +416,11 @@ window.editSpeaker = async function(id) {
   document.getElementById('f_raised').value = s.raised_in || '';
   document.getElementById('f_source').value = s.language_source || '';
   document.getElementById('f_dialect').value = s.dialect || '';
+  document.getElementById('f_whatsapp').value = s.whatsapp || '';
+  document.getElementById('f_email').value = s.contact_email || '';
+  document.getElementById('f_edu').value = s.education || '';
+  document.getElementById('f_prof').value = s.profession || '';
+  document.getElementById('f_easy').value = s.easy_to_work_with == null ? '' : String(s.easy_to_work_with);
   document.getElementById('f_assistant').value = s.assistant_user_id || '';
   document.getElementById('f_payment').value = s.payment_status || 'unpaid';
   document.getElementById('f_quality').value = s.work_quality || '';
@@ -433,7 +462,14 @@ window.saveSpeaker = async function() {
     needs_tech_help: document.getElementById('f_tech').value === 'true',
     notes: document.getElementById('f_notes').value || null,
     stop_reason: document.getElementById('f_stop').value || null,
+    whatsapp: document.getElementById('f_whatsapp').value.trim() || null,
+    contact_email: document.getElementById('f_email').value.trim() || null,
+    education: document.getElementById('f_edu').value.trim() || null,
+    profession: document.getElementById('f_prof').value.trim() || null,
+    easy_to_work_with: document.getElementById('f_easy').value === '' ? null : document.getElementById('f_easy').value === 'true',
   };
+  const lacking = [['gender','Jinsia / Gender'],['date_of_birth','Tarehe ya kuzaliwa / Birth date'],['phone','Simu / Phone'],['whatsapp','WhatsApp'],['contact_email','Email'],['education','Elimu / Education'],['profession','Kazi / Profession']].filter(([k]) => !payload[k]).map(x => x[1]);
+  if (lacking.length && !confirm('Bado inakosekana / Still missing:\n' + lacking.join('\n') + '\n\nHifadhi hivyo hivyo? / Save anyway?')) return;
   const editId = document.getElementById('f_id').value;
   const wanted = [...document.querySelectorAll('#f_roles_checks input:checked')].map(cb => cb.value);
   const taken = wanted.filter(r => allVoices.some(v => v.hero_role === r && v.speaker_id !== editId && langs.includes(v.language_id)));
