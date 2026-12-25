@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lugha Hai — Admin · Malipo</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="admin.css"/>
+  <style>
+    .lang-switcher{display:flex;align-items:center;background:var(--cream-dark);border-radius:var(--radius-xl);padding:3px;gap:2px}
+    .lang-switcher__btn{padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.9rem;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all var(--transition)}
+    .lang-switcher__btn.active{background:var(--white);color:var(--green-deep);box-shadow:0 1px 4px var(--shadow-warm)}
+    .admin-layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 65px)}
+    .admin-sidebar{background:var(--green-deep);padding:var(--space-lg) 0;position:sticky;top:65px;height:calc(100vh - 65px);overflow-y:auto}
+    .admin-sidebar__section{padding:var(--space-sm) var(--space-lg);font-size:0.875rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-pale);margin-top:var(--space-md)}
+    .admin-nav-link{display:flex;align-items:center;gap:var(--space-md);padding:var(--space-sm) var(--space-lg);font-size:0.95rem;color:var(--green-pale);transition:all var(--transition);cursor:pointer;border-left:3px solid transparent;text-decoration:none}
+    .admin-nav-link:hover{background:rgba(255,255,255,0.06);color:var(--cream)}
+    .admin-nav-link.active{background:rgba(255,255,255,0.10);color:var(--cream);border-left-color:var(--terracotta)}
+    .admin-nav-link__icon{font-size:1rem;width:20px;text-align:center}
+    .admin-content{padding:var(--space-xl);background:var(--cream);min-width:0}
+    .admin-page-title{font-size:1.4rem;font-weight:600;color:var(--green-deep);margin-bottom:var(--space-md)}
+    .loading-state{text-align:center;padding:var(--space-2xl);color:var(--text-muted)}
+    .hidden{display:none!important}
+
+    /* language buttons */
+    .lang-bar{display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-bottom:var(--space-lg)}
+    .lang-pick{padding:6px 16px;border-radius:99px;border:1px solid var(--cream-border);background:var(--white);color:var(--green-deep);font-size:0.95rem;cursor:pointer}
+    .lang-pick:hover{border-color:var(--green-soft)}
+    .lang-pick.active{background:var(--green-deep);color:var(--cream);border-color:var(--green-deep)}
+
+    /* matrix */
+    .matrix-block{margin-bottom:var(--space-2xl)}
+    .matrix-title{font-size:1.15rem;font-weight:600;color:var(--green-deep);margin-bottom:var(--space-sm)}
+    .matrix-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-lg);box-shadow:0 2px 8px var(--shadow-warm)}
+    table.matrix{border-collapse:separate;border-spacing:0;font-size:0.9rem;min-width:100%}
+    table.matrix th,table.matrix td{border-right:1px solid var(--cream-border);border-bottom:1px solid var(--cream-border);padding:6px 8px;vertical-align:top;text-align:left;min-width:128px}
+    table.matrix thead th{background:var(--cream-dark);color:var(--green-deep);font-weight:600;vertical-align:middle}
+    table.matrix thead tr.group th{text-align:center;font-size:0.875rem;letter-spacing:0.08em;text-transform:uppercase}
+    table.matrix th.nocontent{opacity:0.45;font-weight:400}
+    table.matrix .first{position:sticky;left:0;z-index:2;min-width:150px;max-width:190px;background:var(--white);font-weight:600;color:var(--green-deep)}
+    table.matrix thead .first{background:var(--cream-dark);z-index:3}
+    table.matrix tr.sect td{background:var(--cream);font-size:0.875rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);font-weight:600;padding:4px 8px}
+    table.matrix tr.sect td.first{background:var(--cream)}
+    table.matrix td.vacant{background:#e57373;color:#fff}
+    table.matrix td.cell{cursor:default}
+    table.matrix td.cell.has{cursor:pointer}
+    table.matrix td.cell.has:hover{outline:2px solid var(--green-soft);outline-offset:-2px}
+    table.matrix td.cell.alldone{background:#d7efd9}
+    .ln{line-height:1.45;white-space:nowrap;color:#111}
+    .ln.ok{color:#1b5e20;font-weight:600}
+    .ln.bad{color:#c62828;font-weight:600}
+    .orphans{margin-top:var(--space-sm);font-size:0.9rem;color:#c62828}
+    .legend{font-size:0.9rem;color:var(--text-muted);margin-bottom:var(--space-lg);line-height:1.6}
+
+    /* payment dialog */
+    .modal-back{position:fixed;inset:0;background:rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center;z-index:100;padding:var(--space-md)}
+    .modal{background:var(--white);border-radius:var(--radius-lg);padding:var(--space-lg);width:100%;max-width:380px;box-shadow:0 12px 40px rgba(0,0,0,0.25)}
+    .modal h3{margin:0 0 var(--space-xs);color:var(--green-deep);font-size:1.05rem}
+    .modal .sub{font-size:0.9rem;color:var(--text-muted);margin-bottom:var(--space-md)}
+    .modal label{display:block;font-size:0.9rem;color:var(--text-muted);margin:var(--space-sm) 0 2px}
+    .modal input,.modal select,.modal textarea{width:100%;padding:8px;border:1px solid var(--cream-border);border-radius:var(--radius-sm,6px);font:inherit;font-size:0.9rem;box-sizing:border-box}
+    .modal .row{display:flex;gap:var(--space-sm);justify-content:flex-end;margin-top:var(--space-md)}
+    @media(max-width:900px){.admin-layout{grid-template-columns:1fr}.admin-sidebar{position:static;height:auto}}
+
+    .sum{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--space-lg)}
+    .sum div,.fig div{background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-lg);padding:8px 14px;font-size:.85rem;color:var(--text-muted)}
+    .sum b,.fig b{display:block;font-size:1.1rem;color:var(--green-deep);white-space:nowrap}
+    .fig{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+    .fig div{padding:6px 8px}
+    .fig b,.sum b.due{font-size:1rem}
+    b.due{color:#c62828!important}
+    .person{background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-lg);padding:14px;margin-bottom:var(--space-md);max-width:640px}
+    .person h3{margin:0;color:var(--green-deep);font-size:1.1rem}
+    .person h4{margin:12px 0 4px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+    .row-l{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--cream-border);font-size:.92rem}
+    .row-l b{white-space:nowrap}
+    .row-l small{display:block;color:var(--text-muted)}
+    .row-l label{display:block;font-size:.85rem;margin-top:2px}
+    .del{border:none;background:none;color:#c62828;cursor:pointer;font-size:.8rem;padding:0}
+    .free{font-size:.85rem;color:var(--text-muted)}
+    details.add{margin-top:10px}
+    details.add summary{cursor:pointer;font-weight:600;color:var(--terracotta)}
+    details.add input{width:100%;box-sizing:border-box;padding:8px;margin:2px 0 8px;border:1px solid var(--cream-border);border-radius:6px;font:inherit}
+    details.add label{font-size:.85rem;color:var(--text-muted)}
+  </style>
+</head>
+<body class="site admin">
+
+<nav class="nav">
+  <div class="container" style="max-width:100%;padding:0 var(--space-lg);">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__logo">Lugha <span>Hai</span></a>
+      <div style="display:flex;align-items:center;gap:var(--space-md);">
+        <span style="font-size:0.9rem;color:var(--text-muted);">Msimamizi Mkuu</span>
+        <div class="lang-switcher">
+          <button class="lang-switcher__btn" id="btn-sw">SW</button>
+          <button class="lang-switcher__btn" id="btn-en">EN</button>
+        </div>
+        <a href="../auth/login.html" class="btn btn--ghost btn--sm">Toka</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="admin-layout">
+  <div class="admin-sidebar">
+    <div class="admin-sidebar__section">MUHTASARI</div>
+    <a href="index.html" class="admin-nav-link"><span class="admin-nav-link__icon">📊</span><span>Dashibodi</span></a>
+    <a href="accounting.html" class="admin-nav-link"><span class="admin-nav-link__icon">📋</span><span>Uhasibu</span></a>
+    <a href="payments.html" class="admin-nav-link active"><span class="admin-nav-link__icon">💰</span><span>Malipo</span></a>
+    <div class="admin-sidebar__section">MAUDHUI</div>
+    <a href="languages.html" class="admin-nav-link"><span class="admin-nav-link__icon">🌍</span><span>Lugha</span></a>
+    <a href="users.html" class="admin-nav-link"><span class="admin-nav-link__icon">👥</span><span>Watumiaji</span></a>
+    <a href="speakers.html" class="admin-nav-link"><span class="admin-nav-link__icon">🎙️</span><span>Wasemaji</span></a>
+    <a href="topics.html" class="admin-nav-link"><span class="admin-nav-link__icon">📚</span><span>Mada na Bei</span></a>
+    <a href="moderation.html" class="admin-nav-link"><span class="admin-nav-link__icon">✅</span><span>Ukaguzi</span></a>
+      <a href="disputes.html" class="admin-nav-link"><span class="admin-nav-link__icon">⚠️</span><span>Pingamizi</span></a>
+    <div class="admin-sidebar__section">DATA</div>
+    <a href="export.html" class="admin-nav-link"><span class="admin-nav-link__icon">⬇️</span><span>Hamisha data</span></a>
+    <div style="padding:var(--space-lg);"><a href="../index.html" style="font-size:0.9rem;color:var(--green-pale);">← Angalia tovuti</a></div>
+  </div>
+
+    <div class="admin-content">
+    <div class="admin-page-title" id="pageTitle">💰</div>
+    <div id="app"><div class="loading-state">…</div></div>
+  </div>
+</div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase = createClient(
+  'https://geogbanccumdcaymhkdb.supabase.co',
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdlb2diYW5jY3VtZGNheW1oa2RiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0MDk4MjgsImV4cCI6MjA5MTk4NTgyOH0.BL1np5CpfddNE_S7x_bmHBqTHG-L7xn8PE5Jk3XIUx0'
+);
+
+// Rates. Moderator questions take their price from the question files.
+const GAME_PER_PHRASE = 100      // speaker, game phrases
+const CHECK_PER_PHRASE = 70      // moderator, checking one phrase
+const FREE = ['a9683ec7-5361-4729-9cee-4137807e587f']   // Chacha records without pay
+
+const I18N = {
+  sw: { title:'💰 Malipo', earned:'Kazi iliyofanyika', paid:'Umelipa', due:'Imebaki', over:'Umelipa zaidi', back:'Umerudishiwa', notBack:'Bado kurudishiwa',
+    work:'Kazi', pays:'Malipo yaliyofanyika', none:'Bado hakuna', add:'+ Ongeza malipo', amount:'Kiasi (TZS)', date:'Tarehe', method:'Njia', ref:'Namba ya muamala', note:'Maelezo',
+    save:'Hifadhi malipo', reimb:'Nimerudishiwa pesa hizi', del:'Futa', delAsk:'Futa malipo haya?', phrases:'vishazi', questions:'maswali', checks:'ukaguzi', est:'makadirio: sehemu ya mada',
+    free:'Anarekodi bila malipo', err:'Hitilafu', badAmount:'Andika kiasi', same:'Malipo ya kiasi hiki kwa tarehe hii yapo tayari. Uongeze tena?', loading:'Inapakia…', mod:'Maswali ya msimamizi' },
+  en: { title:'💰 Payments', earned:'Work done', paid:'You paid', due:'Still to pay', over:'Overpaid', back:'Returned to you', notBack:'Not yet returned',
+    work:'Work', pays:'Payments made', none:'None yet', add:'+ Add a payment', amount:'Amount (TZS)', date:'Date', method:'Method', ref:'Transaction number', note:'Note',
+    save:'Save payment', reimb:'This money was returned to me', del:'Delete', delAsk:'Delete this payment?', phrases:'phrases', questions:'questions', checks:'checks', est:'estimate: part of a topic',
+    free:'Records without pay', err:'Error', badAmount:'Enter the amount', same:'A payment of this amount on this date already exists. Add it again?', loading:'Loading…', mod:'Moderator questions' }
+}
+let lang = 'sw'
+try { const s = localStorage.getItem('lh_lang'); if (s && I18N[s]) lang = s } catch (e) {}
+const t = k => I18N[lang][k]
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]))
+const money = n => 'TZS ' + Number(n).toLocaleString('en-US')
+const dar = ts => new Intl.DateTimeFormat('en-CA', { timeZone:'Africa/Dar_es_Salaam' }).format(ts ? new Date(ts) : new Date())
+const day = d => d ? d.slice(8, 10) + '.' + d.slice(5, 7) + '.' + d.slice(0, 4) : ''
+
+let PEOPLE = [], PAYS = []
+
+async function fetchAll(table, cols) {
+  const out = []
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await supabase.from(table).select(cols).order('id').range(from, from + 999)
+    if (error) throw error
+    out.push(...data)
+    if (data.length < 1000) return out
+  }
+}
+const json = async p => (await fetch('../' + p)).json()
+
+async function loadWork() {
+  const [index, topicList, spk, subs, resp, ans, mods] = await Promise.all([
+    json('data/index.json'), json('data/topics.json'),
+    fetchAll('speakers', 'id, full_name, user_id'),
+    fetchAll('submissions', 'id, user_id, language_id, topic_id, speaker_id'),
+    fetchAll('phrase_responses', 'id, submission_id, phrase_id, translation, audio_url, updated_at'),
+    fetchAll('moderator_answers', 'id, moderator_id, speaker_id, language_id, topic_id, question_id, choice, finished, updated_at'),
+    fetchAll('moderations', 'id, submission_id, moderator_id, phrase_id, created_at')
+  ])
+  const topics = {}
+  await Promise.all(index.map(async e => {
+    try {
+      const d = await json(e.path), ids = new Set()
+      ;(d.blocks || []).forEach(b => (b.phrases || []).forEach(p => { if (!p.covered_by) ids.add(p.id) }))
+      const meta = (topicList.topics || []).find(x => x.id === e.id)
+      const name = e.name || d.name || meta?.name
+      topics[e.id] = { ids, game: !!e.role, price: d.payment_tzs || meta?.payment_tzs || 0, name }
+    } catch (err) {}
+  }))
+  const qfiles = {}
+  await Promise.all([...new Set(ans.map(a => a.topic_id))].map(async id => { qfiles[id] = await json(`data/moderator-questions/${id}.json`) }))
+  const nameOf = id => { const n = topics[id]?.name; return (typeof n === 'string' ? n : n?.[lang] || n?.sw) || id }
+
+  const people = new Map(spk.map(s => [s.id, { ...s, lines: [] }]))
+  const byUser = new Map(spk.filter(s => s.user_id).map(s => [s.user_id, s.id]))
+  const subById = new Map(subs.map(s => [s.id, s]))
+  const groups = new Map()
+  const add = (who, key, info, item, at) => {
+    if (!people.has(who)) return
+    const k = who + '|' + key
+    if (!groups.has(k)) groups.set(k, { who, ...info, items: new Map(), at: '' })
+    const g = groups.get(k)
+    g.items.set(item[0], item[1])
+    if (at && at > g.at) g.at = at
+  }
+  resp.forEach(r => {
+    const s = subById.get(r.submission_id), tp = s && topics[s.topic_id]
+    if (!tp || !tp.ids.has(r.phrase_id) || !(r.translation || '').trim() || !r.audio_url) return
+    add(s.speaker_id || byUser.get(s.user_id), `p|${s.language_id}|${s.topic_id}`, { kind:'phrases', lang: s.language_id, topic: s.topic_id }, [r.phrase_id, 1], r.updated_at)
+  })
+  ans.forEach(a => {
+    if (a.question_id === '*' || !a.finished || a.choice === 'unsure') return
+    const q = (qfiles[a.topic_id]?.questions || []).find(x => x.id === a.question_id)
+    if (!q) return
+    add(a.speaker_id || byUser.get(a.moderator_id), `q|${a.language_id}|${a.topic_id}`, { kind:'questions', lang: a.language_id, topic: a.topic_id }, [a.question_id, q.pay_tzs || 0], a.updated_at)
+  })
+  mods.forEach(m => {
+    const s = subById.get(m.submission_id)
+    if (s) add(byUser.get(m.moderator_id), `c|${s.language_id}|${s.topic_id}`, { kind:'checks', lang: s.language_id, topic: s.topic_id }, [s.id + m.phrase_id, CHECK_PER_PHRASE], m.created_at)
+  })
+  groups.forEach(g => {
+    const n = g.items.size, tp = topics[g.topic]
+    let sum, est = false
+    if (g.kind === 'phrases') {
+      if (tp.game) sum = Math.ceil(n * GAME_PER_PHRASE / 500) * 500
+      else { est = n < tp.ids.size; sum = est ? Math.ceil(tp.price * n / tp.ids.size / 500) * 500 : tp.price }
+    } else sum = [...g.items.values()].reduce((a, b) => a + b, 0)
+    const count = g.kind === 'phrases' && !tp.game ? `${n}/${tp.ids.size}` : n
+    const label = g.kind === 'questions' ? `${t('mod')}: ${nameOf(g.topic)}` : nameOf(g.topic)
+    people.get(g.who).lines.push({ label, sub: `${g.lang} · ${count} ${t(g.kind)} · ${day(dar(g.at))}${est ? ' · ' + t('est') : ''}`, sum, at: g.at })
+  })
+  PEOPLE = [...people.values()]
+}
+
+async function loadPays() {
+  const { data, error } = await supabase.from('payments').select('*').order('paid_at').order('created_at')
+  if (error) throw error
+  PAYS = data
+}
+
+const sumOf = (list, f) => list.reduce((a, x) => a + f(x), 0)
+
+function personHtml(p) {
+  const free = FREE.includes(p.id)
+  const pays = PAYS.filter(x => x.speaker_id === p.id)
+  const earned = free ? 0 : sumOf(p.lines, l => l.sum), paid = sumOf(pays, x => x.amount_tzs), due = earned - paid
+  return `<div class="person" data-who="${p.id}"><h3>${esc(p.full_name)}</h3>` +
+    (free ? `<div class="free">${t('free')}</div>` : '') +
+    `<div class="fig"><div>${t('earned')}<b>${money(earned)}</b></div><div>${t('paid')}<b>${money(paid)}</b></div>` +
+    `<div>${due < 0 ? t('over') : t('due')}<b class="${due > 0 ? 'due' : ''}">${money(Math.abs(due))}</b></div></div>` +
+    `<h4>${t('work')}</h4>` + (p.lines.sort((a, b) => a.at.localeCompare(b.at)).map(l =>
+      `<div class="row-l"><div>${esc(l.label)}<small>${esc(l.sub)}</small></div><b>${free ? '—' : money(l.sum)}</b></div>`).join('') || `<div class="free">${t('none')}</div>`) +
+    `<h4>${t('pays')}</h4>` + (pays.map(x =>
+      `<div class="row-l"><div>${day(x.paid_at)} ${esc(x.method || '')}<small>${esc([x.reference, x.note].filter(Boolean).join(' · '))}</small>` +
+      `<label><input type="checkbox" data-reimb="${x.id}" ${x.reimbursed_at ? 'checked' : ''}> ${t('reimb')}${x.reimbursed_at ? ' · ' + day(x.reimbursed_at) : ''}</label>` +
+      `<button class="del" data-del="${x.id}">${t('del')}</button></div><b>${money(x.amount_tzs)}</b></div>`).join('') || `<div class="free">${t('none')}</div>`) +
+    `<details class="add"><summary>${t('add')}</summary>` +
+    `<label>${t('amount')}<input type="number" inputmode="numeric" name="amount" value="${due > 0 ? due : ''}"></label>` +
+    `<label>${t('date')}<input type="date" name="date" value="${dar()}"></label>` +
+    `<label>${t('method')}<input name="method" value="CRDB"></label>` +
+    `<label>${t('ref')}<input name="reference"></label>` +
+    `<label>${t('note')}<input name="note"></label>` +
+    `<button class="btn btn--primary btn--sm" data-save="${p.id}">${t('save')}</button></details></div>`
+}
+
+function render() {
+  document.getElementById('pageTitle').textContent = t('title')
+  ;['sw', 'en'].forEach(l => document.getElementById('btn-' + l).classList.toggle('active', l === lang))
+  const shown = PEOPLE.filter(p => p.lines.length || PAYS.some(x => x.speaker_id === p.id))
+  const dueOf = p => (FREE.includes(p.id) ? 0 : sumOf(p.lines, l => l.sum)) - sumOf(PAYS.filter(x => x.speaker_id === p.id), x => x.amount_tzs)
+  shown.sort((a, b) => dueOf(b) - dueOf(a))
+  const paid = sumOf(PAYS, x => x.amount_tzs), back = sumOf(PAYS.filter(x => x.reimbursed_at), x => x.amount_tzs)
+  document.getElementById('app').innerHTML =
+    `<div class="sum"><div>${t('due')}<b class="due">${money(sumOf(shown, p => Math.max(0, dueOf(p))))}</b></div><div>${t('paid')}<b>${money(paid)}</b></div>` +
+    `<div>${t('back')}<b>${money(back)}</b></div><div>${t('notBack')}<b>${money(paid - back)}</b></div></div>` +
+    shown.map(personHtml).join('')
+}
+
+const fail = e => alert(t('err') + ': ' + (e.message || e))
+
+document.getElementById('app').addEventListener('click', async e => {
+  const save = e.target.closest('[data-save]'), del = e.target.closest('[data-del]')
+  if (save) {
+    const box = save.closest('details'), v = n => box.querySelector(`[name="${n}"]`).value.trim()
+    const amount = parseInt(v('amount'), 10), date = v('date') || dar()
+    if (!(amount > 0)) return alert(t('badAmount'))
+    if (PAYS.some(x => x.speaker_id === save.dataset.save && x.amount_tzs === amount && x.paid_at === date) && !confirm(t('same'))) return
+    save.disabled = true
+    const { error } = await supabase.from('payments').insert({ speaker_id: save.dataset.save, amount_tzs: amount, paid_at: date, method: v('method') || null, reference: v('reference') || null, note: v('note') || null })
+    if (error) { save.disabled = false; return fail(error) }
+    await loadPays().catch(fail); render()
+  }
+  if (del && confirm(t('delAsk'))) {
+    const { error } = await supabase.from('payments').delete().eq('id', del.dataset.del)
+    if (error) return fail(error)
+    await loadPays().catch(fail); render()
+  }
+})
+document.getElementById('app').addEventListener('change', async e => {
+  const id = e.target.dataset.reimb
+  if (!id) return
+  const { error } = await supabase.from('payments').update({ reimbursed_at: e.target.checked ? dar() : null }).eq('id', id)
+  if (error) fail(error)
+  await loadPays().catch(fail); render()
+})
+
+async function init() {
+  document.getElementById('pageTitle').textContent = t('title')
+  try { await Promise.all([loadWork(), loadPays()]); render() }
+  catch (e) { console.warn(e); document.getElementById('app').innerHTML = `<div class="loading-state" style="color:#c62828">${t('err')}: ${esc(e.message || e)}</div>` }
+}
+;['sw', 'en'].forEach(l => document.getElementById('btn-' + l).addEventListener('click', async () => {
+  lang = l; try { localStorage.setItem('lh_lang', l) } catch (e) {}
+  await init()
+}))
+init()
+</script>
+</body>
+</html>
