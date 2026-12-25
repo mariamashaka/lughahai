@@ -6,7 +6,7 @@
   "payment_tzs": 10000,
   "name": {
     "sw": "Mawasiliano, nambari na wakati",
-    "en": "Communication, numbers and time"
+    "en": "Communication, numbers and time", "ru": "Общение, числа и время"
   },
   "description": {
     "sw": "Salamu na kuaga, maneno ya heshima, kujuana, maombi na mahitaji, njia na mahali, kuelewa, nambari 1-100, siku za juma, miezi, nyakati za siku.",

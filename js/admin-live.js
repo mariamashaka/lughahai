@@ -1,38 +1,23 @@
 // Admin home, languages and people: everything is read from the database and the data files.
 import { supabase, getUser, getUserRoles } from './supabase.js'
-import { fetchAll, esc, loadTopics, initLangSwitch, lang } from '../moderator/mod.js'
+import { fetchAll, esc, loadTopics } from '../moderator/mod.js'
+import { shell, lang } from './admin-lang.js'
 import { computeWork } from './pay-work.js'
 import { UNPAID_SPEAKERS } from './speaker-pay.js'
 export { supabase, esc, lang }
 
 const T = {
-  sw: { admin:'Msimamizi Mkuu', out:'Toka', site:'← Angalia tovuti', sOver:'MUHTASARI', sContent:'MAUDHUI', sData:'DATA',
-    nHome:'Dashibodi', nAcc:'Uhasibu', nPay:'Malipo', nLang:'Lugha', nUsers:'Watumiaji', nSpk:'Wasemaji', nTop:'Mada na Bei', nMod:'Ukaguzi', nRef:'Mwongozo wa sarufi', nExp:'Hamisha data',
-    loading:'Inapakia…', denied:'Ukurasa huu ni wa Msimamizi Mkuu tu.', err:'Hitilafu: ' },
-  en: { admin:'Admin', out:'Sign out', site:'← View site', sOver:'OVERVIEW', sContent:'CONTENT', sData:'DATA',
-    nHome:'Dashboard', nAcc:'Accounting', nPay:'Payments', nLang:'Languages', nUsers:'People', nSpk:'Speakers', nTop:'Topics & prices', nMod:'Moderation', nRef:'Grammar reference', nExp:'Export data',
-    loading:'Loading…', denied:'This page is for the admin only.', err:'Error: ' }
-}
-const MENU = [['sOver'], ['index','nHome','📊'], ['accounting','nAcc','📋'], ['payments','nPay','💰'],
-  ['sContent'], ['languages','nLang','🌍'], ['users','nUsers','👥'], ['speakers','nSpk','🎙️'], ['topics','nTop','📚'], ['moderation','nMod','✅'], ['reference','nRef','📖'],
-  ['sData'], ['export','nExp','⬇️']]
-
-function frame(page) {
-  const s = T[lang]
-  document.querySelectorAll('[data-s]').forEach(e => { e.textContent = s[e.dataset.s] })
-  document.getElementById('menu').innerHTML = MENU.map(m => m.length === 1
-    ? `<div class="admin-sidebar__section">${s[m[0]]}</div>`
-    : `<a href="${m[0]}.html" class="admin-nav-link${m[0] === page ? ' active' : ''}"><span class="admin-nav-link__icon">${m[2]}</span><span>${s[m[1]]}</span></a>`
-  ).join('') + `<div style="padding:var(--space-lg);"><a href="../index.html" style="color:var(--green-pale);">${s.site}</a></div>`
+  sw: { loading:'Inapakia…', denied:'Ukurasa huu ni wa Msimamizi Mkuu tu.', err:'Hitilafu: ' },
+  en: { loading:'Loading…', denied:'This page is for the admin only.', err:'Error: ' },
+  ru: { loading:'Загружаю…', denied:'Эта страница только для администратора.', err:'Ошибка: ' }
 }
 
 // load() fetches once, render(data) redraws on every language switch
 export async function start(page, load, render) {
   const main = document.getElementById('app')
   let data
-  const draw = () => { frame(page); if (data) render(data, main) }
-  initLangSwitch(draw)
-  draw()
+  const draw = () => { if (data) render(data, main) }
+  shell(page, draw)
   main.innerHTML = `<div class="live-empty">${T[lang].loading}</div>`
   try {
     const user = await getUser()

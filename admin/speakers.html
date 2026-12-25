@@ -57,82 +57,68 @@
     <div class="nav__inner">
       <a href="../index.html" class="nav__logo">Lugha <span>Hai</span></a>
       <div style="display:flex;align-items:center;gap:var(--space-md);">
-        <span style="font-size:0.9rem;color:var(--text-muted);">Msimamizi Mkuu</span>
+        <span class="live-soft" data-s="admin"></span>
         <div class="lang-switcher">
-          <button class="lang-switcher__btn active" id="btn-sw">SW</button>
-          <button class="lang-switcher__btn" id="btn-en">EN</button>
         </div>
-        <a href="../auth/login.html" class="btn btn--ghost btn--sm">Toka</a>
+        <a href="../auth/login.html" class="btn btn--ghost btn--sm" data-s="out"></a>
       </div>
     </div>
   </div>
 </nav>
 
 <div class="admin-layout">
-  <div class="admin-sidebar">
-    <div class="admin-sidebar__section">MUHTASARI</div>
-    <a href="index.html" class="admin-nav-link"><span class="admin-nav-link__icon">📊</span><span>Dashibodi</span></a>
-    <div class="admin-sidebar__section">MAUDHUI</div>
-    <a href="payments.html" class="admin-nav-link"><span class="admin-nav-link__icon">💰</span><span>Malipo</span></a>
-    <a href="languages.html" class="admin-nav-link"><span class="admin-nav-link__icon">🌍</span><span>Lugha</span></a>
-    <a href="users.html" class="admin-nav-link"><span class="admin-nav-link__icon">👥</span><span>Watumiaji</span></a>
-    <a href="speakers.html" class="admin-nav-link active"><span class="admin-nav-link__icon">🎙️</span><span>Wasemaji</span></a>
-    <a href="topics.html" class="admin-nav-link"><span class="admin-nav-link__icon">📚</span><span>Mada na Bei</span></a>
-    <a href="moderation.html" class="admin-nav-link"><span class="admin-nav-link__icon">✅</span><span>Ukaguzi</span></a>
-    <div class="admin-sidebar__section">DATA</div>
-    <a href="export.html" class="admin-nav-link"><span class="admin-nav-link__icon">⬇️</span><span>Hamisha data</span></a>
-    <div style="padding:var(--space-lg);"><a href="../index.html" style="font-size:0.9rem;color:var(--green-pale);">← Angalia tovuti</a></div>
-  </div>
+  <div class="admin-sidebar" id="menu"></div>
+
 
   <div class="admin-content">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-xl);flex-wrap:wrap;gap:var(--space-sm);">
-      <div class="admin-page-title" style="margin-bottom:0;">🎙️ Wasemaji</div>
+      <div class="admin-page-title" style="margin-bottom:0;" data-t="title"></div>
       <div style="display:flex;gap:var(--space-sm);">
         <select class="form-select" style="width:180px;" id="langFilter" onchange="loadSpeakers()">
-          <option value="">Lugha zote / All languages</option>
+          <option value="" data-t="allLang"></option>
         </select>
-        <button class="btn btn--primary" onclick="openForm()">+ Ongeza msemaji</button>
+        <button class="btn btn--primary" onclick="openForm()" data-t="add"></button>
       </div>
     </div>
 
     <!-- ADD / EDIT PANEL -->
     <div class="panel" id="formPanel" style="display:none;">
       <div class="panel__header" onclick="toggleForm()">
-        <span id="formTitle">+ Ongeza msemaji mpya</span>
+        <span id="formTitle" data-t="addNew"></span>
         <span id="formToggleIcon">▼</span>
       </div>
       <div class="panel__body open" id="formBody">
         <input type="hidden" id="f_id" />
 
-        <div class="form-section-title">Required / Lazima</div>
+        <div class="form-section-title" data-t="sReq"></div>
         <div class="form-grid-3">
           <div class="form-group form-full">
-            <label class="form-label">Full name / Jina kamili (majina matatu) *</label>
+            <label class="form-label"><span data-t="fName"></span> <span style="color:var(--terracotta)">*</span></label>
             <input type="text" class="form-input" id="f_name" placeholder="Revina Helena Isaya" />
           </div>
         </div>
 
-        <div class="form-section-title">Personal / Kibinafsi</div>
+        <div class="form-section-title" data-t="sPers"></div>
         <div class="form-grid-3">
           <div class="form-group">
-            <label class="form-label">Gender / Jinsia <span style="color:var(--terracotta)">*</span></label>
+            <label class="form-label"><span data-t="fGender"></span> <span style="color:var(--terracotta)">*</span></label>
             <select class="form-select" id="f_gender">
               <option value="">—</option>
-              <option value="female">Mwanamke / Female</option>
-              <option value="male">Mwanaume / Male</option>
-              <option value="other">Nyingine / Other</option>
+              <option value="female" data-t="female"></option>
+              <option value="male" data-t="male"></option>
+              <option value="other" data-t="other"></option>
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label">Date of birth / Tarehe ya kuzaliwa <span style="color:var(--terracotta)">*</span></label>
+            <label class="form-label"><span data-t="fDob"></span> <span style="color:var(--terracotta)">*</span></label>
             <input type="date" class="form-input" id="f_dob" />
           </div>
           <div class="form-group">
-            <label class="form-label">Phone / Simu <span style="color:var(--terracotta)">*</span></label>
+            <label class="form-label"><span data-t="fPhone"></span> <span style="color:var(--terracotta)">*</span></label>
             <input type="text" class="form-input" id="f_phone" placeholder="+255..." />
           </div>
           <div class="form-group">
-            <label class="form-label">Current location / Anaishi wapi sasa</label>
+            <label class="form-label"><span data-t="fLoc"></span></label>
             <input type="text" class="form-input" id="f_location" placeholder="Dodoma" />
           </div>
           <div class="form-group">
@@ -140,110 +126,110 @@
             <input type="tel" class="form-input" id="f_whatsapp" placeholder="+255..." />
           </div>
           <div class="form-group">
-            <label class="form-label">Email <span style="color:var(--terracotta)">*</span></label>
-            <input type="email" class="form-input" id="f_email" placeholder="jina@gmail.com" />
+            <label class="form-label"><span data-t="fEmail"></span> <span style="color:var(--terracotta)">*</span></label>
+            <input type="email" class="form-input" id="f_email" data-ph="phMail" />
           </div>
           <div class="form-group">
-            <label class="form-label">Education / Elimu <span style="color:var(--terracotta)">*</span></label>
-            <input type="text" class="form-input" id="f_edu" placeholder="Darasa la 7, Kidato cha 4, Chuo kikuu..." />
+            <label class="form-label"><span data-t="fEdu"></span> <span style="color:var(--terracotta)">*</span></label>
+            <input type="text" class="form-input" id="f_edu" data-ph="phEdu" />
           </div>
           <div class="form-group">
-            <label class="form-label">Profession / Kazi <span style="color:var(--terracotta)">*</span></label>
-            <input type="text" class="form-input" id="f_prof" placeholder="Mkulima, Daktari..." />
+            <label class="form-label"><span data-t="fProf"></span> <span style="color:var(--terracotta)">*</span></label>
+            <input type="text" class="form-input" id="f_prof" data-ph="phProf" />
           </div>
         </div>
 
-        <div class="form-section-title">Language profile / Wasifu wa lugha</div>
+        <div class="form-section-title" data-t="sLang"></div>
         <div class="form-grid-3">
           <div class="form-group form-full">
-            <label class="form-label">Languages spoken / Lugha anazozijua (chagua zote)</label>
+            <label class="form-label"><span data-t="fLangs"></span></label>
             <div class="checks-group" id="f_languages_checks"></div>
           </div>
           <div class="form-group">
-            <label class="form-label">Mother's tribe / Kabila la mama</label>
+            <label class="form-label"><span data-t="fTm"></span></label>
             <input type="text" class="form-input" id="f_tribe_mother" placeholder="Wagogo" />
           </div>
           <div class="form-group">
-            <label class="form-label">Father's tribe / Kabila la baba</label>
+            <label class="form-label"><span data-t="fTf"></span></label>
             <input type="text" class="form-input" id="f_tribe_father" placeholder="Wagogo" />
           </div>
           <div class="form-group">
-            <label class="form-label">Birthplace / Alizaliwa wapi</label>
-            <input type="text" class="form-input" id="f_birthplace" placeholder="Kijiji, Wilaya" />
+            <label class="form-label"><span data-t="fBorn"></span></label>
+            <input type="text" class="form-input" id="f_birthplace" data-ph="phPlace" />
           </div>
           <div class="form-group">
-            <label class="form-label">Raised in / Alikua wapi</label>
+            <label class="form-label"><span data-t="fRaised"></span></label>
             <input type="text" class="form-input" id="f_raised" placeholder="Dodoma" />
           </div>
           <div class="form-group">
-            <label class="form-label">Got language from / Alipata lugha kutoka</label>
-            <input type="text" class="form-input" id="f_source" placeholder="Bibi, Mama, Kijijini..." />
+            <label class="form-label"><span data-t="fSource"></span></label>
+            <input type="text" class="form-input" id="f_source" data-ph="phSrc" />
           </div>
           <div class="form-group">
-            <label class="form-label">Dialect / Lahaja</label>
-            <input type="text" class="form-input" id="f_dialect" placeholder="kama inajulikana" />
+            <label class="form-label"><span data-t="fDialect"></span></label>
+            <input type="text" class="form-input" id="f_dialect" data-ph="phDial" />
           </div>
         </div>
 
-        <div class="form-section-title">Work / Kazi</div>
+        <div class="form-section-title" data-t="sWork"></div>
         <div class="form-grid-3">
           <div class="form-group">
-            <label class="form-label">Assistant (data entry) / Msaidizi</label>
+            <label class="form-label"><span data-t="fAssist"></span></label>
             <select class="form-select" id="f_assistant">
-              <option value="">Self / Mwenyewe</option>
+              <option value="" data-t="self"></option>
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label">Payment status / Hali ya malipo</label>
+            <label class="form-label"><span data-t="fPay"></span></label>
             <select class="form-select" id="f_payment">
-              <option value="unpaid">Haijalipiwa / Unpaid</option>
-              <option value="partial">Sehemu / Partial</option>
-              <option value="paid">Imelipwa / Paid</option>
+              <option value="unpaid" data-t="unpaid"></option>
+              <option value="partial" data-t="partial"></option>
+              <option value="paid" data-t="paid"></option>
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label">Work quality / Ubora wa kazi</label>
+            <label class="form-label"><span data-t="fQual"></span></label>
             <select class="form-select" id="f_quality">
               <option value="">—</option>
-              <option value="high">Nzuri sana / Excellent</option>
-              <option value="medium">Wastani / Average</option>
-              <option value="low">Inahitaji mwongozo / Needs guidance</option>
+              <option value="high" data-t="high"></option>
+              <option value="medium" data-t="medium"></option>
+              <option value="low" data-t="low"></option>
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label">Needs tech help? / Msaada wa kiufundi?</label>
+            <label class="form-label"><span data-t="fTech"></span></label>
             <select class="form-select" id="f_tech">
-              <option value="false">Hapana / No</option>
-              <option value="true">Ndiyo / Yes</option>
+              <option value="false" data-t="no"></option>
+              <option value="true" data-t="yes"></option>
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label">Easy to work with? / Ni rahisi kufanya kazi naye?</label>
+            <label class="form-label"><span data-t="fEasy"></span></label>
             <select class="form-select" id="f_easy">
               <option value="">—</option>
-              <option value="true">Ndiyo / Yes</option>
-              <option value="false">Hapana / No</option>
+              <option value="true" data-t="yes"></option>
+              <option value="false" data-t="no"></option>
             </select>
           </div>
           <div class="form-group form-full">
-            <label class="form-label">Notes / Maelezo</label>
-            <textarea class="form-input" id="f_notes" rows="3" placeholder="Anakuja ofisini Ijumaa..."></textarea>
+            <label class="form-label"><span data-t="fNotes"></span></label>
+            <textarea class="form-input" id="f_notes" rows="3" data-ph="phNotes"></textarea>
           </div>
           <div class="form-group form-full">
-            <label class="form-label">Reason for stopping / Sababu ya kuacha</label>
+            <label class="form-label"><span data-t="fStop"></span></label>
             <input type="text" class="form-input" id="f_stop" placeholder="—" />
           </div>
         </div>
 
-        <div class="form-section-title">Game roles / Roli katika mchezo</div>
+        <div class="form-section-title" data-t="sRoles"></div>
         <div class="form-group form-full">
           <div id="f_roles_checks" style="display:flex;flex-wrap:wrap;gap:var(--space-md);"></div>
-          <div id="f_roles_note" style="font-size:0.9rem;opacity:.75;margin-top:6px;">Mtu mmoja tu kwa kila jukumu katika lugha moja. Heroes (shujaa/shujaa wa kike) hawarekodiwi — hawana jukumu hapa.</div>
+          <div id="f_roles_note" style="font-size:0.9rem;opacity:.75;margin-top:6px;" data-t="rolesNote"></div>
         </div>
 
         <div style="display:flex;gap:var(--space-md);margin-top:var(--space-lg);">
-          <button class="btn btn--primary" onclick="saveSpeaker()" id="saveBtn">💾 Hifadhi</button>
-          <button class="btn btn--ghost" onclick="closeForm()">Ghairi / Cancel</button>
+          <button class="btn btn--primary" onclick="saveSpeaker()" id="saveBtn" data-t="save"></button>
+          <button class="btn btn--ghost" onclick="closeForm()" data-t="cancel"></button>
         </div>
         <div id="saveMsg" style="margin-top:var(--space-sm);font-size:0.9rem;display:none;"></div>
       </div>
@@ -251,34 +237,49 @@
 
     <!-- MAIN GUIDE PER LANGUAGE -->
     <div class="speaker-card" id="guidePanel" style="margin-bottom:var(--space-xl);">
-      <div class="form-section-title" style="margin-top:0;">Main guide / Mwongozaji mkuu</div>
-      <div style="font-size:0.9rem;opacity:.8;margin-bottom:var(--space-md);">Mwongozaji mkuu (Anna au John) anaongoza masomo yote ya lugha hii kuanzia somo lililotajwa. Kuoga, choo, kulala na nguo: kila mara anaongoza mtu wa jinsia moja na shujaa (mwingine anaingia na maneno machache ya kukabidhi).<br>The main guide (Anna or John) leads every lesson of this language from the lesson shown. Bath, toilet, sleeping and clothes are always led by the guide of the hero's sex (the other one steps in with a short hand-over). No setting = Anna.</div>
+      <div class="form-section-title" style="margin-top:0;" data-t="guide"></div>
+      <div style="font-size:0.9rem;opacity:.8;margin-bottom:var(--space-md);" data-t="guideHelp"></div>
       <div style="display:flex;gap:var(--space-md);flex-wrap:wrap;align-items:center;margin-bottom:var(--space-md);">
         <select class="form-input" id="guideLang" style="max-width:220px;" onchange="loadGuide()"></select>
       </div>
       <div id="guideRows"></div>
       <div style="display:flex;gap:var(--space-sm);align-items:center;flex-wrap:wrap;margin-top:var(--space-md);">
-        <span>From lesson / Kuanzia somo</span>
+        <span data-t="from"></span>
         <input type="number" class="form-input" id="guideFrom" min="1" value="1" style="width:90px;" />
         <select class="form-input" id="guideLead" style="width:120px;"><option value="anna">Anna</option><option value="john">John</option></select>
-        <button class="btn btn--primary" onclick="addGuide()">+ Add / Ongeza</button>
+        <button class="btn btn--primary" onclick="addGuide()" data-t="addG"></button>
       </div>
       <div id="guideMsg" style="margin-top:var(--space-sm);font-size:0.9rem;"></div>
     </div>
 
     <!-- SPEAKERS LIST -->
     <div id="speakersList">
-      <div class="loading-state"><img src="../assets/icons/loading.png" class="ico ico--wait" alt=""> Inapakia wasemaji...</div>
+      <div class="loading-state"><img src="../assets/icons/loading.png" class="ico ico--wait" alt=""> <span data-t="loading"></span></div>
     </div>
   </div>
 </div>
 
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { shell, lang } from '../js/admin-lang.js';
 const supabase = createClient(
   'https://geogbanccumdcaymhkdb.supabase.co',
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdlb2diYW5jY3VtZGNheW1oa2RiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0MDk4MjgsImV4cCI6MjA5MTk4NTgyOH0.BL1np5CpfddNE_S7x_bmHBqTHG-L7xn8PE5Jk3XIUx0'
 );
+
+const TEXT = {"sw": {"title": "🎙️ Wasemaji", "allLang": "Lugha zote", "add": "+ Ongeza msemaji", "addNew": "+ Ongeza msemaji mpya", "sReq": "Lazima", "sPers": "Kibinafsi", "sLang": "Wasifu wa lugha", "sWork": "Kazi", "sRoles": "Roli katika mchezo", "fName": "Jina kamili (majina matatu)", "fGender": "Jinsia", "fDob": "Tarehe ya kuzaliwa", "fPhone": "Simu", "fLoc": "Anaishi wapi sasa", "fEmail": "Barua pepe", "fEdu": "Elimu", "fProf": "Kazi", "fLangs": "Lugha anazozijua (chagua zote)", "fTm": "Kabila la mama", "fTf": "Kabila la baba", "fBorn": "Alizaliwa wapi", "fRaised": "Alikua wapi", "fSource": "Alipata lugha kutoka", "fDialect": "Lahaja", "fAssist": "Msaidizi (anaingiza data)", "fPay": "Hali ya malipo", "fQual": "Ubora wa kazi", "fTech": "Msaada wa kiufundi?", "fEasy": "Ni rahisi kufanya kazi naye?", "fNotes": "Maelezo", "fStop": "Sababu ya kuacha", "female": "Mwanamke", "male": "Mwanaume", "other": "Nyingine", "self": "Mwenyewe", "unpaid": "Haijalipiwa", "partial": "Sehemu", "paid": "Imelipwa", "high": "Nzuri sana", "medium": "Wastani", "low": "Inahitaji mwongozo", "no": "Hapana", "yes": "Ndiyo", "phMail": "jina@gmail.com", "phEdu": "Darasa la 7, Kidato cha 4, Chuo kikuu...", "phProf": "Mkulima, Daktari...", "phPlace": "Kijiji, Wilaya", "phSrc": "Bibi, Mama, Kijijini...", "phDial": "kama inajulikana", "phNotes": "Anakuja ofisini Ijumaa...", "rolesNote": "Mtu mmoja tu kwa kila jukumu katika lugha moja. Shujaa (mwanafunzi) harekodiwi — hana jukumu hapa.", "save": "💾 Hifadhi", "cancel": "Ghairi", "guide": "Mwongozaji mkuu", "guideHelp": "Mwongozaji mkuu (Anna au John) anaongoza masomo yote ya lugha hii kuanzia somo lililotajwa. Kuoga, choo, kulala na nguo: kila mara anaongoza mtu wa jinsia moja na shujaa.", "from": "Kuanzia somo", "addG": "+ Ongeza", "loading": "Inapakia wasemaji...", "none": "😔 Hakuna wasemaji bado.", "assistant": "Msaidizi", "edit": "Hariri", "now": "sasa", "someone": "mwingine", "needName": "Jina la lazima!", "missing": "Bado inakosekana:", "anyway": "Hifadhi hivyo hivyo?", "taken1": "Jukumu hili tayari lina mtu mwingine:", "taken2": "Badilisha?", "updated": "✅ Imesasishwa!", "saved": "✅ Imehifadhiwa!", "delAsk": "Futa msemaji huyu?", "lesson": "Somo", "dflt": "Kwa kawaida Anna anaongoza masomo yote.", "badLesson": "❌ Namba ya somo iwe 1 au zaidi"}, "en": {"title": "🎙️ Speakers", "allLang": "All languages", "add": "+ Add a speaker", "addNew": "+ Add a new speaker", "sReq": "Required", "sPers": "Personal", "sLang": "Language profile", "sWork": "Work", "sRoles": "Game roles", "fName": "Full name (three names)", "fGender": "Gender", "fDob": "Date of birth", "fPhone": "Phone", "fLoc": "Current location", "fEmail": "Email", "fEdu": "Education", "fProf": "Profession", "fLangs": "Languages spoken (tick all)", "fTm": "Mother's tribe", "fTf": "Father's tribe", "fBorn": "Birthplace", "fRaised": "Raised in", "fSource": "Got the language from", "fDialect": "Dialect", "fAssist": "Assistant (data entry)", "fPay": "Payment status", "fQual": "Work quality", "fTech": "Needs tech help?", "fEasy": "Easy to work with?", "fNotes": "Notes", "fStop": "Reason for stopping", "female": "Female", "male": "Male", "other": "Other", "self": "Self", "unpaid": "Unpaid", "partial": "Partial", "paid": "Paid", "high": "Excellent", "medium": "Average", "low": "Needs guidance", "no": "No", "yes": "Yes", "phMail": "name@gmail.com", "phEdu": "Primary, secondary, university...", "phProf": "Farmer, doctor...", "phPlace": "Village, district", "phSrc": "Grandmother, mother, the village...", "phDial": "if known", "phNotes": "Comes to the office on Fridays...", "rolesNote": "Only one person per role in a language. The hero (learner) is not recorded, so has no role here.", "save": "💾 Save", "cancel": "Cancel", "guide": "Main guide", "guideHelp": "The main guide (Anna or John) leads all lessons of this language from the lesson given. Bathing, toilet, sleeping and clothes: always led by the character of the same sex as the hero.", "from": "From lesson", "addG": "+ Add", "loading": "Loading speakers...", "none": "😔 No speakers yet.", "assistant": "Assistant", "edit": "Edit", "now": "now", "someone": "someone else", "needName": "Name is required!", "missing": "Still missing:", "anyway": "Save anyway?", "taken1": "This role already belongs to someone else:", "taken2": "Replace?", "updated": "✅ Updated!", "saved": "✅ Saved!", "delAsk": "Delete this speaker?", "lesson": "Lesson", "dflt": "By default Anna leads all lessons.", "badLesson": "❌ Lesson number must be 1 or more"}, "ru": {"title": "🎙️ Носители", "allLang": "Все языки", "add": "+ Добавить носителя", "addNew": "+ Новый носитель", "sReq": "Обязательное", "sPers": "Личное", "sLang": "Языковой профиль", "sWork": "Работа", "sRoles": "Роли в игре", "fName": "Полное имя (три имени)", "fGender": "Пол", "fDob": "Дата рождения", "fPhone": "Телефон", "fLoc": "Где живёт сейчас", "fEmail": "Эл. почта", "fEdu": "Образование", "fProf": "Профессия", "fLangs": "Какими языками владеет (отметить все)", "fTm": "Народ матери", "fTf": "Народ отца", "fBorn": "Где родился", "fRaised": "Где вырос", "fSource": "От кого перенял язык", "fDialect": "Диалект", "fAssist": "Помощник (вносит данные)", "fPay": "Статус оплаты", "fQual": "Качество работы", "fTech": "Нужна техническая помощь?", "fEasy": "Легко с ним работать?", "fNotes": "Заметки", "fStop": "Почему перестал", "female": "Женский", "male": "Мужской", "other": "Другой", "self": "Сам", "unpaid": "Не оплачено", "partial": "Частично", "paid": "Оплачено", "high": "Отличное", "medium": "Среднее", "low": "Нужно направлять", "no": "Нет", "yes": "Да", "phMail": "name@gmail.com", "phEdu": "7 классов, средняя школа, университет...", "phProf": "Фермер, врач...", "phPlace": "Деревня, район", "phSrc": "Бабушка, мама, деревня...", "phDial": "если известен", "phNotes": "Приходит в офис по пятницам...", "rolesNote": "На каждую роль в языке один человек. Герой (ученик) не записывается, роли здесь у него нет.", "save": "💾 Сохранить", "cancel": "Отмена", "guide": "Главный ведущий", "guideHelp": "Главный ведущий (Анна или Джон) ведёт все уроки этого языка начиная с указанного. Купание, туалет, сон и одежда: всегда ведёт персонаж того же пола, что и герой.", "from": "С урока номер", "addG": "+ Добавить", "loading": "Загружаю носителей...", "none": "😔 Носителей пока нет.", "assistant": "Помощник", "edit": "Изменить", "now": "сейчас", "someone": "другой человек", "needName": "Нужно имя!", "missing": "Ещё не заполнено:", "anyway": "Всё равно сохранить?", "taken1": "Эта роль уже занята другим человеком:", "taken2": "Заменить?", "updated": "✅ Обновлено!", "saved": "✅ Сохранено!", "delAsk": "Удалить этого носителя?", "lesson": "Урок", "dflt": "По умолчанию все уроки ведёт Анна.", "badLesson": "❌ Номер урока должен быть 1 или больше"}};
+const tr = key => TEXT[lang][key]
+function paintText() {
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = tr(e.dataset.t) })
+  document.querySelectorAll('[data-ph]').forEach(e => { e.placeholder = tr(e.dataset.ph) })
+}
+shell('speakers', () => {
+  paintText()
+  const id = document.getElementById('f_id').value, name = document.getElementById('f_name').value
+  if (id) document.getElementById('formTitle').textContent = '✏️ ' + tr('edit') + ': ' + name
+  loadSpeakers(); loadGuide()
+})
+paintText()
 
 let allLangs = [];
 const ROLES = [['anna','Anna'],['john','John'],['grace','Grace'],['daniel','Daniel'],['mzee','Mzee']];
@@ -293,7 +294,7 @@ function renderRoles(speakerId) {
   box.innerHTML = ROLES.map(([r, label]) => {
     const mine = allVoices.some(v => v.hero_role === r && v.speaker_id === speakerId);
     const other = allVoices.find(v => v.hero_role === r && v.speaker_id !== speakerId);
-    return `<label style="display:flex;align-items:center;gap:6px;"><input type="checkbox" value="${r}" ${mine ? 'checked' : ''} /> ${label}${other ? ' <small style="opacity:.6">(sasa: ' + (window.__spName && window.__spName[other.speaker_id] || 'mwingine') + ')</small>' : ''}</label>`;
+    return `<label style="display:flex;align-items:center;gap:6px;"><input type="checkbox" value="${r}" ${mine ? 'checked' : ''} /> ${label}${other ? ' <small style="opacity:.6">(' + tr('now') + ': ' + (window.__spName && window.__spName[other.speaker_id] || tr('someone')) + ')</small>' : ''}</label>`;
   }).join('');
 }
 
@@ -332,11 +333,11 @@ window.loadSpeakers = async function() {
   const { data: speakers, error } = await query;
   const list = document.getElementById('speakersList');
   if (error || !speakers || !speakers.length) {
-    list.innerHTML = `<div class="loading-state">😔 Hakuna wasemaji bado.</div>`; return;
+    list.innerHTML = `<div class="loading-state">${tr('none')}</div>`; return;
   }
   window.__spName = Object.fromEntries(speakers.map(s => [s.id, s.full_name.split(' ')[0]]));
   await loadVoices();
-  const payLabel = { paid:'Imelipwa / Paid', partial:'Sehemu / Partial', unpaid:'Haijalipiwa / Unpaid' };
+  const payLabel = { paid:tr('paid'), partial:tr('partial'), unpaid:tr('unpaid') };
   const payClass = { paid:'payment--paid', partial:'payment--partial', unpaid:'payment--unpaid' };
   list.innerHTML = speakers.map(s => {
     const initials = s.full_name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
@@ -352,12 +353,12 @@ window.loadSpeakers = async function() {
           <div class="speaker-card__tags">
             <span class="assistant-badge">🗣 ${langs}</span>
             ${roles.length ? `<span class="assistant-badge">🎭 ${roles.join(', ')}</span>` : ''}
-            ${s.assistant_user_id ? `<span class="assistant-badge">📋 Assistant</span>` : `<span class="assistant-badge">✍️ Self</span>`}
-            <span class="payment-badge ${payClass[s.payment_status]||'payment--unpaid'}">💰 ${payLabel[s.payment_status]||'Unpaid'}</span>
+            ${s.assistant_user_id ? `<span class="assistant-badge">📋 ${tr('assistant')}</span>` : `<span class="assistant-badge">✍️ ${tr('self')}</span>`}
+            <span class="payment-badge ${payClass[s.payment_status]||'payment--unpaid'}">💰 ${payLabel[s.payment_status]||payLabel.unpaid}</span>
           </div>
         </div>
         <div class="speaker-card__actions">
-          <button class="btn btn--secondary btn--sm" onclick="editSpeaker('${s.id}')">✏️ Edit</button>
+          <button class="btn btn--secondary btn--sm" onclick="editSpeaker('${s.id}')">✏️ ${tr('edit')}</button>
           <button class="btn btn--ghost btn--sm" style="color:var(--terracotta);" onclick="deleteSpeaker('${s.id}')">🗑</button>
         </div>
       </div>
@@ -382,7 +383,7 @@ function clearForm() {
 
 window.openForm = function() {
   clearForm();
-  document.getElementById('formTitle').textContent = '+ Ongeza msemaji mpya / Add new speaker';
+  document.getElementById('formTitle').textContent = tr('addNew');
   document.getElementById('formPanel').style.display = 'block';
   document.getElementById('formBody').classList.add('open');
   document.getElementById('formPanel').scrollIntoView({ behavior:'smooth' });
@@ -431,7 +432,7 @@ window.editSpeaker = async function(id) {
   });
   await loadVoices();
   renderRoles(s.id);
-  document.getElementById('formTitle').textContent = '✏️ Edit / Hariri: ' + s.full_name;
+  document.getElementById('formTitle').textContent = '✏️ ' + tr('edit') + ': ' + s.full_name;
   document.getElementById('formPanel').style.display = 'block';
   document.getElementById('formBody').classList.add('open');
   document.getElementById('formPanel').scrollIntoView({ behavior:'smooth' });
@@ -439,7 +440,7 @@ window.editSpeaker = async function(id) {
 
 window.saveSpeaker = async function() {
   const name = document.getElementById('f_name').value.trim();
-  if (!name) { alert('Jina la lazima! / Name required!'); return; }
+  if (!name) { alert(tr('needName')); return; }
   const langs = [...document.querySelectorAll('#f_languages_checks input:checked')].map(cb => cb.value);
   const payload = {
     full_name: name,
@@ -466,12 +467,12 @@ window.saveSpeaker = async function() {
     profession: document.getElementById('f_prof').value.trim() || null,
     easy_to_work_with: document.getElementById('f_easy').value === '' ? null : document.getElementById('f_easy').value === 'true',
   };
-  const lacking = [['gender','Jinsia / Gender'],['date_of_birth','Tarehe ya kuzaliwa / Birth date'],['phone','Simu / Phone'],['whatsapp','WhatsApp'],['contact_email','Email'],['education','Elimu / Education'],['profession','Kazi / Profession']].filter(([k]) => !payload[k]).map(x => x[1]);
-  if (lacking.length && !confirm('Bado inakosekana / Still missing:\n' + lacking.join('\n') + '\n\nHifadhi hivyo hivyo? / Save anyway?')) return;
+  const lacking = [['gender','fGender'],['date_of_birth','fDob'],['phone','fPhone'],['whatsapp',null],['contact_email','fEmail'],['education','fEdu'],['profession','fProf']].filter(([k]) => !payload[k]).map(x => x[1] ? tr(x[1]) : 'WhatsApp');
+  if (lacking.length && !confirm(tr('missing') + '\n' + lacking.join('\n') + '\n\n' + tr('anyway'))) return;
   const editId = document.getElementById('f_id').value;
   const wanted = [...document.querySelectorAll('#f_roles_checks input:checked')].map(cb => cb.value);
   const taken = wanted.filter(r => allVoices.some(v => v.hero_role === r && v.speaker_id !== editId && langs.includes(v.language_id)));
-  if (taken.length && !confirm('Jukumu ' + taken.join(', ') + ' tayari lina mtu mwingine. Badilisha? / Role already assigned to someone else. Replace?')) return;
+  if (taken.length && !confirm(tr('taken1') + ' ' + taken.join(', ') + '. ' + tr('taken2'))) return;
   let error, spId = editId;
   if (editId) {
     ({ error } = await supabase.from('speakers').update(payload).eq('id', editId));
@@ -499,14 +500,14 @@ window.saveSpeaker = async function() {
     msg.textContent = '❌ ' + error.message;
   } else {
     msg.style.color = 'var(--green-deep)';
-    msg.textContent = editId ? '✅ Imesasishwa! / Updated!' : '✅ Imehifadhiwa! / Saved!';
+    msg.textContent = editId ? tr('updated') : tr('saved');
     setTimeout(() => { closeForm(); loadSpeakers(); }, 1200);
   }
   msg.style.display = 'block';
 }
 
 window.deleteSpeaker = async function(id) {
-  if (!confirm('Futa msemaji huyu? / Delete this speaker?')) return;
+  if (!confirm(tr('delAsk'))) return;
   await supabase.from('speakers').delete().eq('id', id);
   loadSpeakers();
 }
@@ -524,19 +525,19 @@ window.loadGuide = async function() {
   if (error) { box.textContent = '❌ ' + error.message; return; }
   const rows = data || [];
   box.innerHTML = rows.length ? rows.map(r => `<div style="display:flex;gap:var(--space-md);align-items:center;margin-bottom:6px;">
-    <span>Lesson ${r.from_lesson}+ </span><strong>${r.lead === 'john' ? 'John' : 'Anna'}</strong>
+    <span>${tr('lesson')} ${r.from_lesson}+ </span><strong>${r.lead === 'john' ? 'John' : 'Anna'}</strong>
     <button class="btn btn--ghost" onclick="delGuide(${r.from_lesson})">✕</button></div>`).join('')
-    : '<div style="opacity:.7">Default: Anna leads all lessons.</div>';
+    : `<div style="opacity:.7">${tr('dflt')}</div>`;
 }
 window.addGuide = async function() {
   const lang = document.getElementById('guideLang').value;
   const from = parseInt(document.getElementById('guideFrom').value, 10);
   const lead = document.getElementById('guideLead').value;
   const msg = document.getElementById('guideMsg');
-  if (!(from >= 1)) { msg.textContent = '❌ Lesson number must be 1 or more'; return; }
+  if (!(from >= 1)) { msg.textContent = tr('badLesson'); return; }
   const { error } = await supabase.from('guide_lead').upsert({ language_id: lang, from_lesson: from, lead, updated_at: new Date().toISOString() }, { onConflict: 'language_id,from_lesson' });
   msg.style.color = error ? 'var(--terracotta)' : 'var(--green-deep)';
-  msg.textContent = error ? '❌ ' + error.message : '✅ Imehifadhiwa! / Saved!';
+  msg.textContent = error ? '❌ ' + error.message : tr('saved');
   loadGuide();
 }
 window.delGuide = async function(from) {

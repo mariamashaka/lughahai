@@ -92,33 +92,18 @@
     <div class="nav__inner">
       <a href="../index.html" class="nav__logo">Lugha <span>Hai</span></a>
       <div style="display:flex;align-items:center;gap:var(--space-md);">
-        <span style="font-size:0.9rem;color:var(--text-muted);">Msimamizi Mkuu</span>
+        <span class="live-soft" data-s="admin"></span>
         <div class="lang-switcher">
-          <button class="lang-switcher__btn" id="btn-sw">SW</button>
-          <button class="lang-switcher__btn" id="btn-en">EN</button>
         </div>
-        <a href="../auth/login.html" class="btn btn--ghost btn--sm">Toka</a>
+        <a href="../auth/login.html" class="btn btn--ghost btn--sm" data-s="out"></a>
       </div>
     </div>
   </div>
 </nav>
 
 <div class="admin-layout">
-  <div class="admin-sidebar">
-    <div class="admin-sidebar__section">MUHTASARI</div>
-    <a href="index.html" class="admin-nav-link"><span class="admin-nav-link__icon">📊</span><span>Dashibodi</span></a>
-    <a href="accounting.html" class="admin-nav-link"><span class="admin-nav-link__icon">📋</span><span>Uhasibu</span></a>
-    <a href="payments.html" class="admin-nav-link active"><span class="admin-nav-link__icon">💰</span><span>Malipo</span></a>
-    <div class="admin-sidebar__section">MAUDHUI</div>
-    <a href="languages.html" class="admin-nav-link"><span class="admin-nav-link__icon">🌍</span><span>Lugha</span></a>
-    <a href="users.html" class="admin-nav-link"><span class="admin-nav-link__icon">👥</span><span>Watumiaji</span></a>
-    <a href="speakers.html" class="admin-nav-link"><span class="admin-nav-link__icon">🎙️</span><span>Wasemaji</span></a>
-    <a href="topics.html" class="admin-nav-link"><span class="admin-nav-link__icon">📚</span><span>Mada na Bei</span></a>
-    <a href="moderation.html" class="admin-nav-link"><span class="admin-nav-link__icon">✅</span><span>Ukaguzi</span></a>
-    <div class="admin-sidebar__section">DATA</div>
-    <a href="export.html" class="admin-nav-link"><span class="admin-nav-link__icon">⬇️</span><span>Hamisha data</span></a>
-    <div style="padding:var(--space-lg);"><a href="../index.html" style="font-size:0.9rem;color:var(--green-pale);">← Angalia tovuti</a></div>
-  </div>
+  <div class="admin-sidebar" id="menu"></div>
+
 
     <div class="admin-content">
     <div class="admin-page-title" id="pageTitle">💰</div>
@@ -130,6 +115,7 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 import { SPEAKER_PER_PHRASE, UNPAID_SPEAKERS as FREE } from '../js/speaker-pay.js';
 import { computeWork } from '../js/pay-work.js';
+import { shell, lang } from '../js/admin-lang.js';
 const supabase = createClient(
   'https://geogbanccumdcaymhkdb.supabase.co',
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdlb2diYW5jY3VtZGNheW1oa2RiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0MDk4MjgsImV4cCI6MjA5MTk4NTgyOH0.BL1np5CpfddNE_S7x_bmHBqTHG-L7xn8PE5Jk3XIUx0'
@@ -145,10 +131,12 @@ const I18N = {
   en: { extra:'Extra, not taken off future work', title:'💰 Payments', earned:'Work done', paid:'You paid', due:'Still to pay', over:'Overpaid', back:'Returned to you', notBack:'Not yet returned',
     work:'Work', pays:'Payments made', none:'None yet', add:'+ Add a payment', amount:'Amount (TZS)', date:'Date', method:'Method', ref:'Transaction number', note:'Note',
     save:'Save payment', reimb:'This money was returned to me', del:'Delete', delAsk:'Delete this payment?', phrases:'phrases', questions:'questions', checks:'checks',
-    free:'No money payment', why:'Note on payment', saveWhy:'Save explanation', saved:'Saved', err:'Error', badAmount:'Enter the amount', same:'A payment of this amount on this date already exists. Add it again?', loading:'Loading…', mod:'Moderator questions' }
+    free:'No money payment', why:'Note on payment', saveWhy:'Save explanation', saved:'Saved', err:'Error', badAmount:'Enter the amount', same:'A payment of this amount on this date already exists. Add it again?', loading:'Loading…', mod:'Moderator questions' },
+  ru: { extra:'Сверху, из будущей работы не вычитается', title:'💰 Оплата', earned:'Сделано работы', paid:'Ты выплатила', due:'Осталось выплатить', over:'Переплата', back:'Тебе вернули', notBack:'Ещё не вернули',
+    work:'Работа', pays:'Выплаты', none:'Пока нет', add:'+ Добавить выплату', amount:'Сумма (TZS)', date:'Дата', method:'Способ', ref:'Номер транзакции', note:'Примечание',
+    save:'Сохранить выплату', reimb:'Эти деньги мне вернули', del:'Удалить', delAsk:'Удалить эту выплату?', phrases:'фраз', questions:'вопросов', checks:'проверок',
+    free:'Без денежной оплаты', why:'Пояснение к оплате', saveWhy:'Сохранить пояснение', saved:'Сохранено', err:'Ошибка', badAmount:'Впиши сумму', same:'Выплата на такую сумму за эту дату уже есть. Добавить ещё раз?', loading:'Загружаю…', mod:'Вопросы модератору' }
 }
-let lang = 'sw'
-try { const s = localStorage.getItem('lh_lang'); if (s && I18N[s]) lang = s } catch (e) {}
 const t = k => I18N[lang][k]
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]))
 const money = n => 'TZS ' + Number(n).toLocaleString('en-US')
@@ -241,7 +229,6 @@ function personHtml(p) {
 
 function render() {
   document.getElementById('pageTitle').textContent = t('title')
-  ;['sw', 'en'].forEach(l => document.getElementById('btn-' + l).classList.toggle('active', l === lang))
   const shown = PEOPLE.filter(p => p.lines.length || PAYS.some(x => x.speaker_id === p.id))
   const dueOf = p => (FREE.includes(p.id) ? 0 : sumOf(p.lines, l => l.sum)) - sumOf(PAYS.filter(x => x.speaker_id === p.id), x => x.amount_tzs - (x.extra_tzs || 0))
   shown.sort((a, b) => dueOf(b) - dueOf(a))
@@ -293,10 +280,9 @@ async function init() {
   try { await Promise.all([loadWork(), loadPays()]); render() }
   catch (e) { console.warn(e); document.getElementById('app').innerHTML = `<div class="loading-state" style="color:#c62828">${t('err')}: ${esc(e.message || e)}</div>` }
 }
-;['sw', 'en'].forEach(l => document.getElementById('btn-' + l).addEventListener('click', async () => {
-  lang = l; try { localStorage.setItem('lh_lang', l) } catch (e) {}
+shell('payments', async () => {
   await init()
-}))
+})
 init()
 </script>
 </body>

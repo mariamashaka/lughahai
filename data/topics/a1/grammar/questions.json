@@ -6,7 +6,7 @@
   "payment_tzs": 10000,
   "name": {
     "sw": "Maswali (ndiyo/hapana, maneno ya kuuliza)",
-    "en": "Questions (yes/no, question words)"
+    "en": "Questions (yes/no, question words)", "ru": "Вопросы (да/нет, вопросительные слова)"
   },
   "description": {
     "sw": "Maswali ya ndiyo/hapana, maneno ya kuuliza: nani, nini, wapi, lini, jinsi gani, kwa nini, ngapi.",

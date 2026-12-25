@@ -6,7 +6,7 @@
   "payment_tzs": 10000,
   "name": {
     "sw": "Viwakilishi (nafsi, kuonyesha, umiliki)",
-    "en": "Pronouns (personal, demonstrative, possessive)"
+    "en": "Pronouns (personal, demonstrative, possessive)", "ru": "Местоимения (личные, указательные, притяжательные)"
   },
   "description": {
     "sw": "Viwakilishi vyote vya nafsi — mimi/wewe/yeye/sisi/ninyi/wao — pamoja na viwakilishi vya kuonyesha na umiliki.",

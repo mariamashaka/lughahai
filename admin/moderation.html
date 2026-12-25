@@ -86,33 +86,18 @@
     <div class="nav__inner">
       <a href="../index.html" class="nav__logo">Lugha <span>Hai</span></a>
       <div style="display:flex;align-items:center;gap:var(--space-md);">
-        <span style="font-size:0.9rem;color:var(--text-muted);">Msimamizi Mkuu</span>
+        <span class="live-soft" data-s="admin"></span>
         <div class="lang-switcher">
-          <button class="lang-switcher__btn" id="btn-sw">SW</button>
-          <button class="lang-switcher__btn" id="btn-en">EN</button>
         </div>
-        <a href="../auth/login.html" class="btn btn--ghost btn--sm">Toka</a>
+        <a href="../auth/login.html" class="btn btn--ghost btn--sm" data-s="out"></a>
       </div>
     </div>
   </div>
 </nav>
 
 <div class="admin-layout">
-  <div class="admin-sidebar">
-    <div class="admin-sidebar__section">MUHTASARI</div>
-    <a href="index.html" class="admin-nav-link"><span class="admin-nav-link__icon">📊</span><span>Dashibodi</span></a>
-    <a href="accounting.html" class="admin-nav-link"><span class="admin-nav-link__icon">📋</span><span>Uhasibu</span></a>
-    <a href="payments.html" class="admin-nav-link"><span class="admin-nav-link__icon">💰</span><span>Malipo</span></a>
-    <div class="admin-sidebar__section">MAUDHUI</div>
-    <a href="languages.html" class="admin-nav-link"><span class="admin-nav-link__icon">🌍</span><span>Lugha</span></a>
-    <a href="users.html" class="admin-nav-link"><span class="admin-nav-link__icon">👥</span><span>Watumiaji</span></a>
-    <a href="speakers.html" class="admin-nav-link"><span class="admin-nav-link__icon">🎙️</span><span>Wasemaji</span></a>
-    <a href="topics.html" class="admin-nav-link"><span class="admin-nav-link__icon">📚</span><span>Mada na Bei</span></a>
-    <a href="moderation.html" class="admin-nav-link active"><span class="admin-nav-link__icon">✅</span><span>Ukaguzi</span></a>
-    <div class="admin-sidebar__section">DATA</div>
-    <a href="export.html" class="admin-nav-link"><span class="admin-nav-link__icon">⬇️</span><span>Hamisha data</span></a>
-    <div style="padding:var(--space-lg);"><a href="../index.html" style="font-size:0.9rem;color:var(--green-pale);">← Angalia tovuti</a></div>
-  </div>
+  <div class="admin-sidebar" id="menu"></div>
+
 
   <div class="admin-content">
     <div class="admin-page-title" id="pageTitle"></div>
@@ -125,10 +110,11 @@
 
 <script type="module">
 import { getUser, getUserRoles } from '../js/supabase.js'
-import { supabase, fetchAll, esc, loadTopics, initLangSwitch, lang, markKey, finKey,
+import { supabase, fetchAll, esc, loadTopics, markKey, finKey,
          targetsOf, valueOf, liveMark, answerState, RATE_PER_PHRASE, money,
          completeSpeakers, speakersNeeded, guideLead } from '../moderator/mod.js'
 import { diffHtml } from '../moderator/diff.js'
+import { shell, lang } from '../js/admin-lang.js'
 
 const T = {
   sw: { title:'Ukaguzi wa wasimamizi', denied:'Ukurasa huu ni wa Msimamizi Mkuu tu.', loading:'Inapakia…',
@@ -160,7 +146,22 @@ const T = {
     helpSum:'One speaker answer = one unit. "Checked" means every part was marked and the moderator pressed Done. Value = checked × ' + RATE_PER_PHRASE + ' TZS.',
     helpDis:'Phrases where a moderator wrote "incorrect" or a "correct way". Your decision overrides the moderator. Rejected answers leave the game.',
     open:'Waiting for your decision', resolved:'Decided', emptyDis:'Nothing to decide.',
-    text:'Text', audio:'Audio', ok:'Correct', wrong:'Incorrect', says:'says', correct:'Correct way', speaker:'Speaker', err:'Error: ' }
+    text:'Text', audio:'Audio', ok:'Correct', wrong:'Incorrect', says:'says', correct:'Correct way', speaker:'Speaker', err:'Error: ' },
+  ru: { title:'Проверка модераторов', denied:'Эта страница только для администратора.', loading:'Загружаю…',
+    tabAcc:'Доступ', helpAcc:'Обычно тема открывается сама: грамматика и словарь, когда её закончили 3 носителя, игра после 1. Здесь можно открыть раньше одному модератору.', accAuto:'Открылась сама', accOpen:'Открыть', accClose:'Закрыть', accOpened:'Открыто тобой', accClosed:'Закрыто', full:'закончили', ref:'Грамматический справочник', tabSum:'Сводка', tabDis:'Спорное', tabNotes:'Заметки', tabUrg:'Срочно', urgent:'Срочно', emptyUrg:'Срочного нет.',
+    helpUrg:'По этим фразам нужно твоё решение сейчас: у них нет верного ответа, их надо записать заново. Реплику персонажа игры нельзя заменить голосом другого персонажа.',
+    urgBar:'Ждут твоего решения сейчас:', urgOpen:'Открыть',
+    whyRerec:'Все ответы носителей отклонены или нет верного аудио. Фразу надо записать заново (обсуди с модераторами).',
+    whyChar:'Реплика персонажа {hero} отклонена. Голос другого персонажа её не заменит. Записать заново должен владелец этого голоса{voice}.',
+    helpNotes:'Что модераторы написали тебе: плохо построенная исходная фраза, слабый носитель или другое.', nOpen:'Нерешённые', nDone:'Решённые', emptyNotes:'Заметок нет.',
+    kPhrase:'О фразе', kSpeaker:'О носителе', kOther:'Другое', resolve:'Решено', reopen:'Открыть снова', from:'От', checked:'Проверено', started:'Начато', waiting:'Ждут',
+    disputed:'Спорные', value:'Стоимость', paid:'Выплачено', balance:'Долг',
+    byTopic:'По темам', byMod:'По модераторам', topic:'Тема', moderator:'Модератор', answers:'Ответы', none:'Модераторов пока нет.',
+    grammar:'Грамматика', vocabulary:'Словарь', game:'Игра', other:'Другое',
+    helpSum:'Один ответ носителя = одна единица. «Проверено»: все части отмечены и модератор нажал «Готово». Стоимость = проверенные × ' + RATE_PER_PHRASE + ' TZS.',
+    helpDis:'Фразы, где модератор написал «неверно» или «как правильно». Твоё решение главнее. Отклонённые ответы уходят из игры.',
+    open:'Ждут решения', resolved:'Решённые', emptyDis:'Решать нечего.',
+    text:'Текст', audio:'Аудио', ok:'Верно', wrong:'Неверно', says:'говорит', correct:'Как правильно', speaker:'Носитель', err:'Ошибка: ' }
 }
 const t = k => T[lang][k]
 
@@ -168,18 +169,19 @@ let firstRender = true, admin = null, languages = [], current = null, tab = 'sum
 const names = new Map()
 
 async function init() {
+  shell('moderation', () => { if (D) render() })
   const user = await getUser()
   if (!user) { location.href = '../auth/login.html'; return }
   const roles = await getUserRoles(user.id)
   if (!roles.some(r => r.role === 'admin' && r.language_id === '*')) {
-    document.getElementById('main').innerHTML = `<div class="empty">${T.sw.denied} / ${T.en.denied}</div>`
+    document.getElementById('main').innerHTML = `<div class="empty">${t('denied')}</div>`
     return
   }
   admin = user
   languages = (await (await fetch('../data/languages.json')).json()).languages
   const asked = new URLSearchParams(location.search).get('lang')
   current = (languages.find(l => l.id === asked) || languages.find(l => l.id === 'kikurya') || languages[0]).id
-  initLangSwitch(render)
+  
   await load()
 }
 

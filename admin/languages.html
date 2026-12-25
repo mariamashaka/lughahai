@@ -15,8 +15,6 @@
         <div style="display:flex; align-items:center; gap:var(--space-md);">
           <span class="live-soft" data-s="admin"></span>
           <div class="lang-switcher">
-            <button class="lang-switcher__btn" id="btn-sw">SW</button>
-            <button class="lang-switcher__btn" id="btn-en">EN</button>
           </div>
           <a href="../auth/login.html" class="btn btn--ghost btn--sm" data-s="out"></a>
         </div>
@@ -36,7 +34,9 @@ const T = {
   sw: { title:'Lugha', spk:'Wasemaji', mods:'Wasimamizi', topic:'Mada', total:'Vishazi', who:'Nani amerekodi', none:'bado', grammar:'Sarufi', vocabulary:'Msamiati', game:'Mchezo',
     speakers:'wazungumzaji duniani', started:'Ilianza', text:'maandishi', audio:'sauti', help:'Nambari: vishazi vyenye maandishi na sauti.' },
   en: { title:'Languages', spk:'Speakers', mods:'Moderators', topic:'Topic', total:'Phrases', who:'Who recorded', none:'not yet', grammar:'Grammar', vocabulary:'Vocabulary', game:'Game',
-    speakers:'speakers worldwide', started:'Started', text:'text', audio:'voice', help:'Number: phrases with both text and voice.' }
+    speakers:'speakers worldwide', started:'Started', text:'text', audio:'voice', help:'Number: phrases with both text and voice.' },
+  ru: { title:'Языки', spk:'Носители', mods:'Модераторы', topic:'Тема', total:'Фраз', who:'Кто записал', none:'пока нет', grammar:'Грамматика', vocabulary:'Словарь', game:'Игра',
+    speakers:'говорящих в мире', started:'Начат', text:'текст', audio:'голос', help:'Число: фразы, где есть и текст, и голос.' }
 }
 let current = new URLSearchParams(location.search).get('lang')
 start('languages', loadAll, function render(d, app) {

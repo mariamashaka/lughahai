@@ -6,7 +6,7 @@
   "payment_tzs": 12000,
   "name": {
     "sw": "Asili na dunia",
-    "en": "Nature and the world"
+    "en": "Nature and the world", "ru": "Природа и мир"
   },
   "description": {
     "sw": "Hali ya hewa, wanyama wa nyumbani na wa mwituni, asili, kijiji na mji.",

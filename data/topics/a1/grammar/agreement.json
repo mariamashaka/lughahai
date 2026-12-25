@@ -6,7 +6,7 @@
   "payment_tzs": 7500,
   "name": {
     "sw": "Upatanisho (kitenzi, nambari, mahali)",
-    "en": "Agreement (verb, numbers, locative)"
+    "en": "Agreement (verb, numbers, locative)", "ru": "Согласование (глагол, числа, место)"
   },
   "description": {
     "sw": "Upatanisho wa kitenzi na ngeli ya mtendaji, upatanisho wa nambari na ngeli, ngeli za mahali na vihusishi.",

@@ -70,33 +70,18 @@
     <div class="nav__inner">
       <a href="../index.html" class="nav__logo">Lugha <span>Hai</span></a>
       <div style="display:flex;align-items:center;gap:var(--space-md);">
-        <span style="font-size:0.9rem;color:var(--text-muted);">Msimamizi Mkuu</span>
+        <span class="live-soft" data-s="admin"></span>
         <div class="lang-switcher">
-          <button class="lang-switcher__btn" id="btn-sw">SW</button>
-          <button class="lang-switcher__btn" id="btn-en">EN</button>
         </div>
-        <a href="../auth/login.html" class="btn btn--ghost btn--sm">Toka</a>
+        <a href="../auth/login.html" class="btn btn--ghost btn--sm" data-s="out"></a>
       </div>
     </div>
   </div>
 </nav>
 
 <div class="admin-layout">
-  <div class="admin-sidebar">
-    <div class="admin-sidebar__section">MUHTASARI</div>
-    <a href="index.html" class="admin-nav-link"><span class="admin-nav-link__icon">📊</span><span>Dashibodi</span></a>
-    <a href="accounting.html" class="admin-nav-link active"><span class="admin-nav-link__icon">📋</span><span>Uhasibu</span></a>
-    <a href="payments.html" class="admin-nav-link"><span class="admin-nav-link__icon">💰</span><span>Malipo</span></a>
-    <div class="admin-sidebar__section">MAUDHUI</div>
-    <a href="languages.html" class="admin-nav-link"><span class="admin-nav-link__icon">🌍</span><span>Lugha</span></a>
-    <a href="users.html" class="admin-nav-link"><span class="admin-nav-link__icon">👥</span><span>Watumiaji</span></a>
-    <a href="speakers.html" class="admin-nav-link"><span class="admin-nav-link__icon">🎙️</span><span>Wasemaji</span></a>
-    <a href="topics.html" class="admin-nav-link"><span class="admin-nav-link__icon">📚</span><span>Mada na Bei</span></a>
-    <a href="moderation.html" class="admin-nav-link"><span class="admin-nav-link__icon">✅</span><span>Ukaguzi</span></a>
-    <div class="admin-sidebar__section">DATA</div>
-    <a href="export.html" class="admin-nav-link"><span class="admin-nav-link__icon">⬇️</span><span>Hamisha data</span></a>
-    <div style="padding:var(--space-lg);"><a href="../index.html" style="font-size:0.9rem;color:var(--green-pale);">← Angalia tovuti</a></div>
-  </div>
+  <div class="admin-sidebar" id="menu"></div>
+
 
   <div class="admin-content">
     <div class="admin-page-title" id="pageTitle">📋</div>
@@ -110,6 +95,7 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 import { UNPAID_SPEAKERS } from '../js/speaker-pay.js';
 import { computeWork } from '../js/pay-work.js';
+import { shell, lang } from '../js/admin-lang.js';
 const supabase = createClient(
   'https://geogbanccumdcaymhkdb.supabase.co',
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdlb2diYW5jY3VtZGNheW1oa2RiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0MDk4MjgsImV4cCI6MjA5MTk4NTgyOH0.BL1np5CpfddNE_S7x_bmHBqTHG-L7xn8PE5Jk3XIUx0'
@@ -145,10 +131,18 @@ const I18N = {
     loading: 'Loading…', error: 'Load error', noLang: 'No languages',
     pmTitle: 'Payment', status: 'Status', amount: 'Amount (TZS)', date: 'Payment date', note: 'Note', save: 'Save', cancel: 'Cancel',
     saveErr: 'Could not save', orphan: '⚠ Answers without a speaker card', phrases: 'phrases', modName: 'Moderator'
+  },
+  ru: {
+    title: '📋 Учёт работы', all: 'Все языки', grammar: 'Грамматика', vocab: 'Словарь',
+    speakers: 'Носители', moderators: 'Модераторы',
+    game: 'Игра', free: 'без оплаты', paidSum: 'Выплачено', dueSum: 'Осталось', words: 'слова', audio: 'аудио', paid: 'оплачено', unpaid: 'не оплачено', partial: 'оплачено частично',
+    approved: 'одобрено', corrections: 'есть исправления', completed: 'готово', vacant: 'Место свободно — найти человека',
+    legend: 'Клетка: слова · аудио · оплата · одобрение. Тёмно-зелёный = готово, красный = не оплачено / не одобрено / исправления, чёрный = в работе. Вся клетка светло-зелёная = всё сделано. Пустая = не начато. Оплата берётся со страницы «Оплата» сама; нажми на клетку, чтобы открыть. N1, N2… = носители в порядке регистрации.',
+    loading: 'Загружаю…', error: 'Ошибка загрузки', noLang: 'Языков нет',
+    pmTitle: 'Оплата', status: 'Статус', amount: 'Сумма (TZS)', date: 'Дата оплаты', note: 'Примечание', save: 'Сохранить', cancel: 'Отмена',
+    saveErr: 'Не удалось сохранить', orphan: '⚠ Ответы без карточки носителя', phrases: 'фраз', modName: 'Модератор'
   }
 };
-let lang = 'sw';
-try { const s = localStorage.getItem('lh_lang'); if (s && I18N[s]) lang = s; } catch (e) {}
 const t = k => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -317,7 +311,7 @@ function cellData(card, langId, topicId, modIds) {
 // ── RENDER ────────────────────────────────────────────────────────
 function topicName(id) {
   const m = TOPIC_META[id];
-  if (m && m.name) return m.name[lang === 'en' ? 'en' : 'sw'] || m.name.sw || id;
+  if (m && m.name) return m.name[lang] || m.name.sw || id;
   return id;
 }
 
@@ -419,8 +413,6 @@ function matrixHtml(L) {
 function render() {
   document.getElementById('pageTitle').textContent = t('title');
   document.getElementById('legend').textContent = t('legend');
-  ['sw', 'en'].forEach(l => document.getElementById('btn-' + l).classList.toggle('active', l === lang));
-
   const bar = document.getElementById('langBar');
   if (!LANGS.length) { document.getElementById('matrices').innerHTML = `<div class="loading-state">${t('noLang')}</div>`; bar.innerHTML = ''; return; }
   bar.innerHTML = `<button class="lang-pick ${selected === 'ALL' ? 'active' : ''}" data-pick="ALL">${t('all')}</button>` +
@@ -437,16 +429,12 @@ document.addEventListener('click', e => {
   const cell = e.target.closest('td.cell.has');
   if (cell) location.href = 'payments.html';
 });
-['sw', 'en'].forEach(l => document.getElementById('btn-' + l).addEventListener('click', () => {
-  lang = l; try { localStorage.setItem('lh_lang', l); } catch (e) {}
-  render();
-}));
 
 // ── INIT ──────────────────────────────────────────────────────────
 (async function init() {
   document.getElementById('pageTitle').textContent = t('title');
   document.getElementById('loadingMsg').textContent = t('loading');
-  ['sw', 'en'].forEach(l => document.getElementById('btn-' + l).classList.toggle('active', l === lang));
+  shell('accounting', () => { if (LANGS.length) render(); });
   try {
     await loadAll();
     if (LANGS.length) selected = LANGS[0].id;

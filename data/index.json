@@ -37,7 +37,7 @@
     "path": "data/topics/a1/game/anna.json",
     "name": {
       "sw": "Maneno ya Anna katika mchezo",
-      "en": "Anna's game phrases"
+      "en": "Anna's game phrases", "ru": "Фразы Анны в игре"
     },
     "stage": 1,
     "stage_label": {
@@ -51,7 +51,7 @@
     "path": "data/topics/a1/game/mzee.json",
     "name": {
       "sw": "Maneno ya Mzee katika mchezo",
-      "en": "The Elder's game phrases"
+      "en": "The Elder's game phrases", "ru": "Фразы мзее (старика) в игре"
     },
     "stage": 1,
     "stage_label": {
@@ -65,7 +65,7 @@
     "path": "data/topics/a1/game/grace.json",
     "name": {
       "sw": "Maneno ya Grace katika mchezo",
-      "en": "Grace's game phrases"
+      "en": "Grace's game phrases", "ru": "Фразы Грейс в игре"
     },
     "stage": 1,
     "stage_label": {
@@ -79,7 +79,7 @@
     "path": "data/topics/a1/game/john.json",
     "name": {
       "sw": "Maneno ya Johni katika mchezo",
-      "en": "John's game phrases"
+      "en": "John's game phrases", "ru": "Фразы Джона в игре"
     },
     "stage": 1,
     "stage_label": {
@@ -93,7 +93,7 @@
     "path": "data/topics/a1/game/daniel.json",
     "name": {
       "sw": "Maneno ya Daniel katika mchezo",
-      "en": "Daniel's game phrases"
+      "en": "Daniel's game phrases", "ru": "Фразы Даниэля в игре"
     },
     "stage": 1,
     "stage_label": {
@@ -107,7 +107,7 @@
     "path": "data/topics/a1/game/hero.json",
     "name": {
       "sw": "Maneno ya shujaa (mwanafunzi) katika mchezo",
-      "en": "The hero's (learner's) game phrases"
+      "en": "The hero's (learner's) game phrases", "ru": "Фразы героя (ученика) в игре"
     },
     "stage": 1,
     "stage_label": {

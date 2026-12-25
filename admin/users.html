@@ -15,8 +15,6 @@
         <div style="display:flex; align-items:center; gap:var(--space-md);">
           <span class="live-soft" data-s="admin"></span>
           <div class="lang-switcher">
-            <button class="lang-switcher__btn" id="btn-sw">SW</button>
-            <button class="lang-switcher__btn" id="btn-en">EN</button>
           </div>
           <a href="../auth/login.html" class="btn btn--ghost btn--sm" data-s="out"></a>
         </div>
@@ -36,7 +34,9 @@ const T = {
   sw: { title:'Watumiaji', req:'Maombi yanayosubiri', all:'Waliojisajili', none:'Hakuna maombi.', ok:'Thibitisha', no:'Kataa', rm:'Ondoa', ask:'Ondoa jukumu hili?', askNo:'Kataa na ufute ombi hili?', noRole:'hakuna jukumu',
     joined:'Alijiunga', admin:'Msimamizi Mkuu', moderator:'Msimamizi', contributor:'Mzungumzaji', learner:'Mwanafunzi', allLang:'lugha zote', err:'Haikuhifadhiwa: ' },
   en: { title:'People', req:'Pending requests', all:'Registered', none:'No requests.', ok:'Approve', no:'Reject', rm:'Remove', ask:'Remove this role?', askNo:'Reject and delete this request?', noRole:'no role',
-    joined:'Joined', admin:'Admin', moderator:'Moderator', contributor:'Speaker', learner:'Learner', allLang:'all languages', err:'Not saved: ' }
+    joined:'Joined', admin:'Admin', moderator:'Moderator', contributor:'Speaker', learner:'Learner', allLang:'all languages', err:'Not saved: ' },
+  ru: { title:'Пользователи', req:'Заявки, которые ждут', all:'Зарегистрированы', none:'Заявок нет.', ok:'Подтвердить', no:'Отклонить', rm:'Снять', ask:'Снять эту роль?', askNo:'Отклонить и удалить эту заявку?', noRole:'без роли',
+    joined:'Регистрация', admin:'Администратор', moderator:'Модератор', contributor:'Носитель', learner:'Ученик', allLang:'все языки', err:'Не сохранилось: ' }
 }
 const load = async () => ({ ...await loadPeople(), languages: (await (await fetch('../data/languages.json')).json()).languages })
 start('users', load, (d, app) => {

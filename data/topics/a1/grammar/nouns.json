@@ -6,7 +6,7 @@
   "payment_tzs": 20000,
   "name": {
     "sw": "Nomino (jinsia, ngeli, idadi, upatanisho)",
-    "en": "Nouns (gender, classes, number, agreement)"
+    "en": "Nouns (gender, classes, number, agreement)", "ru": "Существительные (род, классы, число, согласование)"
   },
   "description": {
     "sw": "Jinsia na ngeli za nomino, umoja na wingi, upatanisho wa kivumishi na kitenzi, uhai, hali za nomino, utambuzi.",

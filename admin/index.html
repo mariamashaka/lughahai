@@ -15,8 +15,6 @@
         <div style="display:flex; align-items:center; gap:var(--space-md);">
           <span class="live-soft" data-s="admin"></span>
           <div class="lang-switcher">
-            <button class="lang-switcher__btn" id="btn-sw">SW</button>
-            <button class="lang-switcher__btn" id="btn-en">EN</button>
           </div>
           <a href="../auth/login.html" class="btn btn--ghost btn--sm" data-s="out"></a>
         </div>
@@ -36,7 +34,9 @@ const T = {
   sw: { title:'Dashibodi', wait:'Inakusubiri', req:'Maombi ya majukumu', dis:'Vifungu vyenye utata', notes:'Maelezo ya wasimamizi', owed:'Deni (TZS)', paid:'Umelipa (TZS)',
     langs:'Lugha', lang:'Lugha', spk:'Wasemaji', mods:'Wasimamizi', gr:'Sarufi', voc:'Msamiati', game:'Mchezo', phr:'Vishazi vilivyorekodiwa', none:'hakuna', help:'Katika safu za mada: mada zilizokamilishwa na angalau msemaji mmoja / mada zote.' },
   en: { title:'Dashboard', wait:'Waiting for you', req:'Role requests', dis:'Disputed phrases', notes:'Moderator notes', owed:'Owed (TZS)', paid:'Paid (TZS)',
-    langs:'Languages', lang:'Language', spk:'Speakers', mods:'Moderators', gr:'Grammar', voc:'Vocabulary', game:'Game', phr:'Phrases recorded', none:'none', help:'Topic columns: topics finished by at least one speaker / all topics.' }
+    langs:'Languages', lang:'Language', spk:'Speakers', mods:'Moderators', gr:'Grammar', voc:'Vocabulary', game:'Game', phr:'Phrases recorded', none:'none', help:'Topic columns: topics finished by at least one speaker / all topics.' },
+  ru: { title:'Сводка', wait:'Ждёт тебя', req:'Заявки на роли', dis:'Спорные фразы', notes:'Заметки модераторов', owed:'Долг (TZS)', paid:'Выплачено (TZS)',
+    langs:'Языки', lang:'Язык', spk:'Носители', mods:'Модераторы', gr:'Грамматика', voc:'Словарь', game:'Игра', phr:'Записано фраз', none:'нет', help:'В колонках тем: темы, законченные хотя бы одним носителем / всего тем.' }
 }
 start('index', loadAll, (d, app) => {
   const t = T[lang]

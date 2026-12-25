@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Lugha Hai — Админка · Справочник</title>
+  <title>Lugha Hai — Admin · Reference</title>
   <link rel="stylesheet" href="../css/style.css"/>
   <link rel="stylesheet" href="admin.css"/>
   <style>
@@ -41,26 +41,47 @@
   </style>
 </head>
 <body class="site admin">
-  <nav class="nav"><div class="container"><div class="nav__inner">
+  <nav class="nav"><div class="container" style="max-width:100%;padding:0 var(--space-lg);"><div class="nav__inner">
     <a href="../index.html" class="nav__logo">Lugha <span>Hai</span></a>
-    <a href="index.html" class="btn btn--ghost btn--sm">‹ Админка</a>
+    <div style="display:flex;align-items:center;gap:var(--space-md);">
+      <span class="live-soft" data-s="admin"></span>
+      <div class="lang-switcher"></div>
+      <a href="../auth/login.html" class="btn btn--ghost btn--sm" data-s="out"></a>
+    </div>
   </div></div></nav>
 
+  <div class="admin-layout">
+  <div class="admin-sidebar" id="menu"></div>
+  <div class="admin-content">
+
   <main class="container--narrow wrap">
-    <h1 style="font-size:1.5rem;margin-bottom:var(--space-lg);">Грамматический справочник</h1>
+    <h1 style="font-size:1.5rem;margin-bottom:var(--space-lg);" data-u="title"></h1>
     <div id="pickers" hidden>
-      <label>Язык<select id="language"></select></label>
-      <label>Раздел<select id="section"></select></label>
-      <p><a id="view" href="../reference.html" target="_blank">Посмотреть на сайте ›</a></p>
+      <label><span data-u="lbl_language"></span><select id="language"></select></label>
+      <label><span data-u="lbl_section"></span><select id="section"></select></label>
+      <p><a id="view" href="../reference.html" target="_blank" data-u="view"></a></p>
     </div>
-    <div id="main">Проверяю вход…</div>
+    <div id="main">…</div>
   </main>
+  </div>
+  </div>
 
   <script type="module">
     import { supabase, getUser, getUserRoles } from '../js/supabase.js'
+    import { shell, lang } from '../js/admin-lang.js'
 
-    const LANG_NAMES = { ru: 'по-русски', sw: 'на суахили', en: 'по-английски' }
+    const LANG_NAMES = { sw: { ru: 'kwa Kirusi', sw: 'kwa Kiswahili', en: 'kwa Kiingereza' }, en: { ru: 'in Russian', sw: 'in Swahili', en: 'in English' }, ru: { ru: 'по-русски', sw: 'на суахили', en: 'по-английски' } }
     const el = id => document.getElementById(id)
+    const TEXT = {"sw": {"title": "Mwongozo wa sarufi", "lbl_language": "Lugha", "lbl_section": "Sehemu", "view": "Tazama kwenye tovuti ›", "checking": "Inakagua akaunti…", "rest": "Kilichobaki", "checked": "Zimethibitishwa: {a} kati ya kadi {b}.", "phr": "Sentensi zilizotafsiriwa: {a} kati ya {b}.", "untr": "Mzungumzaji bado hajatafsiri:", "fill": "jaza na weka alama", "textUnder": "Maandishi chini ya kadi", "marks": "Alama", "save": "Hifadhi", "cancel": "Ghairi", "onlyReady": "«Imethibitishwa na msimamizi» inawekwa peke yake, bila alama nyingine.", "notSaved": "Haikuhifadhiwa: ", "name": "Jina", "descr": "Maelezo", "expl": "Ufafanuzi", "edit": "hariri", "del": "futa", "noText": "hakuna maandishi {l}: wageni hawataona", "and": " na ", "noFrame": "Sehemu hii bado haina muundo wa pamoja. Unaweza kuongeza sifa za lugha yenyewe.", "own": "Sifa za lugha hii", "addNote": "+ ufafanuzi kuhusu lugha", "addOwn": "+ sifa mpya", "loading": "Inapakia…", "notLoaded": "Haikupakiwa: ", "delAsk": "Futa ufafanuzi huu?", "notDel": "Haikufutwa: ", "needBoth": "Jaza jina na maelezo kwa angalau lugha moja.", "needOne": "Andika maandishi kwa angalau lugha moja.", "only": "Ukurasa huu ni wa Msimamizi Mkuu tu.", "signin": "Ingia"}, "en": {"title": "Grammar reference", "lbl_language": "Language", "lbl_section": "Section", "view": "See on the site ›", "checking": "Checking sign-in…", "rest": "What is left", "checked": "Checked: {a} of {b} cards.", "phr": "Phrases translated: {a} of {b}.", "untr": "The speaker has not translated yet:", "fill": "fill in and mark", "textUnder": "Text under the card", "marks": "Marks", "save": "Save", "cancel": "Cancel", "onlyReady": "“Checked by a moderator” is set alone, without other marks.", "notSaved": "Not saved: ", "name": "Name", "descr": "Description", "expl": "Explanation", "edit": "edit", "del": "delete", "noText": "no text {l}: visitors will not see it", "and": " and ", "noFrame": "This section has no common frame yet. You can add this language’s own features.", "own": "This language’s own features", "addNote": "+ note on the language", "addOwn": "+ own feature", "loading": "Loading…", "notLoaded": "Could not load: ", "delAsk": "Delete this note?", "notDel": "Not deleted: ", "needBoth": "Fill in the name and description in at least one language.", "needOne": "Write the text in at least one language.", "only": "This page is for the admin only.", "signin": "Sign in"}, "ru": {"title": "Грамматический справочник", "lbl_language": "Язык", "lbl_section": "Раздел", "view": "Посмотреть на сайте ›", "checking": "Проверяю вход…", "rest": "Что осталось", "checked": "Проверено: {a} из {b} карточек.", "phr": "Переведено фраз: {a} из {b}.", "untr": "Носитель ещё не перевёл:", "fill": "заполнить и поставить метку", "textUnder": "Текст под карточкой", "marks": "Метки", "save": "Сохранить", "cancel": "Отмена", "onlyReady": "«Проверено модератором» ставится одна, без других меток.", "notSaved": "Не сохранилось: ", "name": "Название", "descr": "Описание", "expl": "Пояснение", "edit": "изменить", "del": "удалить", "noText": "нет текста {l}: посетители его не увидят", "and": " и ", "noFrame": "Общего каркаса у этого раздела пока нет. Свои характеристики языка добавить можно.", "own": "Свои характеристики этого языка", "addNote": "+ пояснение по языку", "addOwn": "+ своя характеристика", "loading": "Загружаю…", "notLoaded": "Не загрузилось: ", "delAsk": "Удалить это пояснение?", "notDel": "Не удалилось: ", "needBoth": "Заполните название и описание хотя бы на одном языке.", "needOne": "Напишите текст хотя бы на одном языке.", "only": "Эта страница только для администратора.", "signin": "Войти"}}
+    const u = key => TEXT[lang][key]
+    const paintText = () => document.querySelectorAll('[data-u]').forEach(e => { e.textContent = u(e.dataset.u) })
+    let sections = []
+    shell('reference', () => {
+      paintText()
+      sections.forEach(x => { const o = el('section').querySelector(`option[value="${x.id}"]`); if (o) o.textContent = x.name[lang] })
+      if (!el('pickers').hidden) render()
+    })
+    paintText()
     const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
     let notes = [], structure = null, form = null
     let fills = {}, marks = [], examples = [], translated = new Set(), phrases = {}, editing = null
@@ -71,8 +92,8 @@
       if (f && f.marks.length) return f.marks
       return f && (f.cells || hasText(f)) ? [] : ['empty']
     }
-    const chips = ids => `<div class="marks">${marks.filter(m => ids.includes(m.id)).map(m => `<span class="mark mark--${m.id}">${m.ru}</span>`).join('')}</div>`
-    const cardTitle = c => c.title.ru.replace('{lang}', el('language').selectedOptions[0].text)
+    const chips = ids => `<div class="marks">${marks.filter(m => ids.includes(m.id)).map(m => `<span class="mark mark--${m.id}">${m[lang]}</span>`).join('')}</div>`
+    const cardTitle = c => c.title[lang].replace('{lang}', el('language').selectedOptions[0].text)
     const allCards = () => structure ? structure.groups.flatMap(g => g.cards) : []
 
     // Сводка: что ещё осталось по этому языку
@@ -85,27 +106,27 @@
         return list.length ? `<div class="todo">${chips([m.id])}${list.map(c => `<a href="#${c.code}">${esc(cardTitle(c))}</a>`).join('')}</div>` : ''
       }).join('')
       const ids = Object.keys(phrases).filter(id => !/^(mq|s\d)/.test(id))
-      return `<h2>Что осталось</h2><div class="box"><p><b>Проверено: ${ready} из ${cards.length} карточек.</b></p>
-        <p>Переведено фраз: ${ids.filter(id => translated.has(id)).length} из ${ids.length}.</p>${lines}</div>`
+      return `<h2>${u('rest')}</h2><div class="box"><p><b>${u('checked').replace('{a}', ready).replace('{b}', cards.length)}</b></p>
+        <p>${u('phr').replace('{a}', ids.filter(id => translated.has(id)).length).replace('{b}', ids.length)}</p>${lines}</div>`
     }
     // Какие фразы-примеры этой карточки носитель ещё не перевёл
     function missingHtml(code) {
       const list = examples.filter(e => e.card_code === code && !translated.has(e.phrase_id))
-      return list.length ? `<div class="missing"><b>Носитель ещё не перевёл:</b><br>${list.map(e => esc(`${e.phrase_id}: ${phrases[e.phrase_id]?.sw || ''}`)).join('<br>')}</div>` : ''
+      return list.length ? `<div class="missing"><b>${u('untr')}</b><br>${list.map(e => esc(`${e.phrase_id}: ${phrases[e.phrase_id]?.sw || ''}`)).join('<br>')}</div>` : ''
     }
     function fillHtml(c) {
       const f = fills[c.code] || { marks: [] }
       if (editing !== c.code) return chips(cardMarks(c.code)) + missingHtml(c.code) +
-        `<button type="button" class="add" data-fill="${c.code}">заполнить и поставить метку</button>`
-      const table = c.columns ? `<div class="grid"><table><thead><tr><th></th>${c.columns.map(x => `<th>${x.ru}</th>`).join('')}</tr></thead><tbody>${
-        c.rows.map((r, i) => `<tr><th>${r.ru}</th>${c.columns.map((x, j) =>
+        `<button type="button" class="add" data-fill="${c.code}">${u('fill')}</button>`
+      const table = c.columns ? `<div class="grid"><table><thead><tr><th></th>${c.columns.map(x => `<th>${x[lang]}</th>`).join('')}</tr></thead><tbody>${
+        c.rows.map((r, i) => `<tr><th>${r[lang]}</th>${c.columns.map((x, j) =>
           `<td><textarea rows="2" name="cell_${i}_${j}">${esc(f.cells?.[i]?.[j] || '')}</textarea></td>`).join('')}</tr>`).join('')
       }</tbody></table></div>` : ''
       return `<form class="form" data-card="${c.code}">${table}
-        ${['ru', 'sw', 'en'].map(l => `<label>Текст под карточкой ${LANG_NAMES[l]}<textarea name="text_${l}" rows="4">${esc(f['text_' + l] || '')}</textarea></label>`).join('')}
-        <div class="checks"><b>Метки</b>${marks.filter(m => m.id !== 'empty').map(m =>
-          `<label><input type="checkbox" name="mark" value="${m.id}" ${f.marks.includes(m.id) ? 'checked' : ''}>${m.ru}</label>`).join('')}</div>
-        <div class="form__row"><button type="submit">Сохранить</button><button type="button" data-cancel>Отмена</button></div>
+        ${['ru', 'sw', 'en'].map(l => `<label>${u('textUnder')} ${LANG_NAMES[lang][l]}<textarea name="text_${l}" rows="4">${esc(f['text_' + l] || '')}</textarea></label>`).join('')}
+        <div class="checks"><b>${u('marks')}</b>${marks.filter(m => m.id !== 'empty').map(m =>
+          `<label><input type="checkbox" name="mark" value="${m.id}" ${f.marks.includes(m.id) ? 'checked' : ''}>${m[lang]}</label>`).join('')}</div>
+        <div class="form__row"><button type="submit">${u('save')}</button><button type="button" data-cancel>${u('cancel')}</button></div>
         <div class="error" hidden></div></form>`
     }
     async function saveFill(f) {
@@ -115,71 +136,71 @@
       if (cells && !cells.flat().some(Boolean)) cells = null
       const chosen = [...f.querySelectorAll('[name=mark]:checked')].map(x => x.value)
       const fail = text => { const box = f.querySelector('.error'); box.textContent = text; box.hidden = false }
-      if (chosen.includes('ready') && chosen.length > 1) return fail('«Проверено модератором» ставится одна, без других меток.')
+      if (chosen.includes('ready') && chosen.length > 1) return fail(u('onlyReady'))
       const { error } = await supabase.from('reference_fill').upsert({
         language_id: el('language').value, section_id: el('section').value, card_code: code, cells, marks: chosen,
         text_ru: value('text_ru'), text_sw: value('text_sw'), text_en: value('text_en'), updated_at: new Date().toISOString()
       }, { onConflict: 'language_id,section_id,card_code' })
-      if (error) return fail('Не сохранилось: ' + error.message)
+      if (error) return fail(u('notSaved') + error.message)
       editing = null
       await reload()
     }
 
     function formHtml(n) {
       const isCard = !n.card_code
-      const field = l => (isCard ? `<label>Название ${LANG_NAMES[l]}<input name="title_${l}" value="${esc(n['title_' + l] || '')}"></label>` : '') +
-        `<label>${isCard ? 'Описание' : 'Пояснение'} ${LANG_NAMES[l]}<textarea name="body_${l}" rows="3">${esc(n['body_' + l] || '')}</textarea></label>`
+      const field = l => (isCard ? `<label>${u('name')} ${LANG_NAMES[lang][l]}<input name="title_${l}" value="${esc(n['title_' + l] || '')}"></label>` : '') +
+        `<label>${u(isCard ? 'descr' : 'expl')} ${LANG_NAMES[lang][l]}<textarea name="body_${l}" rows="3">${esc(n['body_' + l] || '')}</textarea></label>`
       return `<form class="form">${['ru', 'sw', 'en'].map(field).join('')}
-        <div class="form__row"><button type="submit">Сохранить</button><button type="button" data-cancel>Отмена</button></div>
+        <div class="form__row"><button type="submit">${u('save')}</button><button type="button" data-cancel>${u('cancel')}</button></div>
         <div class="error" hidden></div></form>`
     }
     function noteHtml(n) {
       if (form && form.id === n.id) return formHtml(n)
-      const missing = ['sw', 'en'].filter(l => !n['body_' + l]).map(l => LANG_NAMES[l])
-      const title = n.card_code ? '' : `<b>${esc(n.title_ru || n.title_sw || n.title_en || '')}</b>\n`
-      return `<div class="note">${title}${esc(n.body_ru || n.body_sw || n.body_en)}<div class="tools">
-        <button type="button" data-edit="${n.id}">изменить</button><button type="button" data-delete="${n.id}">удалить</button>` +
-        (missing.length ? `<span>нет текста ${missing.join(' и ')}: посетители его не увидят</span>` : '') + '</div></div>'
+      const missing = ['sw', 'en'].filter(l => !n['body_' + l]).map(l => LANG_NAMES[lang][l])
+      const title = n.card_code ? '' : `<b>${esc(n['title_' + lang] || n.title_ru || n.title_sw || n.title_en || '')}</b>\n`
+      return `<div class="note">${title}${esc(n['body_' + lang] || n.body_ru || n.body_sw || n.body_en)}<div class="tools">
+        <button type="button" data-edit="${n.id}">${u('edit')}</button><button type="button" data-delete="${n.id}">${u('del')}</button>` +
+        (missing.length ? `<span>${u('noText').replace('{l}', missing.join(u('and')))}</span>` : '') + '</div></div>'
     }
     function addHtml(card, label) {
       if (form && !form.id && form.card === card) return formHtml({ card_code: card || null })
       return `<button type="button" class="add" data-add="${card}">${label}</button>`
     }
     function render() {
-      const cards = structure ? structure.groups.map(g => `<h2>${esc(g.title.ru)}</h2>` + g.cards.map(c =>
-        `<div class="box" id="${c.code}"><h3>${esc(c.title.ru.replace('{lang}', el('language').selectedOptions[0].text))}</h3>` +
+      const cards = structure ? structure.groups.map(g => `<h2>${esc(g.title[lang])}</h2>` + g.cards.map(c =>
+        `<div class="box" id="${c.code}"><h3>${esc(c.title[lang].replace('{lang}', el('language').selectedOptions[0].text))}</h3>` +
         fillHtml(c) + notes.filter(n => n.card_code === c.code).map(noteHtml).join('') +
-        addHtml(c.code, '+ пояснение по языку') + '</div>').join('')).join('')
-        : '<p>Общего каркаса у этого раздела пока нет. Свои характеристики языка добавить можно.</p>'
-      el('main').innerHTML = todoHtml() + cards + '<h2>Свои характеристики этого языка</h2>' +
-        notes.filter(n => !n.card_code).map(noteHtml).join('') + addHtml('', '+ своя характеристика')
+        addHtml(c.code, u('addNote')) + '</div>').join('')).join('')
+        : `<p>${u('noFrame')}</p>`
+      el('main').innerHTML = todoHtml() + cards + `<h2>${u('own')}</h2>` +
+        notes.filter(n => !n.card_code).map(noteHtml).join('') + addHtml('', u('addOwn'))
     }
 
     async function load() {
-      const lang = el('language').value, section = el('section').value
+      const code = el('language').value, section = el('section').value
       form = null
       editing = null
-      el('view').href = `../reference.html?id=${lang}&topic=${section}`
-      el('main').textContent = 'Загружаю…'
+      el('view').href = `../reference.html?id=${code}&topic=${section}`
+      el('main').textContent = u('loading')
       structure = section === 'pronouns' ? await (await fetch('../data/reference/pronouns.json', { cache: 'no-cache' })).json() : null
       await reload()
     }
     async function reload() {
-      const lang = el('language').value, section = el('section').value
-      const q = table => supabase.from(table).select('*').eq('language_id', lang).eq('section_id', section)
+      const code = el('language').value, section = el('section').value
+      const q = table => supabase.from(table).select('*').eq('language_id', code).eq('section_id', section)
       const [n, f, ex, subs, topic] = await Promise.all([
         q('reference_notes').order('created_at'), q('reference_fill'),
         supabase.from('reference_examples').select('*').eq('section_id', section).order('sort'),
-        supabase.from('submissions').select('id').eq('language_id', lang).eq('topic_id', section),
+        supabase.from('submissions').select('id').eq('language_id', code).eq('topic_id', section),
         fetch(`../data/topics/a1/grammar/${section}.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)
       ])
       const done = subs.data?.length ? await supabase.from('phrase_responses').select('phrase_id, translation')
         .in('submission_id', subs.data.map(x => x.id)).eq('is_done', true).limit(5000) : { data: [] }
       const error = n.error || f.error || ex.error || subs.error || done.error
-      if (error) { el('main').textContent = 'Не загрузилось: ' + error.message; return }
+      if (error) { el('main').textContent = u('notLoaded') + error.message; return }
       notes = n.data
       fills = Object.fromEntries(f.data.map(r => [r.card_code, r]))
-      examples = ex.data.filter(e => !e.language_id || e.language_id === lang)
+      examples = ex.data.filter(e => !e.language_id || e.language_id === code)
       translated = new Set(done.data.filter(r => r.translation).map(r => r.phrase_id))
       phrases = {}
       const walk = o => {
@@ -199,9 +220,9 @@
       else if (b.dataset.edit) form = { id: b.dataset.edit }
       else if (b.dataset.cancel !== undefined) form = null
       else if (b.dataset.delete) {
-        if (!confirm('Удалить это пояснение?')) return
+        if (!confirm(u('delAsk'))) return
         const { error } = await supabase.from('reference_notes').delete().eq('id', b.dataset.delete)
-        if (error) return alert('Не удалилось: ' + error.message)
+        if (error) return alert(u('notDel') + error.message)
         return reload()
       } else return
       render()
@@ -216,12 +237,12 @@
       const fail = text => { const box = f.querySelector('.error'); box.textContent = text; box.hidden = false }
       const isCard = !!f.elements.title_ru
       if (!['ru', 'sw', 'en'].some(l => row['body_' + l] && (!isCard || row['title_' + l])))
-        return fail(isCard ? 'Заполните название и описание хотя бы на одном языке.' : 'Напишите текст хотя бы на одном языке.')
+        return fail(u(isCard ? 'needBoth' : 'needOne'))
       const table = supabase.from('reference_notes')
       const { error } = form.id
         ? await table.update({ ...row, updated_at: new Date().toISOString() }).eq('id', form.id)
         : await table.insert({ ...row, language_id: el('language').value, section_id: el('section').value, card_code: form.card || null })
-      if (error) return fail('Не сохранилось: ' + error.message)
+      if (error) return fail(u('notSaved') + error.message)
       form = null
       await reload()
     })
@@ -229,14 +250,15 @@
     const user = await getUser()
     const roles = user ? await getUserRoles(user.id) : []
     if (!roles.some(r => r.role === 'admin' && r.language_id === '*')) {
-      el('main').innerHTML = 'Эта страница только для администратора. <a href="../auth/login.html">Войти</a>'
+      el('main').innerHTML = `${u('only')} <a href="../auth/login.html">${u('signin')}</a>`
     } else {
       const json = async url => (await fetch(url, { cache: 'no-cache' })).json()
       const [langs, ref, markList] = await Promise.all([json('../data/languages.json'), json('../data/reference/sections.json'), json('../data/reference/marks.json')])
       marks = markList
+      sections = ref.sections
       el('language').innerHTML = langs.languages.map(l => `<option value="${l.id}">${esc(l.name)}</option>`).join('')
       if (langs.languages.some(l => l.id === 'kikurya')) el('language').value = 'kikurya'
-      el('section').innerHTML = ref.sections.map(s => `<option value="${s.id}">${esc(s.name.ru)}</option>`).join('')
+      el('section').innerHTML = ref.sections.map(s => `<option value="${s.id}">${esc(s.name[lang])}</option>`).join('')
       el('language').onchange = el('section').onchange = load
       el('pickers').hidden = false
       await load()

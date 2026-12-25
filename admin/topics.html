@@ -149,12 +149,10 @@
       <div class="nav__inner">
         <a href="../index.html" class="nav__logo">Lugha <span>Hai</span></a>
         <div style="display:flex;align-items:center;gap:var(--space-md);">
-          <span style="font-size:0.9rem;color:var(--text-muted);" data-i18n="admin_label">Msimamizi Mkuu</span>
+          <span class="live-soft" data-s="admin"></span>
           <div class="lang-switcher">
-            <button class="lang-switcher__btn active" id="btn-sw">SW</button>
-            <button class="lang-switcher__btn" id="btn-en">EN</button>
           </div>
-          <a href="../auth/login.html" class="btn btn--ghost btn--sm" data-i18n="nav_signout">Toka</a>
+          <a href="../auth/login.html" class="btn btn--ghost btn--sm" data-s="out"></a>
         </div>
       </div>
     </div>
@@ -162,19 +160,8 @@
 
   <div class="admin-layout">
 
-    <div class="admin-sidebar">
-      <div class="admin-sidebar__section">MUHTASARI</div>
-      <a href="index.html" class="admin-nav-link"><span class="admin-nav-link__icon">📊</span><span>Dashibodi</span></a>
-      <div class="admin-sidebar__section">MAUDHUI</div>
-      <a href="payments.html" class="admin-nav-link"><span class="admin-nav-link__icon">💰</span><span>Malipo</span></a>
-      <a href="languages.html" class="admin-nav-link"><span class="admin-nav-link__icon">🌍</span><span>Lugha</span></a>
-      <a href="users.html" class="admin-nav-link"><span class="admin-nav-link__icon">👥</span><span>Watumiaji</span></a>
-      <a href="topics.html" class="admin-nav-link active"><span class="admin-nav-link__icon">📚</span><span data-i18n="nav_topics">Mada na Bei</span></a>
-      <a href="moderation.html" class="admin-nav-link"><span class="admin-nav-link__icon">✅</span><span>Ukaguzi</span></a>
-      <div style="padding:var(--space-lg);">
-        <a href="../index.html" style="font-size:0.9rem;color:var(--green-pale);">← Angalia tovuti</a>
-      </div>
-    </div>
+    <div class="admin-sidebar" id="menu"></div>
+
 
     <div class="admin-content">
       <div class="admin-page-title" data-i18n="page_title">Темы и цены</div>
@@ -197,6 +184,9 @@
 
   <script type="module">
   import { supabase } from '../js/supabase.js';
+  import { shell, lang as startLang } from '../js/admin-lang.js';
+  import * as admin from '../js/admin-lang.js';
+  let RU_NAMES = {};
 
     const i18n = {
       sw: {
@@ -214,6 +204,8 @@
         btn_saved:"✓ Imehifadhiwa",
         toast_ok:"Imehifadhiwa!",
         toast_err:"Hitilafu. Jaribu tena.",
+        bad_price:"Bei si sahihi",
+        load_err:"Imeshindwa kupakia",
       },
       en: {
         admin_label:"Admin", nav_signout:"Sign out",
@@ -230,18 +222,34 @@
         btn_saved:"✓ Saved",
         toast_ok:"Saved!",
         toast_err:"Error. Please try again.",
+        bad_price:"Invalid price",
+        load_err:"Could not load",
+      },
+      ru: {
+        page_title:"Темы и цены",
+        page_sub:"Цены и показ оплаты для каждой темы",
+        info_text:"<b>Показывать цену</b>: если выключено, носитель видит тему без информации об оплате. Включи, когда будешь готова показывать. Цену можно менять в любое время.",
+        loading:"Загружаю...",
+        section_grammar:"Грамматика",
+        section_vocab:"Словарь",
+        show_price_label:"Показывать цену",
+        price_label:"Цена (TZS)",
+        btn_save:"Сохранить",
+        btn_saved:"✓ Сохранено",
+        toast_ok:"Сохранено!",
+        toast_err:"Ошибка. Попробуй ещё раз.",
+        bad_price:"Неверная цена",
+        load_err:"Ошибка загрузки",
       }
     };
 
-    let currentLang = 'sw';
+    let currentLang = startLang;
     let topics = [];
     // Track unsaved changes per topic
     const changed = {};
 
     function setLang(lang) {
       currentLang = lang;
-      document.getElementById('btn-sw').classList.toggle('active', lang==='sw');
-      document.getElementById('btn-en').classList.toggle('active', lang==='en');
       const t = i18n[lang];
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
@@ -261,7 +269,7 @@
         renderTopics();
       } catch(e) {
         document.getElementById('topicsContainer').innerHTML =
-          `<div class="loading" style="color:var(--terracotta);">Ошибка загрузки: ${e.message}</div>`;
+          `<div class="loading" style="color:var(--terracotta);">${i18n[currentLang].load_err}: ${e.message}</div>`;
       }
     }
 
@@ -302,7 +310,7 @@
     }
 
     function topicRowHTML(tp, t) {
-      const name    = currentLang === 'sw' ? tp.name_sw : tp.name_en;
+      const name    = currentLang === 'ru' ? RU_NAMES[tp.id] || tp.name_en : currentLang === 'sw' ? tp.name_sw : tp.name_en;
       const altName = currentLang === 'sw' ? tp.name_en : tp.name_sw;
       const isChanged = changed[tp.id];
       return `
@@ -359,7 +367,7 @@
       const newShow     = toggleInput.checked;
 
       if (isNaN(newPrice) || newPrice < 0) {
-        showToast(currentLang === 'sw' ? 'Bei si sahihi' : 'Invalid price', 'error');
+        showToast(i18n[currentLang].bad_price, 'error');
         return;
       }
 
@@ -401,10 +409,11 @@
     }
 
     // Init
-    document.getElementById('btn-sw').addEventListener('click', () => setLang('sw'));
-    document.getElementById('btn-en').addEventListener('click', () => setLang('en'));
-    setLang('sw');
-    loadTopics();
+    shell('topics', () => setLang(admin.lang));
+    setLang(startLang);
+    fetch('../data/topics.json').then(r => r.json()).then(d => {
+      RU_NAMES = Object.fromEntries(d.topics.map(x => [x.id, x.name.ru]));
+    }).finally(loadTopics);
   </script>
 </body>
 </html>
