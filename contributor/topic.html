@@ -252,12 +252,9 @@
       btn_save:"Hifadhi", btn_submit:"Tuma kwa ukaguzi",
       type_grammar:"Sarufi", type_vocabulary:"Msamiati", type_game:"Mchezo",
       warning_title:"⚠️ Muhimu kujua",
-      w1:"Malipo yanafanywa baada ya ukaguzi wa msimamizi na uthibitisho wa msimamizi mkuu.",
-      w2:"Mfumo unakokotoa kiotomatiki asilimia ya makosa baada ya ukaguzi na kupunguza kiasi hicho kutoka malipo yako.",
-      w3:"Lahaja si kosa. Ikiwa tofauti na msemaji mwingine ni ya lahaja — utapata malipo kamili.",
-      w4:"Ikiwa makosa yanazidi asilimia 20 — swali la kuendelea kufanya kazi linaenda kwa msimamizi mkuu.",
+      w1:"Malipo ni kwa kazi iliyofanyika: TZS 10,000 kwa vishazi 100 (TZS 100 kwa kishazi kimoja). Kishazi kinahesabiwa kikiwa na tafsiri na sauti.",
+      w3:"Lahaja si kosa.",
       w5:"Unaweza kuhifadhi kazi yako wakati wowote na kurudi baadaye.",
-      w6:"Ikiwa hukubaliani na matokeo ya ukaguzi — unaweza kupinga.",
       field_translation:"Tafsiri (lugha yako)", field_translation_ph:"Andika tafsiri yako hapa...",
       field_audio:"Sauti",
       source_label:"Sentensi ya asili",
@@ -305,12 +302,9 @@
       btn_save:"Save", btn_submit:"Submit for review",
       type_grammar:"Grammar", type_vocabulary:"Vocabulary", type_game:"Game",
       warning_title:"⚠️ Important to know",
-      w1:"Payment is made after moderator review and admin confirmation.",
-      w2:"The system automatically calculates the error percentage after review and deducts that amount from your payment.",
-      w3:"Dialects are not errors. If a difference is due to dialect — you will receive full payment.",
-      w4:"If errors exceed 20% — the question of continuing work is referred to the admin.",
+      w1:"You are paid for the work done: TZS 10,000 per 100 phrases (TZS 100 per phrase). A phrase counts when it has both the translation and the voice recording.",
+      w3:"Dialects are not errors.",
       w5:"You can save your work at any time and come back later.",
-      w6:"If you disagree with the review result — you can dispute it.",
       field_translation:"Translation (your language)", field_translation_ph:"Type your translation here...",
       field_audio:"Audio",
       source_label:"Original phrase",
@@ -886,13 +880,11 @@
       <div class="status-path">
         <div class="status-step current"><div class="status-step__dot"></div>${t.status_inprogress}</div>
         <div class="status-arrow">›</div>
-        <div class="status-step"><div class="status-step__dot"></div>${nk==='sw'?'Ukaguzi wa msimamizi':'Moderator review'}</div>
-        <div class="status-arrow">›</div>
         <div class="status-step"><div class="status-step__dot"></div>${nk==='sw'?'Malipo':'Payment'}</div>
       </div>
       <div class="warning-block">
         <div class="warning-block__title">${t.warning_title}</div>
-        ${['w1','w2','w3','w4','w5','w6'].map(k=>`<div class="warning-block__item"><span>•</span><span>${t[k]}</span></div>`).join('')}
+        ${['w1','w3','w5'].map(k=>`<div class="warning-block__item"><span>•</span><span>${t[k]}</span></div>`).join('')}
       </div>
       <div class="topic-grid" style="display:grid;grid-template-columns:1fr 280px;gap:var(--space-xl);align-items:start;">
         <div id="phraseArea">`;
@@ -1017,8 +1009,8 @@
           </div>
           <div class="sidebar-card" style="background:var(--green-mist);border-color:var(--green-pale);">
             <div class="sidebar-card__title" style="color:var(--green-deep);">${nk==='sw'?'Malipo':'Payment'}</div>
-            <div style="font-size:1.4rem;font-weight:600;color:var(--green-deep);margin-bottom:4px;">TZS ${SPEAKER_PER_PHRASE} ${nk==='sw'?'kwa kishazi':'per phrase'}</div>
-            <div style="font-size:0.9rem;color:var(--text-mid);">${nk==='sw'?'Baada ya ukaguzi na uthibitisho':'After review and admin confirmation'}</div>
+            <div style="font-size:1.4rem;font-weight:600;color:var(--green-deep);margin-bottom:4px;">TZS ${(SPEAKER_PER_PHRASE*100).toLocaleString('en-US')} ${nk==='sw'?'kwa vishazi 100':'per 100 phrases'}</div>
+            <div style="font-size:0.9rem;color:var(--text-mid);">(TZS ${SPEAKER_PER_PHRASE} ${nk==='sw'?'kwa kishazi kimoja':'per phrase'})</div>
           </div>
           <div style="display:flex;flex-direction:column;gap:var(--space-sm);">
             <button class="btn btn--primary w-full" style="justify-content:center;" onclick="submitTopic()">${t.btn_submit}</button>
