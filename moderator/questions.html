@@ -108,6 +108,12 @@ const T = {
 const app = document.getElementById('app')
 const topicId = new URLSearchParams(location.search).get('id') || 'pronouns'
 let S, Q = null, work = { answers: [] }, phraseIdx = {}, ans = new Map(), drafts = {}, failedLoad = false, failedSave = false
+// Helper mode: the moderator card of a person I answer for (their answers are saved under their card).
+let wards = [], helper = null, picked = false
+const forKey = () => 'lh_modfor_' + S.language.id
+const W = { sw: { pick: 'Unaingiza majibu ya nani?', self: 'Mimi mwenyewe', banner: 'Unaingiza kwa:', change: 'Badilisha' },
+  en: { pick: 'Whose answers are you entering?', self: 'Myself', banner: 'Entering for:', change: 'Change' },
+  ru: { pick: 'Чьи ответы вы вносите?', self: 'Свои', banner: 'Вносите за:', change: 'Сменить' } }
 const noCyr = s => /[Ѐ-ӿ]/.test(s || '') ? '' : (s || '')
 const isFin = () => ans.get('*')?.finished === true
 const needDetail = (q, a) => { const o = q.options.find(x => x.id === a.choice); return !!(o && o.detail) }
@@ -128,12 +134,19 @@ const expanded = new Set()
 const isConf = q => isDone(q) && ans.get(q.id)?.finished === true
 const required = () => Q.questions.filter(q => !q.optional)
 
+async function loadMine() {
+  const base = supabase.from('moderator_answers').select('*').eq('language_id', S.language.id).eq('topic_id', topicId).eq('moderator_id', S.user.id)
+  const { data, error } = await (helper ? base.eq('speaker_id', helper.id) : base.is('speaker_id', null))
+  if (error) { failedLoad = true; return }
+  ans = new Map((data || []).map(r => [r.question_id, r])); openQ = null; expanded.clear()
+}
+
 async function save(qid, patch) {
   const prev = ans.get(qid) || {}
-  const row = { ...prev, ...patch, moderator_id: S.user.id, language_id: S.language.id, topic_id: topicId, question_id: qid, updated_at: new Date().toISOString() }
+  const row = { ...prev, ...patch, moderator_id: S.user.id, language_id: S.language.id, topic_id: topicId, question_id: qid, speaker_id: helper?.id || null, updated_at: new Date().toISOString() }
   if (qid !== '*' && !('finished' in patch)) row.finished = false
   delete row.id
-  const { error } = await supabase.from('moderator_answers').upsert(row, { onConflict: 'moderator_id,language_id,topic_id,question_id' })
+  const { error } = await supabase.from('moderator_answers').upsert(row, { onConflict: 'moderator_id,language_id,topic_id,question_id,speaker_id' })
   if (error) { console.warn(error); failedSave = true; return false }
   failedSave = false
   ans.set(qid, row)
@@ -210,12 +223,18 @@ function render() {
   if (S.denied) { app.innerHTML = `<div class="box box--warn">${t.denied}</div>`; return }
   document.getElementById('title').textContent = Q.name[lang]
   document.getElementById('subtitle').textContent = S.language.name
+  const w = W[lang]
+  if (wards.length && !picked) {
+    app.innerHTML = `<div class="box box--hint" style="width:100%"><p><b>${w.pick}</b></p>` + [...wards.map(s => [s.id, s.full_name]), ['self', w.self]].map(([id, n]) => `<p><button class="btn-done" data-who="${id}">${esc(n)}</button></p>`).join('') + '</div>'
+    return
+  }
   const locked = !S.canSave
   const nDone = required().filter(isConf).length, ready = nDone === required().length
   const active = document.activeElement
   const anc = openQ && app.querySelector(`[data-qid="${openQ}"]`), ancTop = anc ? anc.getBoundingClientRect().top : null
   const keep = active && (active.tagName === 'TEXTAREA' || (active.tagName === 'INPUT' && active.dataset.k)) ? { q: active.dataset.q, f: active.dataset.f, k: active.dataset.k, pos: active.selectionStart } : null
-  app.innerHTML = (locked ? `<div class="box box--warn">${t.preview}</div>` : '') +
+  const whoBar = wards.length ? `<div class="box box--warn">${w.banner} <b>${esc(helper ? helper.full_name : w.self)}</b> &nbsp; <button class="link" data-who="change">${w.change}</button></div>` : ''
+  app.innerHTML = whoBar + (locked ? `<div class="box box--warn">${t.preview}</div>` : '') +
     `<div class="box box--hint"><p>${esc(Q.intro[lang])}</p><p>${t.hint}</p><p>${t.how}</p><p><b>${t.rule}</b></p><p>${t.doneNote}</p></div>` +
     `<div class="sticky-stat"><span>${t.answered}</span><b>${nDone} / ${required().length}</b></div>` +
     Q.questions.map((q, i) => partHtml(q) + qHtml(q, i, locked)).join('') +
@@ -229,6 +248,13 @@ function render() {
 
 app.addEventListener('click', async e => {
   const xb = e.target.closest('button'); 
+  if (xb && xb.dataset.who) {
+    const id = xb.dataset.who
+    if (id === 'change') { picked = false; render(); return }
+    helper = wards.find(s => s.id === id) || null; picked = true
+    try { sessionStorage.setItem(forKey(), id) } catch (e) {}
+    await loadMine(); render(); return
+  }
   if (xb && xb.dataset.expand) { expanded.add(xb.dataset.expand); openQ = xb.dataset.expand; render(); return }
   if (xb && xb.dataset.collapse) { expanded.delete(xb.dataset.collapse); if (openQ === xb.dataset.collapse) openQ = null; render(); return }
   if (!S?.canSave) return
@@ -293,12 +319,17 @@ try {
       const data = await (await fetch('../' + entry.path)).json()
       phraseIdx[tid] = Object.fromEntries((data.blocks || []).flatMap(b => b.phrases || []).map(p => [p.id, p]))
     }
-    const [w, mine] = await Promise.all([
+    const [ww, sp] = await Promise.all([
       loadWork(S.language.id, S.user.id),
-      supabase.from('moderator_answers').select('*').eq('language_id', S.language.id).eq('topic_id', topicId).eq('moderator_id', S.user.id)
+      supabase.from('speakers').select('id, full_name').eq('assistant_user_id', S.user.id).contains('moderator_for', [S.language.id])
     ])
-    work = w
-    for (const r of mine.data || []) ans.set(r.question_id, r)
+    work = ww
+    wards = sp.data || []
+    let was = null
+    try { was = sessionStorage.getItem(forKey()) } catch (e) {}
+    helper = wards.find(s => s.id === was) || null
+    picked = !wards.length || was === 'self' || !!helper
+    if (picked) await loadMine()
   }
 } catch (e) { console.warn(e); failedLoad = true }
 render()

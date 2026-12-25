@@ -186,8 +186,11 @@ const fieldSetupRows = languageId => rowsFor(FIELD_SETUP_TOPICS, languageId)
 
 async function rowsFor(topics, languageId) {
   const user = await getUser()
-  const { data, error } = await supabase.from('moderator_answers')
+  let who = null
+  try { who = sessionStorage.getItem('lh_modfor_' + languageId) } catch (e) {}
+  const base = supabase.from('moderator_answers')
     .select('topic_id, question_id, choice, finished').eq('language_id', languageId).eq('moderator_id', user.id)
+  const { data, error } = await (who && who !== 'self' ? base.eq('speaker_id', who) : base.is('speaker_id', null))
   if (error) throw error
   const rows = []
   for (const id of topics) {
