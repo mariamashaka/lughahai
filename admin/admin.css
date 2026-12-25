@@ -1,14 +1,27 @@
-/* Admin area: the same site style, but deep blue instead of green. Terracotta stays. */
-body.admin {
-  --green-deep:  #1F1B6B;
-  --green-mid:   #3A33B5;
-  --green-soft:  #6459D6;
-  --green-pale:  #B8B3EE;
-  --green-mist:  #DEDBF8;
-  --text-dark:   #1C1A3A;
-  --text-mid:    #46446E;
-  --text-soft:   #7C7A9E;
-  --text-muted:  #A3A2C0;
-  --shadow-warm: rgba(31, 27, 107, 0.12);
-  --shadow-deep: rgba(31, 27, 107, 0.22);
-}
+/* Admin area: same colours, fonts and text sizes as the rest of the site. */
+
+/* Menu scrolls together with the page, so every item is always reachable */
+body.admin .admin-sidebar { position: static; height: auto; overflow: visible; }
+body.admin .admin-layout { min-height: calc(100vh - 71px); }
+
+/* Menu text */
+body.admin .admin-nav-link { font-size: 1.05rem; font-weight: 600; color: #DCEBE2; }
+body.admin .admin-nav-link:hover,
+body.admin .admin-nav-link.active { color: var(--cream); }
+body.admin .admin-sidebar__section { font-size: 0.9rem; font-weight: 600; color: var(--green-pale); }
+
+/* Headings: the site display font */
+body.admin .admin-page-title,
+body.admin .matrix-title,
+body.admin h2.sec { font-family: var(--font-display); font-weight: 600; color: var(--green-deep); }
+body.admin .admin-page-title { font-size: 2rem; line-height: 1.2; }
+body.admin .matrix-title,
+body.admin h2.sec { font-size: 1.4rem; }
+
+/* Body text: nothing smaller than on the site */
+body.admin .admin-content table { font-size: 1rem; }
+body.admin .admin-content .legend,
+body.admin .admin-content .muted,
+body.admin .admin-content .admin-page-sub,
+body.admin .admin-content .orphans { font-size: 1rem; color: var(--text-soft); }
+body.admin .admin-content .orphans { color: #c62828; }
