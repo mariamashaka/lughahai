@@ -31,7 +31,7 @@
   </header>
   <main class="mod-main" id="app"></main>
   <script type="module">
-import { supabase, lang, initLangSwitch, esc, session, loadTopics, loadWork, answerState, money, RATE_PER_PHRASE, loadExtraGroups } from './mod.js'
+import { supabase, lang, initLangSwitch, esc, session, loadTopics, loadWork, answerState, money, RATE_PER_PHRASE, loadExtraGroups, whoPicker } from './mod.js'
 
 const T = {
   sw: { title:'Ukaguzi', loading:'Inapakia…', denied:'Ukurasa huu ni wa wasimamizi. Omba nafasi ya msimamizi kwenye wasifu wako.',
@@ -63,6 +63,7 @@ function render() {
   if (!S) { app.innerHTML = `<p class="muted">${t.loading}</p>`; return }
   if (S.denied) { app.innerHTML = `<div class="box box--warn">${t.denied}</div>`; return }
   document.getElementById('subtitle').textContent = S.language.name
+  if (!S.picked) { app.innerHTML = whoPicker(S); return }
   const sum = k => rows.reduce((n, r) => n + r[k], 0)
   const picker = S.allowed.length > 1 ? `<div class="tabs">${S.allowed.map(l =>
     `<a class="tab ${l.id === S.language.id ? 'active' : ''}" href="?lang=${esc(l.id)}">${esc(l.name)}</a>`).join('')}</div>` : ''
@@ -96,7 +97,7 @@ function render() {
   list += big(2, t.big2)
   for (const [type, title] of [['grammar', t.subG], ['vocabulary', t.subV], ['game', t.subM]]) list += section(title, rows.filter(r => r.type === type), phraseBox)
   list += big(3, t.big3) + ['questions', 'reference', 'dictionary', 'culture'].map(group).join('')
-  app.innerHTML = picker +
+  app.innerHTML = picker + whoPicker(S) +
     (S.canSave ? '' : `<div class="box box--warn">${t.preview}</div>`) +
     `<div class="box box--hint">${t.hint}</div>
     <div class="tabs">${['all', 'todo', 'done'].map(k => `<button class="tab ${tab === k ? 'active' : ''}" data-tab="${k}">${t[k]}</button>`).join('')}</div>
@@ -122,8 +123,9 @@ try {
   const s = await session()
   if (s && !s.denied) {
     const [topics, work, pay] = await Promise.all([
-      loadTopics(), loadWork(s.language.id, s.user.id),
-      supabase.from('moderator_payments').select('amount_tzs').eq('moderator_id', s.user.id).eq('language_id', s.language.id)
+      loadTopics(), loadWork(s.language.id, s.user.id, s.who),
+      s.who ? supabase.from('payments').select('amount_tzs').eq('speaker_id', s.who)
+        : supabase.from('moderator_payments').select('amount_tzs').eq('moderator_id', s.user.id).eq('language_id', s.language.id)
     ])
     paid = (pay.data || []).reduce((n, p) => n + p.amount_tzs, 0)
     extra = await loadExtraGroups(s.language.id)

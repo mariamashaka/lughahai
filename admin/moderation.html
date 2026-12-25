@@ -191,7 +191,7 @@ async function load() {
       fetchAll(() => supabase.from('submissions').select('id, topic_id, speaker_id').eq('language_id', current).order('id')),
       fetchAll(() => supabase.from('user_roles').select('user_id, role, language_id, status').eq('role', 'moderator').in('language_id', [current, '*'])),
       fetchAll(() => supabase.from('moderator_payments').select('moderator_id, amount_tzs').eq('language_id', current)),
-      fetchAll(() => supabase.from('moderator_notes').select('id, moderator_id, topic_id, phrase_id, submission_id, kind, body, resolved, created_at').eq('language_id', current).order('created_at', { ascending: false })),
+      fetchAll(() => supabase.from('moderator_notes').select('id, moderator_id, speaker_id, topic_id, phrase_id, submission_id, kind, body, resolved, created_at').eq('language_id', current).order('created_at', { ascending: false })),
       fetchAll(() => supabase.from('hero_voices').select('hero_role, speaker_id').eq('language_id', current).order('hero_role')),
       fetchAll(() => supabase.from('speakers').select('id, full_name').order('id'))
     ])
@@ -203,7 +203,7 @@ async function load() {
       .select('id, submission_id, phrase_id, translation, audio_url, speaker_id, created_at')
       .in('submission_id', ids).eq('is_done', true).order('created_at').order('id')) : []
     const mods = ids.length ? await fetchAll(() => supabase.from('moderations')
-      .select('id, submission_id, phrase_id, moderator_id, target, verdict, error_note, correct_text, checked_value, finished, decided_by_admin, created_at')
+      .select('id, submission_id, phrase_id, moderator_id, speaker_id, target, verdict, error_note, correct_text, checked_value, finished, decided_by_admin, created_at')
       .in('submission_id', ids).order('created_at').order('id')) : []
 
     // answers, numbered like the moderator sees them
@@ -218,13 +218,17 @@ async function load() {
 
     // marks per moderator (same rules as on the moderator side) and admin decisions
     const marksBy = new Map(), adminMarks = new Map()
+    // work entered for someone else counts as that person's, not the account's
+    const whoKey = m => m.speaker_id ? 's:' + m.speaker_id : m.moderator_id
+    for (const x of spk) names.set('s:' + x.id, x.full_name)
+    for (const n of notes) n.moderator_id = whoKey(n)
     for (const m of mods) {
       if (m.decided_by_admin) {
         for (const x of m.target === 'both' ? ['text', 'audio'] : [m.target]) adminMarks.set(markKey(m.submission_id, m.phrase_id, x), m)
         continue
       }
-      if (!marksBy.has(m.moderator_id)) marksBy.set(m.moderator_id, new Map())
-      const mk = marksBy.get(m.moderator_id)
+      if (!marksBy.has(whoKey(m))) marksBy.set(whoKey(m), new Map())
+      const mk = marksBy.get(whoKey(m))
       if (!m.verdict) { mk.set(finKey(m.submission_id, m.phrase_id), m); continue }
       for (const x of m.target === 'both' ? ['text', 'audio'] : [m.target]) mk.set(markKey(m.submission_id, m.phrase_id, x), m)
     }
@@ -393,7 +397,8 @@ function renderSummary(dis, urg) {
     const value = checked * RATE_PER_PHRASE, paid = D.paid.get(id) || 0
     totalValue += value; totalPaid += paid
     modRows += `<tr><td>${esc(names.get(id) || id.slice(0, 8))}</td><td class="good">${checked}</td><td>${started}</td>` +
-      `<td>${money(value)}</td><td>${money(paid)}</td><td class="${value - paid > 0 ? 'bad' : ''}">${money(value - paid)}</td></tr>`
+      (id.startsWith('s:') ? `<td>${money(value)}</td><td colspan="2"><a href="payments.html">Malipo →</a></td></tr>`
+        : `<td>${money(value)}</td><td>${money(paid)}</td><td class="${value - paid > 0 ? 'bad' : ''}">${money(value - paid)}</td></tr>`)
   }
 
   main.innerHTML = `

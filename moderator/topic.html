@@ -32,7 +32,7 @@
   </header>
   <main class="mod-main" id="app"></main>
   <script type="module">
-import { supabase, lang, initLangSwitch, esc, session, loadTopics, loadWork, answerState, liveMark, markKey, finKey, allMarked, targetsOf, valueOf, money, RATE_PER_PHRASE } from './mod.js'
+import { whoPicker, supabase, lang, initLangSwitch, esc, session, loadTopics, loadWork, answerState, liveMark, markKey, finKey, allMarked, targetsOf, valueOf, money, RATE_PER_PHRASE } from './mod.js'
 import { diffHtml } from './diff.js'
 
 const T = {
@@ -156,7 +156,8 @@ function render() {
     const part = block.phrases.filter(visible)
     if (part.length) list += `<div class="group-title">${esc(block.label?.[lang] || '')}</div>` + part.map(phraseCard).join('')
   }
-  app.innerHTML = sticky + (S.canSave ? '' : `<div class="box box--warn">${t.preview}</div>`) +
+  if (!S.picked) { app.innerHTML = whoPicker(S); return }
+  app.innerHTML = sticky + whoPicker(S) + (S.canSave ? '' : `<div class="box box--warn">${t.preview}</div>`) +
     `<div class="tabs">${['todo', 'done', 'all'].map(k => `<button class="tab ${filter === k ? 'active' : ''}" data-act="filter" data-filter="${k}">${t[k]}</button>`).join('')}</div>
     <p class="legend">${t.legend}</p>${list || `<p class="muted">${t.empty}</p>`}`
 }
@@ -176,11 +177,11 @@ async function write(phraseId, rows) {
 }
 
 const row = (a, target, verdict, why, correct) => ({
-  submission_id: a.submission_id, phrase_id: a.phrase_id, moderator_id: S.user.id, target, verdict,
+  submission_id: a.submission_id, phrase_id: a.phrase_id, moderator_id: S.user.id, speaker_id: S.who, target, verdict,
   error_note: why?.trim() || null, correct_text: correct?.trim() || null, checked_value: valueOf(a, target), finished: null
 })
 const finRow = (a, finished) => ({
-  submission_id: a.submission_id, phrase_id: a.phrase_id, moderator_id: S.user.id, target: 'both', verdict: null,
+  submission_id: a.submission_id, phrase_id: a.phrase_id, moderator_id: S.user.id, speaker_id: S.who, target: 'both', verdict: null,
   error_note: null, correct_text: null, checked_value: null, finished
 })
 
@@ -227,7 +228,7 @@ app.addEventListener('click', async e => {
     if (S.canSave) {
       b.disabled = true
       const { error } = await supabase.from('moderator_notes').insert({
-        moderator_id: S.user.id, language_id: S.language.id, topic_id: topic.id, phrase_id: phrase,
+        moderator_id: S.user.id, speaker_id: S.who, language_id: S.language.id, topic_id: topic.id, phrase_id: phrase,
         submission_id: a ? a.submission_id : null, kind, body: n.body.trim() })
       if (error) { console.error(error); n.err = true; render(); return }
     }
@@ -262,7 +263,7 @@ render()
 try {
   const s = await session()
   if (s && !s.denied) {
-    const [topics, w] = await Promise.all([loadTopics(), loadWork(s.language.id, s.user.id)])
+    const [topics, w] = await Promise.all([loadTopics(), loadWork(s.language.id, s.user.id, s.who)])
     topic = topics.find(x => x.id === topicId)
     work = w
     if (topic) {

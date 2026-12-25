@@ -58,7 +58,7 @@
   </header>
   <main class="mod-main" id="app"></main>
   <script type="module">
-import { supabase, lang, initLangSwitch, esc, session } from './mod.js'
+import { whoPicker, supabase, lang, initLangSwitch, esc, session } from './mod.js'
 
 const T = {
   sw: { loading:'Inapakia…', back:'← Sehemu zote', denied:'Ukurasa huu ni wa wasimamizi.', missing:'Sehemu hii bado haina kadi za kukagua.',
@@ -153,16 +153,17 @@ function render() {
   if (failedLoad) { app.innerHTML = `<div class="box box--warn">${t.error}</div>`; return }
   if (!S) { app.innerHTML = `<p class="muted">${t.loading}</p>`; return }
   if (S.denied) { app.innerHTML = `<div class="box box--warn">${t.denied}</div>`; return }
+  if (!S.picked) { app.innerHTML = whoPicker(S); return }
   const sec = sections.find(s => s.id === sectionId)
   document.getElementById('title').textContent = sec ? sec.name[lang] : sectionId
   document.getElementById('subtitle').textContent = S.language.name
   const cards = allCards()
-  if (!cards.length) { app.innerHTML = `<div class="box">${t.missing}</div>`; return }
+  if (!cards.length) { app.innerHTML = whoPicker(S) + `<div class="box">${t.missing}</div>`; return }
   const all = cards.flatMap(x => x.items.map(it => ({ card: x.c.code, it })))
   const nDone = all.filter(x => complete(x.card, x.it)).length
   const nUnsure = all.filter(x => liveMark(x.card, x.it)?.verdict === 'unsure').length
   const locked = !S.canSave
-  let html = (locked ? `<div class="box box--warn">${t.preview}</div>` : '') +
+  let html = whoPicker(S) + (locked ? `<div class="box box--warn">${t.preview}</div>` : '') +
     `<div class="box box--hint">${t.hint}<br><br><b>${t.rule}</b></div>` +
     `<div class="sticky-stat"><span>${t.answered}</span><b>${nDone} / ${all.length}</b></div>`
   for (const { c, items } of cards) {
@@ -220,10 +221,10 @@ function itemHtml(c, it, locked) {
 async function save(cardCode, itemKey, patch, value) {
   const k = keyOf(cardCode, itemKey)
   const prev = marks.get(k) && marks.get(k).checked_value === value ? marks.get(k) : {}
-  const row = { language_id: S.language.id, section_id: sectionId, card_code: cardCode, item_key: itemKey, moderator_id: S.user.id,
+  const row = { language_id: S.language.id, section_id: sectionId, card_code: cardCode, item_key: itemKey, moderator_id: S.user.id, speaker_id: S.who,
     verdict: prev.verdict ?? null, correct_text: prev.correct_text ?? null, variant_text: prev.variant_text ?? null,
     checked_value: value, finished: null, updated_at: new Date().toISOString(), ...patch }
-  const { error } = await supabase.from('reference_checks').upsert(row, { onConflict: 'moderator_id,language_id,section_id,card_code,item_key' })
+  const { error } = await supabase.from('reference_checks').upsert(row, { onConflict: 'moderator_id,language_id,section_id,card_code,item_key,speaker_id' })
   if (error) { console.warn(error); alert(T[lang].failed); return false }
   marks.set(k, row)
   return true
@@ -279,7 +280,8 @@ try {
       supabase.from('reference_examples').select('*').eq('section_id', sectionId).order('sort'),
       supabase.rpc('reference_example_responses', { p_language: s.language.id, p_section: sectionId }),
       json(`../data/topics/a1/grammar/${encodeURIComponent(sectionId)}.json`),
-      supabase.from('reference_checks').select('*').eq('moderator_id', s.user.id).eq('language_id', s.language.id).eq('section_id', sectionId),
+      (s.who ? supabase.from('reference_checks').select('*').eq('speaker_id', s.who) : supabase.from('reference_checks').select('*').is('speaker_id', null))
+        .eq('moderator_id', s.user.id).eq('language_id', s.language.id).eq('section_id', sectionId),
       supabase.from('phrase_gloss').select('phrase_id, units, submissions!inner(language_id, topic_id)')
         .eq('submissions.language_id', s.language.id).eq('submissions.topic_id', sectionId)
     ])

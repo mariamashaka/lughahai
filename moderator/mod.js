@@ -45,8 +45,29 @@ export async function session() {
   const asked = new URLSearchParams(location.search).get('lang')
   const language = allowed.find(l => l.id === asked) || allowed.find(l => mine.includes(l.id)) || allowed[0]
   const canSave = mine.includes(language.id) || mine.includes('*')
-  return { user, language, allowed, canSave }
+  // helpees: people this user enters moderator work for. who: null = myself, else their speaker card id
+  const { data: wards } = await supabase.from('speakers').select('id, full_name')
+    .eq('assistant_user_id', user.id).contains('moderator_for', [language.id]).order('full_name')
+  let was = null
+  try { was = sessionStorage.getItem('lh_modfor_' + language.id) } catch (e) {}
+  const helper = (wards || []).find(w => w.id === was) || null
+  const picked = !wards?.length || was === 'self' || !!helper
+  return { user, language, allowed, canSave, wards: wards || [], who: helper?.id || null, picked }
 }
+
+// "who is checking?" buttons, shown on top of every moderator page when there are helpees
+export function whoPicker(S) {
+  if (!S?.wards?.length) return ''
+  const btn = (id, name) => `<button class="tab ${S.picked && (S.who || 'self') === id ? 'active' : ''}" data-who="${id}" data-wholang="${esc(S.language.id)}">${esc(name)}</button>`
+  return `<div class="box box--hint"><b>${lang === 'sw' ? 'Unaingiza kwa niaba ya nani?' : 'Whose work are you entering?'}</b>
+    <div class="tabs">${S.wards.map(w => btn(w.id, w.full_name)).join('')}${btn('self', lang === 'sw' ? 'Mimi mwenyewe' : 'Myself')}</div></div>`
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-wholang]')
+  if (!b) return
+  try { sessionStorage.setItem('lh_modfor_' + b.dataset.wholang, b.dataset.who) } catch (e) {}
+  location.reload()
+})
 
 export async function loadTopics() {
   const index = await (await fetch('../data/index.json')).json()
@@ -72,7 +93,7 @@ export async function loadTopics() {
 }
 
 // Everything speakers finished for one language, plus this moderator's marks.
-export async function loadWork(languageId, userId) {
+export async function loadWork(languageId, userId, who = null) {
   const subs = await fetchAll(() => supabase.from('submissions')
     .select('id, topic_id, speaker_id').eq('language_id', languageId).order('id'))
   if (!subs.length) return { answers: [], marks: new Map() }
@@ -81,10 +102,12 @@ export async function loadWork(languageId, userId) {
   const responses = await fetchAll(() => supabase.from('phrase_responses')
     .select('id, submission_id, phrase_id, translation, audio_url, speaker_id, created_at')
     .in('submission_id', ids).eq('is_done', true).order('created_at').order('id'))
-  const moderations = await fetchAll(() => supabase.from('moderations')
-    .select('submission_id, phrase_id, target, verdict, error_note, correct_text, checked_value, finished, created_at')
-    .in('submission_id', ids).eq('moderator_id', userId).eq('decided_by_admin', false)
-    .order('created_at').order('id'))
+  const moderations = await fetchAll(() => {
+    const q = supabase.from('moderations')
+      .select('submission_id, phrase_id, target, verdict, error_note, correct_text, checked_value, finished, created_at')
+      .in('submission_id', ids).eq('moderator_id', userId).eq('decided_by_admin', false)
+    return (who ? q.eq('speaker_id', who) : q.is('speaker_id', null)).order('created_at').order('id')
+  })
 
   const marks = new Map()                     // the latest mark wins
   for (const m of moderations) {

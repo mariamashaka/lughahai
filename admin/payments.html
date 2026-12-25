@@ -177,7 +177,7 @@ async function loadWork() {
     fetchAll('submissions', 'id, user_id, language_id, topic_id, speaker_id'),
     fetchAll('phrase_responses', 'id, submission_id, phrase_id, translation, audio_url, updated_at'),
     fetchAll('moderator_answers', 'id, moderator_id, speaker_id, language_id, topic_id, question_id, choice, finished, updated_at'),
-    fetchAll('moderations', 'id, submission_id, moderator_id, phrase_id, created_at')
+    fetchAll('moderations', 'id, submission_id, moderator_id, speaker_id, phrase_id, finished, decided_by_admin, created_at')
   ])
   const topics = {}
   await Promise.all(index.map(async e => {
@@ -216,9 +216,14 @@ async function loadWork() {
     if (!q) return
     add(a.speaker_id || byUser.get(a.moderator_id), `q|${a.language_id}|${a.topic_id}`, { kind:'questions', lang: a.language_id, topic: a.topic_id }, [a.question_id, q.pay_tzs || 0], a.updated_at)
   })
-  mods.forEach(m => {
+  // a check is paid once, and only if the latest "done / reopened" marker says done
+  const done = new Map()
+  mods.filter(m => !m.decided_by_admin && m.finished !== null)
+    .sort((a, b) => a.created_at.localeCompare(b.created_at))
+    .forEach(m => done.set([m.speaker_id || byUser.get(m.moderator_id), m.submission_id, m.phrase_id].join('|'), m))
+  done.forEach(m => {
     const s = subById.get(m.submission_id)
-    if (s) add(byUser.get(m.moderator_id), `c|${s.language_id}|${s.topic_id}`, { kind:'checks', lang: s.language_id, topic: s.topic_id }, [s.id + m.phrase_id, CHECK_PER_PHRASE], m.created_at)
+    if (s && m.finished) add(m.speaker_id || byUser.get(m.moderator_id), `c|${s.language_id}|${s.topic_id}`, { kind:'checks', lang: s.language_id, topic: s.topic_id }, [s.id + m.phrase_id, CHECK_PER_PHRASE], m.created_at)
   })
   groups.forEach(g => {
     const n = g.items.size, tp = topics[g.topic]
