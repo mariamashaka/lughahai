@@ -3069,9 +3069,9 @@
         "ru": "На языке лингвистов: почтительные формы (honorifics)."
       },
       "intro": {
-        "sw": "Katika lugha nyingine mtu mmoja mzee au mwenye heshima huitwa kwa wingi. Kwa Kiswahili: «Baba amekuja» (baba amefika) lakini «Baba wamekuja» (baba, kwa heshima). Mara nyingi hutumika kwa wazee na viongozi.",
-        "en": "In some languages one respected or elderly person is spoken of in the plural. In Swahili: “Baba amekuja” (father has come) but “Baba wamekuja” (father, with respect). It is often used for elders and leaders.",
-        "ru": "В некоторых языках об одном уважаемом или пожилом человеке говорят во множественном числе. В суахили: «Baba amekuja» (отец пришёл), но «Baba wamekuja» (отец, с почтением). Так часто говорят о старших и руководителях."
+        "sw": "Katika lugha nyingine, ukiongea na mzee au mtu wa heshima, sarufi hubadilika: kwa mfano mtu mmoja huambiwa kwa wingi (Kirusi) au kwa nafsi ya tatu (Kihispania). Kiswahili hakina umbo hilo: kwa mtu mmoja husemwa vilevile, na heshima huonyeshwa kwa maneno na salamu («shikamoo»).",
+        "en": "In some languages the grammar changes when you speak to an elder or a respected person: for example one person is addressed in the plural (Russian) or in the third person (Spanish). Swahili has no such form: one person is addressed the same way, and respect is shown by words and greetings (“shikamoo”).",
+        "ru": "В некоторых языках в разговоре со старшим или уважаемым человеком меняется грамматика: например, к одному обращаются во множественном числе (русский) или в третьем лице (испанский). В суахили такой формы нет: к одному человеку обращаются одинаково, а уважение выражают словами и приветствием («shikamoo»)."
       },
       "phrases": [],
       "ask": {
@@ -3127,6 +3127,32 @@
                 "en": "The respectful sentence (the same father) and translation",
                 "ru": "Почтительная фраза (тот же отец) и перевод"
               }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kwa rika: «Unakwenda wapi?» na tafsiri",
+                "en": "To someone your age: “Where are you going?” and translation",
+                "ru": "Ровеснику: «Куда ты идёшь?» и перевод"
+              }
+            },
+            {
+              "id": "f4",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Kwa mzee: «Unakwenda wapi?» na tafsiri",
+                "en": "To an elder: “Where are you going?” and translation",
+                "ru": "Старшему: «Куда вы идёте?» и перевод"
+              }
             }
           ]
         }
@@ -3134,78 +3160,156 @@
       "examples": [
         {
           "language": {
-            "sw": "Kiswahili",
-            "en": "Swahili",
-            "ru": "суахили"
+            "sw": "Kirusi",
+            "en": "Russian",
+            "ru": "русский"
           },
           "items": [
             {
               "situation": {
-                "sw": "Kawaida",
-                "en": "Plain",
-                "ru": "Обычно"
+                "sw": "Kwa rafiki",
+                "en": "To a friend",
+                "ru": "Другу"
               },
               "words": [
                 {
-                  "w": "Baba",
+                  "w": "Ty",
                   "g": {
-                    "sw": "baba",
-                    "en": "father",
-                    "ru": "отец"
+                    "sw": "wewe",
+                    "en": "you (one)",
+                    "ru": "ты"
                   }
                 },
                 {
-                  "w": "amekuja",
+                  "w": "idyosh",
                   "g": {
-                    "sw": "amekuja (yeye mmoja)",
-                    "en": "has come (he, one)",
-                    "ru": "пришёл (он, один)"
+                    "sw": "unakwenda",
+                    "en": "are going",
+                    "ru": "идёшь"
                   },
                   "mark": true
                 }
               ],
               "free": {
-                "sw": "Baba amekuja.",
-                "en": "Father has come.",
-                "ru": "Отец пришёл."
+                "sw": "Ty idyosh. (Unakwenda.)",
+                "en": "Ty idyosh. (You are going.)",
+                "ru": "Ты идёшь."
               }
             },
             {
               "situation": {
-                "sw": "Kwa heshima",
-                "en": "With respect",
-                "ru": "С почтением"
+                "sw": "Kwa mzee, kwa heshima",
+                "en": "To an elder, with respect",
+                "ru": "Старшему, с почтением"
               },
               "words": [
                 {
-                  "w": "Baba",
+                  "w": "Vy",
                   "g": {
-                    "sw": "baba",
-                    "en": "father",
-                    "ru": "отец"
-                  }
+                    "sw": "ninyi (kwa mtu mmoja)",
+                    "en": "you (plural, for one person)",
+                    "ru": "вы (одному)"
+                  },
+                  "mark": true
                 },
                 {
-                  "w": "wamekuja",
+                  "w": "idyote",
                   "g": {
-                    "sw": "wamekuja (wingi kwa heshima)",
-                    "en": "have come (plural for respect)",
-                    "ru": "пришли (мн. из почтения)"
+                    "sw": "mnakwenda",
+                    "en": "are going (plural)",
+                    "ru": "идёте"
                   },
                   "mark": true
                 }
               ],
               "free": {
-                "sw": "Baba (kwa heshima) amekuja.",
-                "en": "Father (respectfully) has come.",
-                "ru": "Отец (почтительно) пришёл."
+                "sw": "Vy idyote. (Unakwenda, mzee.)",
+                "en": "Vy idyote. (You are going, sir.)",
+                "ru": "Вы идёте."
               }
             }
           ],
           "note": {
-            "sw": "Mtu ni mmoja tu, lakini kitenzi kiko katika wingi kwa heshima.",
-            "en": "The person is one, but the verb is in the plural out of respect.",
-            "ru": "Человек один, но глагол во множественном числе из почтения."
+            "sw": "Mtu ni mmoja, lakini neno la «wewe» na kitenzi viko katika wingi.",
+            "en": "The person is one, but both “you” and the verb are plural.",
+            "ru": "Человек один, а местоимение и глагол во множественном числе."
+          }
+        },
+        {
+          "language": {
+            "sw": "Kihispania",
+            "en": "Spanish",
+            "ru": "испанский"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Kwa rafiki",
+                "en": "To a friend",
+                "ru": "Другу"
+              },
+              "words": [
+                {
+                  "w": "Tú",
+                  "g": {
+                    "sw": "wewe",
+                    "en": "you",
+                    "ru": "ты"
+                  }
+                },
+                {
+                  "w": "vas",
+                  "g": {
+                    "sw": "unakwenda",
+                    "en": "are going",
+                    "ru": "идёшь"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Tú vas. (Unakwenda.)",
+                "en": "Tú vas. (You are going.)",
+                "ru": "Tú vas. (Ты идёшь.)"
+              }
+            },
+            {
+              "situation": {
+                "sw": "Kwa mzee, kwa heshima",
+                "en": "To an elder, with respect",
+                "ru": "Старшему, с почтением"
+              },
+              "words": [
+                {
+                  "w": "Usted",
+                  "g": {
+                    "sw": "wewe (kwa heshima)",
+                    "en": "you (respectful)",
+                    "ru": "вы (почтительно)"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "va",
+                  "g": {
+                    "sw": "anakwenda (nafsi ya tatu)",
+                    "en": "goes (third person)",
+                    "ru": "идёт (3-е лицо)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "Usted va. (Unakwenda, mzee.)",
+                "en": "Usted va. (You are going, sir.)",
+                "ru": "Usted va. (Вы идёте.)"
+              }
+            }
+          ],
+          "note": {
+            "sw": "Unaongea naye moja kwa moja, lakini kitenzi ni cha nafsi ya tatu.",
+            "en": "You speak directly to the person, but the verb is in the third person.",
+            "ru": "Обращаются прямо к человеку, а глагол стоит в третьем лице."
           }
         }
       ]
