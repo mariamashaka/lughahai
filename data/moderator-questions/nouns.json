@@ -18,7 +18,7 @@
       "feeds": [
         "noun.gender"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Jinsia ya sarufi: je, majina yamegawanywa katika makundi?",
         "en": "Grammatical gender: are nouns split into groups?",
@@ -416,7 +416,7 @@
         "noun.class",
         "noun.class_pair"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Ngeli: makundi ya majina yenye viambishi",
         "en": "Noun classes: groups of nouns marked by prefixes",
@@ -676,7 +676,7 @@
       "feeds": [
         "noun.class_pair"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Jozi za ngeli: umoja na wingi",
         "en": "Class pairs: singular and plural",
@@ -892,7 +892,7 @@
       "feeds": [
         "noun.animacy"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Viumbe hai na visivyo hai: je, lugha inavitofautisha?",
         "en": "Living and non-living: does the language treat them differently?",
@@ -1047,7 +1047,7 @@
       "feeds": [
         "noun.semantic_category"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Maana ya neno na sarufi: watu, wanyama, mimea, mahali, wakati",
         "en": "Meaning and grammar: people, animals, plants, places, time",
@@ -1219,7 +1219,7 @@
       "feeds": [
         "noun.classifier"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Maneno ya kuhesabu (viainishi)",
         "en": "Counting words (classifiers)",
@@ -1407,7 +1407,7 @@
       "feeds": [
         "noun.declension"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Aina za kubadilika kwa visa",
         "en": "Declension types",
@@ -1579,7 +1579,7 @@
       "feeds": [
         "noun.stem_type"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Sauti ya mwisho wa neno na viambishi",
         "en": "The last sound of the word and its endings",
@@ -1739,7 +1739,7 @@
       "feeds": [
         "noun.tone_pattern"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Toni: je, toni inatofautisha maneno?",
         "en": "Tone: does pitch tell words apart?",
@@ -1934,7 +1934,7 @@
       "feeds": [
         "noun.stress_pattern"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Mkazo wa neno: je, unabaki mahali pamoja?",
         "en": "Word stress: does it stay in one place?",
@@ -2055,7 +2055,7 @@
       "feeds": [
         "noun.countability"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Vinavyohesabika na visivyohesabika",
         "en": "Countable and uncountable",
@@ -2230,7 +2230,7 @@
       "feeds": [
         "noun.inherent_number"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Maneno ya wingi tu au umoja tu",
         "en": "Words that are only plural or only singular",
@@ -2324,7 +2324,7 @@
       "feeds": [
         "noun.collective"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Maneno ya kikundi: neno moja kwa wengi",
         "en": "Collective words: one word for a group",
@@ -2467,7 +2467,7 @@
       "feeds": [
         "noun.proper"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Majina ya watu na mahali ni tofauti na majina ya kawaida?",
         "en": "Names of people and places differ from ordinary nouns?",
@@ -2618,7 +2618,7 @@
       "feeds": [
         "noun.abstract"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Maneno ya dhana (upendo, utoto) yana kiambishi chake?",
         "en": "Abstract words (love, childhood) have their own marker?",
@@ -2774,7 +2774,7 @@
       "feeds": [
         "noun.special_type"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Makundi maalum: jamaa, mahali, wakati, vipimo",
         "en": "Special groups: relatives, places, times, measures",
@@ -2868,7 +2868,7 @@
       "feeds": [
         "noun.possession_type"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Changu» kwa kitu unachoweza kutoa na kwa kisichoweza",
         "en": "“Mine” for things you can give away and things you cannot",
@@ -2962,7 +2962,7 @@
       "feeds": [
         "noun.possession_class"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Maneno tofauti ya «changu» kwa chakula, kinywaji, vitu",
         "en": "Different words for “my” for food, drink, things",
@@ -3057,7 +3057,7 @@
       "feeds": [
         "noun.honorific"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Maneno ya heshima",
         "en": "Words of respect",
@@ -3320,7 +3320,7 @@
       "feeds": [
         "noun.invariable"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Maneno yasiyobadilika kamwe",
         "en": "Words that never change",
@@ -3500,7 +3500,7 @@
       "feeds": [
         "noun.regularity"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Maneno ya kawaida na yasiyo ya kawaida",
         "en": "Regular and irregular nouns",
@@ -3672,7 +3672,7 @@
       "feeds": [
         "noun.derivation"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Majina yanayotengenezwa kutoka maneno mengine",
         "en": "Nouns made from other words",
@@ -3846,7 +3846,7 @@
         "noun.number",
         "noun.number_values"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Idadi: je, lugha ina maumbo mangapi?",
         "en": "Number: how many forms does the noun have?",
@@ -4179,7 +4179,7 @@
       "feeds": [
         "noun.number.way"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Wingi huundwaje?",
         "en": "How is the plural made?",
@@ -4427,7 +4427,7 @@
       "feeds": [
         "noun.case"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Viambishi vya nafasi ya neno: «nani anamfanyia nani»",
         "en": "Case: who does what to whom",
@@ -4844,7 +4844,7 @@
       "feeds": [
         "noun.definiteness"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Neno linajulikana au la: «kitabu» na «kitabu hicho»",
         "en": "Known or not: “a book” and “the book”",
@@ -5000,7 +5000,7 @@
       "feeds": [
         "noun.specificity"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Kitabu fulani ninachokijua» na «kitabu chochote»",
         "en": "“A certain book I know” and “any book”",
@@ -5082,7 +5082,7 @@
       "feeds": [
         "noun.possessed_form"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Jina hubadilika likipewa mmiliki",
         "en": "The noun changes when it has an owner",
@@ -5260,7 +5260,7 @@
       "feeds": [
         "noun.construct_state"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Umbo maalum la jina linalofuatwa na jina lingine",
         "en": "A special form of a noun followed by another noun",
@@ -5412,7 +5412,7 @@
       "feeds": [
         "noun.diminutive"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Umbo la udogo: «nyumba ndogo»",
         "en": "Diminutive: “a little house”",
@@ -5567,7 +5567,7 @@
       "feeds": [
         "noun.augmentative"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Umbo la ukubwa: «nyumba kubwa»",
         "en": "Augmentative: “a big house”",
@@ -5709,7 +5709,7 @@
       "feeds": [
         "noun.affective"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Maneno ya upole au dharau: «mama» → «mamangu»",
         "en": "Words of affection or contempt",
@@ -5791,7 +5791,7 @@
       "feeds": [
         "noun.locative"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Umbo la mahali: «nyumbani»",
         "en": "Place form: “at home”",
@@ -5969,7 +5969,7 @@
       "feeds": [
         "noun.predicative"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Jina kama kiarifu: «mimi ni daktari»",
         "en": "A noun as a predicate: “I am a doctor”",
@@ -6141,7 +6141,7 @@
       "feeds": [
         "noun.tense"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Wakati kwenye jina: «rais wa zamani», «mke mtarajiwa»",
         "en": "Time on the noun: “former president”, “future wife”",
@@ -6223,7 +6223,7 @@
       "feeds": [
         "noun.vocative"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Kuita mtu: jina hubadilika?",
         "en": "Calling someone: does the name change?",
@@ -6378,7 +6378,7 @@
       "feeds": [
         "noun.other"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Kitu kingine kuhusu majina",
         "en": "Anything else about nouns",

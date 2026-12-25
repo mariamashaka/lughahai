@@ -18,7 +18,7 @@
       "feeds": [
         "pron.type"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Aina za viwakilishi: «mimi», «huyu», «nani», «wangu»…",
         "en": "Kinds of pronouns: “I”, “this”, “who”, “my”…",
@@ -348,7 +348,7 @@
       "feeds": [
         "pron.person"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Nafsi: «mimi», «wewe», «yeye»",
         "en": "Person: “I”, “you”, “he”",
@@ -454,7 +454,7 @@
       "feeds": [
         "pron.number"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Idadi: «mimi», «sisi», na pia «sisi wawili»",
         "en": "Number: “I”, “we”, and also “we two”",
@@ -643,7 +643,7 @@
       "feeds": [
         "pron.inclusive"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Sisi» pamoja na wewe na «sisi» bila wewe",
         "en": "“We” with you and “we” without you",
@@ -813,7 +813,7 @@
       "feeds": [
         "pron.gender"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Jinsia katika viwakilishi: «yeye» wa kiume na wa kike",
         "en": "Gender in pronouns: “he” and “she”",
@@ -1105,7 +1105,7 @@
       "feeds": [
         "pron.animacy"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Mtu na kitu: «nani» na «nini», «yeye» na «hicho»",
         "en": "A person and a thing: “who” and “what”, “he” and “it”",
@@ -1289,7 +1289,7 @@
         "pron.politeness",
         "pron.polite"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Heshima katika kuongea: «wewe» na «ninyi»",
         "en": "Polite address: “you” and “you (polite)”",
@@ -1472,7 +1472,7 @@
         "pron.drop",
         "pron.bound"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Naenda»: neno «mimi» peke yake au ndani ya kitenzi",
         "en": "“I go”: the word “I” separately or inside the verb",
@@ -1750,7 +1750,7 @@
       "feeds": [
         "pron.noun_origin"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Viwakilishi kutoka majina: «kaka» badala ya «wewe»",
         "en": "Pronouns from nouns: “older brother” instead of “you”",
@@ -1866,7 +1866,7 @@
       "feeds": [
         "pron.tone"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Toni katika viwakilishi",
         "en": "Tone in pronouns",
@@ -1915,7 +1915,7 @@
       "feeds": [
         "pron.demonstrative"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Huyu», «huyo», «yule»: viwango vya umbali",
         "en": "“This”, “that”, “that over there”: degrees of distance",
@@ -2168,7 +2168,7 @@
       "feeds": [
         "pron.demonstrative"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Kitu kiko karibu na nani: «kwangu», «kwako», «mbali na wote»",
         "en": "Near whom is the thing: “near me”, “near you”, “far from both”",
@@ -2377,7 +2377,7 @@
       "feeds": [
         "pron.visibility"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Kinachoonekana na kisichoonekana",
         "en": "What can be seen and what cannot",
@@ -2458,7 +2458,7 @@
       "feeds": [
         "pron.elevation"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Juu na chini: «yule aliye juu yetu» na «aliye chini»",
         "en": "Higher and lower: “that one above us” and “that one below”",
@@ -2507,7 +2507,7 @@
       "feeds": [
         "pron.reflexive"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Anajiona»: neno au sehemu ya kitenzi",
         "en": "“He sees himself”: a word or a part of the verb",
@@ -2715,7 +2715,7 @@
       "feeds": [
         "pron.reciprocal"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Kila mmoja mwenzake»: kitendo cha kurudiana",
         "en": "“Each other”: mutual action",
@@ -2818,7 +2818,7 @@
       "feeds": [
         "pron.emphatic"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Mimi mwenyewe»: msisitizo",
         "en": "“I myself”: emphasis",
@@ -2959,7 +2959,7 @@
       "feeds": [
         "pron.possessive"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Wangu», «wako», «wake»: jinsi ya kusema «cha nani»",
         "en": "“My”, “your”, “his”: how to say “whose”",
@@ -3241,7 +3241,7 @@
       "feeds": [
         "pron.interrogative"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Maneno ya kuuliza: «nani», «nini», «gani», «wa nani», «ngapi»",
         "en": "Question words: “who”, “what”, “which”, “whose”, “how many”",
@@ -3458,7 +3458,7 @@
       "feeds": [
         "pron.indefinite"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Mtu fulani», «yeyote», «mtu yeyote»",
         "en": "“Someone”, “anyone”, “whoever”",
@@ -3651,7 +3651,7 @@
       "feeds": [
         "pron.negative"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Hakuna mtu aliyekuja»: viwakilishi vya kukataa",
         "en": "“Nobody came”: negative pronouns",
@@ -3827,7 +3827,7 @@
       "feeds": [
         "pron.relative"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Mtu ambaye alikuja»: maneno ya kurejesha",
         "en": "“The man who came”: relative words",
@@ -3979,7 +3979,7 @@
       "feeds": [
         "pron.generic"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Husemwa», «mtu hajui»: «watu» kwa jumla",
         "en": "“They say”, “one does not know”: the generic “people”",
@@ -4178,7 +4178,7 @@
       "feeds": [
         "pron.quantifier"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Wote», «kila», «-ingine», «baadhi», «wawili»",
         "en": "“All”, “each”, “other”, “some”, “both”",
@@ -4381,7 +4381,7 @@
         "pron.obviative",
         "pron.logophoric"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Yeye» na «yeye» mwingine: nafsi ya nne, yeye mwenyewe",
         "en": "“He” and another “he”: the fourth person, he himself",
@@ -4433,7 +4433,7 @@
         "pron.indirect",
         "pron.with"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Mimi» katika nafasi tofauti: mimi, nami, kwangu, pamoja nami, kwa ajili yangu",
         "en": "“I” in different roles: I, me, to me, with me, for me",
@@ -4793,7 +4793,7 @@
       "feeds": [
         "pron.number_agree"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Huyu» na «hawa»: je, viashiria hubadilika kwa idadi",
         "en": "“This” and “these”: do demonstratives change for number",
@@ -4966,7 +4966,7 @@
         "pron.agreement",
         "pron.gender_agree"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Huu», «hii», «hiki»: je, viashiria hubadilika kwa jinsia au ngeli",
         "en": "“This” (m.), “this” (f.), “this” (n.): do demonstratives change by gender or class",
@@ -5266,7 +5266,7 @@
         "pron.possessive",
         "pron.possessive_agree"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Wake» na «yake»: neno hutegemea mmiliki au kitu",
         "en": "“His” and “her”: the word depends on the owner or the thing",
@@ -5590,7 +5590,7 @@
       "feeds": [
         "pron.possessive_independent"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Wangu» na «changu»: «kitabu changu» na «kitabu ni changu»",
         "en": "“My” and “mine”: “my book” and “the book is mine”",
@@ -5777,7 +5777,7 @@
       "feeds": [
         "pron.locative"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Hapa», «pale»: maneno ya mahali kutoka mizizi ile ile",
         "en": "“Here”, “there”: place words from the same roots",
@@ -5956,7 +5956,7 @@
       "feeds": [
         "pron.proforms"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Kama hivi», «hivi», «kiasi hiki», «wakati huo»: maneno kutoka mizizi ile ile",
         "en": "“Such”, “thus”, “so many”, “then”: words from the same roots",
@@ -6173,7 +6173,7 @@
         "pron.focus",
         "pron.emphatic_form"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Ni mimi», «mimi pia», «mimi tu»: maumbo maalum ya kiwakilishi",
         "en": "“It is I”, “me too”, “only I”: special forms of the pronoun",
@@ -6344,7 +6344,7 @@
       "feeds": [
         "pron.adposition_fusion"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Pamoja nami», «kwangu»: neno moja la kiambishi na «mimi»",
         "en": "“With me”, “at me”: a fused word of a preposition and “I”",
@@ -6546,7 +6546,7 @@
       "feeds": [
         "pron.after_adposition"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Yeye» na «kwake»: umbo hubadilika baada ya kihusishi",
         "en": "“Him” and “at him”: the form changes after a preposition",
@@ -6641,7 +6641,7 @@
       "feeds": [
         "pron.weak"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Umbo kamili na fupi: «moi» na «me»",
         "en": "Full and short forms: “moi” and “me”",
@@ -6809,7 +6809,7 @@
       "feeds": [
         "pron.interrogative_case"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "«Nani», «nani (anayetendewa)», «kwa nani»: «nani» hubadilika kama «mimi»",
         "en": "“Who”, “whom”, “to whom”: “who” changes like “I”",
@@ -7029,7 +7029,7 @@
       "feeds": [
         "pron.way"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Maumbo yanaundwaje: «mimi — nami — kwangu»",
         "en": "How the forms are made: “I — me — to me”",
@@ -7207,7 +7207,7 @@
       "feeds": [
         "pron.object"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Anayetendewa: «ananiona» (ndani ya kitenzi au neno peke yake)",
         "en": "Whom someone sees: “he sees me” (inside the verb or as a separate word)",
@@ -7471,7 +7471,7 @@
       "feeds": [
         "pron.other"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Kitu kingine kuhusu viwakilishi",
         "en": "Anything else about pronouns",

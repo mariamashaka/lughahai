@@ -47,7 +47,9 @@ a.topic:hover{border-color:var(--green-pale)}
 .eyebrow{font-size:.875rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--terracotta);margin-bottom:4px}
 @media(max-width:520px){.box{padding:var(--space-md)}.mod-main{padding-left:10px;padding-right:10px}.row{gap:6px}.row__label{width:70px}}
 .sticky-stat{position:sticky;top:64px;z-index:50;display:flex;justify-content:space-between;align-items:center;background:var(--green-deep);color:var(--cream);border-radius:var(--radius-xl);padding:8px 18px;margin-bottom:var(--space-md);box-shadow:0 4px 12px var(--shadow-warm)}
+.sticky-stat{flex-wrap:wrap;gap:2px 16px}
 .sticky-stat b{color:var(--gold-light)}
+.sticky-stat small{width:100%;opacity:.85}
 .phrase--done{display:flex;align-items:center;gap:var(--space-sm);cursor:pointer;padding-top:10px;padding-bottom:10px;background:var(--green-mist);border-color:var(--green-pale)}
 .phrase--done .phrase__src{flex:1;font-size:1rem;font-weight:500}
 .phrase--done .tick{color:var(--green-deep);font-weight:700}

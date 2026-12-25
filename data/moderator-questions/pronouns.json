@@ -18,7 +18,7 @@
       "feeds": [
         "pron.subject"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Anayefanya kitendo: neno peke yake au sehemu ya kitenzi?",
         "en": "Who does the action: a separate word or a part of the verb?",
@@ -279,7 +279,7 @@
       "feeds": [
         "pron.gender"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "'Yeye' wa kiume na wa kike",
         "en": "'He' and 'she'",
@@ -622,7 +622,7 @@
       "feeds": [
         "pron.inclusive"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "'Sisi' pamoja nawe na 'sisi' bila wewe",
         "en": "'We' with you and 'we' without you",
@@ -927,7 +927,7 @@
       "feeds": [
         "pron.number"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Watu wawili tu: 'sisi wawili', 'ninyi wawili', 'wao wawili'",
         "en": "Exactly two people: 'we two', 'you two', 'they two'",
@@ -1284,7 +1284,7 @@
       "feeds": [
         "pron.object"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Anayeonwa: 'ananiona', 'anakuona', 'anatuona'…",
         "en": "Who is seen: 'he sees me', 'he sees you', 'he sees us'…",
@@ -1546,7 +1546,7 @@
       "feeds": [
         "pron.object"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Anayeonwa ni kitu: 'ninakiona', 'ninaiona', 'ninauona'…",
         "en": "What is seen is a thing: 'I see it' (a book, a house, a tree…)",
@@ -1838,7 +1838,7 @@
         "pron.indirect",
         "pron.with"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "'Mimi' katika nafasi tofauti: mimi, nami, kwangu, kwa ajili yangu",
         "en": "'I' in different roles: I, me, to me, with me, for me",
@@ -3057,7 +3057,7 @@
       "feeds": [
         "pron.possessive"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "'Wake' na vitu tofauti: kitabu chake, nyumba yake, ng'ombe wake…",
         "en": "'His' with different things: his book, his house, his cow…",
@@ -3320,7 +3320,7 @@
       "feeds": [
         "pron.demonstrative"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "'Hiki', 'hicho', 'kile': viwango vya umbali",
         "en": "'This', 'that', 'that over there': degrees of distance",
@@ -3821,7 +3821,7 @@
       "feeds": [
         "pron.demonstrative"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Kitu kiko karibu na nani: «karibu nami», «karibu nawe»",
         "en": "Whose thing it is: “close to me”, “close to you”",
@@ -4454,7 +4454,7 @@
       "feeds": [
         "pron.demonstrative"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Kitu kimoja na vingi: 'hiki' na 'hivi'",
         "en": "One thing and many: 'this' and 'these'",
@@ -4987,7 +4987,7 @@
       "feeds": [
         "pron.visibility"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Kinachoonekana na kisichoonekana",
         "en": "What can be seen and what cannot",
@@ -5208,7 +5208,7 @@
         "pron.polite",
         "pron.politeness"
       ],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "title": {
         "sw": "Kuongea na mzee au mtu wa heshima",
         "en": "Speaking to an elder or a respected person",
@@ -5604,7 +5604,7 @@
       "id": "other",
       "old": null,
       "feeds": [],
-      "pay_tzs": 500,
+      "pay_tzs": 250,
       "optional": true,
       "type": "text",
       "title": {
