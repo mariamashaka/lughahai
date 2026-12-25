@@ -4439,9 +4439,9 @@
         "ru": "На языке лингвистов: падеж (case)."
       },
       "intro": {
-        "sw": "Katika sentensi «Kaka anamwona dada» na «Dada anamwona kaka» kila mtu anajua nani anamwona nani. Lugha nyingine huonyesha hilo kwa mwisho wa neno (kisa), si kwa mpangilio wa maneno. Kwa Kijerumani: «Der Mann sieht den Hund» (mwanamume anamwona mbwa) na «Den Mann sieht der Hund» (mbwa anamwona mwanamume): maneno yanahamia, lakini «der» na «den» zinaonyesha nani ni nani. Kwa Kiswahili na Kiingereza huonyeshwa kwa mpangilio na kiambishi ndani ya kitenzi.",
-        "en": "In “The brother sees the sister” and “The sister sees the brother” everyone knows who sees whom. Some languages show it by the ending of the word (case), not by word order. In German: “Der Mann sieht den Hund” (the man sees the dog) and “Den Mann sieht der Hund” (the dog sees the man): the words move, but “der” and “den” show who is who. In Swahili and English it is shown by word order and by a prefix inside the verb.",
-        "ru": "В предложениях «Брат видит сестру» и «Сестра видит брата» всем ясно, кто кого видит. Некоторые языки показывают это окончанием слова (падежом), а не порядком слов. В немецком: «Der Mann sieht den Hund» (мужчина видит собаку) и «Den Mann sieht der Hund» (собака видит мужчину): слова меняются местами, но «der» и «den» показывают, кто есть кто. В суахили и английском это показывается порядком слов и приставкой в глаголе."
+        "sw": "Katika sentensi «Kaka anamwona dada» na «Dada anamwona kaka» kila mtu anajua nani anamwona nani. Lugha nyingine huonyesha hilo kwa mwisho wa neno (kisa), si kwa mpangilio wa maneno. Kwa Kijerumani: «Der Mann sieht den Hund» (mwanamume anamwona mbwa) na «Den Mann sieht der Hund» (mbwa anamwona mwanamume): maneno yanahamia, lakini «der» na «den» zinaonyesha nani ni nani. Kwa Kiswahili na Kiingereza jina lenyewe halibadiliki: angalia mifano hapa chini.",
+        "en": "In “The brother sees the sister” and “The sister sees the brother” everyone knows who sees whom. Some languages show it by the ending of the word (case), not by word order. In German: “Der Mann sieht den Hund” (the man sees the dog) and “Den Mann sieht der Hund” (the dog sees the man): the words move, but “der” and “den” show who is who. In Swahili and English the noun itself does not change: see the examples below.",
+        "ru": "В предложениях «Брат видит сестру» и «Сестра видит брата» всем ясно, кто кого видит. Некоторые языки показывают это окончанием слова (падежом), а не порядком слов. В немецком: «Der Mann sieht den Hund» (мужчина видит собаку) и «Den Mann sieht der Hund» (собака видит мужчину): слова меняются местами, но «der» и «den» показывают, кто есть кто. В суахили и английском само существительное не меняется: смотри примеры ниже."
       },
       "phrases": [],
       "ask": {
@@ -4526,6 +4526,190 @@
         }
       ],
       "examples": [
+        {
+          "language": {
+            "sw": "Kiswahili",
+            "en": "Swahili",
+            "ru": "суахили"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Kaka ndiye anayeona",
+                "en": "The brother is the one who sees",
+                "ru": "Видит брат"
+              },
+              "words": [
+                {
+                  "w": "Kaka",
+                  "g": {
+                    "sw": "kaka",
+                    "en": "brother",
+                    "ru": "брат"
+                  }
+                },
+                {
+                  "w": "anamwona",
+                  "g": {
+                    "sw": "a (yeye anaona) + na (sasa) + mw (anayeonwa) + ona",
+                    "en": "sees him or her",
+                    "ru": "видит его/её"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "dada",
+                  "g": {
+                    "sw": "dada",
+                    "en": "sister",
+                    "ru": "сестра"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Kaka anamwona dada.",
+                "en": "The brother sees the sister.",
+                "ru": "Брат видит сестру."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Dada ndiye anayeona",
+                "en": "The sister is the one who sees",
+                "ru": "Видит сестра"
+              },
+              "words": [
+                {
+                  "w": "Dada",
+                  "g": {
+                    "sw": "dada",
+                    "en": "sister",
+                    "ru": "сестра"
+                  }
+                },
+                {
+                  "w": "anamwona",
+                  "g": {
+                    "sw": "a (yeye anaona) + na (sasa) + mw (anayeonwa) + ona",
+                    "en": "sees him or her",
+                    "ru": "видит его/её"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "kaka",
+                  "g": {
+                    "sw": "kaka",
+                    "en": "brother",
+                    "ru": "брат"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "Dada anamwona kaka.",
+                "en": "The sister sees the brother.",
+                "ru": "Сестра видит брата."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Maneno «kaka» na «dada» hayabadiliki. Anayeona anatajwa kwanza.",
+            "en": "The words “kaka” and “dada” do not change. The one who sees comes first.",
+            "ru": "Слова «kaka» и «dada» не меняются. Кто видит, тот стоит первым."
+          }
+        },
+        {
+          "language": {
+            "sw": "Kiingereza",
+            "en": "English",
+            "ru": "английский"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Kaka ndiye anayeona",
+                "en": "The brother is the one who sees",
+                "ru": "Видит брат"
+              },
+              "words": [
+                {
+                  "w": "The brother",
+                  "g": {
+                    "sw": "kaka",
+                    "en": "brother",
+                    "ru": "брат"
+                  }
+                },
+                {
+                  "w": "sees",
+                  "g": {
+                    "sw": "anamwona",
+                    "en": "sees",
+                    "ru": "видит"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "the sister",
+                  "g": {
+                    "sw": "dada",
+                    "en": "sister",
+                    "ru": "сестра"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "The brother sees the sister. (Kaka anamwona dada.)",
+                "en": "The brother sees the sister.",
+                "ru": "Брат видит сестру."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Dada ndiye anayeona",
+                "en": "The sister is the one who sees",
+                "ru": "Видит сестра"
+              },
+              "words": [
+                {
+                  "w": "The sister",
+                  "g": {
+                    "sw": "dada",
+                    "en": "sister",
+                    "ru": "сестра"
+                  }
+                },
+                {
+                  "w": "sees",
+                  "g": {
+                    "sw": "anamwona",
+                    "en": "sees",
+                    "ru": "видит"
+                  },
+                  "mark": true
+                },
+                {
+                  "w": "the brother",
+                  "g": {
+                    "sw": "kaka",
+                    "en": "brother",
+                    "ru": "брат"
+                  }
+                }
+              ],
+              "free": {
+                "sw": "The sister sees the brother. (Dada anamwona kaka.)",
+                "en": "The sister sees the brother.",
+                "ru": "Сестра видит брата."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Hapa pia majina hayabadiliki: ni mpangilio tu unaonyesha nani anaona.",
+            "en": "Here too the nouns do not change: only the order shows who sees.",
+            "ru": "Здесь слова тоже не меняются: кто видит, показывает только порядок."
+          }
+        },
         {
           "language": {
             "sw": "Kijerumani",
