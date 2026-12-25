@@ -5094,9 +5094,9 @@
         "ru": "На языке лингвистов: форма с владельцем (possessed form)."
       },
       "intro": {
-        "sw": "Katika lugha nyingine mmiliki huungana na jina lenyewe. Kwa Kituruki: «ev» (nyumba), «evim» (nyumba yangu), «evin» (nyumba yako), «evi» (nyumba yake). Kwa Kiswahili mmiliki ni neno tofauti: «nyumba yangu».",
-        "en": "In some languages the owner joins the noun itself. In Turkish: “ev” (house), “evim” (my house), “evin” (your house), “evi” (his house). In Swahili the owner is a separate word: “nyumba yangu”.",
-        "ru": "В некоторых языках владелец присоединяется к самому слову. В турецком: «ev» (дом), «evim» (мой дом), «evin» (твой дом), «evi» (его дом). В суахили владелец — отдельное слово: «nyumba yangu»."
+        "sw": "Katika lugha nyingine mmiliki huungana na jina lenyewe. Kwa Kituruki: «ev» (nyumba), «evim» (nyumba yangu), «evin» (nyumba yako), «evi» (nyumba yake). Kwa Kiswahili kwa kawaida mmiliki ni neno tofauti: «nyumba yangu». Lakini maneno machache, kama «mke» na «mume», huweza kuungana naye: «mkeo», «mumeo».",
+        "en": "In some languages the owner joins the noun itself. In Turkish: “ev” (house), “evim” (my house), “evin” (your house), “evi” (his house). In Swahili the owner is usually a separate word: “nyumba yangu”. But a few words, such as “mke” (wife) and “mume” (husband), can join with it: “mkeo”, “mumeo”.",
+        "ru": "В некоторых языках владелец присоединяется к самому слову. В турецком: «ev» (дом), «evim» (мой дом), «evin» (твой дом), «evi» (его дом). В суахили владелец обычно отдельное слово: «nyumba yangu». Но несколько слов, например «mke» (жена) и «mume» (муж), могут с ним сливаться: «mkeo», «mumeo»."
       },
       "phrases": [],
       "ask": {
@@ -5250,6 +5250,66 @@
             "sw": "Mmiliki ni kiambishi kwenye neno lenyewe.",
             "en": "The owner is an ending on the word itself.",
             "ru": "Владелец — окончание на самом слове."
+          }
+        },
+        {
+          "language": {
+            "sw": "Kiswahili",
+            "en": "Swahili",
+            "ru": "суахили"
+          },
+          "items": [
+            {
+              "situation": {
+                "sw": "Mume wako",
+                "en": "Your husband",
+                "ru": "Твой муж"
+              },
+              "words": [
+                {
+                  "w": "mumeo",
+                  "g": {
+                    "sw": "mume wako (-o = wako)",
+                    "en": "your husband (-o = your)",
+                    "ru": "твой муж (-o = твой)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "mumeo = mume wako.",
+                "en": "mumeo = mume wako (your husband).",
+                "ru": "mumeo = mume wako (твой муж)."
+              }
+            },
+            {
+              "situation": {
+                "sw": "Mke wako",
+                "en": "Your wife",
+                "ru": "Твоя жена"
+              },
+              "words": [
+                {
+                  "w": "mkeo",
+                  "g": {
+                    "sw": "mke wako (-o = wako)",
+                    "en": "your wife (-o = your)",
+                    "ru": "твоя жена (-o = твоя)"
+                  },
+                  "mark": true
+                }
+              ],
+              "free": {
+                "sw": "mkeo = mke wako.",
+                "en": "mkeo = mke wako (your wife).",
+                "ru": "mkeo = mke wako (твоя жена)."
+              }
+            }
+          ],
+          "note": {
+            "sw": "Hapa mmiliki ameungana na neno. Kwa «nyumba» haiwezekani: ni «nyumba yako» tu.",
+            "en": "Here the owner has joined the word. With “nyumba” (house) this is impossible: only “nyumba yako”.",
+            "ru": "Здесь владелец слился со словом. С «nyumba» (дом) так нельзя: только «nyumba yako»."
           }
         }
       ]
