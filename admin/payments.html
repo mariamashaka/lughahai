@@ -78,6 +78,7 @@
     .row-l label{display:block;font-size:.85rem;margin-top:2px}
     .del{border:none;background:none;color:#c62828;cursor:pointer;font-size:.8rem;padding:0}
     .free{font-size:.85rem;color:var(--text-muted)}
+    .why{width:100%;box-sizing:border-box;padding:8px;margin-bottom:6px;border:1px solid var(--cream-border);border-radius:6px;font:inherit;font-size:.9rem}
     details.add{margin-top:10px}
     details.add summary{cursor:pointer;font-weight:600;color:var(--terracotta)}
     details.add input{width:100%;box-sizing:border-box;padding:8px;margin:2px 0 8px;border:1px solid var(--cream-border);border-radius:6px;font:inherit}
@@ -142,11 +143,11 @@ const I18N = {
   sw: { title:'💰 Malipo', earned:'Kazi iliyofanyika', paid:'Umelipa', due:'Imebaki', over:'Umelipa zaidi', back:'Umerudishiwa', notBack:'Bado kurudishiwa',
     work:'Kazi', pays:'Malipo yaliyofanyika', none:'Bado hakuna', add:'+ Ongeza malipo', amount:'Kiasi (TZS)', date:'Tarehe', method:'Njia', ref:'Namba ya muamala', note:'Maelezo',
     save:'Hifadhi malipo', reimb:'Nimerudishiwa pesa hizi', del:'Futa', delAsk:'Futa malipo haya?', phrases:'vishazi', questions:'maswali', checks:'ukaguzi', est:'makadirio: sehemu ya mada',
-    free:'Anarekodi bila malipo', err:'Hitilafu', badAmount:'Andika kiasi', same:'Malipo ya kiasi hiki kwa tarehe hii yapo tayari. Uongeze tena?', loading:'Inapakia…', mod:'Maswali ya msimamizi' },
+    free:'Anarekodi bila malipo', why:'Maelezo ya malipo ya ziada', saveWhy:'Hifadhi maelezo', saved:'Imehifadhiwa', err:'Hitilafu', badAmount:'Andika kiasi', same:'Malipo ya kiasi hiki kwa tarehe hii yapo tayari. Uongeze tena?', loading:'Inapakia…', mod:'Maswali ya msimamizi' },
   en: { title:'💰 Payments', earned:'Work done', paid:'You paid', due:'Still to pay', over:'Overpaid', back:'Returned to you', notBack:'Not yet returned',
     work:'Work', pays:'Payments made', none:'None yet', add:'+ Add a payment', amount:'Amount (TZS)', date:'Date', method:'Method', ref:'Transaction number', note:'Note',
     save:'Save payment', reimb:'This money was returned to me', del:'Delete', delAsk:'Delete this payment?', phrases:'phrases', questions:'questions', checks:'checks', est:'estimate: part of a topic',
-    free:'Records without pay', err:'Error', badAmount:'Enter the amount', same:'A payment of this amount on this date already exists. Add it again?', loading:'Loading…', mod:'Moderator questions' }
+    free:'Records without pay', why:'Explanation of overpayment', saveWhy:'Save explanation', saved:'Saved', err:'Error', badAmount:'Enter the amount', same:'A payment of this amount on this date already exists. Add it again?', loading:'Loading…', mod:'Moderator questions' }
 }
 let lang = 'sw'
 try { const s = localStorage.getItem('lh_lang'); if (s && I18N[s]) lang = s } catch (e) {}
@@ -156,7 +157,7 @@ const money = n => 'TZS ' + Number(n).toLocaleString('en-US')
 const dar = ts => new Intl.DateTimeFormat('en-CA', { timeZone:'Africa/Dar_es_Salaam' }).format(ts ? new Date(ts) : new Date())
 const day = d => d ? d.slice(8, 10) + '.' + d.slice(5, 7) + '.' + d.slice(0, 4) : ''
 
-let PEOPLE = [], PAYS = []
+let PEOPLE = [], PAYS = [], WHY = {}
 
 async function fetchAll(table, cols) {
   const out = []
@@ -237,6 +238,9 @@ async function loadPays() {
   const { data, error } = await supabase.from('payments').select('*').order('paid_at').order('created_at')
   if (error) throw error
   PAYS = data
+  const why = await supabase.from('payment_explanations').select('speaker_id, body')
+  if (why.error) throw why.error
+  WHY = Object.fromEntries(why.data.map(x => [x.speaker_id, x.body]))
 }
 
 const sumOf = (list, f) => list.reduce((a, x) => a + f(x), 0)
@@ -255,6 +259,8 @@ function personHtml(p) {
       `<div class="row-l"><div>${day(x.paid_at)} ${esc(x.method || '')}<small>${esc([x.reference, x.note].filter(Boolean).join(' · '))}</small>` +
       `<label><input type="checkbox" data-reimb="${x.id}" ${x.reimbursed_at ? 'checked' : ''}> ${t('reimb')}${x.reimbursed_at ? ' · ' + day(x.reimbursed_at) : ''}</label>` +
       `<button class="del" data-del="${x.id}">${t('del')}</button></div><b>${money(x.amount_tzs)}</b></div>`).join('') || `<div class="free">${t('none')}</div>`) +
+    (due < 0 || WHY[p.id] ? `<h4>${t('why')}</h4><textarea class="why" rows="5">${esc(WHY[p.id] || '')}</textarea>` +
+      `<button class="btn btn--ghost btn--sm" data-why="${p.id}">${t('saveWhy')}</button>` : '') +
     `<details class="add"><summary>${t('add')}</summary>` +
     `<label>${t('amount')}<input type="number" inputmode="numeric" name="amount" value="${due > 0 ? due : ''}"></label>` +
     `<label>${t('date')}<input type="date" name="date" value="${dar()}"></label>` +
@@ -290,6 +296,14 @@ document.getElementById('app').addEventListener('click', async e => {
     const { error } = await supabase.from('payments').insert({ speaker_id: save.dataset.save, amount_tzs: amount, paid_at: date, method: v('method') || null, reference: v('reference') || null, note: v('note') || null })
     if (error) { save.disabled = false; return fail(error) }
     await loadPays().catch(fail); render()
+  }
+  const why = e.target.closest('[data-why]')
+  if (why) {
+    const body = why.closest('.person').querySelector('.why').value.trim()
+    const { error } = await supabase.from('payment_explanations').upsert({ speaker_id: why.dataset.why, body, updated_at: new Date().toISOString() })
+    if (error) return fail(error)
+    WHY[why.dataset.why] = body
+    why.textContent = t('saved') + ' ✓'
   }
   if (del && confirm(t('delAsk'))) {
     const { error } = await supabase.from('payments').delete().eq('id', del.dataset.del)
