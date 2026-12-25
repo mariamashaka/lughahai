@@ -191,6 +191,7 @@
   import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
   import { shell, lang as startLang } from '../js/admin-lang.js';
   import * as admin from '../js/admin-lang.js';
+  import { isSpeaker } from '../js/person-kind.js';
 
   const supabase = createClient(
     'https://geogbanccumdcaymhkdb.supabase.co',
@@ -493,14 +494,20 @@
     box.innerHTML = '<div class="hint"><img src="../assets/icons/loading.png" class="ico ico--wait" alt=""> ...</div>';
     const { data, error } = await supabase
       .from('speakers')
-      .select('id, full_name, language_ids, created_at')
+      .select('id, full_name, language_ids, moderator_for, created_at')
       .order('created_at', { ascending: true });
     if (error) {
       box.innerHTML = '<div class="hint" style="color:#922b21;">❌ ' + esc(error.message) + '</div>';
       return;
     }
+    // a moderator is offered only if they recorded or voice a character in this language
+    const [{ data: subs }, { data: voices }] = await Promise.all([
+      supabase.from('submissions').select('speaker_id').eq('language_id', langId),
+      supabase.from('hero_voices').select('speaker_id').eq('language_id', langId)
+    ]);
+    const records = new Set((subs || []).map(x => x.speaker_id)), voiced = new Set((voices || []).map(x => x.speaker_id));
     state.speakers = (data || [])
-      .filter(s => speakerLangs(s).includes(langId))
+      .filter(s => speakerLangs(s).includes(langId) && isSpeaker(s, records.has(s.id), voiced.has(s.id)))
       .sort((a, b) => (a.created_at || '').localeCompare(b.created_at || '') || a.id.localeCompare(b.id));
     state.speakers.forEach((s, i) => { s.anon = 'Msemaji ' + (i + 1); });
     state.speakerLang = langId;

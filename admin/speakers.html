@@ -221,6 +221,11 @@
           </div>
         </div>
 
+        <div class="form-section-title" data-t="sMod"></div>
+        <div class="form-group form-full">
+          <div class="checks-group" id="f_mod_checks"></div>
+        </div>
+
         <div class="form-section-title" data-t="sRoles"></div>
         <div class="form-group form-full">
           <div id="f_roles_checks" style="display:flex;flex-wrap:wrap;gap:var(--space-md);"></div>
@@ -262,12 +267,13 @@
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 import { shell, lang } from '../js/admin-lang.js';
+import { isModerator, isSpeaker } from '../js/person-kind.js';
 const supabase = createClient(
   'https://geogbanccumdcaymhkdb.supabase.co',
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdlb2diYW5jY3VtZGNheW1oa2RiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0MDk4MjgsImV4cCI6MjA5MTk4NTgyOH0.BL1np5CpfddNE_S7x_bmHBqTHG-L7xn8PE5Jk3XIUx0'
 );
 
-const TEXT = {"sw": {"title": "🎙️ Wasemaji", "allLang": "Lugha zote", "add": "+ Ongeza msemaji", "addNew": "+ Ongeza msemaji mpya", "sReq": "Lazima", "sPers": "Kibinafsi", "sLang": "Wasifu wa lugha", "sWork": "Kazi", "sRoles": "Roli katika mchezo", "fName": "Jina kamili (majina matatu)", "fGender": "Jinsia", "fDob": "Tarehe ya kuzaliwa", "fPhone": "Simu", "fLoc": "Anaishi wapi sasa", "fEmail": "Barua pepe", "fEdu": "Elimu", "fProf": "Kazi", "fLangs": "Lugha anazozijua (chagua zote)", "fTm": "Kabila la mama", "fTf": "Kabila la baba", "fBorn": "Alizaliwa wapi", "fRaised": "Alikua wapi", "fSource": "Alipata lugha kutoka", "fDialect": "Lahaja", "fAssist": "Msaidizi (anaingiza data)", "fPay": "Hali ya malipo", "fQual": "Ubora wa kazi", "fTech": "Msaada wa kiufundi?", "fEasy": "Ni rahisi kufanya kazi naye?", "fNotes": "Maelezo", "fStop": "Sababu ya kuacha", "female": "Mwanamke", "male": "Mwanaume", "other": "Nyingine", "self": "Mwenyewe", "unpaid": "Haijalipiwa", "partial": "Sehemu", "paid": "Imelipwa", "high": "Nzuri sana", "medium": "Wastani", "low": "Inahitaji mwongozo", "no": "Hapana", "yes": "Ndiyo", "phMail": "jina@gmail.com", "phEdu": "Darasa la 7, Kidato cha 4, Chuo kikuu...", "phProf": "Mkulima, Daktari...", "phPlace": "Kijiji, Wilaya", "phSrc": "Bibi, Mama, Kijijini...", "phDial": "kama inajulikana", "phNotes": "Anakuja ofisini Ijumaa...", "rolesNote": "Mtu mmoja tu kwa kila jukumu katika lugha moja. Shujaa (mwanafunzi) harekodiwi — hana jukumu hapa.", "save": "💾 Hifadhi", "cancel": "Ghairi", "guide": "Mwongozaji mkuu", "guideHelp": "Mwongozaji mkuu (Anna au John) anaongoza masomo yote ya lugha hii kuanzia somo lililotajwa. Kuoga, choo, kulala na nguo: kila mara anaongoza mtu wa jinsia moja na shujaa.", "from": "Kuanzia somo", "addG": "+ Ongeza", "loading": "Inapakia wasemaji...", "none": "😔 Hakuna wasemaji bado.", "assistant": "Msaidizi", "edit": "Hariri", "now": "sasa", "someone": "mwingine", "needName": "Jina la lazima!", "missing": "Bado inakosekana:", "anyway": "Hifadhi hivyo hivyo?", "taken1": "Jukumu hili tayari lina mtu mwingine:", "taken2": "Badilisha?", "updated": "✅ Imesasishwa!", "saved": "✅ Imehifadhiwa!", "delAsk": "Futa msemaji huyu?", "lesson": "Somo", "dflt": "Kwa kawaida Anna anaongoza masomo yote.", "badLesson": "❌ Namba ya somo iwe 1 au zaidi"}, "en": {"title": "🎙️ Speakers", "allLang": "All languages", "add": "+ Add a speaker", "addNew": "+ Add a new speaker", "sReq": "Required", "sPers": "Personal", "sLang": "Language profile", "sWork": "Work", "sRoles": "Game roles", "fName": "Full name (three names)", "fGender": "Gender", "fDob": "Date of birth", "fPhone": "Phone", "fLoc": "Current location", "fEmail": "Email", "fEdu": "Education", "fProf": "Profession", "fLangs": "Languages spoken (tick all)", "fTm": "Mother's tribe", "fTf": "Father's tribe", "fBorn": "Birthplace", "fRaised": "Raised in", "fSource": "Got the language from", "fDialect": "Dialect", "fAssist": "Assistant (data entry)", "fPay": "Payment status", "fQual": "Work quality", "fTech": "Needs tech help?", "fEasy": "Easy to work with?", "fNotes": "Notes", "fStop": "Reason for stopping", "female": "Female", "male": "Male", "other": "Other", "self": "Self", "unpaid": "Unpaid", "partial": "Partial", "paid": "Paid", "high": "Excellent", "medium": "Average", "low": "Needs guidance", "no": "No", "yes": "Yes", "phMail": "name@gmail.com", "phEdu": "Primary, secondary, university...", "phProf": "Farmer, doctor...", "phPlace": "Village, district", "phSrc": "Grandmother, mother, the village...", "phDial": "if known", "phNotes": "Comes to the office on Fridays...", "rolesNote": "Only one person per role in a language. The hero (learner) is not recorded, so has no role here.", "save": "💾 Save", "cancel": "Cancel", "guide": "Main guide", "guideHelp": "The main guide (Anna or John) leads all lessons of this language from the lesson given. Bathing, toilet, sleeping and clothes: always led by the character of the same sex as the hero.", "from": "From lesson", "addG": "+ Add", "loading": "Loading speakers...", "none": "😔 No speakers yet.", "assistant": "Assistant", "edit": "Edit", "now": "now", "someone": "someone else", "needName": "Name is required!", "missing": "Still missing:", "anyway": "Save anyway?", "taken1": "This role already belongs to someone else:", "taken2": "Replace?", "updated": "✅ Updated!", "saved": "✅ Saved!", "delAsk": "Delete this speaker?", "lesson": "Lesson", "dflt": "By default Anna leads all lessons.", "badLesson": "❌ Lesson number must be 1 or more"}, "ru": {"title": "🎙️ Носители", "allLang": "Все языки", "add": "+ Добавить носителя", "addNew": "+ Новый носитель", "sReq": "Обязательное", "sPers": "Личное", "sLang": "Языковой профиль", "sWork": "Работа", "sRoles": "Роли в игре", "fName": "Полное имя (три имени)", "fGender": "Пол", "fDob": "Дата рождения", "fPhone": "Телефон", "fLoc": "Где живёт сейчас", "fEmail": "Эл. почта", "fEdu": "Образование", "fProf": "Профессия", "fLangs": "Какими языками владеет (отметить все)", "fTm": "Народ матери", "fTf": "Народ отца", "fBorn": "Где родился", "fRaised": "Где вырос", "fSource": "От кого перенял язык", "fDialect": "Диалект", "fAssist": "Помощник (вносит данные)", "fPay": "Статус оплаты", "fQual": "Качество работы", "fTech": "Нужна техническая помощь?", "fEasy": "Легко с ним работать?", "fNotes": "Заметки", "fStop": "Почему перестал", "female": "Женский", "male": "Мужской", "other": "Другой", "self": "Сам", "unpaid": "Не оплачено", "partial": "Частично", "paid": "Оплачено", "high": "Отличное", "medium": "Среднее", "low": "Нужно направлять", "no": "Нет", "yes": "Да", "phMail": "name@gmail.com", "phEdu": "7 классов, средняя школа, университет...", "phProf": "Фермер, врач...", "phPlace": "Деревня, район", "phSrc": "Бабушка, мама, деревня...", "phDial": "если известен", "phNotes": "Приходит в офис по пятницам...", "rolesNote": "На каждую роль в языке один человек. Герой (ученик) не записывается, роли здесь у него нет.", "save": "💾 Сохранить", "cancel": "Отмена", "guide": "Главный ведущий", "guideHelp": "Главный ведущий (Анна или Джон) ведёт все уроки этого языка начиная с указанного. Купание, туалет, сон и одежда: всегда ведёт персонаж того же пола, что и герой.", "from": "С урока номер", "addG": "+ Добавить", "loading": "Загружаю носителей...", "none": "😔 Носителей пока нет.", "assistant": "Помощник", "edit": "Изменить", "now": "сейчас", "someone": "другой человек", "needName": "Нужно имя!", "missing": "Ещё не заполнено:", "anyway": "Всё равно сохранить?", "taken1": "Эта роль уже занята другим человеком:", "taken2": "Заменить?", "updated": "✅ Обновлено!", "saved": "✅ Сохранено!", "delAsk": "Удалить этого носителя?", "lesson": "Урок", "dflt": "По умолчанию все уроки ведёт Анна.", "badLesson": "❌ Номер урока должен быть 1 или больше"}};
+const TEXT = {"sw": {"title": "🎙️ Wasemaji", "allLang": "Lugha zote", "add": "+ Ongeza msemaji", "addNew": "+ Ongeza msemaji mpya", "sReq": "Lazima", "sPers": "Kibinafsi", "sLang": "Wasifu wa lugha", "sWork": "Kazi", "sRoles": "Roli katika mchezo", "sMod": "Ni msimamizi wa lugha", "mods": "Wasimamizi", "spks": "Wasemaji", "fName": "Jina kamili (majina matatu)", "fGender": "Jinsia", "fDob": "Tarehe ya kuzaliwa", "fPhone": "Simu", "fLoc": "Anaishi wapi sasa", "fEmail": "Barua pepe", "fEdu": "Elimu", "fProf": "Kazi", "fLangs": "Lugha anazozijua (chagua zote)", "fTm": "Kabila la mama", "fTf": "Kabila la baba", "fBorn": "Alizaliwa wapi", "fRaised": "Alikua wapi", "fSource": "Alipata lugha kutoka", "fDialect": "Lahaja", "fAssist": "Msaidizi (anaingiza data)", "fPay": "Hali ya malipo", "fQual": "Ubora wa kazi", "fTech": "Msaada wa kiufundi?", "fEasy": "Ni rahisi kufanya kazi naye?", "fNotes": "Maelezo", "fStop": "Sababu ya kuacha", "female": "Mwanamke", "male": "Mwanaume", "other": "Nyingine", "self": "Mwenyewe", "unpaid": "Haijalipiwa", "partial": "Sehemu", "paid": "Imelipwa", "high": "Nzuri sana", "medium": "Wastani", "low": "Inahitaji mwongozo", "no": "Hapana", "yes": "Ndiyo", "phMail": "jina@gmail.com", "phEdu": "Darasa la 7, Kidato cha 4, Chuo kikuu...", "phProf": "Mkulima, Daktari...", "phPlace": "Kijiji, Wilaya", "phSrc": "Bibi, Mama, Kijijini...", "phDial": "kama inajulikana", "phNotes": "Anakuja ofisini Ijumaa...", "rolesNote": "Mtu mmoja tu kwa kila jukumu katika lugha moja. Shujaa (mwanafunzi) harekodiwi — hana jukumu hapa.", "save": "💾 Hifadhi", "cancel": "Ghairi", "guide": "Mwongozaji mkuu", "guideHelp": "Mwongozaji mkuu (Anna au John) anaongoza masomo yote ya lugha hii kuanzia somo lililotajwa. Kuoga, choo, kulala na nguo: kila mara anaongoza mtu wa jinsia moja na shujaa.", "from": "Kuanzia somo", "addG": "+ Ongeza", "loading": "Inapakia wasemaji...", "none": "😔 Hakuna wasemaji bado.", "assistant": "Msaidizi", "edit": "Hariri", "now": "sasa", "someone": "mwingine", "needName": "Jina la lazima!", "missing": "Bado inakosekana:", "anyway": "Hifadhi hivyo hivyo?", "taken1": "Jukumu hili tayari lina mtu mwingine:", "taken2": "Badilisha?", "updated": "✅ Imesasishwa!", "saved": "✅ Imehifadhiwa!", "delAsk": "Futa msemaji huyu?", "lesson": "Somo", "dflt": "Kwa kawaida Anna anaongoza masomo yote.", "badLesson": "❌ Namba ya somo iwe 1 au zaidi"}, "en": {"title": "🎙️ Speakers", "allLang": "All languages", "add": "+ Add a speaker", "addNew": "+ Add a new speaker", "sReq": "Required", "sPers": "Personal", "sLang": "Language profile", "sWork": "Work", "sRoles": "Game roles", "sMod": "Moderator of", "mods": "Moderators", "spks": "Speakers", "fName": "Full name (three names)", "fGender": "Gender", "fDob": "Date of birth", "fPhone": "Phone", "fLoc": "Current location", "fEmail": "Email", "fEdu": "Education", "fProf": "Profession", "fLangs": "Languages spoken (tick all)", "fTm": "Mother's tribe", "fTf": "Father's tribe", "fBorn": "Birthplace", "fRaised": "Raised in", "fSource": "Got the language from", "fDialect": "Dialect", "fAssist": "Assistant (data entry)", "fPay": "Payment status", "fQual": "Work quality", "fTech": "Needs tech help?", "fEasy": "Easy to work with?", "fNotes": "Notes", "fStop": "Reason for stopping", "female": "Female", "male": "Male", "other": "Other", "self": "Self", "unpaid": "Unpaid", "partial": "Partial", "paid": "Paid", "high": "Excellent", "medium": "Average", "low": "Needs guidance", "no": "No", "yes": "Yes", "phMail": "name@gmail.com", "phEdu": "Primary, secondary, university...", "phProf": "Farmer, doctor...", "phPlace": "Village, district", "phSrc": "Grandmother, mother, the village...", "phDial": "if known", "phNotes": "Comes to the office on Fridays...", "rolesNote": "Only one person per role in a language. The hero (learner) is not recorded, so has no role here.", "save": "💾 Save", "cancel": "Cancel", "guide": "Main guide", "guideHelp": "The main guide (Anna or John) leads all lessons of this language from the lesson given. Bathing, toilet, sleeping and clothes: always led by the character of the same sex as the hero.", "from": "From lesson", "addG": "+ Add", "loading": "Loading speakers...", "none": "😔 No speakers yet.", "assistant": "Assistant", "edit": "Edit", "now": "now", "someone": "someone else", "needName": "Name is required!", "missing": "Still missing:", "anyway": "Save anyway?", "taken1": "This role already belongs to someone else:", "taken2": "Replace?", "updated": "✅ Updated!", "saved": "✅ Saved!", "delAsk": "Delete this speaker?", "lesson": "Lesson", "dflt": "By default Anna leads all lessons.", "badLesson": "❌ Lesson number must be 1 or more"}, "ru": {"title": "🎙️ Носители", "allLang": "Все языки", "add": "+ Добавить носителя", "addNew": "+ Новый носитель", "sReq": "Обязательное", "sPers": "Личное", "sLang": "Языковой профиль", "sWork": "Работа", "sRoles": "Роли в игре", "sMod": "Модератор языка", "mods": "Модераторы", "spks": "Носители", "fName": "Полное имя (три имени)", "fGender": "Пол", "fDob": "Дата рождения", "fPhone": "Телефон", "fLoc": "Где живёт сейчас", "fEmail": "Эл. почта", "fEdu": "Образование", "fProf": "Профессия", "fLangs": "Какими языками владеет (отметить все)", "fTm": "Народ матери", "fTf": "Народ отца", "fBorn": "Где родился", "fRaised": "Где вырос", "fSource": "От кого перенял язык", "fDialect": "Диалект", "fAssist": "Помощник (вносит данные)", "fPay": "Статус оплаты", "fQual": "Качество работы", "fTech": "Нужна техническая помощь?", "fEasy": "Легко с ним работать?", "fNotes": "Заметки", "fStop": "Почему перестал", "female": "Женский", "male": "Мужской", "other": "Другой", "self": "Сам", "unpaid": "Не оплачено", "partial": "Частично", "paid": "Оплачено", "high": "Отличное", "medium": "Среднее", "low": "Нужно направлять", "no": "Нет", "yes": "Да", "phMail": "name@gmail.com", "phEdu": "7 классов, средняя школа, университет...", "phProf": "Фермер, врач...", "phPlace": "Деревня, район", "phSrc": "Бабушка, мама, деревня...", "phDial": "если известен", "phNotes": "Приходит в офис по пятницам...", "rolesNote": "На каждую роль в языке один человек. Герой (ученик) не записывается, роли здесь у него нет.", "save": "💾 Сохранить", "cancel": "Отмена", "guide": "Главный ведущий", "guideHelp": "Главный ведущий (Анна или Джон) ведёт все уроки этого языка начиная с указанного. Купание, туалет, сон и одежда: всегда ведёт персонаж того же пола, что и герой.", "from": "С урока номер", "addG": "+ Добавить", "loading": "Загружаю носителей...", "none": "😔 Носителей пока нет.", "assistant": "Помощник", "edit": "Изменить", "now": "сейчас", "someone": "другой человек", "needName": "Нужно имя!", "missing": "Ещё не заполнено:", "anyway": "Всё равно сохранить?", "taken1": "Эта роль уже занята другим человеком:", "taken2": "Заменить?", "updated": "✅ Обновлено!", "saved": "✅ Сохранено!", "delAsk": "Удалить этого носителя?", "lesson": "Урок", "dflt": "По умолчанию все уроки ведёт Анна.", "badLesson": "❌ Номер урока должен быть 1 или больше"}};
 const tr = key => TEXT[lang][key]
 function paintText() {
   document.querySelectorAll('[data-t]').forEach(e => { e.textContent = tr(e.dataset.t) })
@@ -311,6 +317,7 @@ async function loadLanguages() {
     const label = document.createElement('label');
     label.innerHTML = `<input type="checkbox" value="${l.id}"> ${l.name}`;
     checksDiv.appendChild(label);
+    document.getElementById('f_mod_checks').appendChild(label.cloneNode(true));
   });
 }
 
@@ -337,9 +344,11 @@ window.loadSpeakers = async function() {
   }
   window.__spName = Object.fromEntries(speakers.map(s => [s.id, s.full_name.split(' ')[0]]));
   await loadVoices();
+  const { data: subs } = await supabase.from('submissions').select('speaker_id');
+  const records = new Set((subs || []).map(x => x.speaker_id));
   const payLabel = { paid:tr('paid'), partial:tr('partial'), unpaid:tr('unpaid') };
   const payClass = { paid:'payment--paid', partial:'payment--partial', unpaid:'payment--unpaid' };
-  list.innerHTML = speakers.map(s => {
+  const cardHtml = s => {
     const initials = s.full_name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
     const langs = (s.language_ids||[]).join(', ') || '—';
     const loc = s.current_location || '—';
@@ -365,7 +374,11 @@ window.loadSpeakers = async function() {
       ${s.notes?`<div class="speaker-card__notes">📝 ${s.notes}</div>`:''}
       ${s.stop_reason?`<div class="speaker-card__notes" style="color:var(--terracotta);">⛔ ${s.stop_reason}</div>`:''}
     </div>`;
-  }).join('');
+  };
+  const moderators = speakers.filter(s => isModerator(s, langFilter));
+  const voiced = speakers.filter(s => isSpeaker(s, records.has(s.id), allVoices.some(v => v.speaker_id === s.id)));
+  const group = (key, people) => people.length ? `<h2 class="sec">${tr(key)} (${people.length})</h2>` + people.map(cardHtml).join('') : '';
+  list.innerHTML = group('mods', moderators) + group('spks', voiced);
 }
 
 function clearForm() {
@@ -377,7 +390,7 @@ function clearForm() {
   document.getElementById('f_payment').value = 'unpaid';
   document.getElementById('f_quality').value = '';
   document.getElementById('f_tech').value = 'false';
-  document.querySelectorAll('#f_languages_checks input').forEach(cb => cb.checked = false);
+  document.querySelectorAll('#f_languages_checks input, #f_mod_checks input').forEach(cb => cb.checked = false);
   renderRoles(null);
 }
 
@@ -430,6 +443,10 @@ window.editSpeaker = async function(id) {
     const cb = document.querySelector(`#f_languages_checks input[value="${lid}"]`);
     if (cb) cb.checked = true;
   });
+  (s.moderator_for || []).forEach(lid => {
+    const cb = document.querySelector(`#f_mod_checks input[value="${lid}"]`);
+    if (cb) cb.checked = true;
+  });
   await loadVoices();
   renderRoles(s.id);
   document.getElementById('formTitle').textContent = '✏️ ' + tr('edit') + ': ' + s.full_name;
@@ -442,6 +459,7 @@ window.saveSpeaker = async function() {
   const name = document.getElementById('f_name').value.trim();
   if (!name) { alert(tr('needName')); return; }
   const langs = [...document.querySelectorAll('#f_languages_checks input:checked')].map(cb => cb.value);
+  const moderates = [...document.querySelectorAll('#f_mod_checks input:checked')].map(cb => cb.value);
   const payload = {
     full_name: name,
     gender: document.getElementById('f_gender').value || null,
@@ -449,6 +467,7 @@ window.saveSpeaker = async function() {
     phone: document.getElementById('f_phone').value || null,
     current_location: document.getElementById('f_location').value || null,
     language_ids: langs,
+    moderator_for: moderates.length ? moderates : null,
     tribe_mother: document.getElementById('f_tribe_mother').value || null,
     tribe_father: document.getElementById('f_tribe_father').value || null,
     birthplace: document.getElementById('f_birthplace').value || null,

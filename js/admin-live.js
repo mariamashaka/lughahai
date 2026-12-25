@@ -3,6 +3,7 @@ import { supabase, getUser, getUserRoles } from './supabase.js'
 import { fetchAll, esc, loadTopics } from '../moderator/mod.js'
 import { shell, lang } from './admin-lang.js'
 import { computeWork } from './pay-work.js'
+import { isModerator, isSpeaker } from './person-kind.js'
 import { UNPAID_SPEAKERS, markGloss } from './speaker-pay.js'
 export { supabase, esc, lang }
 
@@ -42,16 +43,17 @@ export const loadPeople = () => Promise.all([
 ]).then(([profiles, roles]) => ({ profiles, roles }))
 
 export async function loadAll() {
-  const [{ languages }, topics, people, spk, subs, resp, ans, mods, notes, pays, gloss] = await Promise.all([
+  const [{ languages }, topics, people, spk, subs, resp, ans, mods, notes, pays, gloss, voices] = await Promise.all([
     json('data/languages.json'), loadTopics(), loadPeople(),
-    all('speakers', 'id, full_name, user_id, language_ids'),
+    all('speakers', 'id, full_name, user_id, language_ids, moderator_for'),
     all('submissions', 'id, user_id, language_id, topic_id, speaker_id'),
     all('phrase_responses', 'id, submission_id, phrase_id, translation, audio_url, created_at, updated_at'),
     all('moderator_answers', 'id, moderator_id, speaker_id, language_id, topic_id, question_id, choice, finished, updated_at'),
     all('moderations', 'id, submission_id, moderator_id, speaker_id, phrase_id, target, verdict, correct_text, checked_value, finished, decided_by_admin, created_at'),
     all('moderator_notes', 'id, language_id, resolved'),
     all('payments', 'id, speaker_id, amount_tzs, extra_tzs'),
-    all('phrase_gloss', 'id, submission_id, phrase_id, done')
+    all('phrase_gloss', 'id, submission_id, phrase_id, done'),
+    all('hero_voices', 'id, language_id, speaker_id')
   ])
   markGloss(resp, gloss)
 
@@ -98,11 +100,13 @@ export async function loadAll() {
 
   const list = languages.filter(l => !l.hidden && l.status !== 'test').map(l => {
     const mine = rec.get(l.id) || new Map()
-    const speakers = new Map(spk.filter(s => (s.language_ids || []).includes(l.id)).map(s => [s.id, s.full_name]))
+    const voiced = new Set(voices.filter(v => v.language_id === l.id).map(v => v.speaker_id))
+    const speakers = new Map(spk.filter(s => (s.language_ids || []).includes(l.id) && isSpeaker(s, false, voiced.has(s.id))).map(s => [s.id, s.full_name]))
     mine.forEach(t => t.forEach((p, k) => speakers.set(k, p.name)))
-    const moderators = [...new Set(people.roles
-      .filter(r => r.role === 'moderator' && r.status === 'approved' && r.language_id === l.id)
-      .map(r => cardByUser.get(r.user_id)?.full_name || profile.get(r.user_id)?.full_name || '?'))]
+    const moderators = [...new Set([
+      ...spk.filter(s => isModerator(s, l.id)).map(s => s.full_name),
+      ...people.roles.filter(r => r.role === 'moderator' && r.status === 'approved' && r.language_id === l.id)
+        .map(r => cardByUser.get(r.user_id)?.full_name || profile.get(r.user_id)?.full_name || '?')])]
     const phrases = [...mine.values()].reduce((n, t) => {
       const u = new Set(); t.forEach(p => p.both.forEach(x => u.add(x))); return n + u.size
     }, 0)

@@ -95,6 +95,7 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 import { UNPAID_SPEAKERS, markGloss } from '../js/speaker-pay.js';
 import { computeWork } from '../js/pay-work.js';
+import { isModerator, isSpeaker } from '../js/person-kind.js';
 import { shell, lang } from '../js/admin-lang.js';
 const supabase = createClient(
   'https://geogbanccumdcaymhkdb.supabase.co',
@@ -157,6 +158,7 @@ let SPEAKERS = [];         // cards
 let SUBS = [];             // submissions
 let RESP = new Map();      // submission_id -> Map(phrase_id -> {text,audio})
 let MODS = [];             // moderations rows
+let VOICES = [];           // hero_voices rows
 let PAY = new Map();       // `${speaker_id}|${lang}|${topic}` -> 'paid' | 'partial' | 'unpaid'
 let MONEY = new Map();     // speaker_id -> {paid, due}
 let selected = 'ALL';
@@ -202,17 +204,20 @@ async function loadAll() {
     } catch (err) { /* topic without readable file: its column stays empty */ }
   }));
 
-  const [spk, subs, resp, mods, ans, pays] = await Promise.all([
-    supabase.from('speakers').select('id, full_name, language_ids, user_id, assistant_user_id, created_at').order('created_at'),
+  const [spk, subs, resp, mods, ans, pays, voices] = await Promise.all([
+    supabase.from('speakers').select('id, full_name, language_ids, user_id, assistant_user_id, moderator_for, created_at').order('created_at'),
     fetchAll('submissions', 'id, user_id, language_id, topic_id, speaker_id'),
     fetchAll('phrase_responses', 'id, submission_id, phrase_id, translation, audio_url, created_at, updated_at'),
     fetchAll('moderations', 'id, submission_id, moderator_id, speaker_id, phrase_id, verdict, finished, decided_by_admin, created_at'),
     fetchAll('moderator_answers', 'id, moderator_id, speaker_id, language_id, topic_id, question_id, choice, finished, updated_at'),
-    supabase.from('payments').select('speaker_id, amount_tzs, extra_tzs')
+    supabase.from('payments').select('speaker_id, amount_tzs, extra_tzs'),
+    supabase.from('hero_voices').select('language_id, speaker_id')
   ]);
   if (spk.error) throw spk.error;
   SPEAKERS = (spk.data || []).map(s => ({ ...s, language_ids: Array.isArray(s.language_ids) ? s.language_ids : [] }));
   SUBS = subs;
+  if (voices.error) throw voices.error;
+  VOICES = voices.data;
   MODS = mods;
   resp.forEach(r => {
     if (!RESP.has(r.submission_id)) RESP.set(r.submission_id, new Map());
@@ -258,11 +263,22 @@ function subsOf(card, langId, topicId) {
     (s.speaker_id === card.id || (!s.speaker_id && card.user_id && s.user_id === card.user_id)));
 }
 
-// moderators of a language, in order of first appearance (names are not readable by the page, so they are numbered)
+// speaker rows: a moderator appears here only with recordings or a character voice of this language
+function speakerCards(langId) {
+  return cardsFor(langId).filter(c => isSpeaker(c,
+    L_topics(langId).some(tid => subsOf(c, langId, tid).some(s => (RESP.get(s.id) || new Map()).size)),
+    VOICES.some(v => v.language_id === langId && v.speaker_id === c.id)));
+}
+const L_topics = langId => LANGS.find(l => l.id === langId).topicIds;
+
+// whose check it is: the person it was entered for, else the card of the account, else the account
+const checkerOf = m => m.speaker_id || SPEAKERS.find(s => s.user_id === m.moderator_id)?.id || m.moderator_id;
+
+// moderators of a language: cards marked as moderator, then anyone else who has checked something
 function moderatorsFor(langId) {
   const subIds = new Set(SUBS.filter(s => s.language_id === langId).map(s => s.id));
-  const seen = [];
-  MODS.forEach(m => { if (subIds.has(m.submission_id) && !seen.includes(m.moderator_id)) seen.push(m.moderator_id); });
+  const seen = SPEAKERS.filter(s => isModerator(s, langId)).map(s => s.id);
+  MODS.forEach(m => { if (!m.decided_by_admin && subIds.has(m.submission_id) && !seen.includes(checkerOf(m))) seen.push(checkerOf(m)); });
   return seen;
 }
 
@@ -291,7 +307,7 @@ function cellData(card, langId, topicId, modIds) {
     const acc = new Set(), rej = new Set();
     let at = null;
     MODS.forEach(m => {
-      if (m.moderator_id !== mid || !subIds.has(m.submission_id) || !info.active.has(m.phrase_id)) return;
+      if (m.decided_by_admin || checkerOf(m) !== mid || !subIds.has(m.submission_id) || !info.active.has(m.phrase_id)) return;
       if (m.created_at && (!at || m.created_at > at)) at = m.created_at;
       const v = String(m.verdict || '').toLowerCase();
       if (VERDICT_REJECT.includes(v)) rej.add(m.phrase_id);
@@ -336,9 +352,15 @@ function renderCell(c, modSlots, cardId, langId, topicId) {
   </td>`;
 }
 
+function moneyLine(id) {
+  const money = MONEY.get(id), tzs = n => 'TZS ' + Number(n).toLocaleString('en-US');
+  return UNPAID_SPEAKERS.includes(id) ? `<small>${t('free')}</small>`
+    : money && (money.paid || money.due) ? `<small>${t('paidSum')} ${tzs(money.paid)}<br>${t('dueSum')} ${tzs(money.due)}</small>` : '';
+}
+
 function matrixHtml(L) {
   const slots = slotsFor(L.id);
-  const cards = cardsFor(L.id);
+  const cards = speakerCards(L.id);
   const nSpeakerRows = Math.max(slots.speakers, cards.length);
   const modIds = moderatorsFor(L.id);
   const nModRows = Math.max(slots.moderators, modIds.length);
@@ -364,11 +386,7 @@ function matrixHtml(L) {
       h += `<tr><td class="first vacant" title="${esc(t('vacant'))}">&nbsp;</td>${'<td class="cell"></td>'.repeat(cols)}</tr>`;
       continue;
     }
-    const money = MONEY.get(card.id);
-    const tzs = n => 'TZS ' + Number(n).toLocaleString('en-US');
-    const moneyLine = UNPAID_SPEAKERS.includes(card.id) ? `<small>${t('free')}</small>`
-      : money && (money.paid || money.due) ? `<small>${t('paidSum')} ${tzs(money.paid)}<br>${t('dueSum')} ${tzs(money.due)}</small>` : '';
-    h += `<tr><td class="first">N${i + 1} · ${esc(card.full_name || '—')}<br>${moneyLine}</td>`;
+    h += `<tr><td class="first">N${i + 1} · ${esc(card.full_name || '—')}<br>${moneyLine(card.id)}</td>`;
     L.topicIds.forEach(tid => { h += renderCell(cellData(card, L.id, tid, modIds), modSlots, card.id, L.id, tid); });
     h += `</tr>`;
   }
@@ -380,7 +398,8 @@ function matrixHtml(L) {
       h += `<tr><td class="first vacant" title="${esc(t('vacant'))}">&nbsp;</td>${'<td class="cell"></td>'.repeat(cols)}</tr>`;
       continue;
     }
-    h += `<tr><td class="first">${t('modName')} ${j + 1}</td>`;
+    const who = SPEAKERS.find(s => s.id === mid);
+    h += `<tr><td class="first">${who ? esc(who.full_name) + '<br>' + moneyLine(who.id) : t('modName') + ' ' + (j + 1)}</td>`;
     L.topicIds.forEach(tid => {
       const lines = [];
       cards.forEach((card, i) => {
@@ -400,7 +419,7 @@ function matrixHtml(L) {
   // answers that belong to nobody's card (so nothing is silently missing from the table)
   const orphanList = [];
   SUBS.filter(s => s.language_id === L.id).forEach(s => {
-    const owned = cards.some(card => s.speaker_id === card.id || (!s.speaker_id && card.user_id && s.user_id === card.user_id));
+    const owned = cardsFor(L.id).some(card => s.speaker_id === card.id || (!s.speaker_id && card.user_id && s.user_id === card.user_id));
     const n = (RESP.get(s.id) || new Map()).size;
     if (!owned && n > 0) {
       orphanList.push(`${esc(s.topic_id)}: ${n} ${t('phrases')} (${esc(String(s.user_id).slice(0, 8))})`);
