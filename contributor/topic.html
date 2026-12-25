@@ -679,8 +679,8 @@
       }
       let paid = null;
       if (payCard) {
-        const { data: p, error: pe } = await supabase.from('payments').select('amount_tzs').eq('speaker_id', payCard);
-        if (!pe) paid = p.reduce((n, x) => n + x.amount_tzs, 0);
+        const { data: p, error: pe } = await supabase.from('payments').select('amount_tzs, extra_tzs').eq('speaker_id', payCard);
+        if (!pe) paid = p.reduce((n, x) => n + x.amount_tzs - (x.extra_tzs || 0), 0);
       }
       if (payFor !== who) return;   // the speaker was changed meanwhile
       rows.forEach(r => payRows.set(r.submission_id + '|' + r.phrase_id, r));

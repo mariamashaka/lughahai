@@ -139,11 +139,11 @@ const supabase = createClient(
 const CHECK_PER_PHRASE = 70      // moderator, checking one phrase
 
 const I18N = {
-  sw: { title:'💰 Malipo', earned:'Kazi iliyofanyika', paid:'Umelipa', due:'Imebaki', over:'Umelipa zaidi', back:'Umerudishiwa', notBack:'Bado kurudishiwa',
+  sw: { extra:'Ziada, haikatwi kwenye kazi', title:'💰 Malipo', earned:'Kazi iliyofanyika', paid:'Umelipa', due:'Imebaki', over:'Umelipa zaidi', back:'Umerudishiwa', notBack:'Bado kurudishiwa',
     work:'Kazi', pays:'Malipo yaliyofanyika', none:'Bado hakuna', add:'+ Ongeza malipo', amount:'Kiasi (TZS)', date:'Tarehe', method:'Njia', ref:'Namba ya muamala', note:'Maelezo',
     save:'Hifadhi malipo', reimb:'Nimerudishiwa pesa hizi', del:'Futa', delAsk:'Futa malipo haya?', phrases:'vishazi', questions:'maswali', checks:'ukaguzi',
     free:'Hakuna malipo ya pesa', why:'Maelezo ya malipo', saveWhy:'Hifadhi maelezo', saved:'Imehifadhiwa', err:'Hitilafu', badAmount:'Andika kiasi', same:'Malipo ya kiasi hiki kwa tarehe hii yapo tayari. Uongeze tena?', loading:'Inapakia…', mod:'Maswali ya msimamizi' },
-  en: { title:'💰 Payments', earned:'Work done', paid:'You paid', due:'Still to pay', over:'Overpaid', back:'Returned to you', notBack:'Not yet returned',
+  en: { extra:'Extra, not taken off future work', title:'💰 Payments', earned:'Work done', paid:'You paid', due:'Still to pay', over:'Overpaid', back:'Returned to you', notBack:'Not yet returned',
     work:'Work', pays:'Payments made', none:'None yet', add:'+ Add a payment', amount:'Amount (TZS)', date:'Date', method:'Method', ref:'Transaction number', note:'Note',
     save:'Save payment', reimb:'This money was returned to me', del:'Delete', delAsk:'Delete this payment?', phrases:'phrases', questions:'questions', checks:'checks',
     free:'No money payment', why:'Note on payment', saveWhy:'Save explanation', saved:'Saved', err:'Error', badAmount:'Enter the amount', same:'A payment of this amount on this date already exists. Add it again?', loading:'Loading…', mod:'Moderator questions' }
@@ -251,12 +251,13 @@ const sumOf = (list, f) => list.reduce((a, x) => a + f(x), 0)
 function personHtml(p) {
   const free = FREE.includes(p.id)
   const pays = PAYS.filter(x => x.speaker_id === p.id)
-  const earned = free ? 0 : sumOf(p.lines, l => l.sum), paid = sumOf(pays, x => x.amount_tzs), due = earned - paid
+  const earned = free ? 0 : sumOf(p.lines, l => l.sum), paid = sumOf(pays, x => x.amount_tzs), extra = sumOf(pays, x => x.extra_tzs || 0), due = earned - (paid - extra)
   return `<div class="person" data-who="${p.id}"><h3>${esc(p.full_name)}</h3>` +
     (free ? `<div class="free">${t('free')}</div>` : '') +
     (p.phrases ? `<div class="free">${p.phrases} ${t('phrases')} × ${money(SPEAKER_PER_PHRASE)}</div>` : '') +
     `<div class="fig"><div>${t('earned')}<b>${money(earned)}</b></div><div>${t('paid')}<b>${money(paid)}</b></div>` +
     `<div>${due < 0 ? t('over') : t('due')}<b class="${due > 0 ? 'due' : ''}">${money(Math.abs(due))}</b></div></div>` +
+    (extra ? `<div class="free">${t('extra')}: ${money(extra)}</div>` : '') +
     `<h4>${t('work')}</h4>` + (p.lines.sort((a, b) => a.at.localeCompare(b.at)).map(l =>
       `<div class="row-l"><div>${esc(l.label)}<small>${esc(l.sub)}</small></div><b>${free ? '—' : money(l.sum)}</b></div>`).join('') || `<div class="free">${t('none')}</div>`) +
     `<h4>${t('pays')}</h4>` + (pays.map(x =>
@@ -278,7 +279,7 @@ function render() {
   document.getElementById('pageTitle').textContent = t('title')
   ;['sw', 'en'].forEach(l => document.getElementById('btn-' + l).classList.toggle('active', l === lang))
   const shown = PEOPLE.filter(p => p.lines.length || PAYS.some(x => x.speaker_id === p.id))
-  const dueOf = p => (FREE.includes(p.id) ? 0 : sumOf(p.lines, l => l.sum)) - sumOf(PAYS.filter(x => x.speaker_id === p.id), x => x.amount_tzs)
+  const dueOf = p => (FREE.includes(p.id) ? 0 : sumOf(p.lines, l => l.sum)) - sumOf(PAYS.filter(x => x.speaker_id === p.id), x => x.amount_tzs - (x.extra_tzs || 0))
   shown.sort((a, b) => dueOf(b) - dueOf(a))
   const paid = sumOf(PAYS, x => x.amount_tzs), back = sumOf(PAYS.filter(x => x.reimbursed_at), x => x.amount_tzs)
   document.getElementById('app').innerHTML =
