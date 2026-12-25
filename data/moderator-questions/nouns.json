@@ -3173,7 +3173,7 @@
               },
               "words": [
                 {
-                  "w": "Ты",
+                  "w": "Ты (ty)",
                   "g": {
                     "sw": "wewe",
                     "en": "you (one)",
@@ -3181,7 +3181,7 @@
                   }
                 },
                 {
-                  "w": "идёшь",
+                  "w": "идёшь (idyosh)",
                   "g": {
                     "sw": "unakwenda",
                     "en": "are going",
@@ -3191,8 +3191,8 @@
                 }
               ],
               "free": {
-                "sw": "Ты идёшь. (Unakwenda.)",
-                "en": "Ты идёшь. (You are going.)",
+                "sw": "Ты идёшь (ty idyosh). (Unakwenda.)",
+                "en": "Ты идёшь (ty idyosh). (You are going.)",
                 "ru": "Ты идёшь."
               }
             },
@@ -3204,7 +3204,7 @@
               },
               "words": [
                 {
-                  "w": "Вы",
+                  "w": "Вы (vy)",
                   "g": {
                     "sw": "ninyi (kwa mtu mmoja)",
                     "en": "you (plural, for one person)",
@@ -3213,7 +3213,7 @@
                   "mark": true
                 },
                 {
-                  "w": "идёте",
+                  "w": "идёте (idyote)",
                   "g": {
                     "sw": "mnakwenda",
                     "en": "are going (plural)",
@@ -3223,8 +3223,8 @@
                 }
               ],
               "free": {
-                "sw": "Вы идёте. (Unakwenda, mzee.)",
-                "en": "Вы идёте. (You are going, sir.)",
+                "sw": "Вы идёте (vy idyote). (Unakwenda, mzee.)",
+                "en": "Вы идёте (vy idyote). (You are going, sir.)",
                 "ru": "Вы идёте."
               }
             }
