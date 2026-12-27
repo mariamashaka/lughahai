@@ -271,6 +271,7 @@
       hh8:'Nyumba inapoisha', hh8h:'Nini kinafanyika nyumba ikiachwa, mmiliki akihama au akifa? Kuna makatazo?', f_ending:'Mwisho wa nyumba',
       hh9:'Katika makabila mengine', hh9h:'Si lazima. Ukijua, andika.', f_others:'Je, makabila mengine yana nyumba kama hii? Inaitwaje huko, na inatofautianaje?',
 
+      books_t:'Tayari tunacho',
       sec_tales:'Hadithi na misemo', title_tales:'Hadithi na misemo', intro_tales:'Andika hadithi, methali, vitendawili na maneno mengine ya kabila lako ulivyoyasikia kutoka kwa wazee. Sehemu zenye * ni lazima.',
       your_items_tales:'Ulivyoandika', f_nm_name:'Jina',
       tl_pre_title:'Tunakusanya nini hapa',
@@ -423,6 +424,7 @@
       hh8:'When the house ends', hh8h:'What happens when the house is left, the owner moves or dies? Are there taboos?', f_ending:'The end of the house',
       hh9:'In other tribes', hh9h:'Optional. Write it if you know.', f_others:'Do other tribes have a similar house? What is it called there, and how is it different?',
 
+      books_t:'We already have',
       sec_tales:'Tales & proverbs', title_tales:'Tales and proverbs', intro_tales:'Write down tales, proverbs, riddles and other sayings of your tribe as you heard them from the elders. Fields marked * are required.',
       your_items_tales:'What you have written', f_nm_name:'Name',
       tl_pre_title:'What we collect here',
@@ -956,7 +958,19 @@
       <div class="c-card c-card--green"><div class="c-card__title">${GEN ? t('your_items_' + SECTION) : t('your_dishes')}</div>
         ${rows || `<p class="c-card__hint">${GEN ? t('none_yet_g') : t('none_yet')}</p>`}
         ${GEN ? SECTION_KINDS[SECTION].map(k => `<button class="btn btn--terracotta" style="margin:var(--space-md) var(--space-sm) 0 0" onclick="newEntry('${k}')">${t('add_' + k)}</button>`).join('')
-              : `<button class="btn btn--terracotta" style="margin-top:var(--space-md)" onclick="newEntry()">${t('add_dish')}</button>`}</div>`
+              : `<button class="btn btn--terracotta" style="margin-top:var(--space-md)" onclick="newEntry()">${t('add_dish')}</button>`}</div>${SECTION === 'tales' ? '<div id="books"></div>' : ''}`
+    if (SECTION === 'tales') showBooks()
+  }
+  // books already collected for this language: each one is a button
+  let books = null
+  async function showBooks() {
+    if (!books) books = (await supabase.from('books').select('*').eq('language_id', languageId).order('year')).data || []
+    const el = document.getElementById('books')
+    if (!el || !books.length) return
+    el.innerHTML = `<div class="c-card c-card--gold"><div class="c-card__title">${t('books_t')}</div>${books.map(b => `
+      <a class="c-list-item" href="book.html?id=${encodeURIComponent(b.id)}">
+        <img src="../assets/icons/tales.png" class="ico ico--lg" alt="">
+        <div class="c-list-item__name">${esc(b.title)}<div class="c-list-item__sub">${esc(b['subtitle_' + lang])}<br>${esc(b['countries_' + lang])} · ${esc(b.year)}</div></div><span>›</span></a>`).join('')}</div>`
   }
   window.newEntry = function(kind) {
     E = { id: null, speaker_id: speakers.length === 1 ? speakers[0].id : null, status: 'draft', review_note: '', data: emptyData(kind) }
