@@ -906,7 +906,7 @@
     // {watu} и {tribe}: название народа берётся из данных языка
     let who = {}
     try { who = ((await (await fetch('../data/languages.json')).json()).languages || []).find(x => x.id === langId) || {} } catch (e) {}
-    const fill = t => t.replace('{watu}', who.member_plural || who.tribe || 'wenyeji').replace('{tribe}', who.tribe || 'local')
+    const fill = t => t.replace('{watu}', who.member_plural || who.tribe || 'wenyeji').replace('{tribe}', who.tribe || 'local').replace('{language}', who.name || '')
     j.screens.forEach(x => { new Image().src = dir + x.img + '.jpg' })
     const draw = () => {
       const x = j.screens[n]

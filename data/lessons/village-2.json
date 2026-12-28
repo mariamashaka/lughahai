@@ -20,6 +20,7 @@
     }
   },
   "dialogue": [
+    {"screens": "day1"},
     {
       "who": "you",
       "id": "wa2"

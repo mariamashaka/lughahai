@@ -1,0 +1,80 @@
+{
+  "screens": [
+    {
+      "img": "01-native",
+      "title": {
+        "sw": "Jinsi ya kucheza",
+        "en": "How to play"
+      },
+      "text": {
+        "sw": "Hivi ndivyo mchezo unavyofanya kazi. Maneno ya {language} yameandikwa na kurekodiwa na wazungumzaji wenyeji, na wenyeji wanayakagua.",
+        "en": "This is how the game works. The {language} phrases are written and recorded by native speakers, and native speakers check them."
+      }
+    },
+    {
+      "img": "07-dialogue",
+      "title": {
+        "sw": "Sikiliza na useme",
+        "en": "Listen and speak"
+      },
+      "text": {
+        "sw": "Sikiliza sauti ya mzungumzaji, soma maana, kisha useme. Unaweza kujirekodi. Rekodi inabaki kwenye simu yako tu.",
+        "en": "Listen to a native speaker, read the meaning, then say it. You can record yourself. The recording stays on your phone only."
+      }
+    },
+    {
+      "img": "06-map",
+      "title": {
+        "sw": "Kutembea",
+        "en": "Walking around"
+      },
+      "text": {
+        "sw": "Gusa ramani ili utembee. Mshale unaonyesha unakotakiwa kwenda.",
+        "en": "Tap the map to walk. The arrow shows where you need to go."
+      }
+    },
+    {
+      "img": "08-exercise",
+      "title": {
+        "sw": "Marudio",
+        "en": "Repetition"
+      },
+      "text": {
+        "sw": "Baada ya mazungumzo kuna mazoezi. Maneno yanarudi mara nyingi. Kukosea ni kawaida: jaribu tena.",
+        "en": "After the talk come exercises. Words come back many times. Mistakes are normal: try again."
+      }
+    },
+    {
+      "img": "09-grammar",
+      "title": {
+        "sw": "Sarufi",
+        "en": "Grammar"
+      },
+      "text": {
+        "sw": "Sanduku la rangi ya mchanga linaeleza jinsi lugha inavyofanya kazi, kwa maneno rahisi.",
+        "en": "A sand-coloured box explains how the language works, in simple words."
+      }
+    },
+    {
+      "img": "10-culture",
+      "title": {
+        "sw": "Utamaduni",
+        "en": "Culture"
+      },
+      "text": {
+        "sw": "Kadi ya rangi ya udongo inaeleza mila na desturi: unasalimuje, unakula nini.",
+        "en": "A terracotta card explains customs: how you greet, what you eat."
+      }
+    }
+  ],
+  "buttons": {
+    "back": {
+      "sw": "Nyuma",
+      "en": "Back"
+    },
+    "next": {
+      "sw": "Endelea",
+      "en": "Next"
+    }
+  }
+}
