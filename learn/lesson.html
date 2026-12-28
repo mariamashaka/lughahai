@@ -177,7 +177,7 @@
     #screens .shot img { max-width:100%; max-height:100%; object-fit:contain; border-radius:14px; border:2px solid rgba(247,243,236,.35); }
     #screens .sc-text { max-width:520px; width:100%; margin:0 auto; }
     #screens h2 { margin:0 0 4px; font-size:1.25rem; color:#FFF8F0; }
-    #screens p { margin:0 0 10px; font-size:1rem; line-height:1.4; color:#F7F3EC; opacity:1; }
+    #screens p { white-space:pre-line; margin:0 0 10px; font-size:.95rem; line-height:1.38; color:#F7F3EC; opacity:1; }
     #screens .sc-nav { display:flex; justify-content:space-between; align-items:center; gap:10px; }
 </style>
 <script src="sync-hook.js"></script>
@@ -903,12 +903,16 @@
     if (!box) { box = document.createElement('div'); box.id = 'screens'; document.body.appendChild(box) }
     let n = 0
     const dir = 'assets/screens/' + name + '/' + lang + '_' + heroGender() + '/'
+    // {watu} и {tribe}: название народа берётся из данных языка
+    let who = {}
+    try { who = ((await (await fetch('../data/languages.json')).json()).languages || []).find(x => x.id === langId) || {} } catch (e) {}
+    const fill = t => t.replace('{watu}', who.member_plural || who.tribe || 'wenyeji').replace('{tribe}', who.tribe || 'local')
     j.screens.forEach(x => { new Image().src = dir + x.img + '.jpg' })
     const draw = () => {
       const x = j.screens[n]
       box.innerHTML = '<div class="shot"><img alt=""></div><div class="sc-text"><h2></h2><p></p><div class="sc-nav"><button type="button" class="btn sc-back"></button><span></span><button type="button" class="btn sc-next"></button></div></div>'
       const img = box.querySelector('img'); img.onerror = () => { img.parentNode.hidden = true }; img.src = dir + x.img + '.jpg'
-      box.querySelector('h2').textContent = x.title[lang]; box.querySelector('p').textContent = x.text[lang]
+      box.querySelector('h2').textContent = x.title[lang]; box.querySelector('p').textContent = fill(x.text[lang])
       box.querySelector('span').textContent = (n + 1) + ' / ' + j.screens.length
       const b = box.querySelector('.sc-back'), f = box.querySelector('.sc-next')
       b.textContent = j.buttons.back[lang]; f.textContent = j.buttons.next[lang]; b.style.visibility = n ? 'visible' : 'hidden'

@@ -7,8 +7,8 @@
         "en": "You are in the village"
       },
       "text": {
-        "sw": "Unaishi kijijini. Unaongea na majirani, unasikiliza, unajibu. Hivyo unajifunza lugha na utamaduni wa kabila.",
-        "en": "You live in a village. You talk with your neighbours, listen and answer. This is how you learn the language and culture of the tribe."
+        "sw": "Umekuja kuishi kijijini kwa {watu}. Utaishi maisha ya kawaida: utanunua vyakula, utaongea na majirani, utapika na utafanya kazi. Baadaye utashiriki sherehe, nyimbo, ngoma na mila za kabila.\nMaisha ya kila siku ndiyo yanayokusaidia kujifunza lugha vizuri. Hapa hutasikiliza tu: utajaribu kuongea mwenyewe.",
+        "en": "You have come to live in a {tribe} village. You will live an ordinary life: buy food, talk with neighbours, cook and work. Later you will join celebrations, songs, dances and customs.\nTaking part in daily life is what helps you learn a language well. Here you will not only listen: you will try to speak yourself."
       }
     },
     {
@@ -18,8 +18,8 @@
         "en": "What is ahead"
       },
       "text": {
-        "sw": "Safari inaenda siku kwa siku. Kozi ina ngazi: A1, A2, B1, B2. Sasa uko A1: salamu, mahitaji ya kila siku, nyumba na kazi.",
-        "en": "The journey goes day by day. The course has levels: A1, A2, B1, B2. You are on A1: greetings, everyday needs, home and work."
+        "sw": "Safari inaenda siku kwa siku. Kozi ina ngazi:\nA1: maneno na sentensi rahisi. Unaweza kusalimia na kuongea sokoni.\nA2: unapiga soga na marafiki na majirani kuhusu mambo rahisi.\nB1: unaeleza mambo yako, mipango na maoni.\nB2: unaongea kwa uhuru karibu kuhusu kila kitu.\nSasa uko A1.",
+        "en": "The journey goes day by day. The course has levels:\nA1: simple words and sentences. You can greet people and talk at the market.\nA2: you chat with friends and neighbours about simple things.\nB1: you talk about your life, plans and opinions.\nB2: you speak freely about almost anything.\nYou are on A1 now."
       }
     },
     {
@@ -29,8 +29,8 @@
         "en": "Health"
       },
       "text": {
-        "sw": "Mioyo ni afya yako. Kila siku inapungua kidogo. Kula ili uipate tena. Ikibaki moyo mmoja tu, lazima ule kwanza.",
-        "en": "The hearts are your health. Each day it goes down a little. Eat to get it back. With only one heart left, you must eat first."
+        "sw": "Alama za moyo zinaonyesha afya yako. Kila siku afya inapungua kidogo. Kula ili uipate tena. Ukibaki na alama moja tu ya moyo, lazima ule kwanza kabla ya kuendelea na masomo.",
+        "en": "The heart symbols show your health. Each day it goes down a little. Eat to get it back. With only one heart left, you must eat before you go on with the lessons."
       }
     },
     {
@@ -40,8 +40,8 @@
         "en": "Money"
       },
       "text": {
-        "sw": "Pochi inaonyesha pesa zako. Dukani unanunua chakula. Pesa zikiisha, unaweza kufanya kazi ya dharura.",
-        "en": "The wallet shows your money. You buy food at the shop. If money runs out, you can do emergency work."
+        "sw": "Pochi inaonyesha pesa zako. Dukani unanunua chakula. Siku ya 6 utachagua kazi na utapata mshahara. Pesa zikiisha, unaweza kufanya kazi ya dharura.",
+        "en": "The wallet shows your money. You buy food at the shop. On Day 6 you will choose a job and get a salary. If your money runs out, you can do emergency work."
       }
     },
     {
