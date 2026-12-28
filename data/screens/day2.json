@@ -1,0 +1,135 @@
+{
+  "screens": [
+    {
+      "img": "01-village",
+      "title": {
+        "sw": "Uko kijijini",
+        "en": "You are in the village"
+      },
+      "text": {
+        "sw": "Unaishi kijijini. Unaongea na majirani, unasikiliza, unajibu. Hivyo unajifunza lugha na utamaduni wa kabila.",
+        "en": "You live in a village. You talk with your neighbours, listen and answer. This is how you learn the language and culture of the tribe."
+      }
+    },
+    {
+      "img": "02-days",
+      "title": {
+        "sw": "Kilicho mbele",
+        "en": "What is ahead"
+      },
+      "text": {
+        "sw": "Safari inaenda siku kwa siku. Kozi ina ngazi: A1, A2, B1, B2. Sasa uko A1: salamu, mahitaji ya kila siku, nyumba na kazi.",
+        "en": "The journey goes day by day. The course has levels: A1, A2, B1, B2. You are on A1: greetings, everyday needs, home and work."
+      }
+    },
+    {
+      "img": "03-hearts",
+      "title": {
+        "sw": "Afya",
+        "en": "Health"
+      },
+      "text": {
+        "sw": "Mioyo ni afya yako. Kila siku inapungua kidogo. Kula ili uipate tena. Ikibaki moyo mmoja tu, lazima ule kwanza.",
+        "en": "The hearts are your health. Each day it goes down a little. Eat to get it back. With only one heart left, you must eat first."
+      }
+    },
+    {
+      "img": "04-shop",
+      "title": {
+        "sw": "Pesa",
+        "en": "Money"
+      },
+      "text": {
+        "sw": "Pochi inaonyesha pesa zako. Dukani unanunua chakula. Pesa zikiisha, unaweza kufanya kazi ya dharura.",
+        "en": "The wallet shows your money. You buy food at the shop. If money runs out, you can do emergency work."
+      }
+    },
+    {
+      "img": "05-choice",
+      "title": {
+        "sw": "Unachagua",
+        "en": "You choose"
+      },
+      "text": {
+        "sw": "Wakati mwingine unachagua: unataka nini? Hakuna jibu baya. Ni maisha tu.",
+        "en": "Sometimes you choose: what do you want? There is no wrong choice. It is just life."
+      }
+    },
+    {
+      "img": "06-map",
+      "title": {
+        "sw": "Kutembea",
+        "en": "Walking around"
+      },
+      "text": {
+        "sw": "Gusa ramani ili utembee. Mshale unaonyesha unakotakiwa kwenda.",
+        "en": "Tap the map to walk. The arrow shows where you need to go."
+      }
+    },
+    {
+      "img": "07-dialogue",
+      "title": {
+        "sw": "Sikiliza na useme",
+        "en": "Listen and speak"
+      },
+      "text": {
+        "sw": "Sikiliza sauti ya mzungumzaji, soma maana, kisha useme. Unaweza kujirekodi. Rekodi inabaki kwenye simu yako tu.",
+        "en": "Listen to a native speaker, read the meaning, then say it. You can record yourself. The recording stays on your phone only."
+      }
+    },
+    {
+      "img": "08-exercise",
+      "title": {
+        "sw": "Marudio",
+        "en": "Repetition"
+      },
+      "text": {
+        "sw": "Baada ya mazungumzo kuna mazoezi. Maneno yanarudi mara nyingi. Kukosea ni kawaida: jaribu tena.",
+        "en": "After the talk come exercises. Words come back many times. Mistakes are normal: try again."
+      }
+    },
+    {
+      "img": "09-grammar",
+      "title": {
+        "sw": "Sarufi",
+        "en": "Grammar"
+      },
+      "text": {
+        "sw": "Sanduku la rangi ya mchanga linaeleza jinsi lugha inavyofanya kazi, kwa maneno rahisi.",
+        "en": "A sand-coloured box explains how the language works, in simple words."
+      }
+    },
+    {
+      "img": "10-culture",
+      "title": {
+        "sw": "Utamaduni",
+        "en": "Culture"
+      },
+      "text": {
+        "sw": "Kadi ya rangi ya udongo inaeleza mila na desturi: unasalimuje, unakula nini.",
+        "en": "A terracotta card explains customs: how you greet, what you eat."
+      }
+    },
+    {
+      "img": "11-why",
+      "title": {
+        "sw": "Kwa nini?",
+        "en": "Why?"
+      },
+      "text": {
+        "sw": "Ukiongea lugha ya watu, wanakufungulia moyo. Unaweza kuongea na bibi na babu kwa lugha yao. Na lugha inaendelea kuishi. Hamu itapanda na kushuka, ni kawaida. Rudi tu.",
+        "en": "When you speak people's language, they open up to you. You can talk with grandparents in their own language. And the language stays alive. Your interest will rise and fall, and that is fine. Just come back."
+      }
+    }
+  ],
+  "buttons": {
+    "back": {
+      "sw": "Nyuma",
+      "en": "Back"
+    },
+    "next": {
+      "sw": "Endelea",
+      "en": "Next"
+    }
+  }
+}

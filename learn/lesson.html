@@ -172,7 +172,14 @@
       .progress { top:calc(92px + var(--hudrow)); }
       #trail { top:calc(44px + var(--hudrow)); height:44px; } #trail .n { margin-top:0 !important; } #trail .nd { width:22px; height:22px; font-size:.7rem; } #trail .tt { display:none; }
     }
-  </style>
+      #screens { position:fixed; inset:0; z-index:200; background:#18221D; color:#F7F3EC; display:flex; flex-direction:column; padding:12px 14px; gap:10px; }
+    #screens .shot { flex:1; min-height:0; display:flex; justify-content:center; }
+    #screens .shot img { max-width:100%; max-height:100%; object-fit:contain; border-radius:14px; border:2px solid rgba(247,243,236,.35); }
+    #screens .sc-text { max-width:520px; width:100%; margin:0 auto; }
+    #screens h2 { margin:0 0 4px; font-size:1.25rem; color:#FFF8F0; }
+    #screens p { margin:0 0 10px; font-size:1rem; line-height:1.4; color:#F7F3EC; opacity:1; }
+    #screens .sc-nav { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+</style>
 <script src="sync-hook.js"></script>
 <script type="module" src="sync.js"></script>
 </head>
@@ -843,6 +850,7 @@
     const L = i18n[lang], line = LESSON[idx]
     if (!visible(line)) { next(); return }
     if (line.hud) { runHud(line); next(); return }
+    if (line.screens) { openScreens(line.screens); return }
     const mp = needMap()
     if (mp) { openMap(mp, () => showLine()); return }
     syncNpc(); stopAudio(); clearMine()
@@ -877,6 +885,33 @@
     if (line.cultForce && !forcedCult.has(idx)) { forcedCult.add(idx); setTimeout(() => { if (LESSON[idx] === line && !ended) openCult(line.cultForce) }, 700) }
   }
   const forcedCult = new Set()
+
+  // ---------- экраны объяснения: { screens:'day2' } → data/screens/day2.json, картинки assets/screens/day2/<язык>_<пол>/ ----------
+  async function openScreens(name) {
+    const at = idx
+    let j = null
+    try { j = await (await fetch('../data/screens/' + encodeURIComponent(name) + '.json')).json() } catch (e) {}
+    if (idx !== at) return
+    if (!j || !j.screens || !j.screens.length) { next(); return }          // нет файла: урок идёт дальше
+    stopAudio(); clearMine()
+    let box = $('screens')
+    if (!box) { box = document.createElement('div'); box.id = 'screens'; document.body.appendChild(box) }
+    let n = 0
+    const dir = 'assets/screens/' + name + '/' + lang + '_' + heroGender() + '/'
+    j.screens.forEach(x => { new Image().src = dir + x.img + '.jpg' })
+    const draw = () => {
+      const x = j.screens[n]
+      box.innerHTML = '<div class="shot"><img alt=""></div><div class="sc-text"><h2></h2><p></p><div class="sc-nav"><button type="button" class="btn sc-back"></button><span></span><button type="button" class="btn sc-next"></button></div></div>'
+      const img = box.querySelector('img'); img.onerror = () => { img.parentNode.hidden = true }; img.src = dir + x.img + '.jpg'
+      box.querySelector('h2').textContent = x.title[lang]; box.querySelector('p').textContent = x.text[lang]
+      box.querySelector('span').textContent = (n + 1) + ' / ' + j.screens.length
+      const b = box.querySelector('.sc-back'), f = box.querySelector('.sc-next')
+      b.textContent = j.buttons.back[lang]; f.textContent = j.buttons.next[lang]; b.style.visibility = n ? 'visible' : 'hidden'
+      b.onclick = () => { n--; draw() }
+      f.onclick = () => { if (n < j.screens.length - 1) { n++; draw() } else { box.remove(); next() } }
+    }
+    draw()
+  }
 
   // ---------- сердечки и кошелёк (hud.js) ----------
   // Команды в диалоге: { hud:'reveal' } | { hud:'hint', target:'wallet'|'hearts', say:{sw,en} } | { hud:'spend', amount:200 }

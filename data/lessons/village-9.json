@@ -130,6 +130,7 @@
         "en": "Great, you are staying with us! Now let me explain how things will work here."
       }
     },
+    { "screens": "day2" },
     {
       "hud": "reveal"
     },
