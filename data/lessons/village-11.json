@@ -1,0 +1,165 @@
+{
+  "id": "village-11",
+  "topic": "communication",
+  "topic_json": "data/topics/a1/vocabulary/communication.json",
+  "extra_topics": [
+    {
+      "topic": "game-anna",
+      "json": "data/topics/a1/game/anna.json"
+    },
+    {
+      "topic": "game-john",
+      "json": "data/topics/a1/game/john.json"
+    },
+    {
+      "topic": "game-mzee",
+      "json": "data/topics/a1/game/mzee.json"
+    },
+    {
+      "topic": "game-grace",
+      "json": "data/topics/a1/game/grace.json"
+    },
+    {
+      "topic": "game-hero",
+      "json": "data/topics/a1/game/hero.json"
+    }
+  ],
+  "scenes": {
+    "yard": {
+      "bg": "assets/scene/yard.png",
+      "color": "#c98f5a"
+    }
+  },
+  "practice": [
+    "d3_tisheti_yangu",
+    "d3_tisheti_yako",
+    "d3_ni_yako",
+    "d3_ni_yangu",
+    "d3_kaptula_yako"
+  ],
+  "dialogue": [
+    {
+      "who": "anna",
+      "say": {
+        "sw": "Nguo zimechanganyika kwenye beseni. Hebu tuzitenganishe.",
+        "en": "Our clothes are mixed up in the basin. Let us sort them out."
+      },
+      "scene": "yard",
+      "props": [
+        {
+          "img": "assets/props/basin_clothes.png",
+          "x": -12,
+          "y": -2,
+          "w": 52
+        }
+      ]
+    },
+    {
+      "who": "anna",
+      "id": "d3_tisheti_yangu",
+      "props": [
+        {
+          "img": "assets/props/basin_clothes.png",
+          "x": -12,
+          "y": -2,
+          "w": 52
+        },
+        {
+          "img": "assets/props/tisheti_a.png",
+          "x": -30,
+          "y": 50,
+          "w": 30
+        }
+      ],
+      "j": "jn_tisheti_yangu"
+    },
+    {
+      "who": "anna",
+      "id": "d3_tisheti_yako",
+      "props": [
+        {
+          "img": "assets/props/basin_clothes.png",
+          "x": -12,
+          "y": -2,
+          "w": 52
+        },
+        {
+          "img": "assets/props/tisheti_b.png",
+          "x": 8,
+          "y": 50,
+          "w": 30
+        }
+      ],
+      "j": "jn_tisheti_yako"
+    },
+    {
+      "who": "anna",
+      "id": "d3_sketi_yangu",
+      "props": [
+        {
+          "img": "assets/props/basin_clothes.png",
+          "x": -12,
+          "y": -2,
+          "w": 52
+        },
+        {
+          "img": "assets/props/sketi.png",
+          "x": -30,
+          "y": 50,
+          "w": 28,
+          "gender": "f"
+        }
+      ],
+      "j": "jn_shati_yangu"
+    },
+    {
+      "who": "anna",
+      "id": "d3_kaptula_yako",
+      "props": [
+        {
+          "img": "assets/props/basin_clothes.png",
+          "x": -12,
+          "y": -2,
+          "w": 52
+        },
+        {
+          "img": "assets/props/kaptula.png",
+          "x": 8,
+          "y": 50,
+          "w": 28
+        }
+      ],
+      "j": "jn_kaptula_yako"
+    },
+    {
+      "who": "anna",
+      "id": "d3_ni_yako",
+      "j": "jn_ni_yako"
+    },
+    {
+      "who": "you",
+      "id": "d3_ni_yangu"
+    },
+    {
+      "who": "you",
+      "id": "d3_ni_yako"
+    },
+    {
+      "who": "anna",
+      "id": "d3_ni_yangu",
+      "props": [],
+      "j": "jn_ni_yangu"
+    },
+    {
+      "who": "anna",
+      "say": {
+        "sw": "Tazama: yangu ni kitu changu mimi. Yako ni kitu chako wewe.",
+        "en": "Look: yangu means mine. Yako means yours."
+      },
+      "note": "grammar"
+    }
+  ],
+  "answer_of": {
+    "d3_ni_yangu": "d3_ni_yako"
+  }
+}

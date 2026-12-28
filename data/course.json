@@ -96,6 +96,33 @@
             "en": "Bread"
           },
           "day": 2
+        },
+        {
+          "id": "village-11",
+          "ready": true,
+          "title": {
+            "sw": "Nguo zetu",
+            "en": "Our clothes"
+          },
+          "day": 3
+        },
+        {
+          "id": "village-12",
+          "ready": true,
+          "title": {
+            "sw": "Kikombe",
+            "en": "The cup"
+          },
+          "day": 3
+        },
+        {
+          "id": "village-13",
+          "ready": true,
+          "title": {
+            "sw": "Jikoni",
+            "en": "In the kitchen"
+          },
+          "day": 3
         }
       ],
       "days": [

@@ -6,7 +6,8 @@
   "payment_tzs": 0,
   "name": {
     "sw": "Maneno ya shujaa (mwanafunzi) katika mchezo",
-    "en": "The hero's (learner's) game phrases", "ru": "Фразы героя (ученика) в игре"
+    "en": "The hero's (learner's) game phrases",
+    "ru": "Фразы героя (ученика) в игре"
   },
   "description": {
     "sw": "Maneno ambayo shujaa, yaani mwanafunzi, anasema katika masomo ya mchezo (Siku 2–5). Fomu ya kiume na ya kike ni sawa.",
@@ -78,6 +79,36 @@
           "en": "Thank you, Grandmother.",
           "ctx_sw": "",
           "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "day3_l2",
+      "label": {
+        "sw": "Siku ya 3, somo la 2: Kikombe",
+        "en": "Day 3, lesson 2: The cup"
+      },
+      "phrases": [
+        {
+          "id": "hr_ni_cha_grace",
+          "sw": "Ni cha Grace?",
+          "en": "Is it Grace's?",
+          "ctx_sw": "",
+          "ctx_en": "About a cup. Said by the female hero."
+        },
+        {
+          "id": "hr_ni_cha_daniel",
+          "sw": "Ni cha Daniel?",
+          "en": "Is it Daniel's?",
+          "ctx_sw": "",
+          "ctx_en": "About a cup. Said by the male hero."
+        },
+        {
+          "id": "hr_hakuna_kikombe_changu",
+          "sw": "Hakuna kikombe changu.",
+          "en": "I don't have a cup.",
+          "ctx_sw": "",
+          "ctx_en": "Literally: there is no cup of mine."
         }
       ]
     }

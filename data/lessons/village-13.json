@@ -1,0 +1,153 @@
+{
+  "id": "village-13",
+  "topic": "communication",
+  "topic_json": "data/topics/a1/vocabulary/communication.json",
+  "extra_topics": [
+    {
+      "topic": "game-anna",
+      "json": "data/topics/a1/game/anna.json"
+    },
+    {
+      "topic": "game-john",
+      "json": "data/topics/a1/game/john.json"
+    },
+    {
+      "topic": "game-mzee",
+      "json": "data/topics/a1/game/mzee.json"
+    },
+    {
+      "topic": "game-grace",
+      "json": "data/topics/a1/game/grace.json"
+    },
+    {
+      "topic": "game-hero",
+      "json": "data/topics/a1/game/hero.json"
+    }
+  ],
+  "scenes": {
+    "room": {
+      "bg": "assets/scene/room.png",
+      "color": "#6b4a35",
+      "place": "anna_door",
+      "by_host": {
+        "john": "johnroom"
+      }
+    }
+  },
+  "practice": [
+    "gc_karibu_jikoni",
+    "gc_tunapika_pamoja",
+    "gc_leta_maji",
+    "gc_washa_moto",
+    "gm3_ni_tamu"
+  ],
+  "dialogue": [
+    {
+      "who": "anna",
+      "say": {
+        "sw": "Unaingia jikoni. Bibi Grace anapika. Msalimie, kisha mpike pamoja chakula cha asili.",
+        "en": "You go into the kitchen. Grandmother Grace is cooking. Greet her, then cook a traditional dish together."
+      },
+      "scene": "room"
+    },
+    {
+      "who": "you",
+      "id": "hr_shikamoo_bibi",
+      "npc": "grace"
+    },
+    {
+      "who": "anna",
+      "id": "gc_marahaba",
+      "npc": "grace",
+      "anim": "wave"
+    },
+    {
+      "who": "anna",
+      "id": "gc_karibu_jikoni",
+      "npc": "grace"
+    },
+    {
+      "who": "anna",
+      "id": "gc_tunapika_pamoja",
+      "npc": "grace"
+    },
+    {
+      "who": "anna",
+      "id": "gc_chakula_asili",
+      "npc": "grace"
+    },
+    {
+      "who": "anna",
+      "id": "gc_nawa_mikono",
+      "npc": "grace",
+      "props": [
+        {
+          "img": "assets/props/basin_jug.png",
+          "x": 0,
+          "y": 58,
+          "w": 42
+        }
+      ]
+    },
+    {
+      "who": "anna",
+      "id": "gc_leta_maji",
+      "npc": "grace",
+      "props": []
+    },
+    {
+      "who": "anna",
+      "id": "gc_washa_moto",
+      "npc": "grace"
+    },
+    {
+      "who": "anna",
+      "id": "gc_weka_sufuria",
+      "npc": "grace"
+    },
+    {
+      "who": "you",
+      "id": "gm3_sawa"
+    },
+    {
+      "who": "anna",
+      "id": "gc_chakula_tayari",
+      "npc": "grace",
+      "props": [
+        {
+          "img": "assets/props/plate_ugali.png",
+          "x": -5,
+          "y": 60,
+          "w": 33
+        }
+      ]
+    },
+    {
+      "who": "anna",
+      "id": "gc_karibu_chakula",
+      "npc": "grace"
+    },
+    {
+      "who": "you",
+      "id": "gm3_ni_tamu",
+      "pose": {
+        "hero": "eat"
+      }
+    },
+    {
+      "who": "you",
+      "id": "po10",
+      "pose": {
+        "hero": null
+      },
+      "props": []
+    },
+    {
+      "hud": "eat",
+      "half": 2
+    }
+  ],
+  "answer_of": {
+    "gm3_ni_tamu": "gc_karibu_chakula"
+  }
+}

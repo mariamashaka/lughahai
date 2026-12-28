@@ -1,0 +1,207 @@
+{
+  "id": "village-12",
+  "topic": "communication",
+  "topic_json": "data/topics/a1/vocabulary/communication.json",
+  "extra_topics": [
+    {
+      "topic": "game-anna",
+      "json": "data/topics/a1/game/anna.json"
+    },
+    {
+      "topic": "game-john",
+      "json": "data/topics/a1/game/john.json"
+    },
+    {
+      "topic": "game-mzee",
+      "json": "data/topics/a1/game/mzee.json"
+    },
+    {
+      "topic": "game-grace",
+      "json": "data/topics/a1/game/grace.json"
+    },
+    {
+      "topic": "game-hero",
+      "json": "data/topics/a1/game/hero.json"
+    }
+  ],
+  "scenes": {
+    "yard": {
+      "bg": "assets/scene/yard.png",
+      "color": "#c98f5a"
+    },
+    "shop": {
+      "bg": "assets/scene/shop.png",
+      "color": "#f7cb99",
+      "place": "shop_door"
+    }
+  },
+  "practice": [
+    "d3_kikombe_changu",
+    "d3_kikombe_chako",
+    "d3_kikombe_chake",
+    "hr_hakuna_kikombe_changu"
+  ],
+  "dialogue": [
+    {
+      "who": "anna",
+      "id": "d3_kikombe_changu",
+      "scene": "yard",
+      "props": [
+        {
+          "img": "assets/props/cup.png",
+          "x": 0,
+          "y": 40,
+          "w": 13
+        }
+      ],
+      "pose": {
+        "anna": "show"
+      },
+      "j": "jn_kikombe_changu"
+    },
+    {
+      "who": "anna",
+      "id": "d3_kikombe_chake",
+      "j": "jn_kikombe_chake"
+    },
+    {
+      "who": "you",
+      "id": "hr_ni_cha_grace",
+      "pose": {
+        "anna": null
+      },
+      "gender": "f"
+    },
+    {
+      "who": "you",
+      "id": "hr_ni_cha_daniel",
+      "pose": {
+        "anna": null
+      },
+      "gender": "m"
+    },
+    {
+      "who": "anna",
+      "id": "d3_ndiyo",
+      "j": "jn_ndiyo"
+    },
+    {
+      "who": "you",
+      "id": "hr_hakuna_kikombe_changu",
+      "props": []
+    },
+    {
+      "who": "anna",
+      "id": "d2_twende_dukani",
+      "j": "jn_twende_dukani"
+    },
+    {
+      "who": "anna",
+      "id": "gc_kikombe_chako",
+      "npc": "grace",
+      "scene": "shop",
+      "props": [
+        {
+          "img": "assets/scene/shop_goods/boxes.png",
+          "x": -95,
+          "y": 148,
+          "w": 38,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/soap.png",
+          "x": -55,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/oil_bottles.png",
+          "x": -15,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -105,
+          "y": 112,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/tomatoes.png",
+          "x": -65,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": -25,
+          "y": 112,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_sliced.png",
+          "x": 10,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -108,
+          "y": 76,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": 22,
+          "y": 76,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_counter.png",
+          "x": -50,
+          "y": -2,
+          "w": 123
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_tray.png",
+          "x": -70,
+          "y": 41,
+          "w": 37
+        },
+        {
+          "img": "assets/props/cup.png",
+          "x": 0,
+          "y": 40,
+          "w": 13
+        }
+      ]
+    },
+    {
+      "who": "you",
+      "id": "d3_kikombe_changu"
+    },
+    {
+      "who": "you",
+      "id": "hr_asante_bibi"
+    },
+    {
+      "who": "anna",
+      "say": {
+        "sw": "Tazama: changu (yangu), chako (yako), chake (yake). Kwa kikombe tunasema: kikombe changu.",
+        "en": "Look: changu (my), chako (your), chake (his or her). For a cup we say: kikombe changu."
+      },
+      "note": "grammar"
+    }
+  ],
+  "answer_of": {
+    "d3_kikombe_changu": "d3_kikombe_chako"
+  }
+}
