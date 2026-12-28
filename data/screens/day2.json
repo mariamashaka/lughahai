@@ -7,8 +7,8 @@
         "en": "You are in the village"
       },
       "text": {
-        "sw": "Kijijini utaishi maisha ya kawaida: utanunua vyakula, utaongea na majirani, utapika na utafanya kazi. Baadaye utashiriki sherehe, nyimbo, ngoma na mila za kabila.",
-        "en": "In the village you will live an ordinary life: buy food, talk with neighbours, cook and work. Later you will join celebrations, songs, dances and customs."
+        "sw": "Kijijini utaishi maisha ya kawaida: utanunua vyakula, utaongea na majirani, utapika na utafanya kazi. Baadaye utashiriki sherehe, nyimbo, ngoma na mila za kabila. Haya yote yatakusaidia kujifunza {language}.",
+        "en": "In the village you will live an ordinary life: buy food, talk with neighbours, cook and work. Later you will join celebrations, songs, dances and customs. All of this will help you learn {language}."
       }
     },
     {
@@ -18,8 +18,8 @@
         "en": "What is ahead"
       },
       "text": {
-        "sw": "Safari inaenda siku kwa siku. Kozi ina ngazi:\nA1: maneno na sentensi rahisi. Unaweza kusalimia na kuongea sokoni.\nA2: unapiga soga na marafiki na majirani kuhusu mambo rahisi.\nB1: unaeleza mambo yako, mipango na maoni.\nB2: unaongea kwa uhuru karibu kuhusu kila kitu.\nSasa uko A1.",
-        "en": "The journey goes day by day. The course has levels:\nA1: simple words and sentences. You can greet people and talk at the market.\nA2: you chat with friends and neighbours about simple things.\nB1: you talk about your life, plans and opinions.\nB2: you speak freely about almost anything.\nYou are on A1 now."
+        "sw": "Safari inaenda siku kwa siku. Kozi ina ngazi:\nA1: maneno na sentensi rahisi. Unaweza kusalimia na kuongea sokoni.\nA2: unapiga soga na marafiki na majirani kuhusu mambo rahisi.\nB1: unaeleza mambo yako, mipango na maoni.\nB2: unaongea kwa uhuru karibu kuhusu kila kitu.\nSasa unajifunza lugha katika kiwango cha A1.",
+        "en": "The journey goes day by day. The course has levels:\nA1: simple words and sentences. You can greet people and talk at the market.\nA2: you chat with friends and neighbours about simple things.\nB1: you talk about your life, plans and opinions.\nB2: you speak freely about almost anything.\nNow you are learning the language at level A1."
       }
     },
     {
@@ -47,19 +47,19 @@
     {
       "img": "05-jobs",
       "title": {
-        "sw": "Kazi",
-        "en": "Jobs"
+        "sw": "Unachagua",
+        "en": "You choose"
       },
       "text": {
-        "sw": "Siku ya 6 utachagua kazi. Kila kazi ina mshahara wake wa siku na inachukua afya kiasi chake. Unaweza kubadilisha kazi. Tunakushauri ujaribu kazi tofauti: kila moja inakupa uzoefu wake.",
-        "en": "On Day 6 you will choose a job. Each job has its own daily pay and takes its own amount of health. You can change jobs. We advise you to try different ones: each gives its own experience."
+        "sw": "Katika mchezo utafanya chaguzi mbalimbali: kununua au kukataa, kula nini. Chaguo mojawapo ni kazi: Siku ya 6 utaichagua. Kila kazi ina mshahara wake wa siku na inachukua afya kiasi chake. Unaweza kuibadilisha: jaribu kazi tofauti, kila moja inakupa uzoefu wake.",
+        "en": "In the game you will make different choices: to buy or refuse, what to eat. One of the choices is a job: you pick it on Day 6. Each job has its own daily pay and takes its own amount of health. You can change it: try different jobs, each gives its own experience."
       }
     },
     {
       "img": "11-why",
       "title": {
-        "sw": "Kwa nini?",
-        "en": "Why?"
+        "sw": "Kwa nini kujifunza lugha?",
+        "en": "Why learn a language?"
       },
       "text": {
         "sw": "Ukiongea lugha ya watu, wanakufungulia moyo. Unaweza kuongea na bibi na babu kwa lugha yao. Na lugha inaendelea kuishi. Hamu itapanda na kushuka, ni kawaida. Rudi tu.",
