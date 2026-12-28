@@ -1,6 +1,17 @@
 {
   "screens": [
     {
+      "img": "00-life",
+      "title": {
+        "sw": "Maisha ya kila siku",
+        "en": "Everyday life"
+      },
+      "text": {
+        "sw": "Umekuja kuishi kijijini kwa {watu}. Maisha ya kila siku na kushiriki ndani yake ndiyo yanayokusaidia kujifunza lugha vizuri. Hapa hutasikiliza tu: utajaribu kuongea mwenyewe.",
+        "en": "You have come to live in a {tribe} village. Daily life and taking part in it are what help you learn a language well. Here you will not only listen: you will try to speak yourself."
+      }
+    },
+    {
       "img": "01-native",
       "title": {
         "sw": "Jinsi ya kucheza",
