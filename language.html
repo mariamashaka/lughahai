@@ -92,6 +92,10 @@
     .level-tab.active{background:var(--green-deep);border-color:var(--green-deep);color:var(--cream);}
     .level-tab.locked{opacity:0.4;cursor:not-allowed;}
     @media(max-width:1100px){.three-col{grid-template-columns:1fr 240px;}.three-col>:last-child{grid-column:1/-1;}}
+    .chat-banner{display:flex;align-items:center;justify-content:space-between;gap:var(--space-md);flex-wrap:wrap;background:var(--yellow);color:var(--green-deep);border-radius:var(--radius-lg);padding:18px 20px;margin-bottom:var(--space-xl);text-decoration:none;}
+    .chat-banner b{display:block;font-size:1.35rem;}
+    .chat-banner span span{font-weight:700;}
+    .chat-banner__faces{display:flex;gap:8px;}
     @media(max-width:700px){.three-col{grid-template-columns:1fr;}.learn-block{padding:var(--space-lg);}.hero-img{width:100px;height:100px;}.hero-flag{width:124px;height:84px;}}
       .game-group { border: 1px solid var(--cream-border); border-radius: var(--radius-md); background: var(--white); padding: 0 var(--space-md) var(--space-sm); }
     .game-group__head { cursor: pointer; padding: var(--space-md) 0; font-weight: 600; display: flex; justify-content: space-between; align-items: center; list-style: none; }
@@ -170,6 +174,17 @@
       <script>
         document.getElementById('grammarTile').href = 'reference.html?id=' + encodeURIComponent(new URLSearchParams(location.search).get('id') || 'kikurya')
       </script>
+      <a class="chat-banner" id="chatBanner" href="barazani/index.html?id=kikurya">
+        <span><b data-i18n="chat_title">Barazani</b><span data-i18n="chat_sub">Ongea na wengine</span></span>
+        <span class="chat-banner__faces" aria-hidden="true">
+          <span class="px-avatar px-avatar--art"><img src="learn/assets/hero_f_dark/face/smile.png" alt=""></span>
+          <span class="px-avatar px-avatar--art"><img src="learn/assets/hero_m_dark/face/smile.png" alt=""></span>
+          <span class="px-avatar px-avatar--art"><img src="assets/avatar/gepard.png" alt=""></span>
+        </span>
+      </a>
+      <script>
+        document.getElementById('chatBanner').href = 'barazani/index.html?id=' + encodeURIComponent(new URLSearchParams(location.search).get('id') || 'kikurya')
+      </script>
       <div class="level-tabs" id="levelTabs"></div>
       <div class="three-col">
         <div id="leftCol">
@@ -225,7 +240,7 @@
         nav_home:"Nyumbani", nav_signin:"Ingia", nav_join:"Jiunge",
         label_speakers:"Wazungumzaji", label_topics_done:"Mada zilizokamilika", label_contributors:"Wazungumzaji",
         team_title:"Timu ya kuhifadhi lugha",
-        book_grammar:"Mwongozo wa sarufi", book_dict:"Kamusi", book_open:"Fungua",
+        book_grammar:"Mwongozo wa sarufi", chat_title:"Barazani", chat_sub:"Ongea na wengine", book_dict:"Kamusi", book_open:"Fungua",
         info_title:"HABARI ZA LUGHA",
         info_family:"Familia", info_country:"Nchi", info_region:"Mkoa",
         info_speakers:"Wazungumzaji", info_started:"Ilianza",
@@ -272,7 +287,7 @@
         nav_home:"Home", nav_signin:"Sign in", nav_join:"Join",
         label_speakers:"Speakers", label_topics_done:"Topics completed", label_contributors:"Speakers",
         team_title:"Language preservation team",
-        book_grammar:"Grammar reference", book_dict:"Dictionary", book_open:"Open",
+        book_grammar:"Grammar reference", chat_title:"Community Chat", chat_sub:"Talk with others", book_dict:"Dictionary", book_open:"Open",
         info_title:"LANGUAGE INFO",
         info_family:"Family", info_country:"Country", info_region:"Region",
         info_speakers:"Speakers", info_started:"Started",
