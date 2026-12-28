@@ -373,16 +373,17 @@
     const cand = [...(DISTRACTORS === 'main' ? [] : extraIds), ...Object.keys(texts).filter(i => !/^mq/.test(i) && !(DISTRACTORS === 'main' && topicOf[i] !== TOPIC))].filter(i => !texts[i].twin)
     EXTRA = [...new Set(cand)].filter(i => !PRACTICE.includes(i)).slice(0, 14)
     const poolIds = [...new Set([...PRACTICE, ...EXTRA, ...Object.values(ANSWER_OF)])]
-    const [ra, rj, ry, rp] = await Promise.all([
-      resolveMany(idsBy(l => l.npc !== 'john'), 'anna'),
-      resolveMany(idsBy(l => l.npc === 'john'), 'john'),
+    // у каждого персонажа свой голос (anna, john, mzee, grace…): реплики запрашиваются по роли того, кто говорит
+    const roleOf = l => (l.npc && l.npc !== 'lead') ? l.npc : 'anna'
+    const roles = [...new Set(LESSON.filter(l => l.who === 'anna' && l.id).map(roleOf))]
+    const [rn, ry, rp] = await Promise.all([
+      Promise.all(roles.map(n => resolveMany(idsBy(l => roleOf(l) === n), n))).then(a => a.flat()),
       resolveMany([...new Set([...ids('you'), ...choiceIds])], null),
       resolveMany(poolIds, null)
     ])
     if (!rp.length && poolIds.length) { console.warn('[lh] pool empty, retrying'); (await resolveMany(poolIds, null)).forEach(r => rows['pool|' + r.phrase_id] = r) }
     rp.forEach(r => rows['pool|' + r.phrase_id] = r)
-    ra.forEach(r => rows['anna|' + r.phrase_id] = r)
-    rj.forEach(r => rows['anna|' + r.phrase_id] = r)
+    rn.forEach(r => rows['anna|' + r.phrase_id] = r)
     ry.forEach(r => rows['you|' + r.phrase_id] = r)
   }
 
