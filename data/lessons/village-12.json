@@ -1,5 +1,6 @@
 {
   "id": "village-12",
+  "bound": true,
   "topic": "communication",
   "topic_json": "data/topics/a1/vocabulary/communication.json",
   "extra_topics": [

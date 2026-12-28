@@ -506,7 +506,7 @@
     el.style.width = w * s + 'px'; el.style.left = `calc(50% + ${x * s}px - ${w * s / 2}px)`; el.style.bottom = y * s + 'px'
   }
   function setProps(list) {
-    const act = (list || []).filter(p => !p.if || Object.entries(p.if).every(([k, v]) => (CHOICES[k] !== undefined ? CHOICES[k] : CHOICE_DEFAULT[k]) === v))
+    const act = (list || []).filter(p => !p.gender || p.gender === heroGender()).filter(p => !p.if || Object.entries(p.if).every(([k, v]) => (CHOICES[k] !== undefined ? CHOICES[k] : CHOICE_DEFAULT[k]) === v))
     const sig = JSON.stringify(act)
     if (sig === curProps) return
     curProps = sig

@@ -1,5 +1,6 @@
 {
   "id": "village-11",
+  "bound": true,
   "topic": "communication",
   "topic_json": "data/topics/a1/vocabulary/communication.json",
   "extra_topics": [
@@ -108,6 +109,13 @@
           "y": 50,
           "w": 28,
           "gender": "f"
+        },
+        {
+          "img": "assets/props/shati.png",
+          "x": -30,
+          "y": 50,
+          "w": 28,
+          "gender": "m"
         }
       ],
       "j": "jn_shati_yangu"
