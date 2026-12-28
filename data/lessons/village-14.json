@@ -1,0 +1,208 @@
+{
+  "id": "village-14",
+  "bound": true,
+  "topic": "communication",
+  "topic_json": "data/topics/a1/vocabulary/communication.json",
+  "extra_topics": [
+    {
+      "topic": "game-anna",
+      "json": "data/topics/a1/game/anna.json"
+    },
+    {
+      "topic": "game-john",
+      "json": "data/topics/a1/game/john.json"
+    },
+    {
+      "topic": "game-mzee",
+      "json": "data/topics/a1/game/mzee.json"
+    },
+    {
+      "topic": "game-grace",
+      "json": "data/topics/a1/game/grace.json"
+    },
+    {
+      "topic": "game-hero",
+      "json": "data/topics/a1/game/hero.json"
+    }
+  ],
+  "practice": [
+    "d4_tutembee",
+    "d4_huu_mbuyu",
+    "d4_hii_njia",
+    "d4_njia_dukani",
+    "d4_hii_nyumba_yangu",
+    "d4_kijiji_kikubwa",
+    "d4_unaona",
+    "hr_naona",
+    "hr_njia_wapi"
+  ],
+  "answer_of": {
+    "d4_njia_dukani": "hr_njia_wapi"
+  },
+  "dialogue": [
+    {
+      "who": "anna",
+      "id": "gr1",
+      "anim": "wave"
+    },
+    {
+      "who": "you",
+      "id": "gr1"
+    },
+    {
+      "who": "anna",
+      "id": "d4_tutembee",
+      "j": "jn_tutembee"
+    },
+    {
+      "who": "you",
+      "id": "hr_sawa_twende"
+    },
+    {
+      "who": "anna",
+      "id": "d4_tazama",
+      "props": [
+        {
+          "img": "assets/props/far_baobab.png",
+          "x": 0,
+          "y": 44,
+          "w": 74,
+          "back": true
+        },
+        {
+          "img": "assets/props/arrow_down.png",
+          "x": 0,
+          "y": 108,
+          "w": 11
+        }
+      ],
+      "pose": {
+        "anna": "point"
+      },
+      "j": "jn_tazama"
+    },
+    {
+      "who": "you",
+      "id": "hr_naona"
+    },
+    {
+      "who": "anna",
+      "id": "d4_huu_mbuyu",
+      "pose": {
+        "anna": null
+      },
+      "j": "jn_huu_mbuyu"
+    },
+    {
+      "who": "anna",
+      "id": "d4_hii_njia",
+      "props": [
+        {
+          "img": "assets/props/arrow_down.png",
+          "x": 0,
+          "y": 32,
+          "w": 11
+        }
+      ],
+      "pose": {
+        "anna": "point"
+      },
+      "j": "jn_hii_njia"
+    },
+    {
+      "who": "you",
+      "id": "hr_njia_wapi",
+      "pose": {
+        "anna": null
+      },
+      "props": []
+    },
+    {
+      "who": "anna",
+      "id": "d4_njia_dukani",
+      "j": "jn_njia_dukani"
+    },
+    {
+      "who": "anna",
+      "id": "d4_hii_nyumba_yangu",
+      "props": [
+        {
+          "img": "assets/props/far_house_anna.png",
+          "x": 0,
+          "y": 46,
+          "w": 120,
+          "back": true,
+          "gender": "f"
+        },
+        {
+          "img": "assets/props/far_house_john.png",
+          "x": 0,
+          "y": 44,
+          "w": 76,
+          "back": true,
+          "gender": "m"
+        },
+        {
+          "img": "assets/props/arrow_down.png",
+          "x": 0,
+          "y": 96,
+          "w": 11
+        }
+      ],
+      "pose": {
+        "anna": "point"
+      },
+      "j": "jn_hii_nyumba_yangu"
+    },
+    {
+      "who": "you",
+      "id": "hr_nzuri",
+      "pose": {
+        "anna": null
+      },
+      "props": []
+    },
+    {
+      "who": "anna",
+      "id": "d4_kijiji_kikubwa",
+      "j": "jn_kijiji_kikubwa",
+      "props": [
+        {
+          "img": "assets/props/far_baobab.png",
+          "x": -60,
+          "y": 46,
+          "w": 50,
+          "back": true
+        },
+        {
+          "img": "assets/props/far_house_anna.png",
+          "x": 8,
+          "y": 46,
+          "w": 70,
+          "back": true
+        },
+        {
+          "img": "assets/props/far_house_john.png",
+          "x": 70,
+          "y": 46,
+          "w": 34,
+          "back": true
+        }
+      ]
+    },
+    {
+      "who": "anna",
+      "id": "d4_sehemu_nyingine",
+      "j": "jn_sehemu_nyingine"
+    },
+    {
+      "who": "anna",
+      "id": "d4_unaona",
+      "j": "jn_unaona"
+    },
+    {
+      "who": "you",
+      "id": "hr_naona"
+    }
+  ]
+}

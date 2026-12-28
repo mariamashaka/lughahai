@@ -111,6 +111,43 @@
           "ctx_en": "Literally: there is no cup of mine."
         }
       ]
+    },
+    {
+      "id": "day4_l1",
+      "label": {
+        "sw": "Siku ya 4, somo la 1: Matembezi",
+        "en": "Day 4, lesson 1: A walk"
+      },
+      "phrases": [
+        {
+          "id": "hr_sawa_twende",
+          "sw": "Sawa, twende.",
+          "en": "OK, let's go.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "hr_naona",
+          "sw": "Naona.",
+          "en": "I see.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "hr_njia_wapi",
+          "sw": "Njia inaenda wapi?",
+          "en": "Where does the path go?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "hr_nzuri",
+          "sw": "Nzuri!",
+          "en": "Nice!",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
     }
   ]
 }

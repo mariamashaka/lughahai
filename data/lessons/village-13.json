@@ -26,6 +26,7 @@
     }
   ],
   "scenes": {
+    "johnroom": { "bg": "assets/scene/johnroom.png", "color": "#7a4a32", "place": "john_door" },
     "room": {
       "bg": "assets/scene/room.png",
       "color": "#6b4a35",

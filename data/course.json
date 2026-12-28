@@ -123,6 +123,15 @@
             "en": "In the kitchen"
           },
           "day": 3
+        },
+        {
+          "id": "village-14",
+          "ready": true,
+          "title": {
+            "sw": "Matembezi",
+            "en": "A walk"
+          },
+          "day": 4
         }
       ],
       "days": [
