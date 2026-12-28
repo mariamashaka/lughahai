@@ -280,7 +280,28 @@ async function rowsFor(topics, languageId) {
 const dictionaryRows = async () => [{ id: 'dictionary', name: { sw: 'Kamusi', en: 'Dictionary' }, unit: { sw: 'maneno', en: 'words' },
   href: null, locked: true, total: 0, waiting: 0, started: 0, checked: 0 }]
 
+// Proverbs from the books: recordings and word-by-word breakdowns waiting for my yes or no.
+async function proverbRows(languageId, S) {
+  const books = (await supabase.from('books').select('id').eq('language_id', languageId)).data || []
+  if (!books.length) return []
+  const count = async (table, only) => {
+    let q = supabase.from(table).select('id, proverbs!inner(book_id)', { count: 'exact', head: true })
+      .in('proverbs.book_id', books.map(b => b.id)).neq('user_id', S.user.id)
+    if (only) q = q.eq('done', true)
+    const { count: n, error } = await q
+    if (error) throw error
+    return n || 0
+  }
+  const total = await count('proverb_audio') + await count('proverb_gloss', true)
+  const q = supabase.from('proverb_reviews').select('id', { count: 'exact', head: true }).eq('moderator_id', S.user.id)
+  const checked = (await (S.who ? q.eq('speaker_id', S.who) : q.is('speaker_id', null))).count || 0
+  return [{ id: 'proverbs', name: { sw: 'Methali: sauti na uchambuzi', en: 'Proverbs: recordings and word-by-word' }, unit: { sw: 'vipande', en: 'items' },
+    href: total ? 'proverbs.html?lang=' + encodeURIComponent(languageId) : null, locked: !total,
+    total, waiting: Math.max(total - checked, 0), started: 0, checked: Math.min(checked, total) }]
+}
+
 export const EXTRA_GROUPS = [
+  { key: 'proverbs',   title: { sw: 'Methali', en: 'Proverbs' }, load: proverbRows },
   { key: 'questions',  title: { sw: 'Maswali ya sarufi kwa kuandaa mwongozo', en: 'Grammar questions for preparing the reference', ru: 'Грамматические вопросы для подготовки справочника' }, load: questionRows },
   { key: 'fieldsetup', title: { sw: 'Mipangilio ya sehemu za sarufi za kamusi', en: 'Setting up the dictionary’s grammar fields', ru: 'Настройка грамматических полей словаря' }, load: fieldSetupRows },
   { key: 'reference',  title: { sw: 'Ukaguzi wa mwongozo uliokamilika', en: 'Checking the finished reference', ru: 'Проверка готового справочника' }, load: referenceRows },

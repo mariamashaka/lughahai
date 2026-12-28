@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lugha Hai — Methali</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="mod.css">
+</head>
+<body class="site">
+  <nav class="nav">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="../index.html" class="nav__logo">Lugha <span>Hai</span></a>
+        <div class="nav__actions">
+          <div class="lang-switcher">
+            <button class="lang-switcher__btn" id="btn-sw">SW</button>
+            <button class="lang-switcher__btn" id="btn-en">EN</button>
+          </div>
+          <div id="account"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <header class="mod-head">
+    <div class="mod-main" style="padding-bottom:0">
+      <a class="eyebrow" id="back" href="index.html"></a>
+      <h1 id="title"></h1>
+    </div>
+  </header>
+  <main class="mod-main" id="app"></main>
+  <script type="module" src="proverbs.js"></script>
+<script type="module">import { mountAccount } from '../js/account.js'; mountAccount(document.getElementById('account'))</script>
+</body>
+</html>

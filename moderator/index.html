@@ -103,6 +103,7 @@ function render() {
     `<p class="muted">${t.verbs}</p>`
   list += big(2, t.big2)
   for (const [type, title] of [['grammar', t.subG], ['vocabulary', t.subV], ['game', t.subM]]) list += section(title, rows.filter(r => r.type === type), phraseBox)
+  list += group('proverbs')
   list += big(3, t.big3) + ['questions', 'reference', 'dictionary', 'culture'].map(group).join('')
   app.innerHTML = picker + whoPicker(S) +
     (S.canSave ? '' : `<div class="box box--warn">${t.preview}</div>`) +

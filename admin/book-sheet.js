@@ -10,8 +10,8 @@ export function parseBook(tabs, bookId) {
       const num = Number(r[0]), text = cell(r[1])
       if (!num || !text) continue
       rows.push({
-        proverb: { book_id: bookId, chapter, num, text_local: text, tr_en: cell(r[2]), expl_en: cell(r[3]), tr_sw: cell(r[4]), page: cell(r[6]), tags: cell(r[7]), interlinear_en: cell(r[8]), interlinear_sw: cell(r[9]), picture: cell(r[12]) },
-        admin: { tr_ru: cell(r[5]), check_note: cell(r[13]), use_note: cell(r[14]), question: cell(r[15]) }
+        proverb: { book_id: bookId, chapter, num, text_local: text, tr_en: cell(r[2]), expl_en: cell(r[3]), tr_sw: cell(r[4]), page: cell(r[6]), picture: cell(r[12]) },
+        admin: { tr_ru: cell(r[5]), tags: cell(r[7]), check_note: cell(r[13]), use_note: cell(r[14]), question: cell(r[15]) }
       })
     }
   }
