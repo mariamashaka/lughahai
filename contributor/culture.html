@@ -20,6 +20,11 @@
     .c-pre li { margin-bottom:8px; }
 
     .c-card { background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-lg);padding:var(--space-lg);margin-bottom:var(--space-lg);box-shadow:0 2px 8px var(--shadow-warm); }
+    .c-fold summary { cursor:pointer;list-style:none;margin:0; }
+    .c-fold summary::-webkit-details-marker { display:none; }
+    .c-fold summary::after { content:'▾';margin-left:auto;font-size:1.4rem; }
+    .c-fold[open] summary::after { content:'▴'; }
+    .c-fold__body { margin-top:var(--space-md); }
     .c-card--green { border-left:6px solid var(--green-soft); }
     .c-card--terra { border-left:6px solid var(--terracotta); }
     .c-card--gold { border-left:6px solid var(--gold); }
@@ -273,7 +278,7 @@
 
       books_t:'Tayari tunacho',
       sec_tales:'Hadithi na misemo', title_tales:'Hadithi na misemo', intro_tales:'Andika hadithi, methali, vitendawili na maneno mengine ya kabila lako ulivyoyasikia kutoka kwa wazee. Sehemu zenye * ni lazima.',
-      your_items_tales:'Ulivyoandika', f_nm_name:'Jina',
+      your_items_tales:'Ulivyoandika', tl_add_title:'Andika unachokijua', f_nm_name:'Jina',
       tl_pre_title:'Tunakusanya nini hapa',
       tl_pre:'<p class="c-card__hint">Hapa tunakusanya kila kitu ambacho kabila lako limeunda na kuhifadhi kwa maneno, kwa mdomo na kwa maandishi. Chagua unachokijua:</p><ul class="c-pre"><li><b>Ngano</b> (hadithi ya kubuni inayosimuliwa, mara nyingi jioni kwa watoto; mwishoni huwa na funzo)</li><li><b>Hadithi ya asili</b> (simulizi ya jinsi mambo yalivyoanza: ukoo, jina la mahali, desturi)</li><li><b>Methali</b> (neno fupi la hekima lenye maana ya ndani)</li><li><b>Nahau au msemo</b> (maneno ambayo maana yake si ile ya maneno yenyewe)</li><li><b>Kitendawili</b> (swali la fumbo lenye jibu)</li><li><b>Baraka na laana</b> (maneno yanayosemwa kumtakia mtu mema au mabaya; ni sehemu ya urithi wa kabila na ni muhimu kuyahifadhi. Tunaomba uyaandike kwa heshima, kama yanavyosemwa kwa mila, si kwa lengo la kumdhuru mtu halisi)</li><li><b>Kitu kingine</b> (nyimbo za kubembeleza watoto, vitanza ndimi, mashairi, na chochote kingine cha kabila lako kisichopo kwenye orodha)</li></ul><p class="c-card__hint">Andika kama ulivyosikia kutoka kwa wazee, kwa lugha yako, kisha tafsiri kwa Kiswahili. Unaweza kuingiza kimoja kimoja; hata kitendawili kimoja ni mchango.</p>',
       add_ngano:'+ Ngano', add_legend:'+ Hadithi ya asili', add_proverb:'+ Methali', add_idiom:'+ Nahau au msemo', add_riddle:'+ Kitendawili', add_blessing:'+ Baraka au laana', add_other:'+ Kitu kingine',
@@ -426,7 +431,7 @@
 
       books_t:'We already have',
       sec_tales:'Tales & proverbs', title_tales:'Tales and proverbs', intro_tales:'Write down tales, proverbs, riddles and other sayings of your tribe as you heard them from the elders. Fields marked * are required.',
-      your_items_tales:'What you have written', f_nm_name:'Name',
+      your_items_tales:'What you have written', tl_add_title:'Write down what you know', f_nm_name:'Name',
       tl_pre_title:'What we collect here',
       tl_pre:'<p class="c-card__hint">Here we collect everything your tribe has created and kept in words, spoken and written. Choose what you know:</p><ul class="c-pre"><li><b>Folk tale</b> (an invented story that is told, often in the evening to children; it usually ends with a moral)</li><li><b>Origin story</b> (an account of how things began: a clan, the name of a place, a custom)</li><li><b>Proverb</b> (a short piece of folk wisdom with a hidden meaning)</li><li><b>Idiom or saying</b> (words whose meaning is not the meaning of the words themselves)</li><li><b>Riddle</b> (a question in picture-language that has an answer)</li><li><b>Blessings and curses</b> (words said to wish someone good or harm; they are part of the heritage of the tribe and it is important to keep them. We ask you to write them with respect, as they are said by custom, and not in order to harm a real person)</li><li><b>Something else</b> (lullabies, tongue twisters, poems, and anything else of your tribe that is not on the list)</li></ul><p class="c-card__hint">Write as you heard it from the elders, in your language, then translate it into Swahili. You can enter them one at a time; even a single riddle is a contribution.</p>',
       add_ngano:'+ Folk tale', add_legend:'+ Origin story', add_proverb:'+ Proverb', add_idiom:'+ Idiom or saying', add_riddle:'+ Riddle', add_blessing:'+ Blessing or curse', add_other:'+ Something else',
@@ -953,14 +958,23 @@
           <div class="c-list-item__sub">${esc(GEN ? (SECTION_KINDS[SECTION].length > 1 && e.data?.kind ? t(KINDS[e.data.kind].label) : '') : (e.data?.title_sw || ''))}${sp ? ' · ' + esc(sp.full_name) : ''}</div></div>
         <span class="c-st c-st--${e.status}">${t('st_' + e.status)}</span><span>›</span></div>`
     }).join('')
-    document.getElementById('main').innerHTML = `
-      ${SECTION === 'tales' ? `<div class="c-card c-card--terra"><div class="c-card__title">${t('tl_pre_title')}</div>${t('tl_pre')}</div>` : (SECTION === 'beliefs' || SECTION === 'rituals' ? `<div class="c-card c-card--terra"><div class="c-card__title">${t('pre_title_' + SECTION)}</div>${t('pre_' + SECTION)}</div>` : '')}
-      <div class="c-card c-card--green"><div class="c-card__title">${GEN ? t('your_items_' + SECTION) : t('your_dishes')}</div>
-        ${rows || `<p class="c-card__hint">${GEN ? t('none_yet_g') : t('none_yet')}</p>`}
+    const mine = `${rows || `<p class="c-card__hint">${GEN ? t('none_yet_g') : t('none_yet')}</p>`}
         ${GEN ? SECTION_KINDS[SECTION].map(k => `<button class="btn btn--terracotta" style="margin:var(--space-md) var(--space-sm) 0 0" onclick="newEntry('${k}')">${t('add_' + k)}</button>`).join('')
-              : `<button class="btn btn--terracotta" style="margin-top:var(--space-md)" onclick="newEntry()">${t('add_dish')}</button>`}</div>${SECTION === 'tales' ? '<div id="books"></div>' : ''}`
+              : `<button class="btn btn--terracotta" style="margin-top:var(--space-md)" onclick="newEntry()">${t('add_dish')}</button>`}`
+    document.getElementById('main').innerHTML = `
+      ${SECTION === 'tales' ? fold('pre', 'terra', t('tl_pre_title'), t('tl_pre')) : (SECTION === 'beliefs' || SECTION === 'rituals' ? `<div class="c-card c-card--terra"><div class="c-card__title">${t('pre_title_' + SECTION)}</div>${t('pre_' + SECTION)}</div>` : '')}
+      ${SECTION === 'tales' ? fold('add', 'green', t('tl_add_title') + (entries.length ? ' (' + entries.length + ')' : ''), mine) : `<div class="c-card c-card--green"><div class="c-card__title">${GEN ? t('your_items_' + SECTION) : t('your_dishes')}</div>${mine}</div>`}${SECTION === 'tales' ? '<div id="books"></div>' : ''}`
     if (SECTION === 'tales') showBooks()
   }
+  // a card that stays closed until its title is tapped; remembers being open while the page is redrawn
+  const opened = new Set()
+  function fold(id, color, title, body) {
+    return `<details class="c-card c-card--${color} c-fold" data-fold="${id}" ${opened.has(id) ? 'open' : ''}><summary class="c-card__title">${title}</summary><div class="c-fold__body">${body}</div></details>`
+  }
+  document.addEventListener('toggle', e => {
+    const id = e.target.dataset?.fold
+    if (id) e.target.open ? opened.add(id) : opened.delete(id)
+  }, true)
   // books already collected for this language: each one is a button
   let books = null
   async function showBooks() {
