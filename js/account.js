@@ -10,8 +10,27 @@ const T = {
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]))
 
 export const initialsOf = name => (name || '?').trim().split(/\s+/).map(n => n[0]).join('').slice(0, 2).toUpperCase()
-export const avatarHtml = (profile, big) =>
-  `<span class="px-avatar${big ? ' px-avatar--lg' : ''}">${profile?.photo_url ? `<img src="${esc(profile.photo_url)}" alt="">` : esc(initialsOf(profile?.full_name))}</span>`
+// Avatar: the game hero's face, else the cheetah (has not started playing yet). Photos are not shown for now.
+// The face file is chosen in one place (heroFace): new hairstyles and clothes plug in here.
+const LOOKS = ['dark', 'blond', 'black']   // same order as HERO_F in learn/
+export function heroFace(p) {
+  if (!p || (p.gender !== 'f' && p.gender !== 'm')) return null
+  return `${ROOT}learn/assets/hero_${p.gender}_${LOOKS[p.look] || 'dark'}/face/smile.png`
+}
+// The hero as saved now: the account copy, unless this device has a newer one not yet sent.
+export async function loadHero(userId) {
+  try {
+    const { data } = await supabase.from('game_state').select('value, updated_at').eq('user_id', userId).eq('key', 'lh_profile').maybeSingle()
+    let value = data?.value
+    const stamp = JSON.parse(localStorage.getItem('lh_sync_ts') || '{}').lh_profile
+    if (data && stamp > Date.parse(data.updated_at)) value = localStorage.getItem('lh_profile')
+    return heroFace(JSON.parse(value || 'null'))
+  } catch (e) { return null }
+}
+export const avatarHtml = (profile, big) => {
+  const src = profile?.hero || `${ROOT}assets/avatar/gepard.png`
+  return `<span class="px-avatar${big ? ' px-avatar--lg' : ''} px-avatar--art"><img src="${esc(src)}" alt=""></span>`
+}
 
 let styled = false
 function addStyle() {
@@ -37,9 +56,10 @@ export async function mountAccount(el) {
     if (!el.children.length) el.innerHTML = `<a href="${ROOT}auth/login.html" class="btn btn--ghost btn--sm">${t.signin}</a>`
     return
   }
-  const [roles, { data: profile }] = await Promise.all([
+  const [roles, { data: profile }, hero] = await Promise.all([
     getUserRoles(user.id),
-    supabase.from('profiles').select('full_name, photo_url').eq('id', user.id).maybeSingle()
+    supabase.from('profiles').select('full_name').eq('id', user.id).maybeSingle(),
+    loadHero(user.id)
   ])
   const has = r => roles.some(x => x.role === r)
   const ic = n => `<img src="${ROOT}assets/icons/${n}.png" class="ico" alt="">`
@@ -48,10 +68,17 @@ export async function mountAccount(el) {
   if (has('moderator')) items.push(`<a href="${ROOT}moderator/index.html">${ic('moderator')} ${t.review}</a>`)
   if (roles.some(r => r.role === 'admin' && r.language_id === '*')) items.push(`<a href="${ROOT}admin/index.html">${ic('admin')} ${t.admin}</a>`)
   el.className = (el.className + ' acct').trim()
-  el.innerHTML = `<button class="acct__btn" aria-label="${t.menu}" title="${t.menu}">${avatarHtml(profile)}</button>
+  el.innerHTML = `<button class="acct__btn" aria-label="${t.menu}" title="${t.menu}">${avatarHtml({ ...profile, hero })}</button>
     <div class="acct__menu" hidden><div class="acct__who">${esc(profile?.full_name || user.email)}</div>${items.join('')}<button data-out>${ic('signout')} ${t.out}</button></div>`
   const menu = el.querySelector('.acct__menu')
   el.querySelector('.acct__btn').onclick = e => { e.stopPropagation(); menu.hidden = !menu.hidden }
   document.addEventListener('click', e => { if (!el.contains(e.target)) menu.hidden = true })
+  const refresh = async () => {
+    const img = el.querySelector('.acct__btn .px-avatar--art img')
+    if (!img || document.visibilityState !== 'visible') return
+    img.src = await loadHero(user.id) || `${ROOT}assets/avatar/gepard.png`
+  }
+  document.addEventListener('visibilitychange', refresh)
+  window.addEventListener('pageshow', e => { if (e.persisted) refresh() })
   el.querySelector('[data-out]').onclick = async () => { await signOut(); location.href = ROOT + 'index.html' }
 }

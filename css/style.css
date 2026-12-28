@@ -920,6 +920,10 @@ tbody td         { padding: 0.75rem 1rem; color: var(--text-mid); }
   font-family: var(--font-body); font-weight: 700; font-size: .85rem; letter-spacing: .02em;
   box-shadow: 0 -3px 0 0 var(--px), 0 3px 0 0 var(--px), -3px 0 0 0 var(--px), 3px 0 0 0 var(--px); }
 .px-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.px-avatar--art { background: var(--cream); overflow: hidden; }
+.px-avatar--art img { transform: scale(1.22); transform-origin: 50% 12%; }
+.px-avatar--art img { image-rendering: pixelated; }
+.px-avatar--lg.px-avatar--art { width: 108px; height: 108px; }
 .px-avatar--lg { width: 72px; height: 72px; margin: 4px; font-size: 1.5rem;
   box-shadow: 0 -4px 0 0 var(--px), 0 4px 0 0 var(--px), -4px 0 0 0 var(--px), 4px 0 0 0 var(--px); }
 

@@ -85,13 +85,13 @@
 
   <script type="module">
     import { getUser, signOut, supabase } from '../js/supabase.js'
-    import { avatarHtml } from '../js/account.js'
+    import { avatarHtml, loadHero } from '../js/account.js'
 
     const i18n = {
       sw: {
         signout:'Toka', not_logged:'Tafadhali ingia kwanza.', login_btn:'Ingia',
         learner:'Mwanafunzi', contributor:'Mzungumzaji', moderator:'Msimamizi', admin:'Msimamizi Mkuu', pending:'inasubiri',
-        photo_add:'Weka picha', photo_change:'Badilisha picha', photo_remove:'Ondoa picha', photo_opt:'Picha ni hiari. Bila picha, tunaonyesha herufi zako za kwanza.',
+        photo_add:'Weka picha', photo_change:'Badilisha picha', photo_remove:'Ondoa picha', photo_opt:'Picha ni hiari. Bila picha, tunaonyesha shujaa wako wa mchezo; kabla hujaanza kucheza, duma.',
         my_profile:'Wasifu wangu', about:'Kuhusu mimi',
         banner_new:'Jaza taarifa zako za lazima (zenye *). Bila hizo huwezi kuomba jukumu la mzungumzaji au msimamizi.',
         banner_old:'Tafadhali jaza taarifa zako za lazima (zenye *). Jukumu ulilo nalo halibadiliki.',
@@ -124,7 +124,7 @@
       en: {
         signout:'Sign out', not_logged:'Please sign in first.', login_btn:'Sign in',
         learner:'Learner', contributor:'Speaker', moderator:'Moderator', admin:'Admin', pending:'pending',
-        photo_add:'Add photo', photo_change:'Change photo', photo_remove:'Remove photo', photo_opt:'A photo is optional. Without one we show your initials.',
+        photo_add:'Add photo', photo_change:'Change photo', photo_remove:'Remove photo', photo_opt:'A photo is optional. Without one we show your game hero; before you start playing, a cheetah.',
         my_profile:'My profile', about:'About me',
         banner_new:'Please fill in your required details (marked *). You cannot request a speaker or moderator role until you do.',
         banner_old:'Please fill in your required details (marked *). Your current role is not affected.',
@@ -163,7 +163,7 @@
     const t = k => i18n[lang][k]
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]))
 
-    let user = null, languages = [], roles = [], M = null, teamOpen = false, editing = true, snap = '', hasSaved = false, game = { hero: '', list: [] }     // M = editable model
+    let user = null, languages = [], roles = [], M = null, teamOpen = false, editing = true, snap = '', hasSaved = false, game = { hero: '', list: [] }, heroPic = null     // M = editable model
 
     window.setLang = function(l) {
       lang = l
@@ -232,6 +232,7 @@
       }
       game = { hero, list: Object.entries(byLang).sort((a, b) => b[1] - a[1]) }
       roles = r.data || []
+      heroPic = await loadHero(user.id)
       M = {
         full_name: pr.full_name || user.user_metadata?.full_name || '', phone: pr.phone || user.user_metadata?.phone || '',
         whatsapp: pr.whatsapp || '', contact_email: pr.contact_email || '',
@@ -385,16 +386,11 @@
       const canRequest = missing().length === 0
       document.getElementById('mainContainer').innerHTML = `
         <div class="profile-header">
-          <div id="avatarBox">${avatarHtml({ full_name: M.full_name, photo_url: M.photo_url }, true)}</div>
+          <div id="avatarBox">${avatarHtml({ hero: heroPic }, true)}</div>
           <div style="flex:1;min-width:200px">
             <div class="eyebrow">${t('my_profile')}</div>
             <div class="profile-header__name">${nameHtml(M.full_name || user.email)}</div>
             <div class="profile-header__email">${esc(user.email || '')}</div>
-            <div class="hint">${t('photo_opt')}</div>
-            <div class="photo-actions">
-              <label class="btn btn--secondary btn--sm" style="cursor:pointer">${t(M.photo_url ? 'photo_change' : 'photo_add')}<input type="file" id="photoFile" accept="image/*" hidden></label>
-              ${M.photo_url ? `<button class="btn btn--ghost btn--sm" id="photoDel">${t('photo_remove')}</button>` : ''}
-            </div>
           </div>
         </div>
 
