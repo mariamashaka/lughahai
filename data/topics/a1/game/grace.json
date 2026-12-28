@@ -75,6 +75,78 @@
       ]
     },
     {
+      "id": "day3_l3",
+      "label": {
+        "sw": "Siku ya 3, somo la 3: Jikoni (kupika na Bibi Grace)",
+        "en": "Day 3, lesson 3: The kitchen (cooking with Grandmother Grace)"
+      },
+      "phrases": [
+        {
+          "id": "gc_karibu_jikoni",
+          "sw": "Karibu jikoni!",
+          "en": "Welcome to the kitchen!",
+          "ctx_sw": "",
+          "ctx_en": "You invite the learner into your kitchen."
+        },
+        {
+          "id": "gc_tunapika_pamoja",
+          "sw": "Leo tunapika pamoja.",
+          "en": "Today we cook together.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "gc_chakula_asili",
+          "sw": "Leo tunapika chakula cha asili cha Wakurya.",
+          "en": "Today we are cooking a traditional Kuria dish.",
+          "ctx_sw": "Usitaje jina la chakula.",
+          "ctx_en": "Say the name of your own people. Do not name the dish."
+        },
+        {
+          "id": "gc_nawa_mikono",
+          "sw": "Nawa mikono.",
+          "en": "Wash your hands.",
+          "ctx_sw": "Unaongea na mtu mmoja.",
+          "ctx_en": "Speaking to one person."
+        },
+        {
+          "id": "gc_leta_maji",
+          "sw": "Leta maji.",
+          "en": "Bring water.",
+          "ctx_sw": "Unaongea na mtu mmoja.",
+          "ctx_en": "Speaking to one person."
+        },
+        {
+          "id": "gc_washa_moto",
+          "sw": "Washa moto.",
+          "en": "Light the fire.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "gc_weka_sufuria",
+          "sw": "Weka sufuria jikoni.",
+          "en": "Put the pot on the fire.",
+          "ctx_sw": "Sufuria juu ya moto.",
+          "ctx_en": "Put the pot on the cooking fire (not just into the kitchen)."
+        },
+        {
+          "id": "gc_chakula_tayari",
+          "sw": "Chakula tayari.",
+          "en": "The food is ready.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "gc_karibu_chakula",
+          "sw": "Karibu chakula!",
+          "en": "Enjoy your meal!",
+          "ctx_sw": "Unamkaribisha mtu ale.",
+          "ctx_en": "Inviting someone to eat."
+        }
+      ]
+    },
+    {
       "id": "day4_l3",
       "label": {
         "sw": "Siku ya 4, somo la 3: Aiskrimu (dukani)",
