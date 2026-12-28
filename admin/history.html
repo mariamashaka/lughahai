@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lugha Hai — Admin · Historia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="admin.css" />
+  <link rel="stylesheet" href="../css/culture-blocks.css" />
+</head>
+<body class="site admin">
+  <nav class="nav">
+    <div class="container" style="max-width:100%; padding:0 var(--space-lg);">
+      <div class="nav__inner">
+        <a href="../index.html" class="nav__logo">Lugha <span>Hai</span></a>
+        <div style="display:flex; align-items:center; gap:var(--space-md);">
+          <span class="live-soft" data-s="admin"></span>
+          <div class="lang-switcher"></div>
+          <a href="../auth/login.html" class="btn btn--ghost btn--sm" data-s="out"></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="admin-layout">
+    <div class="admin-sidebar" id="menu"></div>
+    <div class="admin-content">
+      <div class="admin-page-title" id="title"></div>
+      <div id="app"></div>
+    </div>
+  </div>
+  <script type="module" src="history.js"></script>
+</body>
+</html>
