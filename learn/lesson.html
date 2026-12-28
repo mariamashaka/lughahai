@@ -300,6 +300,10 @@
   const params = new URLSearchParams(location.search)
   const langId = params.get('id') || 'kikurya'
   window.LH_DEBUG = params.get('debug') === '1'
+  // побочный урок (например, купить хлеб по кнопке «найти еду»): ?back=<урок, куда вернуться>
+  const BACK = /^[a-z0-9-]+$/.test(params.get('back') || '') ? params.get('back') : ''
+  const SIDE = !!BACK
+  let SIDE_TITLE = null
   let lang = localStorage.getItem('lh_lang') || 'sw'
   if (!i18n[lang]) lang = 'sw'
   let P = null                // профиль ученика
@@ -922,14 +926,37 @@
     if (!window.LHHud) return
     try {
       LHHud.init({ langId, lang, gender: P && P.gender, assetBase: 'assets/ui/',
-        onFindFood: () => { toast(lang === 'sw' ? 'Chakula kinapatikana dukani' : 'Food is sold at the shop') },
-        onEmergencyWork: apply => apply() })
+        onFindFood: () => { if (!SIDE) location.href = 'lesson.html?id=' + encodeURIComponent(langId) + '&lesson=food-bread&back=' + encodeURIComponent(LESSON_ID) },
+        onEmergencyWork: apply => { apply(); hungerCheck() } })
+      // ?fresh=1: начать здоровье и кошелёк заново (для проверки)
+      if (params.get('fresh') === '1') {
+        LHHud.reset()
+        Object.keys(localStorage).filter(k => k.indexOf('lh_hudcmd_') === 0 && k.endsWith('_' + langId) || k === 'lh_hungerseen_' + langId).forEach(k => localStorage.removeItem(k))
+        const q = new URLSearchParams(location.search); q.delete('fresh'); history.replaceState(null, '', location.pathname + '?' + q)
+      }
       syncHudRow(); window.addEventListener('lhhud:change', syncHudRow); document.addEventListener('lhhud:change', syncHudRow)
     } catch (e) { console.warn('hud', e) }
   }
   // Пока значки не показаны (день 1), строки под них нет; после показа тропинка и реплики сдвигаются вниз.
   function syncHudRow() {
-    try { document.documentElement.style.setProperty('--hudrow', LHHud.state().shown ? '54px' : '0px') } catch (e) {}
+    try { document.documentElement.style.setProperty('--hudrow', LHHud.state().shown ? '68px' : '0px') } catch (e) {}
+  }
+  // пора поесть (предложение один раз на каждом уровне) или остановка на одном сердечке
+  function hungerCheck() {
+    if (!window.LHHud || SIDE || !LHHud.isShown()) return
+    try {
+      if (LHHud.showBlocked()) return
+      const s = LHHud.state(), k = 'lh_hungerseen_' + langId
+      if (s.level !== 'hungry' && s.level !== 'again') { localStorage.removeItem(k); return }
+      if (localStorage.getItem(k) === String(s.healthy)) return
+      localStorage.setItem(k, String(s.healthy)); LHHud.showPrompt()
+    } catch (e) { console.warn('hud', e) }
+  }
+  // пройдены все уроки дня: здоровье −½ (только когда значки уже показаны)
+  function dayCheck() {
+    const info = lessonInfo()
+    if (!window.LHHud || SIDE || !info || !LHHud.isShown() || !info.list.every(l => lessonDone(l.id))) return
+    LHHud.dayDone('day-' + info.day)
   }
   function runHud(c) {
     if (!window.LHHud) return
@@ -1077,7 +1104,7 @@
     return n && n.ready && dayOf(n) === dayOf(sec.lessons[i]) ? n : null
   }
   const endText = L => REVIEW ? L.e_text_day : (CUR_LESSON === 'village-1' ? L.e_text : L.e_text_mid)
-  const endBtn = L => !nextLesson() ? L.e_days : (REVIEW ? L.e_next_day : (CUR_LESSON === 'village-1' ? L.e_village : L.e_next))
+  const endBtn = L => SIDE ? (lang === 'sw' ? 'Rudi' : 'Back') : !nextLesson() ? L.e_days : (REVIEW ? L.e_next_day : (CUR_LESSON === 'village-1' ? L.e_village : L.e_next))
   function finish() { stopAudio(); clearMine(); startPractice() }
   function again() {
     ended = false; practicing = false; idx = 0; streak = {}; matchDone = false; redoId = null
@@ -1365,6 +1392,7 @@
     $('end').classList.add('active'); wave('anna'); wave('hero'); sfx.done()
     try { localStorage.setItem(progressKey(), 'done'); localStorage.setItem(doneKeyOf(LESSON_ID), '1') } catch (e) {}
     renderTrail()
+    dayCheck()
   }
 
 
@@ -1394,6 +1422,7 @@
   const leadName = t => LEAD === 'john' ? String(t).replace('Kutana na Anna', 'Kutana na John').replace('Meet Anna', 'Meet John') : t
   function dayTitle(sec, day) { const d = (sec.days || []).find(x => x.n === day); return d ? pickT(d.title) : (i18n[lang].day + ' ' + day) }
   function renderTrail() {
+    if (SIDE) { $('trail').hidden = true; return }
     const info = lessonInfo(); if (!info) return
     const { sec, day, list } = info
     const tr = $('trail')
@@ -1422,8 +1451,8 @@
   function renderIntro() {
     const info = lessonInfo(); if (!info) return
     const L = i18n[lang]
-    $('i-kicker').textContent = L.day + ' ' + info.day + ' · ' + L.lesson + ' ' + info.num
-    $('i-title').textContent = leadName(pickT(info.les.title)); $('i-go').textContent = L.i_go
+    $('i-kicker').textContent = SIDE ? '' : L.day + ' ' + info.day + ' · ' + L.lesson + ' ' + info.num
+    $('i-title').textContent = SIDE ? pickT(SIDE_TITLE) : leadName(pickT(info.les.title)); $('i-go').textContent = L.i_go
   }
   function showIntro() { introOn = true; $('bubble').style.display = 'none'; renderIntro(); $('intro').classList.add('active') }
   function startAfterIntro() { introOn = false; $('intro').classList.remove('active'); $('bubble').style.display = 'flex'; showLine() }
@@ -1450,7 +1479,9 @@
   $('b-mine').onclick = playMine
   $('b-audio').onclick = () => { const t = currentText(LESSON[idx]); play(t.audio, LESSON[idx].who === 'anna' || LESSON[idx].who === 'you') }
   $('e-again').onclick = again
+  const backUrl = () => 'lesson.html?id=' + encodeURIComponent(langId) + '&lesson=' + encodeURIComponent(BACK)
   $('e-village').onclick = () => {
+    if (SIDE) { location.href = backUrl(); return }
     const n = nextLesson()
     if (n) { location.href = 'lesson.html?id=' + encodeURIComponent(langId) + '&lesson=' + encodeURIComponent(n.id); return }
     location.href = 'days.html?id=' + encodeURIComponent(langId)
@@ -1465,6 +1496,10 @@
     P = loadProfile()
     if (!P) { location.replace('index.html?id=' + encodeURIComponent(langId)); return }
     $('backLink').href = 'days.html?id=' + encodeURIComponent(langId)
+    if (SIDE) {   // побочный урок каждый раз проходится заново: покупка снова стоит денег и кормит
+      const id = params.get('lesson')
+      for (const k of ['lh_progress_', 'lh_practice_', 'lh_done_', 'lh_hudcmd_', 'lh_choices_']) localStorage.removeItem(k + id + '_' + langId)
+    }
     initHud()
     for (const n of ['john', 'mzee', 'grace']) NPC_OK[n] = { sprite: await imgOk('assets/' + n + '/idle0.png'), face: await imgOk('assets/' + n + '_face/smile.png') }
     setSprite('anna', 'idle0'); setSprite('hero', 'idle0')
@@ -1477,7 +1512,7 @@
     LESSON_ID = params.get('lesson') || COURSE.sections[0].lessons[0].id
     CUR_LESSON = LESSON_ID
     const REPLAY = params.get('replay') === '1'
-    $('backLink').href = 'days.html?id=' + encodeURIComponent(langId) + '&day=' + dayOf((lessonInfo() || {}).les)
+    $('backLink').href = SIDE ? backUrl() : 'days.html?id=' + encodeURIComponent(langId) + '&day=' + dayOf((lessonInfo() || {}).les)
     // старый признак «пройден» хранился в прогрессе и затирался при заходе в урок: переносим в отдельный ключ
     try { if (localStorage.getItem(progressKey()) === 'done') localStorage.setItem(doneKeyOf(LESSON_ID), '1') } catch (e) {}
     // повтор урока: начать с диалога, отметка «пройден» остаётся
@@ -1492,12 +1527,14 @@
       LESSON = lj.dialogue || []; PRACTICE = lj.practice || []; ANSWER_OF = lj.answer_of || {}; FIT_GROUPS = lj.fit_groups || []
       TOPIC = lj.topic; TOPIC_JSON = '../' + lj.topic_json; EXTRA_TOPICS = lj.extra_topics || []; DISTRACTORS = lj.distractors || ''; SCENES = lj.scenes || {}
       BOUND = !!lj.bound; await loadLead(parseInt((LESSON_ID.match(/(\d+)$/) || [])[1] || '1', 10)); applyRoles()
+      SIDE_TITLE = lj.title || null
       REVIEW = lj.review || null; WRITE_IDS = new Set(lj.write || []); STEPS = lj.steps || {}
       if (REVIEW) await buildReview(REVIEW)
       initChoices()
     } catch (e) { toast('Somo halipatikani / Lesson not found'); $('bubble').style.display = 'none'; renderTrail(); return }
     // перенос прогресса со старых ключей (до появления файлов уроков)
     try { if (LESSON_ID === 'village-1') for (const [o, n] of [['lh_lesson1_' + langId, progressKey()], ['lh_practice1_' + langId, practiceKey()]]) { const v = localStorage.getItem(o); if (v !== null && localStorage.getItem(n) === null) localStorage.setItem(n, v); localStorage.removeItem(o) } } catch (e) {}
+    hungerCheck()
     renderStatic()                        // сразу показываем первую реплику на SW/EN, пока грузится база
     await loadAll()
     const saved = parseInt(localStorage.getItem(progressKey()) || '0', 10)

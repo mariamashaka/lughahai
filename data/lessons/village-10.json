@@ -404,6 +404,7 @@
       "hud": "spend",
       "amount": 200
     },
+    { "hud": "eat", "half": 1 },
     {
       "hud": "hint",
       "target": "wallet"
