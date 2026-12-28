@@ -79,3 +79,14 @@ export function phrasesOf(entry) {
 }
 
 export const wordsHtml = units => `<div class="cb-words">${(units || []).map(u => `<div class="cb-word"><b>${esc(u.k)}</b><span>${esc(u.sw)}</span><span class="cb-label">${esc(u.en)}</span>${u.note_sw || u.note_en ? `<span class="cb-label">(${esc([u.note_sw, u.note_en].filter(Boolean).join(' / '))})</span>` : ''}</div>`).join('')}</div>`
+
+// Where an article stands with the moderators. A moderator has checked it once the overall verdict is sent.
+export const reviewerOf = r => r.speaker_id || r.moderator_id
+export function reviewState(entry, reviews) {
+  if (entry.status !== 'submitted' && entry.status !== 'in_review') return entry.status
+  const own = reviews.filter(r => r.entry_id === entry.id)
+  const sent = own.filter(r => r.block === 'overall')
+  const checked = new Set(sent.map(reviewerOf)).size
+  if (checked < 2) return checked ? 'one' : 'none'
+  return sent.every(r => r.verdict === 'ok') && own.every(r => r.block === 'overall') ? 'agreed' : 'remarks'
+}

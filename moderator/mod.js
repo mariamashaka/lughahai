@@ -1,7 +1,7 @@
 // Shared logic for the moderator area
 import { supabase, getUser, getUserRoles } from '../js/supabase.js'
 export { supabase }
-import { blocksOf, sectionName } from '../contributor/culture-blocks.js'
+import { sectionName } from '../contributor/culture-blocks.js'
 
 export const RATE_PER_PHRASE = 70            // 7 000 TZS per 100 phrases, per checked speaker
 
@@ -224,7 +224,6 @@ async function referenceRows(languageId, S) {
 async function cultureRows(languageId, S) {
   const entries = await fetchAll(() => supabase.from('culture_entries').select('id, section, data').eq('language_id', languageId).neq('status', 'draft').order('id'))
   if (!entries.length) return []
-  const gloss = await fetchAll(() => supabase.from('culture_gloss').select('id, entry_id').eq('done', true).order('id'))
   const reviews = await fetchAll(() => {
     const q = supabase.from('culture_reviews').select('entry_id, block').eq('moderator_id', S.user.id)
     return (S.who ? q.eq('speaker_id', S.who) : q.is('speaker_id', null)).order('id')
@@ -236,11 +235,9 @@ async function cultureRows(languageId, S) {
       unit: { sw: 'makala', en: 'articles' }, href: 'culture.html?lang=' + encodeURIComponent(languageId) + '&section=' + encodeURIComponent(e.section),
       total: 0, waiting: 0, started: 0, checked: 0 })
     const r = bySection.get(e.section)
-    const ids = [...blocksOf(e, 'en').map(b => b.id), ...gloss.filter(g => g.entry_id === e.id).map(g => 'gloss:' + g.id)]
-    const marked = ids.filter(id => mine.has(e.id + '|' + id)).length
     r.total++
-    if (marked === ids.length) r.checked++
-    else if (marked) r.started++
+    if (mine.has(e.id + '|overall')) r.checked++
+    else if (reviews.some(x => x.entry_id === e.id)) r.started++
     else r.waiting++
   }
   return [...bySection.values()]

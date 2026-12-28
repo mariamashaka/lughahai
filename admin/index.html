@@ -30,21 +30,33 @@
   </div>
   <script type="module">
 import { start, loadAll, supabase, esc, lang } from '../js/admin-live.js'
+import { fetchAll } from '../moderator/mod.js'
+import { reviewState } from '../contributor/culture-blocks.js'
 const loadHome = async () => {
   const data = await loadAll()
   data.flags = {}
   await Promise.all(['ask', 'check', 'record'].map(async k => {
     data.flags[k] = (await supabase.from('proverb_flags').select('id', { count: 'exact', head: true }).eq('kind', k).eq('done', false)).count || 0
   }))
+  const [entries, reviews] = await Promise.all([
+    fetchAll(() => supabase.from('culture_entries').select('id, status, data').neq('status', 'draft').order('id')),
+    fetchAll(() => supabase.from('culture_reviews').select('id, entry_id, block, verdict, moderator_id, speaker_id').order('id'))
+  ])
+  data.culture = {}
+  entries.forEach(e => {
+    const s = reviewState(e, reviews)
+    data.culture[s] = (data.culture[s] || 0) + 1
+    if ((e.data?.extra || '').trim()) data.culture.extra = (data.culture.extra || 0) + 1
+  })
   return data
 }
 const T = {
   sw: { title:'Dashibodi', wait:'Inahitaji kushughulikiwa', ask:'Uliza mzungumzaji', check:'Kagua maandishi', record:'Rekodi Mogabiri', req:'Maombi ya majukumu', dis:'Vifungu vyenye utata', notes:'Maelezo ya wasimamizi', owed:'Deni (TZS)', paid:'Umelipa (TZS)',
-    langs:'Lugha', lang:'Lugha', spk:'Wasemaji', mods:'Wasimamizi', gr:'Sarufi', voc:'Msamiati', game:'Mchezo', phr:'Vishazi vilivyorekodiwa', none:'hakuna', help:'Katika safu za mada: mada zilizokamilishwa na angalau msemaji mmoja / mada zote.' },
+    langs:'Lugha', lang:'Lugha', spk:'Wasemaji', mods:'Wasimamizi', gr:'Sarufi', cul:'Utamaduni', c_none:'Haijakaguliwa na wasimamizi', c_one:'Amekagua mmoja', c_remarks:'Wawili: kuna maoni', c_agreed:'Wawili wamepitisha', c_rejected:'Umeikataa', c_extra:'Nyongeza za wasemaji', voc:'Msamiati', game:'Mchezo', phr:'Vishazi vilivyorekodiwa', none:'hakuna', help:'Katika safu za mada: mada zilizokamilishwa na angalau msemaji mmoja / mada zote.' },
   en: { title:'Dashboard', wait:'Needs attention', ask:'Ask a speaker', check:'Check the spelling', record:'Record in Mogabiri', req:'Role requests', dis:'Disputed phrases', notes:'Moderator notes', owed:'Owed (TZS)', paid:'Paid (TZS)',
-    langs:'Languages', lang:'Language', spk:'Speakers', mods:'Moderators', gr:'Grammar', voc:'Vocabulary', game:'Game', phr:'Phrases recorded', none:'none', help:'Topic columns: topics finished by at least one speaker / all topics.' },
+    langs:'Languages', lang:'Language', spk:'Speakers', mods:'Moderators', gr:'Grammar', cul:'Culture', c_none:'Not checked by moderators', c_one:'One has checked', c_remarks:'Both: remarks', c_agreed:'Both passed it', c_rejected:'Rejected by you', c_extra:'Speakers’ additions', voc:'Vocabulary', game:'Game', phr:'Phrases recorded', none:'none', help:'Topic columns: topics finished by at least one speaker / all topics.' },
   ru: { title:'Сводка', wait:'Требует внимания', ask:'Спросить носителя', check:'Проверить написание', record:'Записать в Могабири', req:'Заявки на роли', dis:'Спорные фразы', notes:'Заметки модераторов', owed:'Долг (TZS)', paid:'Выплачено (TZS)',
-    langs:'Языки', lang:'Язык', spk:'Носители', mods:'Модераторы', gr:'Грамматика', voc:'Словарь', game:'Игра', phr:'Записано фраз', none:'нет', help:'В колонках тем: темы, законченные хотя бы одним носителем / всего тем.' }
+    langs:'Языки', lang:'Язык', spk:'Носители', mods:'Модераторы', gr:'Грамматика', cul:'Культура', c_none:'Не проверено модераторами', c_one:'Проверил один', c_remarks:'Оба: есть замечания', c_agreed:'Оба пропустили, ждёт тебя', c_rejected:'Не допущено тобой', c_extra:'Добавки носителей', voc:'Словарь', game:'Игра', phr:'Записано фраз', none:'нет', help:'В колонках тем: темы, законченные хотя бы одним носителем / всего тем.' }
 }
 start('index', loadHome, (d, app) => {
   const t = T[lang]
@@ -64,6 +76,9 @@ start('index', loadHome, (d, app) => {
       ${card(d.notes.length, t.notes, 'moderation.html' + firstLang(d.notes.map(n => n.language_id)), true)}
       ${card(d.owed, t.owed, 'payments.html', true)}
       ${card(d.paid, t.paid, 'payments.html')}
+    </div>
+    <h2 class="sec">${t.cul}</h2><div class="live-cards">
+      ${['none', 'one', 'remarks', 'agreed', 'rejected', 'extra'].map(k => card(d.culture[k] || 0, t['c_' + k], 'culture.html?state=' + k, k !== 'rejected')).join('')}
     </div>
     <h2 class="sec">${t.langs}</h2><div class="live-box live-wrap"><table>
       <tr><th>${t.lang}</th><th>${t.spk}</th><th>${t.mods}</th><th>${t.gr}</th><th>${t.voc}</th><th>${t.game}</th><th>${t.phr}</th></tr>
