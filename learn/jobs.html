@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lugha Hai — Kazi / Jobs</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    html, body { margin:0; background:#18221D; color:#F7F3EC; font-family:var(--font-body, system-ui, sans-serif); }
+    main { max-width:520px; margin:0 auto; padding:14px 12px; box-sizing:border-box; }
+    h1 { margin:0 0 10px; text-align:center; color:#FFF8F0; font-family:var(--font-display, Georgia, serif); font-size:1.6rem; }
+    .job { display:flex; gap:12px; align-items:center; background:#FFF8F0; color:#1f1b17; border-radius:14px; padding:10px 12px; margin:0 0 9px; }
+    .job > img { width:64px; height:64px; image-rendering:pixelated; flex:none; background:#2C4A3E; border-radius:12px; padding:5px; }
+    .job b { display:block; font-size:1.08rem; color:#1f1b17; }
+    .job span { display:block; font-size:.85rem; margin:1px 0 3px; color:#4a433c; }
+    .pay { display:flex; align-items:center; justify-content:space-between; gap:8px; font-weight:700; font-size:.95rem; color:#1d5c36; }
+    .hearts { display:flex; align-items:center; gap:3px; color:#8a2b1b; }
+    .hearts img { width:20px; height:20px; image-rendering:pixelated; }
+    #note { text-align:center; margin:10px 0 0; font-size:.95rem; color:#F7F3EC; opacity:1; }
+  </style>
+</head>
+<body>
+  <main><h1></h1><div id="list"></div><p id="note"></p></main>
+  <script>
+    // Список работ, зарплаты и «сердечки» берутся из data/jobs.json
+    fetch('../data/jobs.json').then(r => r.json()).then(j => {
+      const lang = localStorage.getItem('lh_lang') === 'en' ? 'en' : 'sw'
+      const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e }
+      const pic = src => { const i = el('img'); i.src = src; i.alt = ''; return i }
+      document.querySelector('h1').textContent = j.title[lang]
+      document.getElementById('note').textContent = j.note[lang]
+      j.jobs.forEach(x => {
+        const card = el('div', 'job'), body = el('div'), pay = el('div', 'pay'), hearts = el('div', 'hearts', '−')
+        body.style.flex = '1'
+        for (let n = x.hearts; n > 0; n -= 1) hearts.append(pic('assets/ui/' + (n >= 1 ? 'heart_full' : 'heart_half') + '.png'))
+        pay.append(el('div', '', x.pay.toLocaleString('en-US').replace(/,/g, ' ') + ' ' + j.currency + ' ' + j.per_day[lang]), hearts)
+        body.append(el('b', '', x.title[lang]), el('span', '', x.text[lang]), pay)
+        card.append(pic('assets/jobs/' + x.icon + '.png'), body)
+        document.getElementById('list').append(card)
+      })
+    })
+  </script>
+</body>
+</html>

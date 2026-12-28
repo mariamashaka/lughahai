@@ -1,0 +1,88 @@
+{
+  "day": 6,
+  "currency": "TZS",
+  "title": {
+    "sw": "Chagua kazi",
+    "en": "Choose a job"
+  },
+  "note": {
+    "sw": "Unaweza kubadilisha kazi. Jaribu kazi tofauti.",
+    "en": "You can change jobs. Try different ones."
+  },
+  "per_day": {
+    "sw": "kwa siku",
+    "en": "a day"
+  },
+  "jobs": [
+    {
+      "id": "it",
+      "icon": "it",
+      "title": {
+        "sw": "Mtaalamu wa TEHAMA",
+        "en": "Remote IT worker"
+      },
+      "text": {
+        "sw": "Kazi ya kompyuta, mtandaoni.",
+        "en": "Computer work, online."
+      },
+      "pay": 40000,
+      "hearts": 0.5
+    },
+    {
+      "id": "doctor",
+      "icon": "doctor",
+      "title": {
+        "sw": "Daktari hospitalini",
+        "en": "Doctor at the hospital"
+      },
+      "text": {
+        "sw": "Unawatibu wagonjwa.",
+        "en": "You treat patients."
+      },
+      "pay": 30000,
+      "hearts": 1
+    },
+    {
+      "id": "teacher",
+      "icon": "teacher",
+      "title": {
+        "sw": "Mwalimu shuleni",
+        "en": "School teacher"
+      },
+      "text": {
+        "sw": "Unafundisha watoto.",
+        "en": "You teach children."
+      },
+      "pay": 20000,
+      "hearts": 0.5
+    },
+    {
+      "id": "tailor",
+      "icon": "tailor",
+      "title": {
+        "sw": "Fundi cherehani",
+        "en": "Tailor"
+      },
+      "text": {
+        "sw": "Unashona nguo.",
+        "en": "You sew clothes."
+      },
+      "pay": 15000,
+      "hearts": 1
+    },
+    {
+      "id": "house",
+      "icon": "house",
+      "title": {
+        "sw": "Kazi za nyumbani",
+        "en": "House help"
+      },
+      "text": {
+        "sw": "Unasafisha, unafua, unapika.",
+        "en": "You clean, wash and cook."
+      },
+      "pay": 4000,
+      "hearts": 1
+    }
+  ]
+}

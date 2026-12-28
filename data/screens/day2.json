@@ -45,14 +45,14 @@
       }
     },
     {
-      "img": "05-choice",
+      "img": "05-jobs",
       "title": {
-        "sw": "Unachagua",
-        "en": "You choose"
+        "sw": "Kazi",
+        "en": "Jobs"
       },
       "text": {
-        "sw": "Wakati mwingine unachagua: unataka nini? Hakuna jibu baya. Ni maisha tu.",
-        "en": "Sometimes you choose: what do you want? There is no wrong choice. It is just life."
+        "sw": "Siku ya 6 utachagua kazi. Kila kazi ina mshahara wake wa siku na inachukua afya kiasi chake. Unaweza kubadilisha kazi. Tunakushauri ujaribu kazi tofauti: kila moja inakupa uzoefu wake.",
+        "en": "On Day 6 you will choose a job. Each job has its own daily pay and takes its own amount of health. You can change jobs. We advise you to try different ones: each gives its own experience."
       }
     },
     {
