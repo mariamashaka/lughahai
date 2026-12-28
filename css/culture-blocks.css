@@ -1,0 +1,10 @@
+.cb-row { margin-bottom:8px; }
+.cb-label { font-size:.85rem;color:var(--text-soft); }
+.cb-text { white-space:pre-line;line-height:1.5; }
+.cb-item { border-left:3px solid var(--cream-border);padding-left:10px;margin:6px 0;line-height:1.5; }
+.cb-photo { max-width:100%;border-radius:var(--radius-md);display:block;margin-bottom:8px; }
+.cb-words { display:flex;flex-wrap:wrap;gap:8px; }
+.cb-word { display:flex;flex-direction:column;background:var(--white);border:1px solid var(--cream-border);border-radius:var(--radius-md);padding:6px 10px; }
+.cb-word b { color:var(--green-deep); }
+.cb-block { border-top:1px solid var(--cream-border);padding-top:12px;margin-top:12px; }
+.cb-block h4 { margin:0 0 8px;color:var(--green-deep); }

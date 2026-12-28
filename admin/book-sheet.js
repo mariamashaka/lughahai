@@ -27,3 +27,19 @@ export function flagsFor(a) {
   if (a.check_note) out.set('check', a.check_note)
   return [...out].map(([kind, note]) => ({ kind, note }))
 }
+
+// The simple template for any other book: one tab, one entry per row.
+export const TEMPLATE = ['chapter', 'text', 'translation_sw', 'translation_en', 'explanation_sw', 'explanation_en', 'page']
+export const isSimple = values => TEMPLATE.slice(0, 2).every((h, i) => String(values[0]?.[i] ?? '').trim().toLowerCase() === h)
+
+export function parseSimple(values, bookId) {
+  const last = new Map(), rows = []
+  for (const r of values.slice(1)) {
+    const text = cell(r[1])
+    if (!text) continue
+    const chapter = Number(r[0]) || 1, num = (last.get(chapter) || 0) + 1
+    last.set(chapter, num)
+    rows.push({ proverb: { book_id: bookId, chapter, num, text_local: text, tr_sw: cell(r[2]), tr_en: cell(r[3]), expl_sw: cell(r[4]), expl_en: cell(r[5]), page: cell(r[6]) }, admin: {} })
+  }
+  return rows
+}

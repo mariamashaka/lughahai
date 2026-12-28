@@ -3,6 +3,7 @@
 import { supabase, getUser, getUserRoles } from '../js/supabase.js'
 import { mountAccount } from '../js/account.js'
 mountAccount(document.getElementById('account'))
+import { sectionName } from './culture-blocks.js'
 
 const CLOUD = 'diwfef3hg', PRESET = 'lughahai_audio'
 const params = new URLSearchParams(location.search)
@@ -51,7 +52,11 @@ async function init() {
     supabase.from('speakers').select('id, full_name, language_ids').eq('assistant_user_id', user.id)
   ])
   if (!b.data) return void ($('main').innerHTML = `<div class="b-wait">${t().nobook}</div>`)
-  book = b.data; chapters = c.data || []; items = p.data || []
+  book = b.data
+  if (book.section && book.section !== 'tales') for (const l of ['sw', 'en', 'ru']) Object.assign(T[l], {
+    back: '← ' + sectionName(book.section, l === 'sw' ? 'sw' : 'en'),
+    search: { sw: 'Tafuta…', en: 'Search…', ru: 'Искать…' }[l], empty: { sw: 'Bado hakuna kitu.', en: 'Nothing loaded yet.', ru: 'Пока не загружено: Админка → Книги.' }[l] })
+  chapters = c.data || []; items = p.data || []
   ;(a.data || []).forEach(x => (audio.get(x.proverb_id) || audio.set(x.proverb_id, []).get(x.proverb_id)).push(x))
   const [g, ck] = await Promise.all([
     supabase.from('proverb_gloss').select(GLOSS).order('updated_at').limit(5000),
@@ -73,8 +78,8 @@ async function init() {
 
 function head() {
   $('langs').innerHTML = (admin ? ['sw', 'en', 'ru'] : ['sw', 'en']).map(l => `<button type="button" data-lang="${l}" class="${l === lang ? 'active' : ''}">${l.toUpperCase()}</button>`).join('')
-  $('head').innerHTML = `<a href="culture.html?section=tales&lang=${esc(book.language_id)}">${t().back}</a>
-    <h1>${esc(book.title)}</h1><p>${esc(book['subtitle_' + lang])}<br>${esc(book['countries_' + lang])} · ${esc(book.year)}</p>`
+  $('head').innerHTML = `<a href="culture.html?section=${esc(book.section || 'tales')}&lang=${esc(book.language_id)}">${t().back}</a>
+    <h1>${esc(book.title)}</h1><p>${[book['subtitle_' + lang], [book['countries_' + lang], book.year].filter(Boolean).join(' · ')].filter(Boolean).map(esc).join('<br>')}</p>`
   document.documentElement.lang = lang
 }
 
@@ -137,7 +142,7 @@ function card(p) {
     ${tr ? `<div class="b-card__tr">${esc(tr)} ${lang !== 'en' ? `<span class="b-soft">(${t().ours})</span>` : ''}</div>` : ''}
     ${lang !== 'en' && p.tr_en ? `<div class="b-soft">${esc(p.tr_en)}</div>` : ''}
     ${expl ? `<div class="b-soft" style="margin-top:8px">${explTitle}</div><div class="b-card__ex">${esc(expl)}</div>` : ''}
-    <div class="b-meta b-soft"><span>${t().page} ${esc(p.page)}</span><span>${esc(n?.tags)}</span></div>
+    <div class="b-meta b-soft">${p.page ? `<span>${t().page} ${esc(p.page)}</span>` : ''}<span>${esc(n?.tags)}</span></div>
     ${n && (n.use_note || n.question || n.check_note) ? `<div class="b-admin">
       ${n.use_note ? `<div><b>${T.ru.use}:</b> ${esc(n.use_note)}</div>` : ''}
       ${n.question ? `<div><b>${T.ru.q}:</b> ${esc(n.question)}</div>` : ''}
@@ -241,7 +246,7 @@ function draw() {
   head()
   const tags = [...new Set(items.flatMap(tagsOf))].sort()
   const info = Object.keys(t().f).filter(k => book.info?.[k]).map(k => `<dt>${t().f[k]}</dt><dd>${esc(book.info[k])}</dd>`).join('')
-  $('main').innerHTML = `<button type="button" class="b-btn" data-info>${t().info}</button>
+  $('main').innerHTML = `${info ? `<button type="button" class="b-btn" data-info>${t().info}</button>` : ''}
     ${showInfo ? `<dl class="b-info">${info}</dl>` : ''}
     <input class="b-search" id="q" type="search" placeholder="${esc(t().search)}" value="${esc(query)}">
     <div class="b-tags">${tags.map(x => `<button type="button" class="b-tag ${x === tag ? 'on' : ''}" data-tag="${esc(x)}">${esc(x)}</button>`).join('')}</div>

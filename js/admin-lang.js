@@ -5,14 +5,14 @@ export let lang = [read('lh_admin_lang'), read('lh_lang')].find(l => LANGS.inclu
 
 const T = {
   sw: { admin:'Msimamizi Mkuu', out:'Toka', site:'← Angalia tovuti', sOver:'MUHTASARI', sContent:'MAUDHUI', sData:'DATA',
-    index:'Dashibodi', attention:'Inahitaji kushughulikiwa', books:'Vitabu', accounting:'Uhasibu', payments:'Malipo', languages:'Lugha', users:'Watumiaji', speakers:'Wasemaji', topics:'Mada na Bei', moderation:'Ukaguzi', reference:'Mwongozo wa sarufi', export:'Hamisha data' },
+    index:'Dashibodi', attention:'Inahitaji kushughulikiwa', books:'Vitabu', culture:'Utamaduni', accounting:'Uhasibu', payments:'Malipo', languages:'Lugha', users:'Watumiaji', speakers:'Wasemaji', topics:'Mada na Bei', moderation:'Ukaguzi', reference:'Mwongozo wa sarufi', export:'Hamisha data' },
   en: { admin:'Admin', out:'Sign out', site:'← View site', sOver:'OVERVIEW', sContent:'CONTENT', sData:'DATA',
-    index:'Dashboard', attention:'Needs attention', books:'Books', accounting:'Accounting', payments:'Payments', languages:'Languages', users:'People', speakers:'Speakers', topics:'Topics & prices', moderation:'Moderation', reference:'Grammar reference', export:'Export data' },
+    index:'Dashboard', attention:'Needs attention', books:'Books', culture:'Culture', accounting:'Accounting', payments:'Payments', languages:'Languages', users:'People', speakers:'Speakers', topics:'Topics & prices', moderation:'Moderation', reference:'Grammar reference', export:'Export data' },
   ru: { admin:'Администратор', out:'Выйти', site:'← Открыть сайт', sOver:'ОБЗОР', sContent:'СОДЕРЖАНИЕ', sData:'ДАННЫЕ',
-    index:'Сводка', attention:'Требует внимания', books:'Книги', accounting:'Учёт работы', payments:'Оплата', languages:'Языки', users:'Пользователи', speakers:'Носители', topics:'Темы и цены', moderation:'Проверка', reference:'Справочник', export:'Выгрузка данных' }
+    index:'Сводка', attention:'Требует внимания', books:'Книги', culture:'Культура', accounting:'Учёт работы', payments:'Оплата', languages:'Языки', users:'Пользователи', speakers:'Носители', topics:'Темы и цены', moderation:'Проверка', reference:'Справочник', export:'Выгрузка данных' }
 }
 const MENU = ['sOver', ['index','📊'], ['attention','❗'], ['accounting','📋'], ['payments','💰'],
-  'sContent', ['languages','🌍'], ['books','📕'], ['users','👥'], ['speakers','🎙️'], ['topics','📚'], ['moderation','✅'], ['reference','📖'],
+  'sContent', ['languages','🌍'], ['books','📕'], ['culture','🏺'], ['users','👥'], ['speakers','🎙️'], ['topics','📚'], ['moderation','✅'], ['reference','📖'],
   'sData', ['export','⬇️']]
 
 // fills the header (.lang-switcher, [data-s]) and the sidebar (#menu); onChange redraws the page

@@ -1,6 +1,7 @@
 // Shared logic for the moderator area
 import { supabase, getUser, getUserRoles } from '../js/supabase.js'
 export { supabase }
+import { blocksOf, sectionName } from '../contributor/culture-blocks.js'
 
 export const RATE_PER_PHRASE = 70            // 7 000 TZS per 100 phrases, per checked speaker
 
@@ -200,12 +201,6 @@ export async function referenceFilled(languageId, sectionId) {
 // Each source below answers "what is waiting for this moderator" in one shape, so a new kind of
 // material only needs one more entry here. A row: { id, name:{sw,en}, unit:{sw,en}, href|null,
 // total, waiting, started, checked }. A row with no href has no check page yet.
-const CULTURE_NAMES = {
-  food:   { sw: 'Chakula cha jadi', en: 'Traditional food' },
-  clans:  { sw: 'Makoo na ukoo', en: 'Clans & lineage' },
-  names:  { sw: 'Majina', en: 'Names' }
-}
-
 async function referenceRows(languageId, S) {
   const sections = (await (await fetch('../data/reference/sections.json')).json()).sections
   const { data, error } = await supabase.from('reference_fill').select('section_id, marks').eq('language_id', languageId)
@@ -226,19 +221,27 @@ async function referenceRows(languageId, S) {
   })
 }
 
-async function cultureRows(languageId) {
-  const { data, error } = await supabase.from('culture_entries').select('section, status').eq('language_id', languageId)
-  if (error) throw error
+async function cultureRows(languageId, S) {
+  const entries = await fetchAll(() => supabase.from('culture_entries').select('id, section, data').eq('language_id', languageId).neq('status', 'draft').order('id'))
+  if (!entries.length) return []
+  const gloss = await fetchAll(() => supabase.from('culture_gloss').select('id, entry_id').eq('done', true).order('id'))
+  const reviews = await fetchAll(() => {
+    const q = supabase.from('culture_reviews').select('entry_id, block').eq('moderator_id', S.user.id)
+    return (S.who ? q.eq('speaker_id', S.who) : q.is('speaker_id', null)).order('id')
+  })
+  const mine = new Set(reviews.map(r => r.entry_id + '|' + r.block))
   const bySection = new Map()
-  for (const e of data || []) {
-    if (e.status === 'draft') continue
-    if (!bySection.has(e.section)) bySection.set(e.section, { id: e.section, name: CULTURE_NAMES[e.section] || { sw: e.section, en: e.section },
-      unit: { sw: 'makala', en: 'articles' }, href: null, total: 0, waiting: 0, started: 0, checked: 0, locked: true })
+  for (const e of entries) {
+    if (!bySection.has(e.section)) bySection.set(e.section, { id: e.section, name: { sw: sectionName(e.section, 'sw'), en: sectionName(e.section, 'en') },
+      unit: { sw: 'makala', en: 'articles' }, href: 'culture.html?lang=' + encodeURIComponent(languageId) + '&section=' + encodeURIComponent(e.section),
+      total: 0, waiting: 0, started: 0, checked: 0 })
     const r = bySection.get(e.section)
+    const ids = [...blocksOf(e, 'en').map(b => b.id), ...gloss.filter(g => g.entry_id === e.id).map(g => 'gloss:' + g.id)]
+    const marked = ids.filter(id => mine.has(e.id + '|' + id)).length
     r.total++
-    if (e.status === 'submitted') r.waiting++
-    else if (e.status === 'in_review' || e.status === 'revision') r.started++
-    else r.checked++                                  // accepted, rejected, published: decided
+    if (marked === ids.length) r.checked++
+    else if (marked) r.started++
+    else r.waiting++
   }
   return [...bySection.values()]
 }
@@ -295,13 +298,13 @@ async function proverbRows(languageId, S) {
   const total = await count('proverb_audio') + await count('proverb_gloss', true)
   const q = supabase.from('proverb_reviews').select('id', { count: 'exact', head: true }).eq('moderator_id', S.user.id)
   const checked = (await (S.who ? q.eq('speaker_id', S.who) : q.is('speaker_id', null))).count || 0
-  return [{ id: 'proverbs', name: { sw: 'Methali: sauti na uchambuzi', en: 'Proverbs: recordings and word-by-word' }, unit: { sw: 'vipande', en: 'items' },
+  return [{ id: 'proverbs', name: { sw: 'Vitabu: sauti na uchambuzi', en: 'Books: recordings and word-by-word' }, unit: { sw: 'vipande', en: 'items' },
     href: total ? 'proverbs.html?lang=' + encodeURIComponent(languageId) : null, locked: !total,
     total, waiting: Math.max(total - checked, 0), started: 0, checked: Math.min(checked, total) }]
 }
 
 export const EXTRA_GROUPS = [
-  { key: 'proverbs',   title: { sw: 'Methali', en: 'Proverbs' }, load: proverbRows },
+  { key: 'proverbs',   title: { sw: 'Vitabu', en: 'Books' }, load: proverbRows },
   { key: 'questions',  title: { sw: 'Maswali ya sarufi kwa kuandaa mwongozo', en: 'Grammar questions for preparing the reference', ru: 'Грамматические вопросы для подготовки справочника' }, load: questionRows },
   { key: 'fieldsetup', title: { sw: 'Mipangilio ya sehemu za sarufi za kamusi', en: 'Setting up the dictionary’s grammar fields', ru: 'Настройка грамматических полей словаря' }, load: fieldSetupRows },
   { key: 'reference',  title: { sw: 'Ukaguzi wa mwongozo uliokamilika', en: 'Checking the finished reference', ru: 'Проверка готового справочника' }, load: referenceRows },
