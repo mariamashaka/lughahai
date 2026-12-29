@@ -148,6 +148,36 @@
           "ctx_en": ""
         }
       ]
+    },
+    {
+      "id": "day4_l2",
+      "label": {
+        "sw": "Siku ya 4, somo la 2: Duka na hospitali",
+        "en": "Day 4, lesson 2: The shop and the hospital"
+      },
+      "phrases": [
+        {
+          "id": "hr_duka_wapi",
+          "sw": "Duka liko wapi?",
+          "en": "Where is the shop?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "hr_hosp_wapi",
+          "sw": "Hospitali iko wapi?",
+          "en": "Where is the hospital?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "hr_ndiyo_naona_duka",
+          "sw": "Ndiyo, naona duka.",
+          "en": "Yes, I see the shop.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
     }
   ]
 }

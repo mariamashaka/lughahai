@@ -132,6 +132,15 @@
             "en": "A walk"
           },
           "day": 4
+        },
+        {
+          "id": "village-15",
+          "ready": true,
+          "title": {
+            "sw": "Duka na hospitali",
+            "en": "The shop and the hospital"
+          },
+          "day": 4
         }
       ],
       "days": [

@@ -1,0 +1,212 @@
+{
+  "id": "village-15",
+  "bound": true,
+  "topic": "communication",
+  "topic_json": "data/topics/a1/vocabulary/communication.json",
+  "extra_topics": [
+    {
+      "topic": "game-anna",
+      "json": "data/topics/a1/game/anna.json"
+    },
+    {
+      "topic": "game-john",
+      "json": "data/topics/a1/game/john.json"
+    },
+    {
+      "topic": "game-mzee",
+      "json": "data/topics/a1/game/mzee.json"
+    },
+    {
+      "topic": "game-grace",
+      "json": "data/topics/a1/game/grace.json"
+    },
+    {
+      "topic": "game-hero",
+      "json": "data/topics/a1/game/hero.json"
+    }
+  ],
+  "practice": [
+    "hr_duka_wapi",
+    "d4_pale_duka",
+    "d4_duka_karibu",
+    "hr_hosp_wapi",
+    "d4_kule_hospitali",
+    "d4_hospitali_mbali",
+    "d4_pale_kisima",
+    "d4_kule_shamba",
+    "d4_unaona_duka",
+    "hr_ndiyo_naona_duka",
+    "d4_twende_pale",
+    "hr_sawa_twende"
+  ],
+  "answer_of": {
+    "d4_pale_duka": "hr_duka_wapi",
+    "d4_kule_hospitali": "hr_hosp_wapi",
+    "hr_ndiyo_naona_duka": "d4_unaona_duka"
+  },
+  "dialogue": [
+    {
+      "who": "you",
+      "id": "hr_duka_wapi",
+      "props": [],
+      "pose": {
+        "anna": null
+      }
+    },
+    {
+      "who": "anna",
+      "id": "d4_pale_duka",
+      "j": "jn_pale_duka",
+      "props": [
+        {
+          "img": "assets/props/far_shop.png",
+          "x": 0,
+          "y": 44,
+          "w": 70,
+          "back": true
+        },
+        {
+          "img": "assets/props/arrow_down.png",
+          "x": 0,
+          "y": 110,
+          "w": 11
+        }
+      ],
+      "pose": {
+        "anna": "point"
+      }
+    },
+    {
+      "who": "anna",
+      "id": "d4_duka_karibu",
+      "j": "jn_duka_karibu"
+    },
+    {
+      "who": "you",
+      "id": "hr_hosp_wapi",
+      "props": [],
+      "pose": {
+        "anna": null
+      }
+    },
+    {
+      "who": "anna",
+      "id": "d4_kule_hospitali",
+      "j": "jn_kule_hospitali",
+      "props": [
+        {
+          "img": "assets/props/far_hospital.png",
+          "x": 0,
+          "y": 54,
+          "w": 42,
+          "back": true
+        },
+        {
+          "img": "assets/props/arrow_down.png",
+          "x": 0,
+          "y": 95,
+          "w": 11
+        }
+      ],
+      "pose": {
+        "anna": "point"
+      }
+    },
+    {
+      "who": "anna",
+      "id": "d4_hospitali_mbali",
+      "j": "jn_hospitali_mbali"
+    },
+    {
+      "who": "anna",
+      "id": "d4_pale_kisima",
+      "j": "jn_pale_kisima",
+      "props": [
+        {
+          "img": "assets/props/far_well.png",
+          "x": 0,
+          "y": 44,
+          "w": 48,
+          "back": true
+        },
+        {
+          "img": "assets/props/arrow_down.png",
+          "x": 0,
+          "y": 89,
+          "w": 11
+        }
+      ],
+      "pose": {
+        "anna": "point"
+      }
+    },
+    {
+      "who": "anna",
+      "id": "d4_kule_shamba",
+      "j": "jn_kule_shamba",
+      "props": [
+        {
+          "img": "assets/props/far_field.png",
+          "x": 0,
+          "y": 40,
+          "w": 100,
+          "back": true
+        },
+        {
+          "img": "assets/props/arrow_down.png",
+          "x": 0,
+          "y": 76,
+          "w": 11
+        }
+      ],
+      "pose": {
+        "anna": "point"
+      }
+    },
+    {
+      "who": "anna",
+      "id": "d4_unaona_duka",
+      "j": "jn_unaona_duka",
+      "props": [
+        {
+          "img": "assets/props/far_shop.png",
+          "x": 0,
+          "y": 44,
+          "w": 70,
+          "back": true
+        },
+        {
+          "img": "assets/props/arrow_down.png",
+          "x": 0,
+          "y": 110,
+          "w": 11
+        }
+      ],
+      "pose": {
+        "anna": "point"
+      }
+    },
+    {
+      "who": "you",
+      "id": "hr_ndiyo_naona_duka"
+    },
+    {
+      "who": "anna",
+      "id": "d4_ndiyo_pale",
+      "j": "jn_ndiyo_pale"
+    },
+    {
+      "who": "anna",
+      "id": "d4_twende_pale",
+      "j": "jn_twende_pale"
+    },
+    {
+      "who": "you",
+      "id": "hr_sawa_twende",
+      "props": [],
+      "pose": {
+        "anna": null
+      }
+    }
+  ]
+}
