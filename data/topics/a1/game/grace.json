@@ -169,22 +169,22 @@
         },
         {
           "id": "gc_aiskrimu_mia_tano",
-          "sw": "Aiskrimu hii ni shilingi mia tano.",
-          "en": "This ice cream is five hundred shillings.",
+          "sw": "Aiskrimu ya ukwaju ni shilingi mia tano.",
+          "en": "The tamarind ice is five hundred shillings.",
           "ctx_sw": "Aiskrimu ya bei nafuu (juisi iliyoganda).",
           "ctx_en": "The cheap one: frozen juice on a stick. Tell us the local name for it."
         },
         {
           "id": "gc_aiskrimu_elfu_moja",
-          "sw": "Hii ni shilingi elfu moja.",
-          "en": "This one is one thousand shillings.",
+          "sw": "Aiskrimu ndogo ya maziwa ni shilingi elfu moja.",
+          "en": "The small milk ice cream is one thousand shillings.",
           "ctx_sw": "",
           "ctx_en": "Tell us what costs 1000 and how people say 1000 and 500 in everyday life (slang?)."
         },
         {
           "id": "gc_aiskrimu_elfu_mbili",
-          "sw": "Aiskrimu ya maziwa ni shilingi elfu mbili.",
-          "en": "The milk ice cream is two thousand shillings.",
+          "sw": "Aiskrimu kubwa ya maziwa ni shilingi elfu mbili.",
+          "en": "The big milk ice cream is two thousand shillings.",
           "ctx_sw": "Aiskrimu ya maziwa, ya kawaida.",
           "ctx_en": "The normal creamy milk ice cream."
         },

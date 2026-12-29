@@ -141,6 +141,15 @@
             "en": "The shop and the hospital"
           },
           "day": 4
+        },
+        {
+          "id": "village-16",
+          "ready": true,
+          "title": {
+            "sw": "Aiskrimu dukani",
+            "en": "Ice cream at the shop"
+          },
+          "day": 4
         }
       ],
       "days": [

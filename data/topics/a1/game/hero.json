@@ -178,6 +178,64 @@
           "ctx_en": ""
         }
       ]
+    },
+    {
+      "id": "day4_l3",
+      "label": {
+        "sw": "Siku ya 4, somo la 3: Aiskrimu",
+        "en": "Day 4, lesson 3: Ice cream"
+      },
+      "phrases": [
+        {
+          "id": "hr_sihitaji",
+          "sw": "Hapana, asante. Sihitaji aiskrimu.",
+          "en": "No, thank you. I don't need ice cream.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "hr_sisikii_joto",
+          "sw": "Hapana, asante. Sisikii joto.",
+          "en": "No, thank you. I am not hot.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "hr_wakati_mwingine",
+          "sw": "Hapana, asante. Labda wakati mwingine.",
+          "en": "No, thank you. Maybe another time.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "hr_bei_gani",
+          "sw": "Bei gani?",
+          "en": "How much is it?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "hr_nipe_moja",
+          "sw": "Nipe moja, tafadhali.",
+          "en": "Give me one, please.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "hr_nipe_mbili",
+          "sw": "Nipe mbili, tafadhali.",
+          "en": "Give me two, please.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "hr_nipe_tatu",
+          "sw": "Nipe tatu, tafadhali.",
+          "en": "Give me three, please.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
     }
   ]
 }

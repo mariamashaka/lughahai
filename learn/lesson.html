@@ -370,7 +370,7 @@
     const ids = a => [...new Set(LESSON.filter(l => l.who === a && l.id).map(l => l.id))]
     const idsBy = f => [...new Set(LESSON.filter(l => l.who === 'anna' && l.id && f(l)).map(l => l.id))]
     const choiceIds = []
-    LESSON.forEach(l => { if (l.choice) l.choice.options.forEach(o => choiceIds.push(o.id)) })
+    LESSON.forEach(l => { if (l.choice) l.choice.options.forEach(o => { if (o.id) choiceIds.push(o.id) }) })
     // twin: копия фразы в игровой теме (чтобы у персонажа был свой список для записи), в обманки не берём
     const cand = [...(DISTRACTORS === 'main' ? [] : extraIds), ...Object.keys(texts).filter(i => !/^mq/.test(i) && !(DISTRACTORS === 'main' && topicOf[i] !== TOPIC))].filter(i => !texts[i].twin)
     EXTRA = [...new Set(cand)].filter(i => !PRACTICE.includes(i)).slice(0, 14)
@@ -875,8 +875,10 @@
     $('who').textContent = line.note ? (L['n_' + line.note] || '') : you ? (P ? P.name : L.you) : npcName()
     renderCult(line, t.main)
     localCult(line)
-    $('main').hidden = !!line.choice
-    $('main').classList.toggle('plain', !t.recorded)
+    // выбор без фраз на языке (купить или нет, для кого): вопрос и кнопки на языке программы
+    if (line.choice && line.ask) $('main').textContent = uiText(line.ask)
+    $('main').hidden = !!line.choice && !line.ask
+    $('main').classList.toggle('plain', !t.recorded || !!line.ask)
     $('gloss').textContent = t.gloss
     $('gloss').hidden = !t.gloss
     $('instr').textContent = line.choice ? L.choose : (you ? L.instr : '')
@@ -1010,10 +1012,12 @@
     LESSON.forEach(l => { if (l.choice && CHOICE_DEFAULT[l.choice.key] === undefined) CHOICE_DEFAULT[l.choice.key] = l.choice.options[0].value })
     try { CHOICES = JSON.parse(localStorage.getItem(choicesKey()) || '{}') || {} } catch (e) { CHOICES = {} }
   }
+  // {guide}: имя ведущего, {money}: деньги в кошельке
+  const uiText = o => String(o[lang] || o.en || '').replace(/\{guide\}/g, NPC_NAME[hostNpc()]).replace('{money}', window.LHHud ? LHHud.state().money.toLocaleString('en-US') : '')
   function renderChoiceLine(line) {
     const box = $('choices')
     line.choice.options.forEach(o => {
-      const t = currentText({ who: 'you', id: o.id }), b = document.createElement('button')
+      const t = o.label ? { main: uiText(o.label), gloss: '', audio: null } : currentText({ who: 'you', id: o.id }), b = document.createElement('button')
       b.type = 'button'; b.className = 'chbtn'; b.textContent = t.main
       const g = t.gloss || (t.recorded ? '' : ''); if (g) { const sm = document.createElement('small'); sm.textContent = g; b.appendChild(sm) }
       b.onclick = () => {

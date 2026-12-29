@@ -1,0 +1,1689 @@
+{
+  "id": "village-16",
+  "bound": true,
+  "topic": "communication",
+  "topic_json": "data/topics/a1/vocabulary/communication.json",
+  "extra_topics": [
+    {
+      "topic": "game-anna",
+      "json": "data/topics/a1/game/anna.json"
+    },
+    {
+      "topic": "game-john",
+      "json": "data/topics/a1/game/john.json"
+    },
+    {
+      "topic": "game-mzee",
+      "json": "data/topics/a1/game/mzee.json"
+    },
+    {
+      "topic": "game-grace",
+      "json": "data/topics/a1/game/grace.json"
+    },
+    {
+      "topic": "game-hero",
+      "json": "data/topics/a1/game/hero.json"
+    }
+  ],
+  "practice": [
+    "gc_ni_joto",
+    "gc_unataka_aiskrimu",
+    "hr_bei_gani",
+    "gc_aiskrimu_mia_tano",
+    "gc_aiskrimu_elfu_moja",
+    "gc_aiskrimu_elfu_mbili",
+    "hr_nipe_moja",
+    "hr_nipe_mbili",
+    "hr_nipe_tatu",
+    "hr_asante_bibi"
+  ],
+  "answer_of": {
+    "gc_aiskrimu_mia_tano": "hr_bei_gani"
+  },
+  "dialogue": [
+    {
+      "who": "anna",
+      "id": "gc_ni_joto",
+      "npc": "grace",
+      "scene": "shop",
+      "props": [
+        {
+          "img": "assets/scene/shop_goods/boxes.png",
+          "x": -95,
+          "y": 148,
+          "w": 38,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/soap.png",
+          "x": -55,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/oil_bottles.png",
+          "x": -15,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -105,
+          "y": 112,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/tomatoes.png",
+          "x": -65,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": -25,
+          "y": 112,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_sliced.png",
+          "x": 10,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -108,
+          "y": 76,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": 22,
+          "y": 76,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_counter.png",
+          "x": -50,
+          "y": -2,
+          "w": 123
+        }
+      ],
+      "pose": {
+        "anna": null
+      }
+    },
+    {
+      "who": "anna",
+      "id": "gc_unataka_aiskrimu",
+      "npc": "grace"
+    },
+    {
+      "who": "you",
+      "ask": {
+        "sw": "Unanunua aiskrimu?",
+        "en": "Will you buy ice cream?"
+      },
+      "choice": {
+        "key": "buy",
+        "options": [
+          {
+            "value": "yes",
+            "label": {
+              "sw": "Ndiyo, nitanunua",
+              "en": "Yes, I will buy"
+            }
+          },
+          {
+            "value": "no",
+            "label": {
+              "sw": "Hapana, sinunui",
+              "en": "No, I will not"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "who": "you",
+      "if": {
+        "buy": "no"
+      },
+      "choice": {
+        "key": "refuse",
+        "options": [
+          {
+            "value": "need",
+            "id": "hr_sihitaji"
+          },
+          {
+            "value": "heat",
+            "id": "hr_sisikii_joto"
+          },
+          {
+            "value": "later",
+            "id": "hr_wakati_mwingine"
+          }
+        ]
+      }
+    },
+    {
+      "who": "anna",
+      "id": "gc_karibu_tena",
+      "npc": "grace",
+      "if": {
+        "buy": "no"
+      },
+      "anim": "wave"
+    },
+    {
+      "who": "you",
+      "if": {
+        "buy": "yes"
+      },
+      "ask": {
+        "sw": "Ununue kwa nani? Una TZS {money}.",
+        "en": "Who is it for? You have TZS {money}."
+      },
+      "choice": {
+        "key": "who",
+        "options": [
+          {
+            "value": "me",
+            "label": {
+              "sw": "Mimi tu",
+              "en": "Just me"
+            }
+          },
+          {
+            "value": "guide",
+            "label": {
+              "sw": "Mimi na {guide}",
+              "en": "Me and {guide}"
+            }
+          },
+          {
+            "value": "all",
+            "label": {
+              "sw": "Mimi, {guide} na Bibi Grace",
+              "en": "Me, {guide} and Bibi Grace"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "who": "you",
+      "id": "hr_bei_gani",
+      "if": {
+        "buy": "yes"
+      }
+    },
+    {
+      "who": "anna",
+      "id": "gc_aiskrimu_mia_tano",
+      "npc": "grace",
+      "if": {
+        "buy": "yes"
+      },
+      "props": [
+        {
+          "img": "assets/scene/shop_goods/boxes.png",
+          "x": -95,
+          "y": 148,
+          "w": 38,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/soap.png",
+          "x": -55,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/oil_bottles.png",
+          "x": -15,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -105,
+          "y": 112,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/tomatoes.png",
+          "x": -65,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": -25,
+          "y": 112,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_sliced.png",
+          "x": 10,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -108,
+          "y": 76,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": 22,
+          "y": 76,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_counter.png",
+          "x": -50,
+          "y": -2,
+          "w": 123
+        },
+        {
+          "img": "assets/props/ice_ukwaju.png",
+          "x": -34,
+          "y": 43,
+          "w": 9
+        },
+        {
+          "img": "assets/props/ice_small.png",
+          "x": -18,
+          "y": 43,
+          "w": 11
+        },
+        {
+          "img": "assets/props/ice_big.png",
+          "x": -2,
+          "y": 43,
+          "w": 15
+        },
+        {
+          "img": "assets/props/arrow_down.png",
+          "x": -34,
+          "y": 76,
+          "w": 11
+        }
+      ]
+    },
+    {
+      "who": "anna",
+      "id": "gc_aiskrimu_elfu_moja",
+      "npc": "grace",
+      "if": {
+        "buy": "yes"
+      },
+      "props": [
+        {
+          "img": "assets/scene/shop_goods/boxes.png",
+          "x": -95,
+          "y": 148,
+          "w": 38,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/soap.png",
+          "x": -55,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/oil_bottles.png",
+          "x": -15,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -105,
+          "y": 112,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/tomatoes.png",
+          "x": -65,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": -25,
+          "y": 112,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_sliced.png",
+          "x": 10,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -108,
+          "y": 76,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": 22,
+          "y": 76,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_counter.png",
+          "x": -50,
+          "y": -2,
+          "w": 123
+        },
+        {
+          "img": "assets/props/ice_ukwaju.png",
+          "x": -34,
+          "y": 43,
+          "w": 9
+        },
+        {
+          "img": "assets/props/ice_small.png",
+          "x": -18,
+          "y": 43,
+          "w": 11
+        },
+        {
+          "img": "assets/props/ice_big.png",
+          "x": -2,
+          "y": 43,
+          "w": 15
+        },
+        {
+          "img": "assets/props/arrow_down.png",
+          "x": -18,
+          "y": 76,
+          "w": 11
+        }
+      ]
+    },
+    {
+      "who": "anna",
+      "id": "gc_aiskrimu_elfu_mbili",
+      "npc": "grace",
+      "if": {
+        "buy": "yes"
+      },
+      "props": [
+        {
+          "img": "assets/scene/shop_goods/boxes.png",
+          "x": -95,
+          "y": 148,
+          "w": 38,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/soap.png",
+          "x": -55,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/oil_bottles.png",
+          "x": -15,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -105,
+          "y": 112,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/tomatoes.png",
+          "x": -65,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": -25,
+          "y": 112,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_sliced.png",
+          "x": 10,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -108,
+          "y": 76,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": 22,
+          "y": 76,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_counter.png",
+          "x": -50,
+          "y": -2,
+          "w": 123
+        },
+        {
+          "img": "assets/props/ice_ukwaju.png",
+          "x": -34,
+          "y": 43,
+          "w": 9
+        },
+        {
+          "img": "assets/props/ice_small.png",
+          "x": -18,
+          "y": 43,
+          "w": 11
+        },
+        {
+          "img": "assets/props/ice_big.png",
+          "x": -2,
+          "y": 43,
+          "w": 15
+        },
+        {
+          "img": "assets/props/arrow_down.png",
+          "x": -2,
+          "y": 76,
+          "w": 11
+        }
+      ]
+    },
+    {
+      "who": "you",
+      "if": {
+        "buy": "yes"
+      },
+      "props": [
+        {
+          "img": "assets/scene/shop_goods/boxes.png",
+          "x": -95,
+          "y": 148,
+          "w": 38,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/soap.png",
+          "x": -55,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/oil_bottles.png",
+          "x": -15,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -105,
+          "y": 112,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/tomatoes.png",
+          "x": -65,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": -25,
+          "y": 112,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_sliced.png",
+          "x": 10,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -108,
+          "y": 76,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": 22,
+          "y": 76,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_counter.png",
+          "x": -50,
+          "y": -2,
+          "w": 123
+        },
+        {
+          "img": "assets/props/ice_ukwaju.png",
+          "x": -34,
+          "y": 43,
+          "w": 9
+        },
+        {
+          "img": "assets/props/ice_small.png",
+          "x": -18,
+          "y": 43,
+          "w": 11
+        },
+        {
+          "img": "assets/props/ice_big.png",
+          "x": -2,
+          "y": 43,
+          "w": 15
+        }
+      ],
+      "ask": {
+        "sw": "Unachagua ipi?",
+        "en": "Which one do you choose?"
+      },
+      "choice": {
+        "key": "type",
+        "options": [
+          {
+            "value": "ukwaju",
+            "label": {
+              "sw": "Ya ukwaju: TZS 500",
+              "en": "Tamarind ice: TZS 500"
+            }
+          },
+          {
+            "value": "small",
+            "label": {
+              "sw": "Koni ndogo ya maziwa: TZS 1000",
+              "en": "Small milk cone: TZS 1000"
+            }
+          },
+          {
+            "value": "big",
+            "label": {
+              "sw": "Koni kubwa ya maziwa: TZS 2000",
+              "en": "Big milk cone: TZS 2000"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "who": "you",
+      "id": "hr_nipe_moja",
+      "if": {
+        "buy": "yes",
+        "who": "me"
+      }
+    },
+    {
+      "who": "you",
+      "id": "hr_nipe_mbili",
+      "if": {
+        "buy": "yes",
+        "who": "guide"
+      }
+    },
+    {
+      "who": "you",
+      "id": "hr_nipe_tatu",
+      "if": {
+        "buy": "yes",
+        "who": "all"
+      }
+    },
+    {
+      "who": "anna",
+      "id": "gc_asante",
+      "npc": "grace",
+      "if": {
+        "buy": "yes",
+        "type": "ukwaju",
+        "who": "me"
+      },
+      "pose": {
+        "anna": null
+      },
+      "props": [
+        {
+          "img": "assets/scene/shop_goods/boxes.png",
+          "x": -95,
+          "y": 148,
+          "w": 38,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/soap.png",
+          "x": -55,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/oil_bottles.png",
+          "x": -15,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -105,
+          "y": 112,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/tomatoes.png",
+          "x": -65,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": -25,
+          "y": 112,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_sliced.png",
+          "x": 10,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -108,
+          "y": 76,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": 22,
+          "y": 76,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_counter.png",
+          "x": -50,
+          "y": -2,
+          "w": 123
+        },
+        {
+          "img": "assets/props/ice_ukwaju.png",
+          "x": -12,
+          "y": 43,
+          "w": 9
+        }
+      ]
+    },
+    {
+      "who": "anna",
+      "id": "gc_asante",
+      "npc": "grace",
+      "if": {
+        "buy": "yes",
+        "type": "ukwaju",
+        "who": "guide"
+      },
+      "pose": {
+        "anna": null
+      },
+      "props": [
+        {
+          "img": "assets/scene/shop_goods/boxes.png",
+          "x": -95,
+          "y": 148,
+          "w": 38,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/soap.png",
+          "x": -55,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/oil_bottles.png",
+          "x": -15,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -105,
+          "y": 112,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/tomatoes.png",
+          "x": -65,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": -25,
+          "y": 112,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_sliced.png",
+          "x": 10,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -108,
+          "y": 76,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": 22,
+          "y": 76,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_counter.png",
+          "x": -50,
+          "y": -2,
+          "w": 123
+        },
+        {
+          "img": "assets/props/ice_ukwaju.png",
+          "x": -20,
+          "y": 43,
+          "w": 9
+        },
+        {
+          "img": "assets/props/ice_ukwaju.png",
+          "x": -4,
+          "y": 43,
+          "w": 9
+        }
+      ]
+    },
+    {
+      "who": "anna",
+      "id": "gc_asante",
+      "npc": "grace",
+      "if": {
+        "buy": "yes",
+        "type": "ukwaju",
+        "who": "all"
+      },
+      "pose": {
+        "anna": null
+      },
+      "props": [
+        {
+          "img": "assets/scene/shop_goods/boxes.png",
+          "x": -95,
+          "y": 148,
+          "w": 38,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/soap.png",
+          "x": -55,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/oil_bottles.png",
+          "x": -15,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -105,
+          "y": 112,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/tomatoes.png",
+          "x": -65,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": -25,
+          "y": 112,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_sliced.png",
+          "x": 10,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -108,
+          "y": 76,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": 22,
+          "y": 76,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_counter.png",
+          "x": -50,
+          "y": -2,
+          "w": 123
+        },
+        {
+          "img": "assets/props/ice_ukwaju.png",
+          "x": -28,
+          "y": 43,
+          "w": 9
+        },
+        {
+          "img": "assets/props/ice_ukwaju.png",
+          "x": -12,
+          "y": 43,
+          "w": 9
+        },
+        {
+          "img": "assets/props/ice_ukwaju.png",
+          "x": 4,
+          "y": 43,
+          "w": 9
+        }
+      ]
+    },
+    {
+      "who": "anna",
+      "id": "gc_asante",
+      "npc": "grace",
+      "if": {
+        "buy": "yes",
+        "type": "small",
+        "who": "me"
+      },
+      "pose": {
+        "anna": null
+      },
+      "props": [
+        {
+          "img": "assets/scene/shop_goods/boxes.png",
+          "x": -95,
+          "y": 148,
+          "w": 38,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/soap.png",
+          "x": -55,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/oil_bottles.png",
+          "x": -15,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -105,
+          "y": 112,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/tomatoes.png",
+          "x": -65,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": -25,
+          "y": 112,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_sliced.png",
+          "x": 10,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -108,
+          "y": 76,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": 22,
+          "y": 76,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_counter.png",
+          "x": -50,
+          "y": -2,
+          "w": 123
+        },
+        {
+          "img": "assets/props/ice_small.png",
+          "x": -12,
+          "y": 43,
+          "w": 11
+        }
+      ]
+    },
+    {
+      "who": "anna",
+      "id": "gc_asante",
+      "npc": "grace",
+      "if": {
+        "buy": "yes",
+        "type": "small",
+        "who": "guide"
+      },
+      "pose": {
+        "anna": null
+      },
+      "props": [
+        {
+          "img": "assets/scene/shop_goods/boxes.png",
+          "x": -95,
+          "y": 148,
+          "w": 38,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/soap.png",
+          "x": -55,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/oil_bottles.png",
+          "x": -15,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -105,
+          "y": 112,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/tomatoes.png",
+          "x": -65,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": -25,
+          "y": 112,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_sliced.png",
+          "x": 10,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -108,
+          "y": 76,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": 22,
+          "y": 76,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_counter.png",
+          "x": -50,
+          "y": -2,
+          "w": 123
+        },
+        {
+          "img": "assets/props/ice_small.png",
+          "x": -20,
+          "y": 43,
+          "w": 11
+        },
+        {
+          "img": "assets/props/ice_small.png",
+          "x": -4,
+          "y": 43,
+          "w": 11
+        }
+      ]
+    },
+    {
+      "who": "anna",
+      "id": "gc_asante",
+      "npc": "grace",
+      "if": {
+        "buy": "yes",
+        "type": "small",
+        "who": "all"
+      },
+      "pose": {
+        "anna": null
+      },
+      "props": [
+        {
+          "img": "assets/scene/shop_goods/boxes.png",
+          "x": -95,
+          "y": 148,
+          "w": 38,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/soap.png",
+          "x": -55,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/oil_bottles.png",
+          "x": -15,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -105,
+          "y": 112,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/tomatoes.png",
+          "x": -65,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": -25,
+          "y": 112,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_sliced.png",
+          "x": 10,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -108,
+          "y": 76,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": 22,
+          "y": 76,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_counter.png",
+          "x": -50,
+          "y": -2,
+          "w": 123
+        },
+        {
+          "img": "assets/props/ice_small.png",
+          "x": -28,
+          "y": 43,
+          "w": 11
+        },
+        {
+          "img": "assets/props/ice_small.png",
+          "x": -12,
+          "y": 43,
+          "w": 11
+        },
+        {
+          "img": "assets/props/ice_small.png",
+          "x": 4,
+          "y": 43,
+          "w": 11
+        }
+      ]
+    },
+    {
+      "who": "anna",
+      "id": "gc_asante",
+      "npc": "grace",
+      "if": {
+        "buy": "yes",
+        "type": "big",
+        "who": "me"
+      },
+      "pose": {
+        "anna": null
+      },
+      "props": [
+        {
+          "img": "assets/scene/shop_goods/boxes.png",
+          "x": -95,
+          "y": 148,
+          "w": 38,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/soap.png",
+          "x": -55,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/oil_bottles.png",
+          "x": -15,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -105,
+          "y": 112,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/tomatoes.png",
+          "x": -65,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": -25,
+          "y": 112,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_sliced.png",
+          "x": 10,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -108,
+          "y": 76,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": 22,
+          "y": 76,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_counter.png",
+          "x": -50,
+          "y": -2,
+          "w": 123
+        },
+        {
+          "img": "assets/props/ice_big.png",
+          "x": -12,
+          "y": 43,
+          "w": 15
+        }
+      ]
+    },
+    {
+      "who": "anna",
+      "id": "gc_asante",
+      "npc": "grace",
+      "if": {
+        "buy": "yes",
+        "type": "big",
+        "who": "guide"
+      },
+      "pose": {
+        "anna": null
+      },
+      "props": [
+        {
+          "img": "assets/scene/shop_goods/boxes.png",
+          "x": -95,
+          "y": 148,
+          "w": 38,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/soap.png",
+          "x": -55,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/oil_bottles.png",
+          "x": -15,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -105,
+          "y": 112,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/tomatoes.png",
+          "x": -65,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": -25,
+          "y": 112,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_sliced.png",
+          "x": 10,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -108,
+          "y": 76,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": 22,
+          "y": 76,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_counter.png",
+          "x": -50,
+          "y": -2,
+          "w": 123
+        },
+        {
+          "img": "assets/props/ice_big.png",
+          "x": -20,
+          "y": 43,
+          "w": 15
+        },
+        {
+          "img": "assets/props/ice_big.png",
+          "x": -4,
+          "y": 43,
+          "w": 15
+        }
+      ]
+    },
+    {
+      "who": "anna",
+      "id": "gc_asante",
+      "npc": "grace",
+      "if": {
+        "buy": "yes",
+        "type": "big",
+        "who": "all"
+      },
+      "pose": {
+        "anna": null
+      },
+      "props": [
+        {
+          "img": "assets/scene/shop_goods/boxes.png",
+          "x": -95,
+          "y": 148,
+          "w": 38,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/soap.png",
+          "x": -55,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/oil_bottles.png",
+          "x": -15,
+          "y": 148,
+          "w": 30,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -105,
+          "y": 112,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/tomatoes.png",
+          "x": -65,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": -25,
+          "y": 112,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/bread_sliced.png",
+          "x": 10,
+          "y": 112,
+          "w": 32,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/flour_sack.png",
+          "x": -108,
+          "y": 76,
+          "w": 27,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_goods/water_bottles.png",
+          "x": 22,
+          "y": 76,
+          "w": 22,
+          "back": true
+        },
+        {
+          "img": "assets/scene/shop_counter.png",
+          "x": -50,
+          "y": -2,
+          "w": 123
+        },
+        {
+          "img": "assets/props/ice_big.png",
+          "x": -28,
+          "y": 43,
+          "w": 15
+        },
+        {
+          "img": "assets/props/ice_big.png",
+          "x": -12,
+          "y": 43,
+          "w": 15
+        },
+        {
+          "img": "assets/props/ice_big.png",
+          "x": 4,
+          "y": 43,
+          "w": 15
+        }
+      ]
+    },
+    {
+      "hud": "spend",
+      "amount": 500,
+      "if": {
+        "buy": "yes",
+        "type": "ukwaju",
+        "who": "me"
+      }
+    },
+    {
+      "hud": "spend",
+      "amount": 1000,
+      "if": {
+        "buy": "yes",
+        "type": "ukwaju",
+        "who": "guide"
+      }
+    },
+    {
+      "hud": "spend",
+      "amount": 1500,
+      "if": {
+        "buy": "yes",
+        "type": "ukwaju",
+        "who": "all"
+      }
+    },
+    {
+      "hud": "spend",
+      "amount": 1000,
+      "if": {
+        "buy": "yes",
+        "type": "small",
+        "who": "me"
+      }
+    },
+    {
+      "hud": "spend",
+      "amount": 2000,
+      "if": {
+        "buy": "yes",
+        "type": "small",
+        "who": "guide"
+      }
+    },
+    {
+      "hud": "spend",
+      "amount": 3000,
+      "if": {
+        "buy": "yes",
+        "type": "small",
+        "who": "all"
+      }
+    },
+    {
+      "hud": "spend",
+      "amount": 2000,
+      "if": {
+        "buy": "yes",
+        "type": "big",
+        "who": "me"
+      }
+    },
+    {
+      "hud": "spend",
+      "amount": 4000,
+      "if": {
+        "buy": "yes",
+        "type": "big",
+        "who": "guide"
+      }
+    },
+    {
+      "hud": "spend",
+      "amount": 6000,
+      "if": {
+        "buy": "yes",
+        "type": "big",
+        "who": "all"
+      }
+    },
+    {
+      "hud": "hint",
+      "target": "wallet",
+      "if": {
+        "buy": "yes"
+      }
+    },
+    {
+      "who": "you",
+      "id": "hr_asante_bibi",
+      "if": {
+        "buy": "yes"
+      }
+    },
+    {
+      "who": "anna",
+      "id": "gc_karibu_tena",
+      "npc": "grace",
+      "if": {
+        "buy": "yes"
+      },
+      "pose": {
+        "anna": null
+      },
+      "anim": "wave"
+    },
+    {
+      "who": "anna",
+      "if": {
+        "buy": "yes"
+      },
+      "note": "grammar",
+      "say": {
+        "sw": "Tazama: 500 ni mia tano, 1000 ni elfu moja, 2000 ni elfu mbili. Kwa Kiswahili namba hubadilika: aiskrimu moja, mtoto mmoja, kikombe kimoja.",
+        "en": "Look: 500 is mia tano, 1000 is elfu moja, 2000 is elfu mbili. In Swahili numbers change with the noun: aiskrimu moja, mtoto mmoja, kikombe kimoja."
+      }
+    },
+    {
+      "who": "anna",
+      "if": {
+        "buy": "yes"
+      },
+      "note": "culture",
+      "say": {
+        "sw": "Mitaani watu husema «buku» kwa 1000 na «jero» kwa 500.",
+        "en": "In the street people say «buku» for 1000 and «jero» for 500."
+      }
+    }
+  ],
+  "scenes": {
+    "shop": {
+      "bg": "assets/scene/shop.png",
+      "color": "#f7cb99",
+      "place": "shop_door"
+    }
+  }
+}
