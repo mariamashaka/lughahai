@@ -98,6 +98,15 @@
           "day": 2
         },
         {
+          "id": "village-17",
+          "ready": true,
+          "title": {
+            "sw": "Mezani",
+            "en": "At the table"
+          },
+          "day": 2
+        },
+        {
           "id": "village-11",
           "ready": true,
           "title": {
@@ -121,6 +130,15 @@
           "title": {
             "sw": "Jikoni",
             "en": "In the kitchen"
+          },
+          "day": 3
+        },
+        {
+          "id": "village-18",
+          "ready": true,
+          "title": {
+            "sw": "Nyongeza",
+            "en": "Seconds"
           },
           "day": 3
         },

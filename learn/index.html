@@ -67,6 +67,10 @@
   </style>
 <script src="sync-hook.js"></script>
 <script type="module" src="sync.js"></script>
+<script>
+  // при каждом новом входе в игру сначала спрашиваем, кто играет
+  if (!LHPlayers.picked()) location.replace('players.html?id=' + encodeURIComponent(new URLSearchParams(location.search).get('id') || 'kikurya'))
+</script>
 </head>
 <body>
 <div id="stage">

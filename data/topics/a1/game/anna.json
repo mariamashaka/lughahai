@@ -132,6 +132,13 @@
           "ctx_en": ""
         },
         {
+          "id": "hr_naomba_maji",
+          "sw": "Naomba maji, tafadhali.",
+          "en": "May I have some water, please?",
+          "ctx_sw": "Ombi la heshima.",
+          "ctx_en": "A polite, respectful request."
+        },
+        {
           "id": "gm2_kitu_kingine",
           "sw": "Unataka kitu kingine?",
           "en": "Do you want anything else?",

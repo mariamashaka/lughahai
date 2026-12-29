@@ -93,6 +93,13 @@
           "en": "I need water.",
           "ctx_sw": "",
           "ctx_en": ""
+        },
+        {
+          "id": "hr_naomba_maji",
+          "sw": "Naomba maji, tafadhali.",
+          "en": "May I have some water, please?",
+          "ctx_sw": "Ombi la heshima.",
+          "ctx_en": "A polite, respectful request."
         }
       ]
     },

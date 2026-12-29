@@ -1,0 +1,138 @@
+{
+  "id": "village-17",
+  "topic": "communication",
+  "topic_json": "data/topics/a1/vocabulary/communication.json",
+  "extra_topics": [
+    {
+      "topic": "game-anna",
+      "json": "data/topics/a1/game/anna.json"
+    },
+    {
+      "topic": "game-john",
+      "json": "data/topics/a1/game/john.json"
+    }
+  ],
+  "lead_as": 10,
+  "dialogue": [
+    {
+      "who": "anna",
+      "id": "wy6",
+      "anim": "wave",
+      "scene": "room"
+    },
+    {
+      "who": "anna",
+      "id": "gm3_karibu_chakula",
+      "pose": {
+        "hero": "sit"
+      },
+      "j": "jn_karibu_chakula",
+      "props": [
+        {
+          "img": "assets/props/plate_ugali.png",
+          "x": -5,
+          "y": 60,
+          "w": 33
+        }
+      ]
+    },
+    {
+      "who": "you",
+      "id": "gm3_hii_ni_nini"
+    },
+    {
+      "who": "anna",
+      "id": "gm3_hii_ugali",
+      "cult": [
+        "ugali"
+      ],
+      "j": "jn_hii_ugali"
+    },
+    {
+      "who": "you",
+      "id": "gm3_ni_moto"
+    },
+    {
+      "who": "anna",
+      "id": "gm3_pole_pole",
+      "j": "jn_pole_pole"
+    },
+    {
+      "who": "you",
+      "id": "gm3_ni_tamu",
+      "pose": {
+        "hero": "eat"
+      }
+    },
+    {
+      "who": "you",
+      "id": "po10",
+      "pose": {
+        "hero": null
+      },
+      "props": []
+    },
+    {
+      "who": "anna",
+      "id": "po4"
+    },
+    {
+      "hud": "eat",
+      "half": 2
+    },
+    {
+      "who": "anna",
+      "note": "grammar",
+      "say": {
+        "sw": "Hii ni nini? ni swali. Unaweza kuuliza hivyo kuhusu kila kitu unachokiona.",
+        "en": "Hii ni nini? is a question. You can ask it about anything you see."
+      }
+    },
+    {
+      "who": "anna",
+      "say": {
+        "sw": "Ili kuendelea, lazima ukariri maneno haya. Sasa tutafanya mazoezi.",
+        "en": "To go on, you need to memorise these words. Now we will practise."
+      }
+    }
+  ],
+  "practice": [
+    "gm3_karibu_chakula",
+    "gm3_hii_ni_nini",
+    "gm3_hii_ugali",
+    "gm3_ni_moto",
+    "gm3_pole_pole",
+    "gm3_ni_tamu",
+    "po10",
+    "wa3"
+  ],
+  "answer_of": {
+    "gm3_hii_ni_nini": "gm3_karibu_chakula",
+    "gm3_ni_moto": "gm3_hii_ugali"
+  },
+  "scenes": {
+    "room": {
+      "bg": "assets/scene/room.png",
+      "color": "#6b4a35",
+      "place": "anna_door",
+      "by_host": {
+        "john": "johnroom"
+      }
+    },
+    "johnroom": {
+      "bg": "assets/scene/johnroom.png",
+      "color": "#7a4a32",
+      "place": "john_door"
+    }
+  },
+  "fit_groups": [
+    [
+      "gm3_ni_moto",
+      "gm3_ni_tamu"
+    ],
+    [
+      "po11",
+      "po10"
+    ]
+  ]
+}

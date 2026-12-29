@@ -45,11 +45,16 @@
   </style>
 <script src="sync-hook.js"></script>
 <script type="module" src="sync.js"></script>
+<script>
+  // при каждом новом входе в игру сначала спрашиваем, кто играет
+  if (!LHPlayers.picked()) location.replace('players.html?id=' + encodeURIComponent(new URLSearchParams(location.search).get('id') || 'kikurya'))
+</script>
 </head>
 <body>
 <div id="bg"></div><div id="veil"></div>
 <div class="topbar">
   <a class="pill" id="backLink" href="../language.html">←</a>
+  <a class="pill" id="who" href="players.html"></a>
   <div class="switcher"><button id="btn-sw" type="button">SW</button><button id="btn-en" type="button">EN</button></div>
 </div>
 <div class="screen"><div class="plate" id="plate"></div></div>
@@ -86,6 +91,9 @@
     $('btn-sw').classList.toggle('active', lang === 'sw'); $('btn-en').classList.toggle('active', lang === 'en')
     document.documentElement.lang = lang
     const plate = $('plate'); plate.innerHTML = ''
+    let me = null; try { me = JSON.parse(localStorage.getItem('lh_profile') || 'null') } catch (e) {}
+    $('who').href = 'players.html?id=' + encodeURIComponent(langId)
+    $('who').textContent = '⇄ ' + ((me && me.name) || '')
     const h1 = document.createElement('h1'), sub = document.createElement('p'); sub.className = 'sub'
     if (!day) {
       h1.textContent = pick(sec.title); plate.appendChild(h1)

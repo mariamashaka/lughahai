@@ -20,7 +20,9 @@
     }
   },
   "dialogue": [
-    {"screens": "day1"},
+    {
+      "screens": "day1"
+    },
     {
       "who": "you",
       "id": "wa2"
@@ -116,8 +118,31 @@
     },
     {
       "who": "anna",
-      "id": "gm2_kitu_kingine",
-      "j": "jn_kitu_kingine"
+      "note": "grammar",
+      "say": {
+        "sw": "Nataka maji: unasema unachotaka. Ninahitaji maji: unasema unachohitaji.",
+        "en": "\"Nataka maji\" means \"I want water\". \"Ninahitaji maji\" means \"I need water\"."
+      }
+    },
+    {
+      "who": "anna",
+      "note": "grammar",
+      "say": {
+        "sw": "Ukitaka kuomba kwa heshima, sema hivi:",
+        "en": "To ask politely and with respect, say this:"
+      }
+    },
+    {
+      "who": "you",
+      "id": "hr_naomba_maji"
+    },
+    {
+      "who": "anna",
+      "id": "gm2_chukua",
+      "pose": {
+        "anna": "give"
+      },
+      "j": "jn_chukua"
     },
     {
       "who": "anna",
@@ -134,20 +159,21 @@
     "po4",
     "gm2_nataka_maji",
     "gm2_ninahitaji_maji",
+    "hr_naomba_maji",
     "gr8",
     "wy6"
   ],
   "answer_of": {
     "po3": "gm2_kisima_pale",
     "po11": "gm2_maji_baridi",
-    "gm2_nataka_maji": "gm2_kitu_kingine",
     "po4": "po11"
   },
   "fit_groups": [
     [
       "po3",
       "gm2_nataka_maji",
-      "gm2_ninahitaji_maji"
+      "gm2_ninahitaji_maji",
+      "hr_naomba_maji"
     ],
     [
       "po11",

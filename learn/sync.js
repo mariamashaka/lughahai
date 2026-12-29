@@ -3,7 +3,7 @@
 import { getUser, supabase } from '../js/supabase.js'
 
 const H = window.__lhSync
-const SKIP = new Set(['lh_lang', 'lh_sfx', 'lh_sync_ts', 'lh_sync_last'])
+const SKIP = new Set(['lh_lang', 'lh_sfx', 'lh_sync_ts', 'lh_sync_last', 'lh_player'])
 const isGame = k => k.startsWith('lh_') && !SKIP.has(k)
 const get = k => H.raw.get.call(localStorage, k)
 const set = (k, v) => H.raw.set.call(localStorage, k, v)

@@ -43,45 +43,12 @@
     },
     {
       "who": "anna",
-      "id": "gm3_nawa_mikono",
-      "pose": {
-        "anna": "give"
-      },
-      "props": [
-        {
-          "img": "assets/props/basin_jug.png",
-          "x": 0,
-          "y": 58,
-          "w": 42
-        }
-      ],
-      "j": "jn_nawa_mikono"
-    },
-    {
-      "who": "you",
-      "id": "po11",
-      "pose": {
-        "hero": "wash"
-      }
-    },
-    {
-      "who": "anna",
-      "id": "po4"
-    },
-    {
-      "who": "anna",
       "id": "gm3_chakula_tayari",
       "pose": {
-        "hero": "sit",
-        "anna": null
+        "hero": "sit"
       },
       "props": [],
       "j": "jn_chakula_tayari"
-    },
-    {
-      "who": "anna",
-      "id": "gm3_bibi_amepika",
-      "j": "jn_bibi_amepika"
     },
     {
       "who": "anna",
@@ -108,88 +75,11 @@
       }
     },
     {
-      "who": "anna",
-      "id": "gm3_sawa",
-      "props": [
-        {
-          "img": "assets/props/plate_ugali.png",
-          "x": -5,
-          "y": 60,
-          "w": 33,
-          "if": {
-            "food": "ugali"
-          }
-        },
-        {
-          "img": "assets/props/plate_rice.png",
-          "x": -5,
-          "y": 60,
-          "w": 33,
-          "if": {
-            "food": "wali"
-          }
-        }
-      ],
-      "pose": {
-        "anna": "give"
-      },
-      "j": "jn_sawa"
-    },
-    {
-      "who": "anna",
-      "id": "gm3_karibu_chakula",
-      "pose": {
-        "anna": null
-      },
-      "j": "jn_karibu_chakula"
-    },
-    {
       "who": "you",
-      "id": "gm3_hii_ni_nini"
-    },
-    {
-      "who": "anna",
-      "id": "gm3_hii_ugali",
-      "if": {
-        "food": "ugali"
-      },
-      "cult": [
-        "ugali"
-      ],
-      "j": "jn_hii_ugali"
-    },
-    {
-      "who": "anna",
-      "id": "gm3_hii_wali",
-      "if": {
-        "food": "wali"
-      },
-      "j": "jn_hii_wali"
-    },
-    {
-      "who": "you",
-      "id": "gm3_ni_moto"
-    },
-    {
-      "who": "anna",
-      "id": "gm3_pole_pole",
-      "j": "jn_pole_pole"
-    },
-    {
-      "who": "you",
-      "id": "gm3_ni_tamu",
+      "id": "po11",
       "pose": {
         "hero": "eat"
-      }
-    },
-    {
-      "who": "anna",
-      "id": "gm3_kula_kula",
-      "j": "jn_kula_kula"
-    },
-    {
-      "who": "you",
-      "id": "po3",
+      },
       "props": [
         {
           "img": "assets/props/plate_ugali.png",
@@ -208,72 +98,8 @@
           "if": {
             "food": "wali"
           }
-        },
-        {
-          "img": "assets/props/cup.png",
-          "x": 11,
-          "y": 60,
-          "w": 13
         }
       ]
-    },
-    {
-      "who": "anna",
-      "id": "gm2_chukua",
-      "j": "jn_chukua"
-    },
-    {
-      "who": "you",
-      "id": "po11"
-    },
-    {
-      "who": "anna",
-      "id": "po4"
-    },
-    {
-      "who": "anna",
-      "id": "gm3_unataka_tena",
-      "j": "jn_unataka_tena"
-    },
-    {
-      "who": "you",
-      "choice": {
-        "key": "more",
-        "options": [
-          {
-            "value": "tena",
-            "id": "gm3_nataka_tena"
-          },
-          {
-            "value": "shiba",
-            "id": "gm3_nimeshiba"
-          }
-        ]
-      }
-    },
-    {
-      "who": "anna",
-      "id": "gm2_chukua",
-      "if": {
-        "more": "tena"
-      },
-      "j": "jn_chukua"
-    },
-    {
-      "who": "anna",
-      "id": "gm3_sawa",
-      "if": {
-        "more": "shiba"
-      },
-      "j": "jn_sawa"
-    },
-    {
-      "who": "you",
-      "id": "po10",
-      "pose": {
-        "hero": null
-      },
-      "props": []
     },
     {
       "who": "anna",
@@ -289,14 +115,6 @@
     },
     {
       "who": "anna",
-      "note": "grammar",
-      "say": {
-        "sw": "Hii ni nini? ni swali. Unaweza kuuliza hivyo kuhusu kila kitu unachokiona.",
-        "en": "Hii ni nini? is a question. You can ask it about anything you see."
-      }
-    },
-    {
-      "who": "anna",
       "say": {
         "sw": "Ili kuendelea, lazima ukariri maneno haya. Sasa tutafanya mazoezi.",
         "en": "To go on, you need to memorise these words. Now we will practise."
@@ -305,20 +123,16 @@
   ],
   "practice": [
     "wa3",
-    "gm3_nawa_mikono",
-    "gm3_hii_ni_nini",
-    "gm3_ni_moto",
-    "gm3_ni_tamu",
-    "po10",
-    "po3",
+    "gm3_karibu_ndani",
+    "gm3_karibu_kiti",
+    "gm3_ugali_au_wali",
+    "gm3_nataka_ugali",
+    "gm3_chakula_tayari",
     "po11",
     "wa2"
   ],
   "answer_of": {
-    "po11": "gm3_nawa_mikono",
-    "gm3_hii_ni_nini": "gm3_karibu_chakula",
-    "gm3_ni_moto": "gm3_hii_ugali",
-    "po10": "gm3_unataka_tena"
+    "gm3_nataka_ugali": "gm3_ugali_au_wali"
   },
   "scenes": {
     "room": {
@@ -337,17 +151,8 @@
   },
   "fit_groups": [
     [
-      "gm3_ni_moto",
-      "gm3_ni_tamu"
-    ],
-    [
       "po11",
       "po10"
-    ],
-    [
-      "po3",
-      "gm2_nataka_maji",
-      "gm2_ninahitaji_maji"
     ]
   ]
 }

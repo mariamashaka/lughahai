@@ -946,7 +946,7 @@
       // ?fresh=1: начать здоровье и кошелёк заново (для проверки)
       if (params.get('fresh') === '1') {
         LHHud.reset()
-        Object.keys(localStorage).filter(k => k.indexOf('lh_hudcmd_') === 0 && k.endsWith('_' + langId) || k === 'lh_hungerseen_' + langId).forEach(k => localStorage.removeItem(k))
+        LHPlayers.keys().filter(k => k.indexOf('lh_hudcmd_') === 0 && k.endsWith('_' + langId) || k === 'lh_hungerseen_' + langId).forEach(k => localStorage.removeItem(k))
         const q = new URLSearchParams(location.search); q.delete('fresh'); history.replaceState(null, '', location.pathname + '?' + q)
       }
       syncHudRow(); window.addEventListener('lhhud:change', syncHudRow); document.addEventListener('lhhud:change', syncHudRow)
@@ -1543,7 +1543,7 @@
       const lj = await (await fetch('../data/lessons/' + encodeURIComponent(LESSON_ID) + '.json')).json()
       LESSON = lj.dialogue || []; PRACTICE = lj.practice || []; ANSWER_OF = lj.answer_of || {}; FIT_GROUPS = lj.fit_groups || []
       TOPIC = lj.topic; TOPIC_JSON = '../' + lj.topic_json; EXTRA_TOPICS = lj.extra_topics || []; DISTRACTORS = lj.distractors || ''; SCENES = lj.scenes || {}
-      BOUND = !!lj.bound; await loadLead(parseInt((LESSON_ID.match(/(\d+)$/) || [])[1] || '1', 10)); applyRoles()
+      BOUND = !!lj.bound; await loadLead(lj.lead_as || parseInt((LESSON_ID.match(/(\d+)$/) || [])[1] || '1', 10)); applyRoles()
       SIDE_TITLE = lj.title || null
       REVIEW = lj.review || null; WRITE_IDS = new Set(lj.write || []); STEPS = lj.steps || {}
       if (REVIEW) await buildReview(REVIEW)

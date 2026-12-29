@@ -1,0 +1,169 @@
+{
+  "id": "village-18",
+  "topic": "communication",
+  "topic_json": "data/topics/a1/vocabulary/communication.json",
+  "extra_topics": [
+    {
+      "topic": "game-anna",
+      "json": "data/topics/a1/game/anna.json"
+    },
+    {
+      "topic": "game-john",
+      "json": "data/topics/a1/game/john.json"
+    }
+  ],
+  "lead_as": 13,
+  "dialogue": [
+    {
+      "who": "anna",
+      "id": "gm3_bibi_amepika",
+      "j": "jn_bibi_amepika",
+      "scene": "room"
+    },
+    {
+      "who": "anna",
+      "id": "gm3_kula_kula",
+      "j": "jn_kula_kula",
+      "pose": {
+        "hero": "eat"
+      },
+      "props": [
+        {
+          "img": "assets/props/plate_ugali.png",
+          "x": -5,
+          "y": 60,
+          "w": 33
+        }
+      ]
+    },
+    {
+      "who": "anna",
+      "id": "gm3_unataka_tena",
+      "j": "jn_unataka_tena"
+    },
+    {
+      "who": "you",
+      "choice": {
+        "key": "more",
+        "options": [
+          {
+            "value": "tena",
+            "id": "gm3_nataka_tena"
+          },
+          {
+            "value": "shiba",
+            "id": "gm3_nimeshiba"
+          }
+        ]
+      }
+    },
+    {
+      "who": "anna",
+      "id": "gm2_chukua",
+      "if": {
+        "more": "tena"
+      },
+      "j": "jn_chukua"
+    },
+    {
+      "who": "anna",
+      "id": "gm3_sawa",
+      "if": {
+        "more": "shiba"
+      },
+      "j": "jn_sawa"
+    },
+    {
+      "who": "anna",
+      "id": "gm2_kitu_kingine",
+      "j": "jn_kitu_kingine"
+    },
+    {
+      "who": "you",
+      "id": "po3"
+    },
+    {
+      "who": "anna",
+      "id": "gm2_chukua",
+      "j": "jn_chukua",
+      "pose": {
+        "anna": "give"
+      },
+      "props": [
+        {
+          "img": "assets/props/cup.png",
+          "x": 11,
+          "y": 60,
+          "w": 13
+        }
+      ]
+    },
+    {
+      "who": "you",
+      "id": "po11",
+      "pose": {
+        "anna": null,
+        "hero": "drink"
+      }
+    },
+    {
+      "who": "anna",
+      "id": "po4",
+      "pose": {
+        "hero": null
+      },
+      "props": []
+    },
+    {
+      "who": "anna",
+      "say": {
+        "sw": "Ili kuendelea, lazima ukariri maneno haya. Sasa tutafanya mazoezi.",
+        "en": "To go on, you need to memorise these words. Now we will practise."
+      }
+    }
+  ],
+  "practice": [
+    "gm3_bibi_amepika",
+    "gm3_kula_kula",
+    "gm3_unataka_tena",
+    "gm3_nataka_tena",
+    "gm3_nimeshiba",
+    "gm2_kitu_kingine",
+    "po3",
+    "po11"
+  ],
+  "answer_of": {
+    "gm3_nataka_tena": "gm3_unataka_tena",
+    "po3": "gm2_kitu_kingine"
+  },
+  "scenes": {
+    "room": {
+      "bg": "assets/scene/room.png",
+      "color": "#6b4a35",
+      "place": "anna_door",
+      "by_host": {
+        "john": "johnroom"
+      }
+    },
+    "johnroom": {
+      "bg": "assets/scene/johnroom.png",
+      "color": "#7a4a32",
+      "place": "john_door"
+    }
+  },
+  "fit_groups": [
+    [
+      "gm3_nataka_tena",
+      "gm3_nimeshiba"
+    ],
+    [
+      "po3",
+      "gm2_nataka_maji",
+      "hr_naomba_maji"
+    ],
+    [
+      "po11",
+      "po10"
+    ]
+  ]
+}
