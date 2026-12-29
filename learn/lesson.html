@@ -378,7 +378,11 @@
     // у каждого персонажа свой голос (anna, john, mzee, grace…): реплики запрашиваются по роли того, кто говорит
     const roleOf = l => (l.npc && l.npc !== 'lead') ? l.npc : 'anna'
     const roles = [...new Set(LESSON.filter(l => l.who === 'anna' && l.id).map(roleOf))]
-    const [rn, ry, rp] = await Promise.all([
+    // голос ученика: свои темы записи для героини и героя (game-hero-f / game-hero-m)
+    const heroRole = 'hero_' + heroGender()
+    const heroIds = [...new Set([...ids('you'), ...choiceIds, ...poolIds])]
+    const [rh, rn, ry, rp] = await Promise.all([
+      resolvePhrases(langId, 'game-hero-' + heroGender(), heroIds, heroRole),
       Promise.all(roles.map(n => resolveMany(idsBy(l => roleOf(l) === n), n))).then(a => a.flat()),
       resolveMany([...new Set([...ids('you'), ...choiceIds])], null),
       resolveMany(poolIds, null)
@@ -387,6 +391,8 @@
     rp.forEach(r => rows['pool|' + r.phrase_id] = r)
     rn.forEach(r => rows['anna|' + r.phrase_id] = r)
     ry.forEach(r => rows['you|' + r.phrase_id] = r)
+    // запись героя/героини заменяет общую, если в ней есть звук или общей записи нет
+    rh.forEach(r => ['you|', 'pool|'].forEach(k => { if (r.audio_url || !rows[k + r.phrase_id]) rows[k + r.phrase_id] = r }))
   }
 
   // ---------- сцена ----------

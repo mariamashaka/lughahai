@@ -1,0 +1,509 @@
+{
+  "id": "game-hero-m",
+  "type": "game",
+  "level": "A1",
+  "order": 106,
+  "payment_tzs": 0,
+  "name": {
+    "sw": "Maneno ya shujaa mwanamume katika mchezo",
+    "en": "The male hero's game phrases",
+    "ru": "Фразы героя-мужчины в игре"
+  },
+  "description": {
+    "sw": "Maneno ambayo mwanafunzi (shujaa mwanamume) anasema katika mchezo. Yarekodiwe na msemaji mwanamume.",
+    "en": "Phrases the male hero says in the game. To be recorded by a male speaker."
+  },
+  "scale": "Tanzania",
+  "blocks": [
+    {
+      "id": "village_1",
+      "label": {
+        "sw": "Siku ya 1: Kutana na Anna",
+        "en": "Day 1: Meet Anna"
+      },
+      "phrases": [
+        {
+          "id": "gr1",
+          "sw": "Habari za asubuhi!",
+          "en": "Good morning!",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "in4",
+          "sw": "Nzuri, asante.",
+          "en": "Fine, thank you.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "in3",
+          "sw": "Habari yako?",
+          "en": "How are you?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "in6",
+          "sw": "Naitwa John.",
+          "en": "My name is John.",
+          "ctx_sw": "Sema jina lako mwenyewe.",
+          "ctx_en": "Say your own name."
+        }
+      ]
+    },
+    {
+      "id": "village_2",
+      "label": {
+        "sw": "Siku ya 1: Nina kiu",
+        "en": "Day 1: I'm thirsty"
+      },
+      "phrases": [
+        {
+          "id": "wa2",
+          "sw": "Nina kiu.",
+          "en": "I am thirsty.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "po3",
+          "sw": "Nipe maji, tafadhali",
+          "en": "Give me some water, please",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "po11",
+          "sw": "Asante sana!",
+          "en": "Thank you very much!",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "gm2_nataka_maji",
+          "sw": "Nataka maji.",
+          "en": "I want water.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "gm2_ninahitaji_maji",
+          "sw": "Ninahitaji maji.",
+          "en": "I need water.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "village_3",
+      "label": {
+        "sw": "Siku ya 1: Nina njaa!",
+        "en": "Day 1: I'm hungry!"
+      },
+      "phrases": [
+        {
+          "id": "wa3",
+          "sw": "Nina njaa.",
+          "en": "I am hungry.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "gm3_nataka_ugali",
+          "sw": "Nataka ugali.",
+          "en": "I want ugali.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "gm3_nataka_wali",
+          "sw": "Nataka wali.",
+          "en": "I want rice.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "gm3_hii_ni_nini",
+          "sw": "Hii ni nini?",
+          "en": "What is this?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "gm3_ni_moto",
+          "sw": "Ni moto!",
+          "en": "It's hot!",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "gm3_ni_tamu",
+          "sw": "Ni tamu!",
+          "en": "It's tasty!",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "gm3_nataka_tena",
+          "sw": "Nataka tena.",
+          "en": "I want more.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "gm3_nimeshiba",
+          "sw": "Nimeshiba.",
+          "en": "I'm full.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "po10",
+          "sw": "Asante kwa chakula.",
+          "en": "Thank you for the food.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "village_4",
+      "label": {
+        "sw": "Siku ya 1: Nataka kuoga",
+        "en": "Day 1: I want to take a bath"
+      },
+      "phrases": [
+        {
+          "id": "gm4_nataka_kuoga",
+          "sw": "Nataka kuoga.",
+          "en": "I want to take a bath.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "gm4_bafu_wapi",
+          "sw": "Bafu iko wapi?",
+          "en": "Where is the bathroom?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "gm4_maji_moto",
+          "sw": "Maji ya moto.",
+          "en": "Hot water.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "gm4_maji_baridi",
+          "sw": "Maji ya baridi.",
+          "en": "Cold water.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "gm4_nipe_sabuni",
+          "sw": "Nipe sabuni, tafadhali.",
+          "en": "Give me soap, please.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "gm4_nipe_taulo",
+          "sw": "Nipe taulo, tafadhali.",
+          "en": "Give me a towel, please.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "gm4_nimemaliza",
+          "sw": "Nimemaliza.",
+          "en": "I'm finished.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "village_5",
+      "label": {
+        "sw": "Siku ya 1: Choo kiko wapi?",
+        "en": "Day 1: Where is the toilet?"
+      },
+      "phrases": [
+        {
+          "id": "gm5_nataka_chooni",
+          "sw": "Nataka kwenda chooni.",
+          "en": "I need to go to the toilet.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "wy2",
+          "sw": "Choo kiko wapi?",
+          "en": "Where is the toilet?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "gm5_maji_kunawa",
+          "sw": "Nipe maji ya kunawa, tafadhali.",
+          "en": "Give me water to wash my hands, please.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "village_6",
+      "label": {
+        "sw": "Siku ya 1: Nitalala wapi leo?",
+        "en": "Day 1: Where will I sleep today?"
+      },
+      "phrases": [
+        {
+          "id": "gm6_nina_usingizi",
+          "sw": "Nina usingizi.",
+          "en": "I'm sleepy.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "fw6",
+          "sw": "Usiku mwema!",
+          "en": "Good night!",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "gm6_nawe_pia",
+          "sw": "Nawe pia.",
+          "en": "You too.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "village_8",
+      "label": {
+        "sw": "Siku ya 2: Mzee",
+        "en": "Day 2: The elder"
+      },
+      "phrases": [
+        {
+          "id": "in1",
+          "sw": "Shikamoo!",
+          "en": "Greetings, respected one!",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "village_9",
+      "label": {
+        "sw": "Siku ya 2: Unakaa nasi",
+        "en": "Day 2: You stay with us"
+      },
+      "phrases": [
+        {
+          "id": "hr_ninakaa_hapa",
+          "sw": "Ninakaa hapa.",
+          "en": "I am staying here.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "hr_kwaheri",
+          "sw": "Kwaheri.",
+          "en": "Goodbye.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "village_10",
+      "label": {
+        "sw": "Siku ya 2: Mkate",
+        "en": "Day 2: Bread"
+      },
+      "phrases": [
+        {
+          "id": "hr_shikamoo_bibi",
+          "sw": "Shikamoo, Bibi!",
+          "en": "Shikamoo, Grandmother!",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "hr_nipe_mkate",
+          "sw": "Nipe mkate, tafadhali.",
+          "en": "Give me bread, please.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "hr_mbili",
+          "sw": "Mbili.",
+          "en": "Two.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "hr_hii_hapa",
+          "sw": "Hii hapa.",
+          "en": "Here you are.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "hr_asante_bibi",
+          "sw": "Asante, Bibi.",
+          "en": "Thank you, Grandmother.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "village_11",
+      "label": {
+        "sw": "Siku ya 3: Nguo zetu",
+        "en": "Day 3: Our clothes"
+      },
+      "phrases": [
+        {
+          "id": "d3_ni_yangu",
+          "sw": "Ni yangu.",
+          "en": "It's mine.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "d3_ni_yako",
+          "sw": "Ni yako?",
+          "en": "Is it yours?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "village_12",
+      "label": {
+        "sw": "Siku ya 3: Kikombe",
+        "en": "Day 3: The cup"
+      },
+      "phrases": [
+        {
+          "id": "hr_ni_cha_daniel",
+          "sw": "Ni cha Daniel?",
+          "en": "Is it Daniel's?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "hr_hakuna_kikombe_changu",
+          "sw": "Hakuna kikombe changu.",
+          "en": "I don't have a cup.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "d3_kikombe_changu",
+          "sw": "Hiki ni kikombe changu.",
+          "en": "This is my cup.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "village_13",
+      "label": {
+        "sw": "Siku ya 3: Jikoni",
+        "en": "Day 3: In the kitchen"
+      },
+      "phrases": [
+        {
+          "id": "gm3_sawa",
+          "sw": "Sawa!",
+          "en": "OK!",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "village_14",
+      "label": {
+        "sw": "Siku ya 4: Matembezi",
+        "en": "Day 4: A walk"
+      },
+      "phrases": [
+        {
+          "id": "hr_sawa_twende",
+          "sw": "Sawa, twende.",
+          "en": "OK, let's go.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "hr_naona",
+          "sw": "Naona.",
+          "en": "I see.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "hr_njia_wapi",
+          "sw": "Njia inaenda wapi?",
+          "en": "Where does the path go?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "hr_nzuri",
+          "sw": "Nzuri!",
+          "en": "Nice!",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "village_15",
+      "label": {
+        "sw": "Siku ya 4: Duka na hospitali",
+        "en": "Day 4: The shop and the hospital"
+      },
+      "phrases": [
+        {
+          "id": "hr_duka_wapi",
+          "sw": "Duka liko wapi?",
+          "en": "Where is the shop?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "hr_hosp_wapi",
+          "sw": "Hospitali iko wapi?",
+          "en": "Where is the hospital?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "hr_ndiyo_naona_duka",
+          "sw": "Ndiyo, naona duka.",
+          "en": "Yes, I see the shop.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    }
+  ]
+}
