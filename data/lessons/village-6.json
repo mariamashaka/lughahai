@@ -92,14 +92,7 @@
       "who": "you",
       "id": "gm6_nawe_pia"
     },
-    {
-      "who": "anna",
-      "note": "grammar",
-      "say": {
-        "sw": "Tazama: Nina kiu, Nina njaa, Nina usingizi. Kila mara huanza na Nina. Hivi ndivyo unavyosema unavyohisi.",
-        "en": "Look: Nina kiu, Nina njaa, Nina usingizi. Every time it starts with Nina. This is how you say how you feel."
-      }
-    },
+    {"who": "anna", "note": "grammar", "topic": "feel", "ex": ["wa2", "wa3", "gm6_nina_usingizi"]},
     {
       "who": "anna",
       "say": {

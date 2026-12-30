@@ -158,14 +158,7 @@
       "props": [],
       "j": "jn_ni_yangu"
     },
-    {
-      "who": "anna",
-      "say": {
-        "sw": "Tazama: yangu ni kitu changu mimi. Yako ni kitu chako wewe.",
-        "en": "Look: yangu means mine. Yako means yours."
-      },
-      "note": "grammar"
-    }
+    {"who": "anna", "note": "grammar", "topic": "my_your", "ex": ["d3_tisheti_yangu", "d3_tisheti_yako"]}
   ],
   "answer_of": {
     "d3_ni_yangu": "d3_ni_yako"

@@ -105,14 +105,7 @@
       "who": "anna",
       "id": "po4"
     },
-    {
-      "who": "anna",
-      "note": "grammar",
-      "say": {
-        "sw": "Tazama: Nina kiu, Nina njaa. Maneno yote mawili huanza na Nina. Unaweza kusema Nina na kitu kingine pia.",
-        "en": "Look: Nina kiu, Nina njaa. Both start with Nina (\"I have\"). You can say Nina and other things too."
-      }
-    },
+    {"who": "anna", "note": "grammar", "topic": "have", "ex": ["wa2", "wa3"]},
     {
       "who": "anna",
       "say": {

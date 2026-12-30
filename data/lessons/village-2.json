@@ -116,14 +116,7 @@
       "who": "you",
       "id": "gm2_ninahitaji_maji"
     },
-    {
-      "who": "anna",
-      "note": "grammar",
-      "say": {
-        "sw": "Nataka maji: unasema unachotaka. Ninahitaji maji: unasema unachohitaji.",
-        "en": "\"Nataka maji\" means \"I want water\". \"Ninahitaji maji\" means \"I need water\"."
-      }
-    },
+    {"who": "anna", "note": "grammar", "topic": "want_need", "ex": ["gm2_nataka_maji", "gm2_ninahitaji_maji"]},
     {
       "who": "anna",
       "note": "grammar",

@@ -80,14 +80,7 @@
       "hud": "eat",
       "half": 2
     },
-    {
-      "who": "anna",
-      "note": "grammar",
-      "say": {
-        "sw": "Hii ni nini? ni swali. Unaweza kuuliza hivyo kuhusu kila kitu unachokiona.",
-        "en": "Hii ni nini? is a question. You can ask it about anything you see."
-      }
-    },
+    {"who": "anna", "note": "grammar", "topic": "question", "ex": ["gm3_hii_ni_nini", "gm3_hii_ugali"]},
     {
       "who": "anna",
       "say": {

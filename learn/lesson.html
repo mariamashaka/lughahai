@@ -92,6 +92,7 @@
     #bubble.note { --bg:rgba(240,229,208,.93); color:#2C2A24; }
     #bubble.note #who { opacity:.75; color:#6B4A2F; font-weight:700; }
     #bubble.note #main, #bubble.note #gloss, #bubble.note #priv { color:#2C2A24; }
+    #bubble.note #main { white-space:pre-line; }
     #bubble.note #portrait { background:rgba(44,42,36,.08); }
     #bubble.you { left:auto; right:12px; flex-direction:row-reverse; }
     #bubble.you::after { left:auto; right:32px; clip-path:polygon(0 0,100% 0,100% 100%); }
@@ -376,7 +377,7 @@
     // twin: копия фразы в игровой теме (чтобы у персонажа был свой список для записи), в обманки не берём
     const cand = [...(DISTRACTORS === 'main' ? [] : extraIds), ...Object.keys(texts).filter(i => !/^mq/.test(i) && !(DISTRACTORS === 'main' && topicOf[i] !== TOPIC))].filter(i => !texts[i].twin)
     EXTRA = [...new Set(cand)].filter(i => !PRACTICE.includes(i)).slice(0, 14)
-    const poolIds = [...new Set([...PRACTICE, ...EXTRA, ...Object.values(ANSWER_OF)])]
+    const poolIds = [...new Set([...PRACTICE, ...EXTRA, ...Object.values(ANSWER_OF), ...LESSON.flatMap(l => l.ex || [])])]
     // у каждого персонажа свой голос (anna, john, mzee, grace…): реплики запрашиваются по роли того, кто говорит
     const roleOf = l => (l.npc && l.npc !== 'lead') ? l.npc : 'anna'
     const roles = [...new Set(LESSON.filter(l => l.who === 'anna' && l.id).map(roleOf))]
@@ -846,6 +847,7 @@
   // ---------- реплики ----------
   function currentText(line) {
     const L = i18n[lang]
+    if (line.topic) return { main: grammarText(line), gloss: '', audio: null, recorded: false }
     if (line.say) return { main: line.say[lang], gloss: '', audio: null, recorded: false }
     const row = rows[line.who + '|' + line.id]
     const tx = texts[line.id] || { sw: line.id, en: line.id }
@@ -1004,7 +1006,25 @@
   }
   // ---------- ветки (выбор ученика) ----------
   const choicesKey = () => 'lh_choices_' + LESSON_ID + '_' + langId
+  // ---------- карточки грамматики: статья о языке из базы, а если её нет, общий шаблон из записанных фраз ----------
+  let ARTICLES = {}
+  async function loadArticles() {
+    try {
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 6000)
+      const res = await fetch(SB_URL + '/rest/v1/reference_notes?section_id=eq.game&language_id=eq.' + encodeURIComponent(langId) + '&select=card_code,body_sw,body_en,body_ru', { signal: ctl.signal, headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY } })
+      clearTimeout(timer)
+      if (res.ok) (await res.json()).forEach(r => ARTICLES[r.card_code] = r)
+    } catch (e) {}
+  }
+  function grammarText(line) {
+    const a = ARTICLES[line.topic], body = a && (a['body_' + lang] || a.body_sw || a.body_en)
+    if (body) return body
+    const list = (line.ex || []).map(id => { const r = rows['pool|' + id] || rows['you|' + id] || rows['anna|' + id], t = texts[id]; return r && r.text_value && t ? r.text_value + ' : ' + t[lang] : '' })
+    if (list.length < 2 || list.some(x => !x)) return ''       // не все фразы записаны: карточки нет
+    return (lang === 'sw' ? 'Linganisha:' : 'Compare:') + '\n' + list.join('\n')
+  }
   function visible(line) {
+    if (line.topic && !grammarText(line)) return false
     if (line.gender && P && P.gender && line.gender !== P.gender) return false
     if (!line.if) return true
     return Object.entries(line.if).every(([k, v]) => (CHOICES[k] !== undefined ? CHOICES[k] : CHOICE_DEFAULT[k]) === v)
@@ -1555,7 +1575,7 @@
     try { if (LESSON_ID === 'village-1') for (const [o, n] of [['lh_lesson1_' + langId, progressKey()], ['lh_practice1_' + langId, practiceKey()]]) { const v = localStorage.getItem(o); if (v !== null && localStorage.getItem(n) === null) localStorage.setItem(n, v); localStorage.removeItem(o) } } catch (e) {}
     hungerCheck()
     renderStatic()                        // сразу показываем первую реплику на SW/EN, пока грузится база
-    await loadAll()
+    await Promise.all([loadAll(), loadArticles()])
     const saved = parseInt(localStorage.getItem(progressKey()) || '0', 10)
     idx = REPLAY || isNaN(saved) || saved >= LESSON.length ? 0 : saved
     loadStreak()

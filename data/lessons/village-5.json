@@ -78,14 +78,7 @@
       },
       "j": "jn_vizuri"
     },
-    {
-      "who": "anna",
-      "note": "grammar",
-      "say": {
-        "sw": "Tazama: Nataka kwenda chooni — tena Nataka! Na Choo kiko wapi? ni kama Bafu iko wapi?: unauliza kitu kiko wapi.",
-        "en": "Look: Nataka kwenda chooni: Nataka again! And Choo kiko wapi? works like Bafu iko wapi?: you ask where something is."
-      }
-    },
+    {"who": "anna", "note": "grammar", "topic": "want_toilet", "ex": ["gm5_nataka_chooni", "gm4_nataka_kuoga"]},
     {
       "who": "anna",
       "say": {

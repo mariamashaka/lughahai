@@ -193,14 +193,7 @@
       "who": "you",
       "id": "hr_asante_bibi"
     },
-    {
-      "who": "anna",
-      "say": {
-        "sw": "Tazama: changu (yangu), chako (yako), chake (yake). Kwa kikombe tunasema: kikombe changu.",
-        "en": "Look: changu (my), chako (your), chake (his or her). For a cup we say: kikombe changu."
-      },
-      "note": "grammar"
-    }
+    {"who": "anna", "note": "grammar", "topic": "my_cup", "ex": ["d3_kikombe_changu", "d3_kikombe_chako", "d3_kikombe_chake"]}
   ],
   "answer_of": {
     "d3_kikombe_changu": "d3_kikombe_chako"

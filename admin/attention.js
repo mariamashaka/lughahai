@@ -2,33 +2,55 @@
 import { start, supabase, esc, lang } from '../js/admin-live.js'
 import { fetchAll } from '../moderator/mod.js'
 
-const KINDS = ['ask', 'check', 'record']
+const KINDS = ['ask', 'check', 'record', 'grammar']
 let kind = new URLSearchParams(location.search).get('kind')
 if (!KINDS.includes(kind)) kind = 'ask'
 let showDone = false
 
 const T = {
-  sw: { title:'Inahitaji kushughulikiwa', ask:'Uliza mzungumzaji', check:'Kagua maandishi', record:'Rekodi Mogabiri', done:'Imekamilika', undo:'Rudisha', show:'Onyesha zilizokamilika', empty:'Hakuna kitu.' },
-  en: { title:'Needs attention', ask:'Ask a speaker', check:'Check the spelling', record:'Record in Mogabiri', done:'Done', undo:'Undo', show:'Show finished', empty:'Nothing here.' },
-  ru: { title:'Требует внимания', ask:'Спросить носителя', check:'Проверить написание', record:'Записать в Могабири', done:'Сделано', undo:'Вернуть', show:'Показать сделанное', empty:'Здесь пусто.' }
+  sw: { title:'Inahitaji kushughulikiwa', ask:'Uliza mzungumzaji', check:'Kagua maandishi', record:'Rekodi Mogabiri', grammar:'Sarufi ya mchezo', save:'Hifadhi', saved:'Imehifadhiwa', done:'Imekamilika', undo:'Rudisha', show:'Onyesha zilizokamilika', empty:'Hakuna kitu.' },
+  en: { title:'Needs attention', ask:'Ask a speaker', check:'Check the spelling', record:'Record in Mogabiri', grammar:'Game grammar', save:'Save', saved:'Saved', done:'Done', undo:'Undo', show:'Show finished', empty:'Nothing here.' },
+  ru: { title:'Требует внимания', ask:'Спросить носителя', check:'Проверить написание', record:'Записать в Могабири', grammar:'Грамматика игры', save:'Сохранить', saved:'Сохранено', done:'Сделано', undo:'Вернуть', show:'Показать сделанное', empty:'Здесь пусто.' }
 }
 
-const load = () => fetchAll(() => supabase.from('proverb_flags')
-  .select('id, kind, note, done, proverbs(id, book_id, chapter, num, page, text_local)').order('id'))
+const load = async () => {
+  const [flags, notes] = await Promise.all([
+    fetchAll(() => supabase.from('proverb_flags').select('id, kind, note, done, proverbs(id, book_id, chapter, num, page, text_local)').order('id')),
+    fetchAll(() => supabase.from('reference_notes').select('id, language_id, card_code, body_sw, body_en, body_ru, checked').eq('section_id', 'game').order('id'))
+  ])
+  return [...flags, ...notes.map(n => ({ ...n, kind: 'grammar', done: n.checked }))]
+}
 
 start('attention', load, (flags, app) => {
   const t = T[lang]
   document.getElementById('title').textContent = t.title
   const list = flags.filter(f => f.kind === kind && (showDone || !f.done))
-    .sort((a, b) => a.done - b.done || a.proverbs.chapter - b.proverbs.chapter || a.proverbs.num - b.proverbs.num)
+    .sort((a, b) => a.done - b.done || (a.proverbs && b.proverbs ? a.proverbs.chapter - b.proverbs.chapter || a.proverbs.num - b.proverbs.num : 0))
   app.innerHTML = `<div class="live-cards">${KINDS.map(k => `<a class="live-card${flags.some(f => f.kind === k && !f.done) ? ' todo' : ''}" href="?kind=${k}" style="${k === kind ? 'border:2px solid var(--terracotta)' : ''}"><b>${flags.filter(f => f.kind === k && !f.done).length}</b>${t[k]}</a>`).join('')}</div>
     <p style="margin:var(--space-md) 0"><label><input type="checkbox" id="showDone" ${showDone ? 'checked' : ''}> ${t.show}</label></p>
-    ${list.map(f => { const p = f.proverbs; return `<div class="live-box" style="${f.done ? 'opacity:.6' : ''}">
+    ${list.map(f => { if (f.kind === 'grammar') return `<div class="live-box" data-note="${f.id}" style="${f.done ? 'opacity:.6' : ''}">
+      <p><b>${esc(f.language_id)}</b> <span class="live-soft">${esc(f.card_code)}</span></p>
+      ${['sw', 'en', 'ru'].map(l => `<p style="margin:8px 0"><span class="live-soft">${l.toUpperCase()}</span><textarea data-l="${l}" rows="3" style="width:100%">${esc(f['body_' + l] || '')}</textarea></p>`).join('')}
+      <button type="button" class="btn btn--secondary btn--sm" data-save="${f.id}">${t.save}</button>
+      <button type="button" class="btn btn--secondary btn--sm" data-ok="${f.id}">${f.done ? t.undo : t.done}</button></div>`
+      const p = f.proverbs; return `<div class="live-box" style="${f.done ? 'opacity:.6' : ''}">
       <p><a href="../contributor/book.html?id=${encodeURIComponent(p.book_id)}&p=${p.id}"><b>${esc(p.text_local)}</b></a><br>
       <span class="live-soft">${p.chapter}.${p.num} · ${esc(p.page)}</span></p>
       <p style="margin:8px 0">${esc(f.note)}</p>
       <button type="button" class="btn btn--secondary btn--sm" data-id="${f.id}">${f.done ? t.undo : t.done}</button></div>` }).join('') || `<div class="live-empty">${t.empty}</div>`}`
   document.getElementById('showDone').onchange = e => { showDone = e.target.checked; app.reload() }
+  const saveNote = async (b, id, values) => {
+    b.disabled = true
+    const { error } = await supabase.from('reference_notes').update({ ...values, updated_at: new Date().toISOString() }).eq('id', id)
+    if (error) { b.disabled = false; alert(error.message); return false }
+    return true
+  }
+  const bodies = id => Object.fromEntries([...app.querySelectorAll(`[data-note="${id}"] textarea`)].map(x => ['body_' + x.dataset.l, x.value.trim() || null]))
+  app.querySelectorAll('button[data-save]').forEach(b => b.onclick = async () => { if (await saveNote(b, b.dataset.save, bodies(b.dataset.save))) { alert(t.saved); await app.reload() } })
+  app.querySelectorAll('button[data-ok]').forEach(b => b.onclick = async () => {
+    const f = flags.find(x => x.id === b.dataset.ok)
+    if (await saveNote(b, f.id, { ...bodies(f.id), checked: !f.done })) await app.reload()
+  })
   app.querySelectorAll('button[data-id]').forEach(b => b.onclick = async () => {
     const f = flags.find(x => x.id === Number(b.dataset.id))
     b.disabled = true

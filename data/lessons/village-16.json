@@ -1656,17 +1656,7 @@
       },
       "anim": "wave"
     },
-    {
-      "who": "anna",
-      "if": {
-        "buy": "yes"
-      },
-      "note": "grammar",
-      "say": {
-        "sw": "Tazama: 500 ni mia tano, 1000 ni elfu moja, 2000 ni elfu mbili. Kwa Kiswahili namba hubadilika: aiskrimu moja, mtoto mmoja, kikombe kimoja.",
-        "en": "Look: 500 is mia tano, 1000 is elfu moja, 2000 is elfu mbili. In Swahili numbers change with the noun: aiskrimu moja, mtoto mmoja, kikombe kimoja."
-      }
-    },
+    {"who": "anna", "if": {"buy": "yes"}, "note": "grammar", "topic": "prices", "ex": ["gc_aiskrimu_mia_tano", "gc_aiskrimu_elfu_moja", "gc_aiskrimu_elfu_mbili"]},
     {
       "who": "anna",
       "if": {
