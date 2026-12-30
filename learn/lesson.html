@@ -124,7 +124,7 @@
     #end p { color:#F7F3EC; margin:0 0 1.2em; font-size:1.05rem; line-height:1.6; }
     .actions { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
 
-    #ex { position:absolute; top:calc(118px + var(--hudrow)); left:50%; transform:translateX(-50%); width:min(640px, calc(100vw - 24px)); max-height:calc(100vh - 134px - var(--hudrow)); overflow:auto; box-sizing:border-box;
+    #ex { position:absolute; top:calc(118px + var(--hudrow)); left:50%; transform:translateX(-50%); width:min(640px, calc(100vw - 24px)); max-height:calc(100% - 134px - var(--hudrow)); overflow:auto; box-sizing:border-box;
           background:rgba(24,34,29,.9); color:#F7F3EC; border-radius:18px; padding:16px; z-index:5; display:none; box-shadow:0 8px 32px rgba(0,0,0,.35); font-family:var(--font-body, system-ui, sans-serif); }
     #ex.active { display:block; }
     [hidden] { display:none !important; }
@@ -164,10 +164,10 @@
     .skipnote { opacity:.85; margin:0 0 10px; text-align:center; }
     #ex-fb { min-height:1.4em; margin:0; font-size:1rem; font-weight:600; color:#F7F3EC; line-height:1.35; }
     #ex-fb.good { color:#6fcf97; } #ex-fb.bad { color:#ffb4a8; }
-    #ex-next { margin-top:10px; }
+    #ex-next { margin-top:10px; position:sticky; bottom:0; box-shadow:0 0 0 6px rgba(24,34,29,.92); }
     @media (max-height:460px) {
       #bubble { top:calc(100px + var(--hudrow)); padding:10px 12px; gap:10px; }
-      #ex { top:calc(100px + var(--hudrow)); max-height:calc(100vh - 110px - var(--hudrow)); }
+      #ex { top:calc(100px + var(--hudrow)); max-height:calc(100% - 110px - var(--hudrow)); }
       #portrait { width:54px; height:54px; }
       .row { margin-top:6px; }
       .progress { top:calc(92px + var(--hudrow)); }
