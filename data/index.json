@@ -24,6 +24,10 @@
     "path": "data/topics/a1/grammar/questions.json"
   },
   {
+    "id": "sounds",
+    "path": "data/topics/a1/grammar/sounds.json"
+  },
+  {
     "id": "communication",
     "path": "data/topics/a1/vocabulary/communication.json"
   },
@@ -37,7 +41,8 @@
     "path": "data/topics/a1/game/anna.json",
     "name": {
       "sw": "Maneno ya Anna katika mchezo",
-      "en": "Anna's game phrases", "ru": "Фразы Анны в игре"
+      "en": "Anna's game phrases",
+      "ru": "Фразы Анны в игре"
     },
     "stage": 1,
     "stage_label": {
@@ -51,7 +56,8 @@
     "path": "data/topics/a1/game/mzee.json",
     "name": {
       "sw": "Maneno ya Mzee katika mchezo",
-      "en": "The Elder's game phrases", "ru": "Фразы мзее (старика) в игре"
+      "en": "The Elder's game phrases",
+      "ru": "Фразы мзее (старика) в игре"
     },
     "stage": 1,
     "stage_label": {
@@ -65,7 +71,8 @@
     "path": "data/topics/a1/game/grace.json",
     "name": {
       "sw": "Maneno ya Grace katika mchezo",
-      "en": "Grace's game phrases", "ru": "Фразы Грейс в игре"
+      "en": "Grace's game phrases",
+      "ru": "Фразы Грейс в игре"
     },
     "stage": 1,
     "stage_label": {
@@ -79,7 +86,8 @@
     "path": "data/topics/a1/game/john.json",
     "name": {
       "sw": "Maneno ya Johni katika mchezo",
-      "en": "John's game phrases", "ru": "Фразы Джона в игре"
+      "en": "John's game phrases",
+      "ru": "Фразы Джона в игре"
     },
     "stage": 1,
     "stage_label": {
@@ -93,7 +101,8 @@
     "path": "data/topics/a1/game/daniel.json",
     "name": {
       "sw": "Maneno ya Daniel katika mchezo",
-      "en": "Daniel's game phrases", "ru": "Фразы Даниэля в игре"
+      "en": "Daniel's game phrases",
+      "ru": "Фразы Даниэля в игре"
     },
     "stage": 1,
     "stage_label": {

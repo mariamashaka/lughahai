@@ -1,0 +1,416 @@
+{
+  "topic": "sounds",
+  "section": "sounds",
+  "name": {
+    "sw": "Fonetiki (sauti na uandishi)",
+    "en": "Phonetics (sounds and writing)",
+    "ru": "Фонетика (звуки и письмо)"
+  },
+  "intro": {
+    "sw": "Maswali kuhusu jinsi lugha yako inavyosikika na kuandikwa. Toni na mkazo yanaulizwa katika mada ya nomino. Hakuna majibu mabaya.",
+    "en": "Questions about how your language sounds and is written. Tone and stress are asked in the nouns topic. There are no wrong answers.",
+    "ru": "Вопросы о том, как звучит и как пишется твой язык. Тон и ударение спрашиваются в теме существительных. Неправильных ответов нет."
+  },
+  "questions": [
+    {
+      "id": "alphabet",
+      "old": null,
+      "feeds": [
+        "sound.alphabet"
+      ],
+      "pay_tzs": 250,
+      "title": {
+        "sw": "Alfabeti",
+        "en": "The alphabet",
+        "ru": "Алфавит"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: tahajia (orthography).",
+        "en": "Linguists call this: orthography.",
+        "ru": "На языке лингвистов: орфография (orthography)."
+      },
+      "intro": {
+        "sw": "Tunahitaji kujua herufi ambazo watu wanatumia kuandika lugha hii, na jinsi michanganyiko ya herufi inavyosomwa.",
+        "en": "We need to know which letters people use to write this language, and how letter combinations are read.",
+        "ru": "Нужно знать, какими буквами люди пишут на этом языке и как читаются сочетания букв."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Lugha yako inaandikwa kwa herufi gani?",
+        "en": "Which letters is your language written with?",
+        "ru": "Какими буквами пишут на твоём языке?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Nitaandika herufi hapa chini",
+          "en": "I will write the letters below",
+          "ru": "Напишу буквы ниже",
+          "detail": {
+            "sw": "Jaza mistari yote: maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Herufi zote kwa mpangilio",
+                "en": "All the letters in order",
+                "ru": "Все буквы по порядку"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Michanganyiko ya herufi mbili au tatu, na neno lenye kila mmoja",
+                "en": "Combinations of two or three letters, with a word for each",
+                "ru": "Сочетания из двух-трёх букв и слово с каждым"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Herufi za Kiswahili zisizotumika katika lugha yako",
+                "en": "Swahili letters your language does not use",
+                "ru": "Буквы суахили, которых в твоём языке нет"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "special-sounds",
+      "old": null,
+      "feeds": [
+        "sound.sounds"
+      ],
+      "pay_tzs": 250,
+      "title": {
+        "sw": "Sauti maalum",
+        "en": "Special sounds",
+        "ru": "Особые звуки"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: fonimu (phonemes).",
+        "en": "Linguists call this: phonemes.",
+        "ru": "На языке лингвистов: фонемы (phonemes)."
+      },
+      "intro": {
+        "sw": "Lugha nyingine zina sauti ambazo hazipo katika Kiswahili wala Kiingereza.",
+        "en": "Some languages have sounds that neither Swahili nor English has.",
+        "ru": "В некоторых языках есть звуки, которых нет в суахили и английском."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Je, lugha yako ina sauti ambazo hazipo katika Kiswahili?",
+        "en": "Does your language have sounds that Swahili does not have?",
+        "ru": "Есть ли в твоём языке звуки, которых нет в суахили?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет"
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Sauti, jinsi inavyoandikwa, na neno lenye sauti hiyo (1)",
+                "en": "The sound, how it is written, and a word with it (1)",
+                "ru": "Звук, как его пишут, и слово с ним (1)"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Sauti nyingine na neno (2)",
+                "en": "Another sound and word (2)",
+                "ru": "Ещё звук и слово (2)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vowel-length",
+      "old": null,
+      "feeds": [
+        "sound.vowel_length"
+      ],
+      "pay_tzs": 250,
+      "title": {
+        "sw": "Irabu ndefu na fupi",
+        "en": "Long and short vowels",
+        "ru": "Долгие и краткие гласные"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: urefu wa irabu (vowel length).",
+        "en": "Linguists call this: vowel length.",
+        "ru": "На языке лингвистов: долгота гласных (vowel length)."
+      },
+      "intro": {
+        "sw": "Katika lugha nyingine neno hubadilisha maana irabu ikivutwa. Kwa Kiingereza «ship» (meli) na «sheep» (kondoo) hutofautiana hivyo pia.",
+        "en": "In some languages a word changes meaning when a vowel is held longer. English “ship” and “sheep” differ partly in this way.",
+        "ru": "В некоторых языках слово меняет значение, если гласный тянут. В английском «ship» (корабль) и «sheep» (овца) различаются в том числе этим."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Je, katika lugha yako urefu wa irabu hubadilisha maana ya neno?",
+        "en": "In your language, does vowel length change the meaning of a word?",
+        "ru": "Меняет ли долгота гласной значение слова в твоём языке?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет"
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Neno lenye irabu fupi na tafsiri",
+                "en": "A word with a short vowel, with translation",
+                "ru": "Слово с кратким гласным и перевод"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Neno lenye irabu ndefu na tafsiri",
+                "en": "A word with a long vowel, with translation",
+                "ru": "Слово с долгим гласным и перевод"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Irabu ndefu inaandikwaje",
+                "en": "How a long vowel is written",
+                "ru": "Как долгий гласный пишут"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sound-changes",
+      "old": null,
+      "feeds": [
+        "sound.changes"
+      ],
+      "pay_tzs": 250,
+      "title": {
+        "sw": "Sauti hubadilika zinapokutana",
+        "en": "Sounds change where parts meet",
+        "ru": "Звуки меняются на стыке"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: mabadiliko ya sauti (sound changes).",
+        "en": "Linguists call this: sound changes.",
+        "ru": "На языке лингвистов: чередования (sound changes)."
+      },
+      "intro": {
+        "sw": "Sehemu za neno zinapoungana sauti zinaweza kubadilika. Kwa Kiswahili «mwana» + «-angu» huwa «mwanangu».",
+        "en": "When parts of a word join, sounds may change. In Swahili “mwana” + “-angu” becomes “mwanangu”.",
+        "ru": "Когда части слова соединяются, звуки могут меняться. В суахили «mwana» + «-angu» даёт «mwanangu»."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Je, katika lugha yako sauti hubadilika maneno au sehemu zake zinapoungana?",
+        "en": "In your language, do sounds change when words or word parts join?",
+        "ru": "Меняются ли в твоём языке звуки, когда слова или их части соединяются?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana, au sijaona",
+          "en": "No, or I have not noticed",
+          "ru": "Нет или не замечал(а)"
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Sehemu peke yake na zikiungana (1)",
+                "en": "The parts apart and joined (1)",
+                "ru": "Части по отдельности и что получается (1)"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mfano mwingine (2)",
+                "en": "Another example (2)",
+                "ru": "Ещё пример (2)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spelling",
+      "old": null,
+      "feeds": [
+        "sound.spelling"
+      ],
+      "pay_tzs": 250,
+      "title": {
+        "sw": "Tofauti za uandishi na matamshi",
+        "en": "Differences in spelling and speech",
+        "ru": "Как пишут и говорят по-разному"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: lahaja na tofauti za tahajia (variants).",
+        "en": "Linguists call this: dialect and spelling variants.",
+        "ru": "На языке лингвистов: диалектные и орфографические варианты (variants)."
+      },
+      "intro": {
+        "sw": "Neno moja linaweza kutamkwa au kuandikwa tofauti katika sehemu tofauti.",
+        "en": "The same word may be said or written differently in different places.",
+        "ru": "Одно и то же слово в разных местах могут говорить или писать по-разному."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Je, kuna maneno yanayotamkwa au kuandikwa kwa njia tofauti?",
+        "en": "Are there words that are said or written in different ways?",
+        "ru": "Есть ли слова, которые говорят или пишут по-разному?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Hapana",
+          "en": "No",
+          "ru": "Нет"
+        },
+        {
+          "id": "o2",
+          "sw": "Ndiyo",
+          "en": "Yes",
+          "ru": "Да",
+          "detail": {
+            "sw": "Jaza mistari yote: maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Neno, njia zote mbili, na wapi inatumika (1)",
+                "en": "The word, both forms, and where each is used (1)",
+                "ru": "Слово, оба варианта и где так говорят (1)"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mfano mwingine (2)",
+                "en": "Another example (2)",
+                "ru": "Ещё пример (2)"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1737,7 +1737,7 @@
       "id": "tone",
       "old": null,
       "feeds": [
-        "noun.tone_pattern"
+        "sound.tone"
       ],
       "pay_tzs": 250,
       "title": {
@@ -1932,7 +1932,7 @@
       "id": "stress",
       "old": null,
       "feeds": [
-        "noun.stress_pattern"
+        "sound.stress"
       ],
       "pay_tzs": 250,
       "title": {

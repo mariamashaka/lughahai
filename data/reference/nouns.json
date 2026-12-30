@@ -1640,7 +1640,9 @@
             ],
             "features": [],
             "question": null,
-            "phrase_blocks": [],
+            "phrase_blocks": [
+              "instrument"
+            ],
             "phrases": [
               "e1",
               "e2",
@@ -1648,7 +1650,12 @@
               "e4",
               "e5",
               "q_ex_with_whom",
-              "q_ex_how"
+              "q_ex_how",
+              "in_1",
+              "in_2",
+              "in_3",
+              "in_4",
+              "in_5"
             ]
           }
         },
@@ -1898,11 +1905,26 @@
             ],
             "features": [],
             "question": "possession-type",
-            "phrase_blocks": [],
+            "phrase_blocks": [
+              "kinship"
+            ],
             "phrases": [
               "c3_10",
               "c3_11",
-              "c3_12"
+              "c3_12",
+              "kn_1",
+              "kn_2",
+              "kn_3",
+              "kn_4",
+              "kn_5",
+              "kn_6",
+              "kn_7",
+              "kn_8",
+              "kn_9",
+              "kn_10",
+              "kn_11",
+              "kn_12",
+              "kn_13"
             ]
           }
         },
@@ -2214,8 +2236,21 @@
             ],
             "features": [],
             "question": null,
-            "phrase_blocks": [],
-            "phrases": []
+            "phrase_blocks": [
+              "peoples_languages"
+            ],
+            "phrases": [
+              "p_1",
+              "p_2",
+              "p_3",
+              "p_4",
+              "p_5",
+              "p_6",
+              "p_7",
+              "p_8",
+              "p_9",
+              "p_10"
+            ]
           }
         },
         {
@@ -2236,8 +2271,17 @@
             ],
             "features": [],
             "question": null,
-            "phrase_blocks": [],
-            "phrases": []
+            "phrase_blocks": [
+              "compounds"
+            ],
+            "phrases": [
+              "cm_1",
+              "cm_2",
+              "cm_3",
+              "cm_4",
+              "cm_5",
+              "cm_6"
+            ]
           }
         },
         {
@@ -2258,8 +2302,16 @@
             ],
             "features": [],
             "question": null,
-            "phrase_blocks": [],
-            "phrases": []
+            "phrase_blocks": [
+              "reduplication"
+            ],
+            "phrases": [
+              "rd_1",
+              "rd_2",
+              "rd_3",
+              "rd_4",
+              "rd_5"
+            ]
           }
         },
         {
@@ -2315,8 +2367,19 @@
             ],
             "features": [],
             "question": null,
-            "phrase_blocks": [],
-            "phrases": []
+            "phrase_blocks": [
+              "place_container"
+            ],
+            "phrases": [
+              "pl_1",
+              "pl_2",
+              "pl_3",
+              "pl_4",
+              "pl_5",
+              "pl_6",
+              "pl_7",
+              "pl_8"
+            ]
           }
         }
       ]
@@ -2365,225 +2428,6 @@
         "en": "Sounds"
       },
       "cards": [
-        {
-          "code": "noun.tone",
-          "title": {
-            "ru": "Тон",
-            "sw": "Toni",
-            "en": "Tone"
-          },
-          "about": {
-            "ru": "Различает ли высота голоса слова.",
-            "sw": "Je, toni inatofautisha maneno?",
-            "en": "Whether pitch tells words apart."
-          },
-          "source": {
-            "subtopics": [
-              37
-            ],
-            "features": [
-              "noun.tone_pattern"
-            ],
-            "question": "tone",
-            "phrase_blocks": [],
-            "phrases": []
-          }
-        },
-        {
-          "code": "noun.stress",
-          "title": {
-            "ru": "Ударение",
-            "sw": "Mkazo",
-            "en": "Stress"
-          },
-          "about": {
-            "ru": "Где ударение и сдвигается ли оно.",
-            "sw": "Mkazo uko wapi na je, unahama?",
-            "en": "Where the stress is and whether it moves."
-          },
-          "source": {
-            "subtopics": [],
-            "features": [
-              "noun.stress_pattern"
-            ],
-            "question": "stress",
-            "phrase_blocks": [],
-            "phrases": []
-          }
-        },
-        {
-          "code": "noun.sound_changes",
-          "title": {
-            "ru": "Чередования звуков",
-            "sw": "Mabadiliko ya sauti",
-            "en": "Sound changes"
-          },
-          "about": {
-            "ru": "Что меняется, когда добавляется приставка или окончание.",
-            "sw": "Nini hubadilika kiambishi kinapoongezwa.",
-            "en": "What changes when a prefix or suffix is added."
-          },
-          "source": {
-            "subtopics": [
-              38
-            ],
-            "features": [],
-            "question": null,
-            "phrase_blocks": [],
-            "phrases": [
-              "i1_sg",
-              "i1_pl",
-              "i2_sg",
-              "i2_pl",
-              "i3_sg",
-              "i3_pl",
-              "i4_sg",
-              "i4_pl",
-              "i5_sg",
-              "i5_pl",
-              "i6_sg",
-              "i6_pl",
-              "i7_sg",
-              "i7_pl",
-              "i8_sg",
-              "i8_pl",
-              "i9_sg",
-              "i9_pl",
-              "i10_sg",
-              "i10_pl",
-              "i11_sg",
-              "i11_pl",
-              "i12_sg",
-              "i12_pl",
-              "i13_sg",
-              "i13_pl",
-              "i14_sg",
-              "i14_pl",
-              "i15_sg",
-              "i15_pl",
-              "i16_sg",
-              "i16_pl",
-              "i17_sg",
-              "i17_pl",
-              "i18_sg",
-              "i18_pl",
-              "i19_sg",
-              "i19_pl",
-              "i20_sg",
-              "i20_pl",
-              "i21_sg",
-              "i21_pl",
-              "i22_sg",
-              "i22_pl",
-              "i23_sg",
-              "i23_pl",
-              "i24_sg",
-              "i24_pl",
-              "i25_sg",
-              "i25_pl",
-              "i26_sg",
-              "i26_pl",
-              "i27_sg",
-              "i27_pl",
-              "i28_sg",
-              "i28_pl",
-              "i29_sg",
-              "i29_pl",
-              "i30_sg",
-              "i30_pl",
-              "i31_sg",
-              "i31_pl",
-              "i32_sg",
-              "i32_pl",
-              "i33_sg",
-              "i33_pl",
-              "i34_sg",
-              "i34_pl",
-              "i35_sg",
-              "i35_pl",
-              "i36_sg",
-              "i36_pl",
-              "i37_sg",
-              "i37_pl",
-              "i38_sg",
-              "i38_pl",
-              "i39_sg",
-              "i39_pl",
-              "i40_sg",
-              "i40_pl",
-              "i41_sg",
-              "i41_pl",
-              "i42_sg",
-              "i42_pl",
-              "i43_sg",
-              "i43_pl",
-              "i44_sg",
-              "i44_pl",
-              "i45_sg",
-              "i45_pl",
-              "i46_sg",
-              "i46_pl",
-              "i47_sg",
-              "i47_pl",
-              "i48_sg",
-              "i48_pl",
-              "i49_sg",
-              "i49_pl",
-              "i50_sg",
-              "i50_pl",
-              "i51_sg",
-              "i51_pl",
-              "i52_sg",
-              "i52_pl",
-              "i53_sg",
-              "i53_pl",
-              "i54_sg",
-              "i54_pl",
-              "i55_sg",
-              "i55_pl",
-              "i56_sg",
-              "i56_pl",
-              "i57_sg",
-              "i57_pl",
-              "i58_sg",
-              "i58_pl",
-              "i59_sg",
-              "i59_pl",
-              "i60_sg",
-              "i60_pl",
-              "i61_sg",
-              "i61_pl",
-              "i62_sg",
-              "i62_pl",
-              "i63_sg",
-              "i63_pl",
-              "i64_sg",
-              "i64_pl",
-              "i65_sg",
-              "i65_pl",
-              "i66_sg",
-              "i66_pl",
-              "i67_sg",
-              "i67_pl",
-              "i68_sg",
-              "i68_pl",
-              "i69_sg",
-              "i69_pl",
-              "i70_sg",
-              "i70_pl",
-              "i71_sg",
-              "i71_pl",
-              "i72_sg",
-              "i72_pl",
-              "i73_sg",
-              "i73_pl",
-              "i74_sg",
-              "i74_pl",
-              "i75_sg",
-              "i75_pl"
-            ]
-          }
-        },
         {
           "code": "noun.initial_vowel",
           "title": {
@@ -2917,12 +2761,24 @@
             "subtopics": [],
             "features": [],
             "question": "pronoun-features:quantifiers",
-            "phrase_blocks": [],
+            "phrase_blocks": [
+              "quantifiers"
+            ],
             "phrases": [
               "s2",
               "bh_cmp5",
               "r2_v14_sen",
-              "r4_v20_sen"
+              "r4_v20_sen",
+              "qn_1",
+              "qn_2",
+              "qn_3",
+              "qn_4",
+              "qn_5",
+              "qn_6",
+              "qn_7",
+              "qn_8",
+              "qn_9",
+              "qn_10"
             ]
           }
         },
@@ -2942,12 +2798,15 @@
             "subtopics": [],
             "features": [],
             "question": null,
-            "phrase_blocks": [],
+            "phrase_blocks": [
+              "quantifiers"
+            ],
             "phrases": [
               "a6",
               "a7",
               "a8",
-              "r6_v25_sen"
+              "r6_v25_sen",
+              "qn_10"
             ]
           }
         },
@@ -2967,9 +2826,18 @@
             "subtopics": [],
             "features": [],
             "question": "countability",
-            "phrase_blocks": [],
+            "phrase_blocks": [
+              "measures"
+            ],
             "phrases": [
-              "r8_v32_sen"
+              "r8_v32_sen",
+              "me_1",
+              "me_2",
+              "me_3",
+              "me_4",
+              "me_5",
+              "me_6",
+              "me_7"
             ]
           }
         },

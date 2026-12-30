@@ -6,7 +6,8 @@
   "payment_tzs": 20000,
   "name": {
     "sw": "Nomino (jinsia, ngeli, idadi, upatanisho)",
-    "en": "Nouns (gender, classes, number, agreement)", "ru": "Существительные (род, классы, число, согласование)"
+    "en": "Nouns (gender, classes, number, agreement)",
+    "ru": "Существительные (род, классы, число, согласование)"
   },
   "description": {
     "sw": "Jinsia na ngeli za nomino, umoja na wingi, upatanisho wa kivumishi na kitenzi, uhai, hali za nomino, utambuzi.",
@@ -669,6 +670,534 @@
           "en": "Anna finishes the book",
           "ctx_sw": "(kitabu kile — tayari tunajua)",
           "ctx_en": "(that same book — already known)"
+        }
+      ]
+    },
+    {
+      "id": "peoples_languages",
+      "label": {
+        "sw": "O. Watu, lugha, nchi",
+        "en": "O. Peoples, languages, countries",
+        "ru": "O. Народы, языки, страны"
+      },
+      "phrases": [
+        {
+          "id": "p_1",
+          "sw": "Mtu wa kabila letu",
+          "en": "A person of our people",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "p_2",
+          "sw": "Watu wa kabila letu",
+          "en": "People of our people",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "p_3",
+          "sw": "Lugha yetu",
+          "en": "Our language",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "p_4",
+          "sw": "Ninazungumza lugha yetu",
+          "en": "I speak our language",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "p_5",
+          "sw": "Mtu huyu ni Mtanzania",
+          "en": "This person is Tanzanian",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "p_6",
+          "sw": "Watu hawa ni Watanzania",
+          "en": "These people are Tanzanians",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "p_7",
+          "sw": "Tanzania ni nchi yetu",
+          "en": "Tanzania is our country",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "p_8",
+          "sw": "Mzungu anazungumza Kiingereza",
+          "en": "A European speaks English",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "p_9",
+          "sw": "Wazungu wanazungumza Kiingereza",
+          "en": "Europeans speak English",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "p_10",
+          "sw": "Mmasai anazungumza Kimasai",
+          "en": "A Maasai speaks Maa",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "compounds",
+      "label": {
+        "sw": "P. Maneno ambatani",
+        "en": "P. Compound words",
+        "ru": "P. Составные слова"
+      },
+      "phrases": [
+        {
+          "id": "cm_1",
+          "sw": "Mwenye nyumba",
+          "en": "The owner of the house",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "cm_2",
+          "sw": "Mwenye duka",
+          "en": "The shopkeeper",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "cm_3",
+          "sw": "Mwana-kondoo",
+          "en": "Lamb",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "cm_4",
+          "sw": "Mbwa mwitu",
+          "en": "Wild dog",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "cm_5",
+          "sw": "Mtoto wa kwanza",
+          "en": "Firstborn child",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "cm_6",
+          "sw": "Maji ya mvua",
+          "en": "Rainwater",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "reduplication",
+      "label": {
+        "sw": "Q. Neno kurudiwa",
+        "en": "Q. Repeated words",
+        "ru": "Q. Удвоение"
+      },
+      "phrases": [
+        {
+          "id": "rd_1",
+          "sw": "Anaenda nyumba kwa nyumba",
+          "en": "He goes from house to house",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "rd_2",
+          "sw": "Sokoni kuna vitu vya aina aina",
+          "en": "At the market there are all sorts of things",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "rd_3",
+          "sw": "Watoto wanakaa wawili wawili",
+          "en": "The children sit in pairs",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "rd_4",
+          "sw": "Anauliza mtu mmoja mmoja",
+          "en": "He asks the people one by one",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "rd_5",
+          "sw": "Siku kwa siku",
+          "en": "Day by day",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "place_container",
+      "label": {
+        "sw": "R. Mahali na vyombo",
+        "en": "R. Places and containers",
+        "ru": "R. Место и вместилище"
+      },
+      "phrases": [
+        {
+          "id": "pl_1",
+          "sw": "Mahali pa kulala",
+          "en": "A place to sleep",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "pl_2",
+          "sw": "Mahali pa kupikia",
+          "en": "A place for cooking",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "pl_3",
+          "sw": "Mahali pa kuchota maji",
+          "en": "A place to fetch water",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "pl_4",
+          "sw": "Chombo cha maji",
+          "en": "A water container",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "pl_5",
+          "sw": "Mfuko wa chumvi",
+          "en": "A salt bag",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "pl_6",
+          "sw": "Sanduku la nguo",
+          "en": "A clothes box",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "pl_7",
+          "sw": "Zizi la ng'ombe",
+          "en": "A cattle pen",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "pl_8",
+          "sw": "Banda la kuku",
+          "en": "A chicken house",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "instrument",
+      "label": {
+        "sw": "S. Kwa nini — chombo",
+        "en": "S. With what (instrument)",
+        "ru": "S. Чем (орудие)"
+      },
+      "phrases": [
+        {
+          "id": "in_1",
+          "sw": "Anakata nyama kwa kisu",
+          "en": "She cuts meat with a knife",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "in_2",
+          "sw": "Analima kwa jembe",
+          "en": "He digs with a hoe",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "in_3",
+          "sw": "Anakula kwa mkono",
+          "en": "He eats with his hand",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "in_4",
+          "sw": "Anaenda sokoni kwa baiskeli",
+          "en": "She goes to the market by bicycle",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "in_5",
+          "sw": "Anampiga nyoka kwa fimbo",
+          "en": "He hits the snake with a stick",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "measures",
+      "label": {
+        "sw": "T. Vipimo",
+        "en": "T. Measures",
+        "ru": "T. Меры"
+      },
+      "phrases": [
+        {
+          "id": "me_1",
+          "sw": "Kikombe kimoja cha maji",
+          "en": "One cup of water",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "me_2",
+          "sw": "Vikombe viwili vya chai",
+          "en": "Two cups of tea",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "me_3",
+          "sw": "Kilo moja ya mchele",
+          "en": "One kilo of rice",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "me_4",
+          "sw": "Gunia la mahindi",
+          "en": "A sack of maize",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "me_5",
+          "sw": "Kijiko cha chumvi",
+          "en": "A spoon of salt",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "me_6",
+          "sw": "Ndoo mbili za maji",
+          "en": "Two buckets of water",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "me_7",
+          "sw": "Kipande cha nyama",
+          "en": "A piece of meat",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "quantifiers",
+      "label": {
+        "sw": "U. Wote, kila, -ingine, kidogo, au",
+        "en": "U. All, each, other, a little, or",
+        "ru": "U. Все, каждый, другой, немного, или"
+      },
+      "phrases": [
+        {
+          "id": "qn_1",
+          "sw": "Watoto wote wamelala",
+          "en": "All the children are asleep",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "qn_2",
+          "sw": "Kila nyumba ina mlango",
+          "en": "Every house has a door",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "qn_3",
+          "sw": "Mtoto mwingine amekuja",
+          "en": "Another child has come",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "qn_4",
+          "sw": "Nipe kitabu kingine",
+          "en": "Give me another book",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "qn_5",
+          "sw": "Watoto wengine wanacheza",
+          "en": "Other children are playing",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "qn_6",
+          "sw": "Baadhi ya watu wameondoka",
+          "en": "Some people have left",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "qn_7",
+          "sw": "Watu wengi wamekuja",
+          "en": "Many people have come",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "qn_8",
+          "sw": "Watu wachache wamekuja",
+          "en": "Few people have come",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "qn_9",
+          "sw": "Nipe maji kidogo",
+          "en": "Give me a little water",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "qn_10",
+          "sw": "Unataka chai au maji?",
+          "en": "Do you want tea or water?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "kinship",
+      "label": {
+        "sw": "V. Ndugu na familia",
+        "en": "V. Relatives",
+        "ru": "V. Родство"
+      },
+      "phrases": [
+        {
+          "id": "kn_1",
+          "sw": "Dada yangu",
+          "en": "My sister",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "kn_2",
+          "sw": "Dada yake",
+          "en": "His sister",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "kn_3",
+          "sw": "Dada yetu",
+          "en": "Our sister",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "kn_4",
+          "sw": "Mume wangu",
+          "en": "My husband",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "kn_5",
+          "sw": "Mke wangu",
+          "en": "My wife",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "kn_6",
+          "sw": "Mke wake",
+          "en": "His wife",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "kn_7",
+          "sw": "Mwanangu wa kiume",
+          "en": "My son",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "kn_8",
+          "sw": "Binti yangu",
+          "en": "My daughter",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "kn_9",
+          "sw": "Bibi yangu",
+          "en": "My grandmother",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "kn_10",
+          "sw": "Babu yangu",
+          "en": "My grandfather",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "kn_11",
+          "sw": "Shangazi yangu",
+          "en": "My aunt (father's sister)",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "kn_12",
+          "sw": "Mjomba wangu",
+          "en": "My uncle (mother's brother)",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "kn_13",
+          "sw": "Kaka na dada zangu",
+          "en": "My brothers and sisters",
+          "ctx_sw": "",
+          "ctx_en": ""
         }
       ]
     },

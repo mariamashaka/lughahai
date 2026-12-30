@@ -23,9 +23,13 @@
           "source": {
             "subtopics": [],
             "features": [],
-            "question": null,
-            "phrase_blocks": [],
-            "phrases": []
+            "question": "alphabet",
+            "phrase_blocks": [
+              "alphabet"
+            ],
+            "phrases": [
+              "sl_1"
+            ]
           }
         },
         {
@@ -43,7 +47,7 @@
           "source": {
             "subtopics": [],
             "features": [],
-            "question": null,
+            "question": "spelling",
             "phrase_blocks": [],
             "phrases": []
           }
@@ -73,9 +77,15 @@
           "source": {
             "subtopics": [],
             "features": [],
-            "question": null,
-            "phrase_blocks": [],
-            "phrases": []
+            "question": "special-sounds",
+            "phrase_blocks": [
+              "special_sounds"
+            ],
+            "phrases": [
+              "ss_1",
+              "ss_2",
+              "ss_3"
+            ]
           }
         },
         {
@@ -93,9 +103,13 @@
           "source": {
             "subtopics": [],
             "features": [],
-            "question": null,
-            "phrase_blocks": [],
-            "phrases": []
+            "question": "vowel-length",
+            "phrase_blocks": [
+              "similar_words"
+            ],
+            "phrases": [
+              "sp_1"
+            ]
           }
         },
         {
@@ -114,8 +128,22 @@
             "subtopics": [],
             "features": [],
             "question": "tone",
-            "phrase_blocks": [],
-            "phrases": []
+            "phrase_blocks": [
+              "word_and_sentence"
+            ],
+            "phrases": [
+              "so_1",
+              "so_2",
+              "so_3",
+              "so_4",
+              "so_5",
+              "so_6",
+              "so_7",
+              "so_8",
+              "so_9",
+              "so_10",
+              "sp_2"
+            ]
           }
         },
         {
@@ -134,8 +162,21 @@
             "subtopics": [],
             "features": [],
             "question": "stress",
-            "phrase_blocks": [],
-            "phrases": []
+            "phrase_blocks": [
+              "word_and_sentence"
+            ],
+            "phrases": [
+              "so_1",
+              "so_2",
+              "so_3",
+              "so_4",
+              "so_5",
+              "so_6",
+              "so_7",
+              "so_8",
+              "so_9",
+              "so_10"
+            ]
           }
         },
         {
@@ -153,7 +194,7 @@
           "source": {
             "subtopics": [],
             "features": [],
-            "question": null,
+            "question": "sound-changes",
             "phrase_blocks": [],
             "phrases": [
               "i1_sg",
