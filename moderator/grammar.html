@@ -35,11 +35,11 @@ import { supabase, lang, initLangSwitch, esc, session } from './mod.js'
 
 const T = {
   sw: { title:'Makala za sarufi katika mchezo', back:'← Ukaguzi', loading:'Inapakia…', denied:'Ukurasa huu ni wa wasimamizi.', error:'Imeshindikana kupakia. Jaribu tena.',
-    hint:'Wachezaji wanaona maandishi haya. Soma, sahihisha ukiona kosa, kisha bonyeza «Nimekagua». Msimamizi mmoja anatosha.',
-    preview:'Unatazama tu: huna nafasi ya msimamizi wa lugha hii.', ok:'Nimekagua', save:'Hifadhi mabadiliko', done:'Imekaguliwa', wait:'Haijakaguliwa', empty:'Hakuna makala kwa lugha hii.', sw:'Kiswahili', en:'Kiingereza', saved:'Imehifadhiwa' },
+    hint:'Makala za lugha hii. Soma, sahihisha ukiona kosa, kisha bonyeza «Nimekagua». Msimamizi mmoja anatosha.',
+    preview:'Unatazama tu: huna nafasi ya msimamizi wa lugha hii.', ok:'Nimekagua', save:'Hifadhi mabadiliko', done:'Imekaguliwa', wait:'Haijakaguliwa', hidden:'Wachezaji bado hawaioni', empty:'Hakuna makala kwa lugha hii.', sw:'Kiswahili', en:'Kiingereza', saved:'Imehifadhiwa' },
   en: { title:'Grammar articles in the game', back:'← Review', loading:'Loading…', denied:'This page is for moderators.', error:'Could not load. Please try again.',
-    hint:'Players see these texts. Read, correct any mistake, then press “Checked”. One moderator is enough.',
-    preview:'View only: you are not a moderator of this language.', ok:'Checked', save:'Save changes', done:'Checked', wait:'Not checked', empty:'No articles for this language.', sw:'Swahili', en:'English', saved:'Saved' }
+    hint:'Articles about this language. Read, correct any mistake, then press “Checked”. One moderator is enough.',
+    preview:'View only: you are not a moderator of this language.', ok:'Checked', save:'Save changes', done:'Checked', wait:'Not checked', hidden:'Players do not see it yet', empty:'No articles for this language.', sw:'Swahili', en:'English', saved:'Saved' }
 }
 const app = document.getElementById('app')
 let S, notes = [], failed = false
@@ -55,7 +55,7 @@ function render() {
   const off = S.canSave ? '' : 'disabled'
   app.innerHTML = (S.canSave ? '' : `<div class="box box--warn">${t.preview}</div>`) + `<div class="box box--hint">${t.hint}</div>` +
     (notes.map(n => `<div class="box" data-note="${n.id}">
-      <span class="st st--${n.checked ? 'done' : 'open'}">${n.checked ? t.done : t.wait}</span>
+      <span class="st st--${n.checked ? 'done' : 'open'}">${n.checked ? t.done : t.wait}</span> ${n.hidden ? `<span class="muted">${t.hidden}</span>` : ''}
       ${['sw', 'en'].map(l => `<p style="margin:10px 0 4px"><b>${t[l]}</b></p><textarea data-l="${l}" rows="4" style="width:100%;box-sizing:border-box;font:inherit" ${off}>${esc(n['body_' + l] || '')}</textarea>`).join('')}
       <p style="margin-top:10px"><button type="button" class="btn btn--sm" data-id="${n.id}" ${off}>${n.checked ? t.save : t.ok}</button></p></div>`).join('') || `<p class="muted">${t.empty}</p>`)
 }
@@ -66,18 +66,47 @@ app.addEventListener('click', async e => {
   const n = notes.find(x => x.id === b.dataset.id)
   const body = Object.fromEntries([...b.closest('[data-note]').querySelectorAll('textarea')].map(x => ['body_' + x.dataset.l, x.value.trim() || null]))
   b.disabled = true
-  const change = { ...body, checked: true, checked_by: S.user.id, checked_at: new Date().toISOString(), updated_at: new Date().toISOString() }
+  const change = { ...body, checked: true, hidden: false, checked_by: S.user.id, checked_at: new Date().toISOString(), updated_at: new Date().toISOString() }
   const { data, error } = await supabase.from('reference_notes').update(change).eq('id', n.id).select('id')
   if (error || !data?.length) { b.disabled = false; alert(error?.message || T[lang].preview); return }
   Object.assign(n, change); render()
 })
+
+// Для каждой темы грамматики из уроков, по которой на языке ещё нет статьи, но фразы уже записаны,
+// готовится черновик «Сравни». Ученики видят его только после проверки модератором.
+async function addDrafts(language) {
+  const json = async u => { try { const r = await fetch(u, { cache: 'no-cache' }); return r.ok ? await r.json() : null } catch (e) { return null } }
+  const [course, have] = await Promise.all([json('../data/course.json'), supabase.from('reference_notes').select('card_code').eq('language_id', language).eq('section_id', 'game')])
+  if (have.error) throw have.error
+  const done = new Set(have.data.map(r => r.card_code)), cards = new Map(), files = new Set()
+  const ids = JSON.stringify(course).match(/village-\d+/g) || []
+  for (const lesson of await Promise.all([...new Set(ids)].map(id => json('../data/lessons/' + id + '.json')))) {
+    for (const l of lesson?.dialogue || []) if (l.topic && !done.has(l.topic)) cards.set(l.topic, l.ex)
+    if (lesson) for (const f of [lesson.topic_json, ...(lesson.extra_topics || []).map(x => x.json)]) if (f) files.add('../' + f.replace(/^(\.\.\/)+/, ''))
+  }
+  if (!cards.size) return
+  const texts = {}
+  const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') { if (o.id && o.sw) texts[o.id] ||= o; Object.values(o).forEach(walk) } }
+  ;(await Promise.all([...files].map(json))).forEach(walk)
+  const want = [...new Set([...cards.values()].flat())]
+  const rec = await supabase.from('phrase_responses').select('phrase_id, translation, submissions!inner(language_id)')
+    .eq('submissions.language_id', language).eq('is_done', true).in('phrase_id', want)
+  if (rec.error) throw rec.error
+  const local = Object.fromEntries(rec.data.filter(r => r.translation).map(r => [r.phrase_id, r.translation]))
+  const rows = [...cards].filter(([, ex]) => ex.every(i => local[i] && texts[i])).map(([card_code, ex]) => ({
+    language_id: language, section_id: 'game', card_code, hidden: true,
+    body_sw: 'Linganisha:\n' + ex.map(i => local[i] + ' : ' + texts[i].sw).join('\n'),
+    body_en: 'Compare:\n' + ex.map(i => local[i] + ' : ' + texts[i].en).join('\n') }))
+  if (rows.length) { const { error } = await supabase.from('reference_notes').insert(rows); if (error) throw error }
+}
 
 initLangSwitch(render)
 render()
 try {
   const s = await session()
   if (s && !s.denied) {
-    const { data, error } = await supabase.from('reference_notes').select('id, card_code, body_sw, body_en, checked')
+    if (s.canSave) await addDrafts(s.language.id).catch(e => console.warn('drafts', e))
+    const { data, error } = await supabase.from('reference_notes').select('id, card_code, body_sw, body_en, checked, hidden')
       .eq('language_id', s.language.id).eq('section_id', 'game').order('checked').order('card_code')
     if (error) throw error
     notes = data

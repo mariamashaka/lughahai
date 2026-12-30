@@ -377,7 +377,7 @@
     // twin: копия фразы в игровой теме (чтобы у персонажа был свой список для записи), в обманки не берём
     const cand = [...(DISTRACTORS === 'main' ? [] : extraIds), ...Object.keys(texts).filter(i => !/^mq/.test(i) && !(DISTRACTORS === 'main' && topicOf[i] !== TOPIC))].filter(i => !texts[i].twin)
     EXTRA = [...new Set(cand)].filter(i => !PRACTICE.includes(i)).slice(0, 14)
-    const poolIds = [...new Set([...PRACTICE, ...EXTRA, ...Object.values(ANSWER_OF), ...LESSON.flatMap(l => l.ex || [])])]
+    const poolIds = [...new Set([...PRACTICE, ...EXTRA, ...Object.values(ANSWER_OF)])]
     // у каждого персонажа свой голос (anna, john, mzee, grace…): реплики запрашиваются по роли того, кто говорит
     const roleOf = l => (l.npc && l.npc !== 'lead') ? l.npc : 'anna'
     const roles = [...new Set(LESSON.filter(l => l.who === 'anna' && l.id).map(roleOf))]
@@ -1006,22 +1006,19 @@
   }
   // ---------- ветки (выбор ученика) ----------
   const choicesKey = () => 'lh_choices_' + LESSON_ID + '_' + langId
-  // ---------- карточки грамматики: статья о языке из базы, а если её нет, общий шаблон из записанных фраз ----------
+  // ---------- карточки грамматики: только статья об этом языке из базы (черновики ждут модератора) ----------
   let ARTICLES = {}
   async function loadArticles() {
     try {
       const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 6000)
-      const res = await fetch(SB_URL + '/rest/v1/reference_notes?section_id=eq.game&language_id=eq.' + encodeURIComponent(langId) + '&select=card_code,body_sw,body_en,body_ru', { signal: ctl.signal, headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY } })
+      const res = await fetch(SB_URL + '/rest/v1/reference_notes?section_id=eq.game&hidden=eq.false&language_id=eq.' + encodeURIComponent(langId) + '&select=card_code,body_sw,body_en,body_ru', { signal: ctl.signal, headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY } })
       clearTimeout(timer)
       if (res.ok) (await res.json()).forEach(r => ARTICLES[r.card_code] = r)
     } catch (e) {}
   }
   function grammarText(line) {
-    const a = ARTICLES[line.topic], body = a && (a['body_' + lang] || a.body_sw || a.body_en)
-    if (body) return body
-    const list = (line.ex || []).map(id => { const r = rows['pool|' + id] || rows['you|' + id] || rows['anna|' + id], t = texts[id]; return r && r.text_value && t ? r.text_value + ' : ' + t[lang] : '' })
-    if (list.length < 2 || list.some(x => !x)) return ''       // не все фразы записаны: карточки нет
-    return (lang === 'sw' ? 'Linganisha:' : 'Compare:') + '\n' + list.join('\n')
+    const a = ARTICLES[line.topic]
+    return (a && (a['body_' + lang] || a.body_sw || a.body_en)) || ''       // без статьи этого языка карточки нет
   }
   function visible(line) {
     if (line.topic && !grammarText(line)) return false

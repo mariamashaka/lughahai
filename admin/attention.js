@@ -49,7 +49,7 @@ start('attention', load, (flags, app) => {
   app.querySelectorAll('button[data-save]').forEach(b => b.onclick = async () => { if (await saveNote(b, b.dataset.save, bodies(b.dataset.save))) { alert(t.saved); await app.reload() } })
   app.querySelectorAll('button[data-ok]').forEach(b => b.onclick = async () => {
     const f = flags.find(x => x.id === b.dataset.ok)
-    if (await saveNote(b, f.id, { ...bodies(f.id), checked: !f.done })) await app.reload()
+    if (await saveNote(b, f.id, { ...bodies(f.id), checked: !f.done, ...(f.done ? {} : { hidden: false }) })) await app.reload()
   })
   app.querySelectorAll('button[data-id]').forEach(b => b.onclick = async () => {
     const f = flags.find(x => x.id === Number(b.dataset.id))
