@@ -8,9 +8,9 @@ if (!KINDS.includes(kind)) kind = 'ask'
 let showDone = false
 
 const T = {
-  sw: { title:'Inahitaji kushughulikiwa', ask:'Uliza mzungumzaji', check:'Kagua maandishi', record:'Rekodi Mogabiri', grammar:'Sarufi ya mchezo', save:'Hifadhi', saved:'Imehifadhiwa', done:'Imekamilika', undo:'Rudisha', show:'Onyesha zilizokamilika', empty:'Hakuna kitu.' },
-  en: { title:'Needs attention', ask:'Ask a speaker', check:'Check the spelling', record:'Record in Mogabiri', grammar:'Game grammar', save:'Save', saved:'Saved', done:'Done', undo:'Undo', show:'Show finished', empty:'Nothing here.' },
-  ru: { title:'Требует внимания', ask:'Спросить носителя', check:'Проверить написание', record:'Записать в Могабири', grammar:'Грамматика игры', save:'Сохранить', saved:'Сохранено', done:'Сделано', undo:'Вернуть', show:'Показать сделанное', empty:'Здесь пусто.' }
+  sw: { title:'Inahitaji kushughulikiwa', ask:'Uliza mzungumzaji', check:'Kagua maandishi', record:'Rekodi Mogabiri', grammar:'Sarufi ya mchezo: haijakaguliwa na msimamizi', save:'Hifadhi', saved:'Imehifadhiwa', done:'Imekamilika', undo:'Rudisha', show:'Onyesha zilizokamilika', empty:'Hakuna kitu.' },
+  en: { title:'Needs attention', ask:'Ask a speaker', check:'Check the spelling', record:'Record in Mogabiri', grammar:'Game grammar: not checked by a moderator', save:'Save', saved:'Saved', done:'Done', undo:'Undo', show:'Show finished', empty:'Nothing here.' },
+  ru: { title:'Требует внимания', ask:'Спросить носителя', check:'Проверить написание', record:'Записать в Могабири', grammar:'Грамматика игры: модератор не проверил', save:'Сохранить', saved:'Сохранено', done:'Сделано', undo:'Вернуть', show:'Показать сделанное', empty:'Здесь пусто.' }
 }
 
 const load = async () => {

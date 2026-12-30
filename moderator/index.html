@@ -40,7 +40,7 @@ const T = {
     stDone:'Imekaguliwa', stStarted:'Imeanzwa', stOpen:'Inapatikana kukaguliwa', stClosed:'Haipatikani kukaguliwa', full:'wasemaji waliomaliza mada',
     waiting:'Zinasubiri', started:'Zimeanzwa', checked:'Zimekaguliwa', earned:'Thamani ya kazi yako', paid:'Umelipwa',
     unit:'Hesabu ni ya majibu: sentensi moja ya msemaji mmoja. TZS 7,000 kwa majibu 100.',
-    big1:'Kupanga sarufi (hatua ya kwanza)', big2:'Kukagua wasemaji', big3:'Maswali ya mwongozo na ukaguzi wa mwisho', subG:'Sentensi za sarufi', subV:'Sentensi za kamusi (msamiati)', subM:'Sentensi za mchezo', verbs:'Vitenzi: bado vinaandaliwa.',
+    gameArt:'Makala za sarufi katika mchezo', art:'makala', big1:'Kupanga sarufi (hatua ya kwanza)', big2:'Kukagua wasemaji', big3:'Maswali ya mwongozo na ukaguzi wa mwisho', subG:'Sentensi za sarufi', subV:'Sentensi za kamusi (msamiati)', subM:'Sentensi za mchezo', verbs:'Vitenzi: bado vinaandaliwa.',
     all:'Zote', todo:'Za kukagua', done:'Zilizokaguliwa', grammar:'Sarufi', vocabulary:'Msamiati', game:'Mchezo',
     speakers:'wasemaji', phrases:'sentensi', empty:'Hakuna kitu hapa bado.', soon:'Maswali ya sarufi kwa mada zingine, pamoja na ukaguzi wa marejeo, kamusi na utamaduni, vitafunguliwa baadaye.', emptyGroup:'Bado hakuna kitu cha kukagua hapa.', checkSoon:'Ukaguzi unakuja hivi karibuni', failedGroup:'Imeshindikana kupakia sehemu hii.',
     error:'Imeshindikana kupakia. Jaribu tena.' },
@@ -50,13 +50,13 @@ const T = {
     stDone:'Checked', stStarted:'Started', stOpen:'Available for checking', stClosed:'Not available for checking', full:'speakers finished the topic',
     waiting:'Waiting', started:'Started', checked:'Checked', earned:'Value of your work', paid:'Paid to you',
     unit:'Counted in answers: one phrase from one speaker. TZS 7,000 per 100 answers.',
-    big1:'Setting up the grammar (first step)', big2:'Checking the speakers', big3:'Reference questions and final checks', subG:'Grammar phrases', subV:'Dictionary (vocabulary) phrases', subM:'Game phrases', verbs:'Verbs: still being prepared.',
+    gameArt:'Grammar articles in the game', art:'articles', big1:'Setting up the grammar (first step)', big2:'Checking the speakers', big3:'Reference questions and final checks', subG:'Grammar phrases', subV:'Dictionary (vocabulary) phrases', subM:'Game phrases', verbs:'Verbs: still being prepared.',
     all:'All', todo:'To check', done:'Checked', grammar:'Grammar', vocabulary:'Vocabulary', game:'Game',
     speakers:'speakers', phrases:'phrases', empty:'Nothing here yet.', soon:'Grammar questions for the other topics, and checking of the reference and dictionary, will open later.', emptyGroup:'Nothing to check here yet.', checkSoon:'Checking opens soon', failedGroup:'Could not load this part.',
     error:'Could not load. Please try again.' }
 }
 const app = document.getElementById('app')
-let S, rows = [], extra = [], paid = 0, tab = 'all', failed = false
+let S, rows = [], extra = [], articles = null, paid = 0, tab = 'all', failed = false
 
 function render() {
   const t = T[lang]
@@ -105,10 +105,15 @@ function render() {
   for (const [type, title] of [['grammar', t.subG], ['vocabulary', t.subV], ['game', t.subM]]) list += section(title, rows.filter(r => r.type === type), phraseBox)
   list += group('proverbs')
   list += big(3, t.big3) + ['questions', 'reference', 'dictionary', 'culture'].map(group).join('')
+  const open = articles ? articles.filter(a => !a.checked).length : 0
+  const gameArticles = articles?.length && (tab === 'all' || (tab === 'todo') === (open > 0))
+    ? `<div class="group-title">${t.gameArt}</div><a class="box topic" href="grammar.html?lang=${esc(S.language.id)}"><h3>${t.gameArt}</h3>${status(!open, open < articles.length, false)}
+        <div class="muted">${articles.length} ${t.art} · ${t.waiting}: ${open} · ${t.checked}: ${articles.length - open}</div></a>` : ''
   app.innerHTML = picker + whoPicker(S) +
     (S.canSave ? '' : `<div class="box box--warn">${t.preview}</div>`) +
     `<div class="box box--hint">${t.hint}</div>
     <div class="tabs">${['all', 'todo', 'done'].map(k => `<button class="tab ${tab === k ? 'active' : ''}" data-tab="${k}">${t[k]}</button>`).join('')}</div>
+    ${gameArticles}
     ${list}
     <div class="stats">
       <div class="stat"><b>${sum('waiting')}</b><span>${t.waiting}</span></div>
@@ -137,6 +142,7 @@ try {
     ])
     paid = (pay.data || []).reduce((n, p) => n + p.amount_tzs, 0)
     extra = await loadExtraGroups(s.language.id, s)
+    articles = (await supabase.from('reference_notes').select('checked').eq('language_id', s.language.id).eq('section_id', 'game')).data
     const [lead, opened] = await Promise.all([guideLead(s.language.id), manualOpen(s)])
     for (const topic of topics) {
       const ids = new Set(topic.blocks.flatMap(b => b.phrases.map(p => p.id)))

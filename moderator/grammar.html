@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lugha Hai — Makala za sarufi</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="mod.css">
+</head>
+<body class="site">
+  <nav class="nav">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="../index.html" class="nav__logo">Lugha <span>Hai</span></a>
+        <div class="nav__actions">
+          <div class="lang-switcher">
+            <button class="lang-switcher__btn" id="btn-sw">SW</button>
+            <button class="lang-switcher__btn" id="btn-en">EN</button>
+          </div>
+          <div id="account"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <header class="mod-head">
+    <div class="mod-main" style="padding-bottom:0">
+      <div class="eyebrow" id="eyebrow"></div>
+      <h1 id="title"></h1>
+      <p id="subtitle"></p>
+    </div>
+  </header>
+  <main class="mod-main" id="app"></main>
+  <script type="module">
+import { supabase, lang, initLangSwitch, esc, session } from './mod.js'
+
+const T = {
+  sw: { title:'Makala za sarufi katika mchezo', back:'← Ukaguzi', loading:'Inapakia…', denied:'Ukurasa huu ni wa wasimamizi.', error:'Imeshindikana kupakia. Jaribu tena.',
+    hint:'Wachezaji wanaona maandishi haya. Soma, sahihisha ukiona kosa, kisha bonyeza «Nimekagua». Msimamizi mmoja anatosha.',
+    preview:'Unatazama tu: huna nafasi ya msimamizi wa lugha hii.', ok:'Nimekagua', save:'Hifadhi mabadiliko', done:'Imekaguliwa', wait:'Haijakaguliwa', empty:'Hakuna makala kwa lugha hii.', sw:'Kiswahili', en:'Kiingereza', saved:'Imehifadhiwa' },
+  en: { title:'Grammar articles in the game', back:'← Review', loading:'Loading…', denied:'This page is for moderators.', error:'Could not load. Please try again.',
+    hint:'Players see these texts. Read, correct any mistake, then press “Checked”. One moderator is enough.',
+    preview:'View only: you are not a moderator of this language.', ok:'Checked', save:'Save changes', done:'Checked', wait:'Not checked', empty:'No articles for this language.', sw:'Swahili', en:'English', saved:'Saved' }
+}
+const app = document.getElementById('app')
+let S, notes = [], failed = false
+
+function render() {
+  const t = T[lang]
+  document.getElementById('title').textContent = t.title
+  document.getElementById('eyebrow').innerHTML = `<a href="index.html${S?.language ? '?lang=' + esc(S.language.id) : ''}">${t.back}</a>`
+  if (failed) { app.innerHTML = `<div class="box box--warn">${t.error}</div>`; return }
+  if (!S) { app.innerHTML = `<p class="muted">${t.loading}</p>`; return }
+  if (S.denied) { app.innerHTML = `<div class="box box--warn">${t.denied}</div>`; return }
+  document.getElementById('subtitle').textContent = S.language.name
+  const off = S.canSave ? '' : 'disabled'
+  app.innerHTML = (S.canSave ? '' : `<div class="box box--warn">${t.preview}</div>`) + `<div class="box box--hint">${t.hint}</div>` +
+    (notes.map(n => `<div class="box" data-note="${n.id}">
+      <span class="st st--${n.checked ? 'done' : 'open'}">${n.checked ? t.done : t.wait}</span>
+      ${['sw', 'en'].map(l => `<p style="margin:10px 0 4px"><b>${t[l]}</b></p><textarea data-l="${l}" rows="4" style="width:100%;box-sizing:border-box;font:inherit" ${off}>${esc(n['body_' + l] || '')}</textarea>`).join('')}
+      <p style="margin-top:10px"><button type="button" class="btn btn--sm" data-id="${n.id}" ${off}>${n.checked ? t.save : t.ok}</button></p></div>`).join('') || `<p class="muted">${t.empty}</p>`)
+}
+
+app.addEventListener('click', async e => {
+  const b = e.target.closest('button[data-id]')
+  if (!b) return
+  const n = notes.find(x => x.id === b.dataset.id)
+  const body = Object.fromEntries([...b.closest('[data-note]').querySelectorAll('textarea')].map(x => ['body_' + x.dataset.l, x.value.trim() || null]))
+  b.disabled = true
+  const change = { ...body, checked: true, checked_by: S.user.id, checked_at: new Date().toISOString(), updated_at: new Date().toISOString() }
+  const { data, error } = await supabase.from('reference_notes').update(change).eq('id', n.id).select('id')
+  if (error || !data?.length) { b.disabled = false; alert(error?.message || T[lang].preview); return }
+  Object.assign(n, change); render()
+})
+
+initLangSwitch(render)
+render()
+try {
+  const s = await session()
+  if (s && !s.denied) {
+    const { data, error } = await supabase.from('reference_notes').select('id, card_code, body_sw, body_en, checked')
+      .eq('language_id', s.language.id).eq('section_id', 'game').order('checked').order('card_code')
+    if (error) throw error
+    notes = data
+  }
+  S = s
+} catch (err) { console.error(err); failed = true }
+render()
+  </script>
+<script type="module">import { mountAccount } from '../js/account.js'; mountAccount(document.getElementById('account'))</script>
+</body>
+</html>
