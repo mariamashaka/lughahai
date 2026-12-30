@@ -6,7 +6,8 @@
   "payment_tzs": 0,
   "name": {
     "sw": "Maneno ya Johni katika mchezo",
-    "en": "John's game phrases", "ru": "Фразы Джона в игре"
+    "en": "John's game phrases",
+    "ru": "Фразы Джона в игре"
   },
   "description": {
     "sw": "Maneno ambayo Johni (mwalimu) anasema katika masomo ya mchezo (Siku 1–5): yale yale ya Anna, kwa sauti ya mwanamume. Katika lugha zingine yeye ndiye mwongozaji mkuu, katika zingine anasaidia tu katika matukio ya jinsia moja (kuoga, choo, kulala, nguo).",
@@ -924,6 +925,13 @@
           "ctx_en": ""
         },
         {
+          "id": "jn_nyumba_johni",
+          "sw": "Ile ni nyumba ya Anna.",
+          "en": "That is Anna's house.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
           "id": "jn_ninakaa_hapa",
           "sw": "Ninakaa hapa.",
           "en": "I live here.",
@@ -934,6 +942,13 @@
           "id": "jn_daniel_pale",
           "sw": "Daniel anakaa pale.",
           "en": "Daniel lives there.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_johni_pale",
+          "sw": "Anna anakaa pale.",
+          "en": "Anna lives there.",
           "ctx_sw": "",
           "ctx_en": ""
         },

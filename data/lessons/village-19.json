@@ -1,0 +1,118 @@
+{
+  "id": "village-19",
+  "bound": true,
+  "topic": "communication",
+  "topic_json": "data/topics/a1/vocabulary/communication.json",
+  "extra_topics": [
+    {
+      "topic": "game-anna",
+      "json": "data/topics/a1/game/anna.json"
+    },
+    {
+      "topic": "game-john",
+      "json": "data/topics/a1/game/john.json"
+    },
+    {
+      "topic": "game-mzee",
+      "json": "data/topics/a1/game/mzee.json"
+    },
+    {
+      "topic": "game-grace",
+      "json": "data/topics/a1/game/grace.json"
+    },
+    {
+      "topic": "game-hero",
+      "json": "data/topics/a1/game/hero.json"
+    }
+  ],
+  "practice": [
+    "d4_nyumba_daniel",
+    "d4_nyumba_johni",
+    "hr_hii_nyumba_daniel",
+    "d3_ndiyo",
+    "d4_daniel_hapa",
+    "d4_johni_pale",
+    "d4_daniel_jirani"
+  ],
+  "answer_of": {
+    "d3_ndiyo": "hr_hii_nyumba_daniel"
+  },
+  "dialogue": [
+    {
+      "who": "anna",
+      "id": "d4_twende_pale",
+      "j": "jn_twende_pale",
+      "props": [],
+      "pose": {
+        "anna": null
+      }
+    },
+    {
+      "who": "you",
+      "id": "hr_sawa_twende"
+    },
+    {
+      "who": "anna",
+      "id": "d4_nyumba_daniel",
+      "j": "jn_nyumba_daniel",
+      "scene": "daniel",
+      "pose": {
+        "anna": "point"
+      }
+    },
+    {
+      "who": "anna",
+      "id": "d4_nyumba_johni",
+      "j": "jn_nyumba_johni"
+    },
+    {
+      "who": "you",
+      "id": "hr_hii_nyumba_daniel",
+      "pose": {
+        "anna": null
+      }
+    },
+    {
+      "who": "anna",
+      "id": "d3_ndiyo",
+      "j": "jn_ndiyo"
+    },
+    {
+      "who": "anna",
+      "id": "d4_daniel_hapa",
+      "j": "jn_daniel_pale",
+      "pose": {
+        "anna": "point"
+      }
+    },
+    {
+      "who": "anna",
+      "id": "d4_johni_pale",
+      "j": "jn_johni_pale"
+    },
+    {
+      "who": "anna",
+      "id": "d4_daniel_jirani",
+      "j": "jn_daniel_jirani",
+      "pose": {
+        "anna": null
+      }
+    },
+    {
+      "who": "anna",
+      "note": "grammar",
+      "topic": "this_that",
+      "ex": [
+        "d4_nyumba_daniel",
+        "d4_nyumba_johni"
+      ]
+    }
+  ],
+  "scenes": {
+    "daniel": {
+      "bg": "assets/scene/daniel_house.png",
+      "color": "#9e5442",
+      "place": "daniel_door"
+    }
+  }
+}

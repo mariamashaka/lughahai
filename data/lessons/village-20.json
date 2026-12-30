@@ -1,0 +1,116 @@
+{
+  "id": "village-20",
+  "bound": true,
+  "topic": "communication",
+  "topic_json": "data/topics/a1/vocabulary/communication.json",
+  "extra_topics": [
+    {
+      "topic": "game-anna",
+      "json": "data/topics/a1/game/anna.json"
+    },
+    {
+      "topic": "game-john",
+      "json": "data/topics/a1/game/john.json"
+    },
+    {
+      "topic": "game-mzee",
+      "json": "data/topics/a1/game/mzee.json"
+    },
+    {
+      "topic": "game-grace",
+      "json": "data/topics/a1/game/grace.json"
+    },
+    {
+      "topic": "game-hero",
+      "json": "data/topics/a1/game/hero.json"
+    }
+  ],
+  "practice": [
+    "d4_ule_msitu",
+    "d4_hapa_ardhi",
+    "d4_kujenga",
+    "hr_naweza_kujenga",
+    "d4_unapenda_hapa",
+    "hr_napenda_hapa",
+    "d4_sawa"
+  ],
+  "answer_of": {
+    "d4_sawa": "hr_naweza_kujenga",
+    "hr_napenda_hapa": "d4_unapenda_hapa"
+  },
+  "dialogue": [
+    {
+      "who": "anna",
+      "id": "d4_twende_pale",
+      "j": "jn_twende_pale",
+      "props": [],
+      "pose": {
+        "anna": null
+      }
+    },
+    {
+      "who": "you",
+      "id": "hr_sawa_twende"
+    },
+    {
+      "who": "anna",
+      "id": "d4_ule_msitu",
+      "j": "jn_ule_msitu",
+      "scene": "forest",
+      "pose": {
+        "anna": "point"
+      }
+    },
+    {
+      "who": "anna",
+      "id": "d4_hapa_ardhi",
+      "j": "jn_hapa_ardhi"
+    },
+    {
+      "who": "anna",
+      "id": "d4_kujenga",
+      "j": "jn_kujenga",
+      "pose": {
+        "anna": null
+      }
+    },
+    {
+      "who": "you",
+      "id": "hr_naweza_kujenga"
+    },
+    {
+      "who": "anna",
+      "id": "d4_sawa",
+      "j": "jn_sawa"
+    },
+    {
+      "who": "anna",
+      "id": "d4_unapenda_hapa",
+      "j": "jn_unapenda_hapa"
+    },
+    {
+      "who": "you",
+      "id": "hr_napenda_hapa"
+    },
+    {
+      "who": "you",
+      "id": "po11"
+    },
+    {
+      "who": "anna",
+      "note": "grammar",
+      "topic": "here_there",
+      "ex": [
+        "d4_hapa_ardhi",
+        "d4_johni_pale"
+      ]
+    }
+  ],
+  "scenes": {
+    "forest": {
+      "bg": "assets/scene/forest.png",
+      "color": "#9a5541",
+      "place": "forest"
+    }
+  }
+}

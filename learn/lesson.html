@@ -564,12 +564,12 @@
       r1: [172, 147], r2: [225, 150], r3: [272, 150], r4: [305, 143], r5: [340, 135], r6: [380, 128], hj: [395, 118], r7: [430, 132], r8: [457, 132],
       t0: [350, 5], t1: [315, 45], t2: [298, 80], t3: [298, 115], t4: [302, 135],
       hosp_door: [395, 68], h1: [400, 95], shop_door: [320, 186], s1: [300, 175], s2: [285, 161],
-      baobab: [240, 118], y1: [130, 142], john_door: [92, 152], y2: [150, 170], y3: [145, 190], daniel_door: [122, 199]
+      baobab: [240, 118], y1: [130, 142], john_door: [92, 152], y2: [150, 170], y3: [145, 190], daniel_door: [122, 199], forest: [445, 132]
     },
     edges: [
       ['anna_door', 'a1'], ['a1', 'a2'], ['a2', 'gate'], ['a2', 'well'], ['a1', 'outb'], ['gate', 'r1'], ['r1', 'r2'], ['r2', 'r3'], ['r3', 'r4'], ['r4', 'r5'], ['r5', 'r6'], ['r6', 'hj'], ['hj', 'r7'], ['r7', 'r8'],
       ['t0', 't1'], ['t1', 't2'], ['t2', 't3'], ['t3', 't4'], ['t4', 'r4'], ['hosp_door', 'h1'], ['h1', 'hj'], ['shop_door', 's1'], ['s1', 's2'], ['s2', 'r3'],
-      ['r2', 'baobab'], ['gate', 'y1'], ['y1', 'john_door'], ['gate', 'y2'], ['y2', 'y3'], ['y3', 'daniel_door']
+      ['r2', 'baobab'], ['gate', 'y1'], ['y1', 'john_door'], ['gate', 'y2'], ['y2', 'y3'], ['y3', 'daniel_door'], ['forest', 'r7'], ['forest', 'r8']
     ],
     // pin: значок на карте; go: что говорит Анна, если ученик пошёл не туда («сейчас идём…»)
     places: {
@@ -579,6 +579,7 @@
       john_door:   { name: { sw: 'Nyumba ya John', en: "John's house" },          go: { sw: 'Sasa twende nyumbani kwa John!', en: "Now let's go to John's house!" } },
       daniel_door: { name: { sw: 'Nyumba ya Daniel', en: "Daniel's house" } },
       baobab:      { pin: 'assets/ui/map_baobab.png', name: { sw: 'Mbuyu', en: 'Baobab' },              go: { sw: 'Sasa twende kwenye mbuyu!', en: "Now let's go to the baobab!" } },
+      forest:      { name: { sw: 'Msitu', en: 'Forest' },                     go: { sw: 'Sasa twende msituni!', en: "Now let's go to the forest!" } },
       shop_door:   { name: { sw: 'Duka', en: 'Shop' },          closed: { sw: 'Samahani, duka limefungwa sasa. Njoo siku nyingine.', en: 'Sorry, the shop is closed right now. Come back another day.' } },
       hosp_door:   { name: { sw: 'Hospitali', en: 'Hospital' }, closed: { sw: 'Samahani, hospitali imefungwa sasa. Njoo siku nyingine.', en: 'Sorry, the hospital is closed right now. Come back another day.' } }
     },

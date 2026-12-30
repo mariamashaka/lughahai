@@ -168,6 +168,24 @@
             "en": "Ice cream at the shop"
           },
           "day": 4
+        },
+        {
+          "id": "village-19",
+          "ready": true,
+          "title": {
+            "sw": "Majirani",
+            "en": "The neighbours"
+          },
+          "day": 4
+        },
+        {
+          "id": "village-20",
+          "ready": true,
+          "title": {
+            "sw": "Msitu na ardhi",
+            "en": "The forest and the land"
+          },
+          "day": 4
         }
       ],
       "days": [

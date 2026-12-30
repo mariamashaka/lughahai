@@ -98,8 +98,8 @@ async function addDrafts(language) {
   const local = Object.fromEntries(rec.data.filter(r => r.translation).map(r => [r.phrase_id, r.translation]))
   const rows = [...cards].filter(([, ex]) => ex.every(i => (local[i] || local[johns(i)]) && texts[i])).map(([card_code, ex]) => ({
     language_id: language, section_id: 'game', card_code, hidden: true,
-    body_sw: 'Linganisha:\n' + ex.map(i => (local[i] || local[johns(i)]) + ' : ' + texts[i].sw).join('\n'),
-    body_en: 'Compare:\n' + ex.map(i => (local[i] || local[johns(i)]) + ' : ' + texts[i].en).join('\n') }))
+    body_sw: 'Linganisha:\n' + ex.map(i => local[i] ? local[i] + ' : ' + texts[i].sw : local[johns(i)] + ' : ' + (texts[johns(i)] || texts[i]).sw).join('\n'),
+    body_en: 'Compare:\n' + ex.map(i => local[i] ? local[i] + ' : ' + texts[i].en : local[johns(i)] + ' : ' + (texts[johns(i)] || texts[i]).en).join('\n') }))
   if (rows.length) { const { error } = await supabase.from('reference_notes').insert(rows); if (error) throw error }
 }
 
