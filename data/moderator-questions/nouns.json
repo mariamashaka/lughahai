@@ -6433,6 +6433,170 @@
       ]
     },
     {
+      "id": "associative",
+      "old": null,
+      "feeds": [
+        "noun.associative"
+      ],
+      "pay_tzs": 250,
+      "title": {
+        "sw": "«Akina Anna»",
+        "en": "“Anna and company”",
+        "ru": "«Анна и компания»"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: wingi wa kikundi cha mtu (associative plural).",
+        "en": "Linguists call this: the associative plural.",
+        "ru": "На языке лингвистов: ассоциативное множественное (associative plural)."
+      },
+      "intro": {
+        "sw": "Kwa Kiswahili «akina Anna» si Anna wengi, ni Anna na walio pamoja naye.",
+        "en": "Swahili “akina Anna” does not mean several Annas but Anna and those with her.",
+        "ru": "По-суахили «akina Anna» значит не несколько Анн, а Анна и те, кто с ней."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Kwa lugha yako unasemaje «akina Anna»?",
+        "en": "How do you say “Anna and those with her” in your language?",
+        "ru": "Как в твоём языке сказать «Анна и те, кто с ней»?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Nitaandika hapa chini",
+          "en": "I will write below",
+          "ru": "Напишу ниже",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Inasemwaje, na tafsiri",
+                "en": "How it is said, with translation",
+                "ru": "Как это говорят, с переводом"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Inawezekana kwa «mama», «mwalimu», au mnyama?",
+                "en": "Does it work with “mother”, “teacher”, an animal?",
+                "ru": "Можно ли так с «мама», «учитель», с животным"
+              }
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "sw": "Lugha yangu haina hili",
+          "en": "My language does not have this",
+          "ru": "Такого в моём языке нет",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": []
+        }
+      ]
+    },
+    {
+      "id": "focus",
+      "old": null,
+      "feeds": [
+        "noun.focus"
+      ],
+      "pay_tzs": 250,
+      "title": {
+        "sw": "Kusisitiza neno",
+        "en": "Stressing a word",
+        "ru": "Выделение слова"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: mkazo wa habari (focus marking).",
+        "en": "Linguists call this: focus marking.",
+        "ru": "На языке лингвистов: фокус (focus marking)."
+      },
+      "intro": {
+        "sw": "Kwa Kiswahili unaweza kusisitiza neno: «Hiki ndicho kitabu changu». Lugha nyingine zina neno dogo au kiambishi kwa kazi hii.",
+        "en": "Swahili can stress a word: “Hiki ndicho kitabu changu”. Some languages use a small word or a part of a word for this.",
+        "ru": "В суахили можно выделить слово: «Hiki ndicho kitabu changu». В некоторых языках для этого есть маленькое слово или часть слова."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Kwa lugha yako unaonyeshaje kwamba ni neno hili hasa?",
+        "en": "How does your language show that it is exactly this word?",
+        "ru": "Как в твоём языке показать, что важно именно это слово?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Nitaandika hapa chini",
+          "en": "I will write below",
+          "ru": "Напишу ниже",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Mifano na tafsiri",
+                "en": "Examples with translation",
+                "ru": "Примеры с переводом"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Nini kinabadilika: neno, mpangilio, sauti?",
+                "en": "What changes: a word, the order, the voice?",
+                "ru": "Что именно меняется: слово, порядок, голос"
+              }
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "sw": "Lugha yangu haina hili",
+          "en": "My language does not have this",
+          "ru": "Такого в моём языке нет",
+          "detail": {
+            "sw": "Jaza mistari yote: sentensi au maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: the sentence or words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: фраза или слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": []
+        }
+      ]
+    },
+    {
       "id": "other",
       "old": null,
       "feeds": [

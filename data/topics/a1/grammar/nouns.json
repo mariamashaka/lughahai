@@ -3,7 +3,7 @@
   "type": "grammar",
   "level": "A1",
   "order": 2,
-  "payment_tzs": 20000,
+  "payment_tzs": 31000,
   "name": {
     "sw": "Nomino (jinsia, ngeli, idadi, upatanisho)",
     "en": "Nouns (gender, classes, number, agreement)",
@@ -958,6 +958,20 @@
           "en": "He hits the snake with a stick",
           "ctx_sw": "",
           "ctx_en": ""
+        },
+        {
+          "id": "wo_1",
+          "sw": "Chai bila sukari",
+          "en": "Tea without sugar",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "wo_2",
+          "sw": "Amekuja bila viatu",
+          "en": "He came without shoes",
+          "ctx_sw": "",
+          "ctx_en": ""
         }
       ]
     },
@@ -1198,6 +1212,66 @@
           "en": "My brothers and sisters",
           "ctx_sw": "",
           "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "associative",
+      "label": {
+        "sw": "Fulani na wenzake",
+        "en": "Someone and those with them"
+      },
+      "phrases": [
+        {
+          "id": "as_1",
+          "sw": "Akina Anna wamekuja",
+          "en": "Anna and her people have come",
+          "ctx_sw": "(Anna pamoja na walio naye)",
+          "ctx_en": "(Anna together with those around her)"
+        },
+        {
+          "id": "as_2",
+          "sw": "Akina John wako shambani",
+          "en": "John and the others are in the field",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "as_3",
+          "sw": "Nimemwona baba na wenzake",
+          "en": "I saw father and those with him",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "focus",
+      "label": {
+        "sw": "Kusisitiza neno: huyu ndiye, hiki ndicho",
+        "en": "Stressing a word: this is the very one"
+      },
+      "phrases": [
+        {
+          "id": "fc_1",
+          "sw": "Ni mkate ninaoutaka, si wali",
+          "en": "It is bread that I want, not rice",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "fc_2",
+          "sw": "Anna ndiye mwalimu",
+          "en": "Anna is the one who is the teacher",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "fc_3",
+          "sw": "Hiki ndicho kitabu changu",
+          "en": "THIS is my book",
+          "ctx_sw": "(hiki hasa, si kingine)",
+          "ctx_en": "(exactly this one, not another)"
         }
       ]
     },

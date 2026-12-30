@@ -1442,6 +1442,32 @@
           }
         },
         {
+          "code": "noun.associative",
+          "title": {
+            "ru": "«Анна и компания»",
+            "sw": "«Akina Anna»",
+            "en": "“Anna and company”"
+          },
+          "about": {
+            "ru": "Как назвать человека вместе с теми, кто с ним.",
+            "sw": "Kumtaja mtu pamoja na walio naye.",
+            "en": "Naming a person together with those around them."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [],
+            "question": "associative",
+            "phrase_blocks": [
+              "associative"
+            ],
+            "phrases": [
+              "as_1",
+              "as_2",
+              "as_3"
+            ]
+          }
+        },
+        {
           "code": "noun.after_numeral",
           "title": {
             "ru": "Слово после числа",
@@ -1630,9 +1656,9 @@
             "en": "With what and with whom"
           },
           "about": {
-            "ru": "«Ножом», «с другом».",
-            "sw": "«Kwa kisu», «pamoja na rafiki».",
-            "en": "“With a knife”, “with a friend”."
+            "ru": "«Ножом», «с другом», «без сахара».",
+            "sw": "«Kwa kisu», «na rafiki», «bila sukari».",
+            "en": "“With a knife”, “with a friend”, “without sugar”."
           },
           "source": {
             "subtopics": [
@@ -1655,7 +1681,9 @@
               "in_2",
               "in_3",
               "in_4",
-              "in_5"
+              "in_5",
+              "wo_1",
+              "wo_2"
             ]
           }
         },
@@ -1809,6 +1837,32 @@
             "question": "specificity",
             "phrase_blocks": [],
             "phrases": []
+          }
+        },
+        {
+          "code": "noun.focus",
+          "title": {
+            "ru": "Выделение слова",
+            "sw": "Kusisitiza neno",
+            "en": "Stressing a word"
+          },
+          "about": {
+            "ru": "Как показать, что важно именно это слово.",
+            "sw": "Jinsi ya kuonyesha kwamba ni neno hili hasa.",
+            "en": "How to show that it is exactly this word."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [],
+            "question": "focus",
+            "phrase_blocks": [
+              "focus"
+            ],
+            "phrases": [
+              "fc_1",
+              "fc_2",
+              "fc_3"
+            ]
           }
         }
       ]
@@ -2292,9 +2346,9 @@
             "en": "Reduplication"
           },
           "about": {
-            "ru": "Повтор слова или части и что он значит.",
-            "sw": "Kurudia neno au sehemu yake na maana yake.",
-            "en": "Repeating a word or part, and what it means."
+            "ru": "Повтор слова или части и что он значит, например «по одному».",
+            "sw": "Kurudia neno au sehemu yake na maana yake, mfano «mmoja mmoja».",
+            "en": "Repeating a word or part of it and what it means, e.g. “one by one”."
           },
           "source": {
             "subtopics": [
