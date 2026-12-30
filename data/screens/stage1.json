@@ -1,0 +1,25 @@
+{
+  "screens": [
+    {
+      "img": "-",
+      "title": {
+        "sw": "",
+        "en": ""
+      },
+      "text": {
+        "sw": "Katika siku hizi umefika kijijini, umewafahamu wakazi wake na umeamua kubaki.\n\nUmejifunza kusema «hii» na «ile», «yangu» na «yako», na maneno ya heshima. Umejifunza pia desturi: kuwaamkia wazee kwa heshima na ukarimu. Umejifunza kupika chakula cha asili.\n\nMbele yako: kuchagua kazi, kujenga nyumba yako, na kujifunza lugha na desturi za {watu}.",
+        "en": "Over these days you came to the village, got to know its people and decided to stay.\n\nYou learned how to say “this” and “that”, “my” and “your”, and polite words. You also learned customs: addressing elders with respect, and hospitality. You learned to cook a traditional dish.\n\nAhead of you: choosing a job, building your own house, and getting to know the language and customs of the {watu}."
+      }
+    }
+  ],
+  "buttons": {
+    "back": {
+      "sw": "Nyuma",
+      "en": "Back"
+    },
+    "next": {
+      "sw": "Endelea",
+      "en": "Continue"
+    }
+  }
+}

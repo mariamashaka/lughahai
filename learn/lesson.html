@@ -913,12 +913,13 @@
   const forcedCult = new Set()
 
   // ---------- экраны объяснения: { screens:'day2' } → data/screens/day2.json, картинки assets/screens/day2/<язык>_<пол>/ ----------
-  async function openScreens(name) {
+  let END_SCREENS = ''
+  async function openScreens(name, done) {   // done: экран после урока (итог ступени), диалог не двигаем
     const at = idx
     let j = null
     try { j = await (await fetch('../data/screens/' + encodeURIComponent(name) + '.json')).json() } catch (e) {}
-    if (idx !== at) return
-    if (!j || !j.screens || !j.screens.length) { next(); return }          // нет файла: урок идёт дальше
+    if (!done && idx !== at) return
+    if (!j || !j.screens || !j.screens.length) { if (!done) next(); return }          // нет файла: урок идёт дальше
     stopAudio(); clearMine()
     let box = $('screens')
     if (!box) { box = document.createElement('div'); box.id = 'screens'; document.body.appendChild(box) }
@@ -934,11 +935,12 @@
       box.innerHTML = '<div class="shot"><img alt=""></div><div class="sc-text"><h2></h2><p></p><div class="sc-nav"><button type="button" class="btn sc-back"></button><span></span><button type="button" class="btn sc-next"></button></div></div>'
       const img = box.querySelector('img'); img.onerror = () => { img.parentNode.hidden = true }; img.src = dir + x.img + '.jpg'
       box.querySelector('h2').textContent = x.title[lang]; box.querySelector('p').textContent = fill(x.text[lang])
-      box.querySelector('span').textContent = (n + 1) + ' / ' + j.screens.length
+      box.querySelector('span').textContent = j.screens.length > 1 ? (n + 1) + ' / ' + j.screens.length : ''
+      if (j.screens.length === 1) { box.style.justifyContent = 'center'; box.style.overflowY = 'auto'; box.querySelector('.shot').hidden = true; box.querySelector('p').style.whiteSpace = 'pre-line' }
       const b = box.querySelector('.sc-back'), f = box.querySelector('.sc-next')
       b.textContent = j.buttons.back[lang]; f.textContent = j.buttons.next[lang]; b.style.visibility = n ? 'visible' : 'hidden'
       b.onclick = () => { n--; draw() }
-      f.onclick = () => { if (n < j.screens.length - 1) { n++; draw() } else { box.remove(); next() } }
+      f.onclick = () => { if (n < j.screens.length - 1) { n++; draw() } else { box.remove(); if (done) done(); else next() } }
     }
     draw()
   }
@@ -1458,6 +1460,7 @@
     try { localStorage.setItem(progressKey(), 'done'); localStorage.setItem(doneKeyOf(LESSON_ID), '1') } catch (e) {}
     renderTrail()
     dayCheck()
+    if (END_SCREENS && !SIDE) openScreens(END_SCREENS, () => {})
   }
 
 
@@ -1589,7 +1592,7 @@
     }
     try {
       const lj = await (await fetch('../data/lessons/' + encodeURIComponent(LESSON_ID) + '.json')).json()
-      LESSON = lj.dialogue || []; PRACTICE = lj.practice || []; ANSWER_OF = lj.answer_of || {}; FIT_GROUPS = lj.fit_groups || []
+      LESSON = lj.dialogue || []; PRACTICE = lj.practice || []; ANSWER_OF = lj.answer_of || {}; FIT_GROUPS = lj.fit_groups || []; END_SCREENS = lj.end_screens || ''
       TOPIC = lj.topic; TOPIC_JSON = '../' + lj.topic_json; EXTRA_TOPICS = lj.extra_topics || []; DISTRACTORS = lj.distractors || ''; SCENES = lj.scenes || {}
       BOUND = !!lj.bound; await loadLead(lj.lead_as || parseInt((LESSON_ID.match(/(\d+)$/) || [])[1] || '1', 10)); applyRoles()
       SIDE_TITLE = lj.title || null

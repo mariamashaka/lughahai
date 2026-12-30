@@ -102,5 +102,6 @@
       "color": "#9a5541",
       "place": "forest"
     }
-  }
+  },
+  "end_screens": "stage1"
 }
