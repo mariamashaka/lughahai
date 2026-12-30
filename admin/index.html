@@ -74,7 +74,7 @@ start('index', loadHome, (d, app) => {
   app.innerHTML = `<h2 class="sec">${t.wait}</h2><div class="live-cards">
       ${['ask', 'check', 'record'].map(k => card(d.flags[k], t[k], 'attention.html?kind=' + k, true)).join('')}
       ${card(d.flags.grammar, t.grammar, 'attention.html?kind=grammar', true)}
-      ${card(d.flags.gesase, t.gesase, 'attention.html?kind=gesase', true)}
+      ${card(d.flags.gesase, t.gesase, 'attention.html', true)}
       ${card(d.people.roles.filter(r => r.status === 'pending').length, t.req, 'users.html', true)}
       ${card(d.disputed.length, t.dis, 'moderation.html' + firstLang(d.disputed), true)}
       ${card(d.notes.length, t.notes, 'moderation.html' + firstLang(d.notes.map(n => n.language_id)), true)}

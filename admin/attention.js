@@ -2,7 +2,7 @@
 import { start, supabase, esc, lang } from '../js/admin-live.js'
 import { fetchAll } from '../moderator/mod.js'
 
-const KINDS = ['ask', 'check', 'record', 'grammar', 'gesase']
+const KINDS = ['ask', 'check', 'record', 'grammar']
 let kind = new URLSearchParams(location.search).get('kind')
 if (!KINDS.includes(kind)) kind = 'ask'
 let showDone = false
@@ -28,16 +28,17 @@ start('attention', load, (flags, app) => {
   document.getElementById('title').textContent = t.title
   const list = flags.filter(f => f.kind === kind && (showDone || !f.done))
     .sort((a, b) => a.done - b.done || (a.proverbs && b.proverbs ? a.proverbs.chapter - b.proverbs.chapter || a.proverbs.num - b.proverbs.num : 0))
-  app.innerHTML = `<div class="live-cards">${KINDS.map(k => `<a class="live-card${flags.some(f => f.kind === k && !f.done) ? ' todo' : ''}" href="?kind=${k}" style="${k === kind ? 'border:2px solid var(--terracotta)' : ''}"><b>${flags.filter(f => f.kind === k && !f.done).length}</b>${t[k]}</a>`).join('')}</div>
-    <p style="margin:var(--space-md) 0"><label><input type="checkbox" id="showDone" ${showDone ? 'checked' : ''}> ${t.show}</label></p>
-    ${list.map(f => { if (f.kind === 'gesase') return `<div class="live-box" style="${f.done ? 'opacity:.6' : ''}">
+  const gesaseBox = f => `<div class="live-box" style="${f.done ? 'opacity:.6' : ''}">
       <p><b>${esc(f['title_' + lang])}</b> <span class="live-soft">${esc(f.language_id)} · ${esc(f.card_code)}</span></p>
       <p style="margin:8px 0">${esc(f['body_' + lang])}</p>
       ${lang === 'sw' ? '' : `<p style="margin:8px 0" class="live-soft">SW: ${esc(f.body_sw)}</p>`}
       <label class="live-soft">${t.answer}<textarea data-answer="${f.id}" rows="3" style="width:100%">${esc(f.answer || '')}</textarea></label>
       <button type="button" class="btn btn--secondary btn--sm" data-keep="${f.id}">${t.save}</button>
       <button type="button" class="btn btn--secondary btn--sm" data-close="${f.id}">${f.done ? t.undo : t.done}</button></div>`
-      if (f.kind === 'grammar') return `<div class="live-box" data-note="${f.id}" style="${f.done ? 'opacity:.6' : ''}">
+  const gesase = flags.filter(f => f.kind === 'gesase' && (showDone || !f.done))
+  app.innerHTML = `${gesase.length ? `<h2 class="sec">${t.gesase}</h2>${gesase.map(gesaseBox).join('')}` : ''}<div class="live-cards">${KINDS.map(k => `<a class="live-card${flags.some(f => f.kind === k && !f.done) ? ' todo' : ''}" href="?kind=${k}" style="${k === kind ? 'border:2px solid var(--terracotta)' : ''}"><b>${flags.filter(f => f.kind === k && !f.done).length}</b>${t[k]}</a>`).join('')}</div>
+    <p style="margin:var(--space-md) 0"><label><input type="checkbox" id="showDone" ${showDone ? 'checked' : ''}> ${t.show}</label></p>
+    ${list.map(f => { if (f.kind === 'grammar') return `<div class="live-box" data-note="${f.id}" style="${f.done ? 'opacity:.6' : ''}">
       <p><b>${esc(f.language_id)}</b> <span class="live-soft">${esc(f.card_code)}</span></p>
       ${['sw', 'en', 'ru'].map(l => `<p style="margin:8px 0"><span class="live-soft">${l.toUpperCase()}</span><textarea data-l="${l}" rows="3" style="width:100%">${esc(f['body_' + l] || '')}</textarea></p>`).join('')}
       <button type="button" class="btn btn--secondary btn--sm" data-save="${f.id}">${t.save}</button>
