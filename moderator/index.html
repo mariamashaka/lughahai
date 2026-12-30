@@ -106,8 +106,8 @@ function render() {
   list += group('proverbs')
   list += big(3, t.big3) + ['questions', 'reference', 'dictionary', 'culture'].map(group).join('')
   const open = articles ? articles.filter(a => !a.checked).length : 0
-  const gameArticles = articles?.length && (tab === 'all' || (tab === 'todo') === (open > 0))
-    ? `<div class="group-title">${t.gameArt}</div><a class="box topic" href="grammar.html?lang=${esc(S.language.id)}"><h3>${t.gameArt}</h3>${status(!open, open < articles.length, false)}
+  const gameArticles = articles && (articles.length || S.canSave) && (tab === 'all' || (tab === 'todo') === (open > 0))
+    ? `<div class="group-title">${t.gameArt}</div><a class="box topic" href="grammar.html?lang=${esc(S.language.id)}"><h3>${t.gameArt}</h3>${status(articles.length > 0 && !open, open < articles.length, false)}
         <div class="muted">${articles.length} ${t.art} · ${t.waiting}: ${open} · ${t.checked}: ${articles.length - open}</div></a>` : ''
   app.innerHTML = picker + whoPicker(S) +
     (S.canSave ? '' : `<div class="box box--warn">${t.preview}</div>`) +
