@@ -4,6 +4,7 @@ import { getUser, supabase } from '../js/supabase.js'
 
 const H = window.__lhSync
 const SKIP = new Set(['lh_lang', 'lh_sfx', 'lh_sync_ts', 'lh_sync_last', 'lh_player'])
+const GONE = '__del__'
 const isGame = k => k.startsWith('lh_') && !SKIP.has(k)
 const get = k => H.raw.get.call(localStorage, k)
 const set = (k, v) => H.raw.set.call(localStorage, k, v)
@@ -26,7 +27,10 @@ async function pull() {
 
   for (const k of new Set([...remote.keys(), ...localKeys(), ...Object.keys(T).filter(isGame)])) {
     const r = remote.get(k), l = get(k), t = T[k], early = !!H.early[k]
-    if (r) {
+    if (r && r.value === GONE) {                            // wiped in the database: remove it here too
+      if (l !== null && l !== GONE && !early && t > r.ts) up.push(k)   // played again after the wipe
+      else { if (l !== null) { rem(k); changed = true } T[k] = r.ts }
+    } else if (r) {
       if (l === null) { (t && !early && t > r.ts) ? del.push(k) : apply(k, r) }
       else if (l === r.value) T[k] = r.ts
       else if (early || !t || t < r.ts) apply(k, r)          // remote is newer, or local was only a start-up default / old unstamped data
