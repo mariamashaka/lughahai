@@ -274,14 +274,14 @@
         },
         {
           "id": "q_s13_stmt",
-          "sw": "Hii ni kitabu cha John.",
+          "sw": "Hiki ni kitabu cha John.",
           "en": "This is John's book.",
           "ctx_sw": "kauli",
           "ctx_en": "statement"
         },
         {
           "id": "q_s13_yn",
-          "sw": "Je, hii ni kitabu cha John? Ndiyo, hiki ni kitabu chake. Hapana, hiki si kitabu chake.",
+          "sw": "Je, hiki ni kitabu cha John? Ndiyo, hiki ni kitabu chake. Hapana, hiki si kitabu chake.",
           "en": "Is this John's book? Yes, this is his book. No, this is not his book.",
           "ctx_sw": "swali la ndiyo/hapana + majibu",
           "ctx_en": "yes/no question + answers"

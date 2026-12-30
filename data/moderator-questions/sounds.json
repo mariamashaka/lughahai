@@ -96,6 +96,229 @@
       ]
     },
     {
+      "id": "vowels",
+      "old": null,
+      "feeds": [
+        "sound.vowels"
+      ],
+      "pay_tzs": 250,
+      "title": {
+        "sw": "Irabu",
+        "en": "Vowels",
+        "ru": "Гласные"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: mfumo wa irabu (vowel inventory).",
+        "en": "Linguists call this: the vowel inventory.",
+        "ru": "На языке лингвистов: система гласных (vowel inventory)."
+      },
+      "intro": {
+        "sw": "Kiswahili kina irabu tano: a, e, i, o, u. Lugha nyingine zina zaidi au pungufu.",
+        "en": "Swahili has five vowels: a, e, i, o, u. Other languages may have more or fewer.",
+        "ru": "В суахили пять гласных: a, e, i, o, u. В других языках их может быть больше или меньше."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Lugha yako ina sauti gani za irabu?",
+        "en": "Which vowel sounds does your language have?",
+        "ru": "Какие гласные звуки есть в твоём языке?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Nitaandika hapa chini",
+          "en": "I will write below",
+          "ru": "Напишу ниже",
+          "detail": {
+            "sw": "Jaza mistari yote: maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Irabu zote, zinavyoandikwa, na neno lenye kila moja",
+                "en": "All vowels, how they are written, and a word with each",
+                "ru": "Все гласные, как их пишут, и слово с каждым"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Irabu mbili zinazoandikwa sawa lakini kutamkwa tofauti (kama zipo)",
+                "en": "Two vowels written the same but said differently (if any)",
+                "ru": "Два гласных, которые пишут одинаково, а говорят по-разному (если есть)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "consonants",
+      "old": null,
+      "feeds": [
+        "sound.consonants"
+      ],
+      "pay_tzs": 250,
+      "title": {
+        "sw": "Konsonanti",
+        "en": "Consonants",
+        "ru": "Согласные"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: mfumo wa konsonanti (consonant inventory).",
+        "en": "Linguists call this: the consonant inventory.",
+        "ru": "На языке лингвистов: система согласных (consonant inventory)."
+      },
+      "intro": {
+        "sw": "Kila lugha ina seti yake ya konsonanti.",
+        "en": "Every language has its own set of consonants.",
+        "ru": "Набор согласных в каждом языке свой."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Lugha yako ina sauti gani za konsonanti?",
+        "en": "Which consonant sounds does your language have?",
+        "ru": "Какие согласные звуки есть в твоём языке?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Nitaandika hapa chini",
+          "en": "I will write below",
+          "ru": "Напишу ниже",
+          "detail": {
+            "sw": "Jaza mistari yote: maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Konsonanti zote na michanganyiko (ng’, gh, mb…)",
+                "en": "All consonants and combinations (ng’, gh, mb…)",
+                "ru": "Все согласные и сочетания (ng’, gh, mb…)"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Maneno yenye sauti ngumu zaidi kwa wageni",
+                "en": "Words with the sounds that are hardest for outsiders",
+                "ru": "Слова с самыми трудными для чужих"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syllables",
+      "old": null,
+      "feeds": [
+        "sound.syllables"
+      ],
+      "pay_tzs": 250,
+      "title": {
+        "sw": "Silabi",
+        "en": "Syllables",
+        "ru": "Слоги"
+      },
+      "term": {
+        "sw": "Wanaisimu huita hii: muundo wa silabi (syllable structure).",
+        "en": "Linguists call this: syllable structure.",
+        "ru": "На языке лингвистов: структура слога (syllable structure)."
+      },
+      "intro": {
+        "sw": "Kwa Kiswahili silabi huishia kwa irabu: ki-ta-bu. Kwa Kiingereza neno linaweza kuishia kwa konsonanti kadhaa: “texts”.",
+        "en": "In Swahili a syllable usually ends in a vowel: ki-ta-bu. An English word may end in several consonants: “texts”.",
+        "ru": "В суахили слог обычно кончается гласным: ki-ta-bu. В английском слово может кончаться несколькими согласными: “texts”."
+      },
+      "phrases": [],
+      "ask": {
+        "sw": "Gawanya maneno machache katika silabi.",
+        "en": "Split a few words into syllables.",
+        "ru": "Раздели несколько слов на слоги."
+      },
+      "options": [
+        {
+          "id": "o1",
+          "sw": "Nitaandika hapa chini",
+          "en": "I will write below",
+          "ru": "Напишу ниже",
+          "detail": {
+            "sw": "Jaza mistari yote: maneno katika lugha yako na tafsiri kwa Kiswahili au Kiingereza.",
+            "en": "Fill in every line: words in your language and a translation into Swahili or English.",
+            "ru": "Заполни все строки: слова на твоём языке и перевод на суахили или английский."
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Maneno matatu kwa silabi, na tafsiri",
+                "en": "Three words split into syllables, with translation",
+                "ru": "Три слова по слогам, с переводом"
+              }
+            },
+            {
+              "id": "f2",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Neno linaloishia kwa konsonanti (kama lipo)",
+                "en": "A word ending in a consonant (if any)",
+                "ru": "Слово, которое кончается на согласный (если есть)"
+              }
+            },
+            {
+              "id": "f3",
+              "group": {
+                "sw": "",
+                "en": "",
+                "ru": ""
+              },
+              "label": {
+                "sw": "Neno lenye konsonanti mbili au tatu mfululizo (kama lipo)",
+                "en": "A word with two or three consonants in a row (if any)",
+                "ru": "Слово с двумя или тремя согласными подряд (если есть)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "special-sounds",
       "old": null,
       "feeds": [

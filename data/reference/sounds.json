@@ -63,6 +63,54 @@
       },
       "cards": [
         {
+          "code": "sound.vowels",
+          "title": {
+            "ru": "Гласные",
+            "sw": "Irabu",
+            "en": "Vowels"
+          },
+          "about": {
+            "ru": "Какие гласные есть и как их пишут.",
+            "sw": "Irabu zipi zipo na zinaandikwaje.",
+            "en": "Which vowels there are and how they are written."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [],
+            "question": "vowels",
+            "phrase_blocks": [
+              "alphabet"
+            ],
+            "phrases": [
+              "sl_1"
+            ]
+          }
+        },
+        {
+          "code": "sound.consonants",
+          "title": {
+            "ru": "Согласные",
+            "sw": "Konsonanti",
+            "en": "Consonants"
+          },
+          "about": {
+            "ru": "Какие согласные и сочетания есть.",
+            "sw": "Konsonanti na michanganyiko iliyopo.",
+            "en": "Which consonants and combinations there are."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [],
+            "question": "consonants",
+            "phrase_blocks": [
+              "alphabet"
+            ],
+            "phrases": [
+              "sl_1"
+            ]
+          }
+        },
+        {
           "code": "sound.sounds",
           "title": {
             "ru": "Особые звуки",
@@ -110,6 +158,26 @@
             "phrases": [
               "sp_1"
             ]
+          }
+        },
+        {
+          "code": "sound.syllables",
+          "title": {
+            "ru": "Слог",
+            "sw": "Silabi",
+            "en": "Syllables"
+          },
+          "about": {
+            "ru": "Из чего может состоять слог.",
+            "sw": "Silabi inaweza kuwa na nini.",
+            "en": "What a syllable can consist of."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [],
+            "question": "syllables",
+            "phrase_blocks": [],
+            "phrases": []
           }
         },
         {
@@ -347,6 +415,32 @@
               "i74_pl",
               "i75_sg",
               "i75_pl"
+            ]
+          }
+        },
+        {
+          "code": "sound.intonation",
+          "title": {
+            "ru": "Интонация",
+            "sw": "Kiimbo",
+            "en": "Intonation"
+          },
+          "about": {
+            "ru": "Как голосом отличают вопрос от утверждения.",
+            "sw": "Jinsi sauti inavyotofautisha swali na kauli.",
+            "en": "How the voice tells a question from a statement."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [],
+            "question": null,
+            "phrase_blocks": [
+              "word_and_sentence"
+            ],
+            "phrases": [
+              "so_3",
+              "so_4",
+              "so_10"
             ]
           }
         }

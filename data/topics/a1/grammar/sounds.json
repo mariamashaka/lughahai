@@ -3,7 +3,7 @@
   "type": "grammar",
   "level": "A1",
   "order": 7,
-  "payment_tzs": 1700,
+  "payment_tzs": 1300,
   "name": {
     "sw": "Fonetiki (sauti na uandishi)",
     "en": "Phonetics (sounds and writing)",
@@ -28,7 +28,10 @@
           "sw": "Mtu",
           "en": "Person",
           "ctx_sw": "",
-          "ctx_en": ""
+          "ctx_en": "",
+          "covered_by": [
+            "i1_sg"
+          ]
         },
         {
           "id": "so_2",
@@ -56,7 +59,10 @@
           "sw": "Mti",
           "en": "Tree",
           "ctx_sw": "",
-          "ctx_en": ""
+          "ctx_en": "",
+          "covered_by": [
+            "i21_sg"
+          ]
         },
         {
           "id": "so_6",
@@ -70,7 +76,10 @@
           "sw": "Nyumba",
           "en": "House",
           "ctx_sw": "",
-          "ctx_en": ""
+          "ctx_en": "",
+          "covered_by": [
+            "i49_sg"
+          ]
         },
         {
           "id": "so_8",
@@ -84,7 +93,10 @@
           "sw": "Hii ni nyumba.",
           "en": "This is a house.",
           "ctx_sw": "",
-          "ctx_en": ""
+          "ctx_en": "",
+          "covered_by": [
+            "k1"
+          ]
         },
         {
           "id": "so_10",

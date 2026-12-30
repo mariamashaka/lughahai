@@ -615,7 +615,7 @@
         },
         {
           "id": "g8",
-          "sw": "Hii ni ukurasa wa kitabu",
+          "sw": "Huu ni ukurasa wa kitabu",
           "en": "This is a page of the book",
           "ctx_sw": "umiliki (принадлежность)",
           "ctx_en": "possession"
@@ -2484,21 +2484,21 @@
         },
         {
           "id": "k4",
-          "sw": "Hii ni mti",
+          "sw": "Huu ni mti",
           "en": "This is a tree",
           "ctx_sw": "(kawaida)",
           "ctx_en": "(neutral)"
         },
         {
           "id": "k5",
-          "sw": "Hii ni mti mdogo mdogo — mche mdogo wa kupendeza",
+          "sw": "Huu ni mti mdogo mdogo — mche mdogo wa kupendeza",
           "en": "This is a tiny little tree — a small charming sapling",
           "ctx_sw": "(udogo — mdogo, wa kupendeza)",
           "ctx_en": "(diminutive — small, endearing)"
         },
         {
           "id": "k6",
-          "sw": "Hii ni mti mkubwa sana — mkubwa na wa kutisha",
+          "sw": "Huu ni mti mkubwa sana — mkubwa na wa kutisha",
           "en": "This is a huge tree — big and imposing",
           "ctx_sw": "(ukubwa — mkubwa, wa kutisha)",
           "ctx_en": "(augmentative — big, impressive)"
@@ -2514,28 +2514,28 @@
       "phrases": [
         {
           "id": "l1",
-          "sw": "Hii ni mkono wangu",
+          "sw": "Huu ni mkono wangu",
           "en": "This is my hand",
           "ctx_sw": "(sehemu ya mwili — haiwezi kuhamishwa)",
           "ctx_en": "(body part — cannot be separated from me)"
         },
         {
           "id": "l2",
-          "sw": "Hii ni kitabu changu",
+          "sw": "Hiki ni kitabu changu",
           "en": "This is my book",
           "ctx_sw": "(kitu — kinaweza kuhamishwa, ninaweza kukitoa)",
           "ctx_en": "(object — can be given away)"
         },
         {
           "id": "l3",
-          "sw": "Hii ni mguu wake",
+          "sw": "Huu ni mguu wake",
           "en": "This is his leg",
           "ctx_sw": "(sehemu ya mwili — haiwezi kuhamishwa)",
           "ctx_en": "(body part — inalienable)"
         },
         {
           "id": "l4",
-          "sw": "Hii ni ng'ombe wake",
+          "sw": "Huyu ni ng'ombe wake",
           "en": "This is his cow",
           "ctx_sw": "(mali — inaweza kuhamishwa)",
           "ctx_en": "(property — alienable)"

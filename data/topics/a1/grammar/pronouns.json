@@ -603,119 +603,119 @@
       "phrases": [
         {
           "id": "c1",
-          "sw": "Hii ni kitabu changu",
+          "sw": "Hiki ni kitabu changu",
           "en": "This is my book",
           "ctx_sw": "(mmiliki — mimi)",
           "ctx_en": "(owner — me)"
         },
         {
           "id": "c2",
-          "sw": "Hii ni kitabu chako",
+          "sw": "Hiki ni kitabu chako",
           "en": "This is your book",
           "ctx_sw": "(mmiliki — wewe)",
           "ctx_en": "(owner — you)"
         },
         {
           "id": "c3",
-          "sw": "Hii ni kitabu cha John / Hii ni kitabu chake",
+          "sw": "Hiki ni kitabu cha John / Hiki ni kitabu chake",
           "en": "This is John's book / This is his book",
           "ctx_sw": "(mmiliki — John)",
           "ctx_en": "(owner — John)"
         },
         {
           "id": "c4",
-          "sw": "Hii ni kitabu cha Grace / Hii ni kitabu chake",
+          "sw": "Hiki ni kitabu cha Grace / Hiki ni kitabu chake",
           "en": "This is Grace's book / This is her book",
           "ctx_sw": "(mmiliki — Grace)",
           "ctx_en": "(owner — Grace)"
         },
         {
           "id": "c5",
-          "sw": "Hii ni kitabu chetu",
+          "sw": "Hiki ni kitabu chetu",
           "en": "This is our book",
           "ctx_sw": "(kikundi cha wanaume na wanawake)",
           "ctx_en": "(mixed group)"
         },
         {
           "id": "c6",
-          "sw": "Hii ni kitabu chetu (changu na cha Grace)",
+          "sw": "Hiki ni kitabu chetu (changu na cha Grace)",
           "en": "This is our book (mine and Grace's)",
           "ctx_sw": "(wasichana tu)",
           "ctx_en": "(girls only)"
         },
         {
           "id": "c7",
-          "sw": "Hii ni kitabu chetu (cha John na Daniel)",
+          "sw": "Hiki ni kitabu chetu (cha John na Daniel)",
           "en": "This is our book (John's and Daniel's)",
           "ctx_sw": "(wavulana tu)",
           "ctx_en": "(boys only)"
         },
         {
           "id": "c8",
-          "sw": "Hii ni kitabu chenu",
+          "sw": "Hiki ni kitabu chenu",
           "en": "This is your book",
           "ctx_sw": "(wanaume na wanawake)",
           "ctx_en": "(plural, mixed group)"
         },
         {
           "id": "c9",
-          "sw": "John anasema: hii ni kitabu chenu (cha Anna na Grace)",
+          "sw": "John anasema: hiki ni kitabu chenu (cha Anna na Grace)",
           "en": "John says: this is your book (Anna's and Grace's)",
           "ctx_sw": "(wasichana tu)",
           "ctx_en": "(girls only)"
         },
         {
           "id": "c10",
-          "sw": "Anna anasema: hii ni kitabu chenu (cha John na Daniel)",
+          "sw": "Anna anasema: hiki ni kitabu chenu (cha John na Daniel)",
           "en": "Anna says: this is your book (John's and Daniel's)",
           "ctx_sw": "(wavulana tu)",
           "ctx_en": "(boys only)"
         },
         {
           "id": "c11",
-          "sw": "Hii ni kitabu chao (cha John na Grace)",
+          "sw": "Hiki ni kitabu chao (cha John na Grace)",
           "en": "This is their book (John's and Grace's)",
           "ctx_sw": "(wanaume na wanawake)",
           "ctx_en": "(mixed group)"
         },
         {
           "id": "c12",
-          "sw": "Hii ni kitabu chao (cha Anna na Grace)",
+          "sw": "Hiki ni kitabu chao (cha Anna na Grace)",
           "en": "This is their book (Anna's and Grace's)",
           "ctx_sw": "(wasichana tu)",
           "ctx_en": "(girls only)"
         },
         {
           "id": "c13",
-          "sw": "Hii ni kitabu chao (cha John na Daniel)",
+          "sw": "Hiki ni kitabu chao (cha John na Daniel)",
           "en": "This is their book (John's and Daniel's)",
           "ctx_sw": "(wavulana tu)",
           "ctx_en": "(boys only)"
         },
         {
           "id": "c14",
-          "sw": "Hii ni kitabu chetu (sisi wawili tu — changu na cha Grace)",
+          "sw": "Hiki ni kitabu chetu (sisi wawili tu — changu na cha Grace)",
           "en": "This is our book (just the two of us — mine and Grace's)",
           "ctx_sw": "",
           "ctx_en": ""
         },
         {
           "id": "c15",
-          "sw": "John anasema: hii ni kitabu chenu (ninyi wawili tu — cha Anna na Grace)",
+          "sw": "John anasema: hiki ni kitabu chenu (ninyi wawili tu — cha Anna na Grace)",
           "en": "John says: this is your book (just the two of you — Anna's and Grace's)",
           "ctx_sw": "",
           "ctx_en": ""
         },
         {
           "id": "c16",
-          "sw": "Hii ni kitabu chao (wao wawili tu — cha John na Grace)",
+          "sw": "Hiki ni kitabu chao (wao wawili tu — cha John na Grace)",
           "en": "This is their book (just the two of them — John's and Grace's)",
           "ctx_sw": "",
           "ctx_en": ""
         },
         {
           "id": "c17",
-          "sw": "Mzee anasema kwa John: hii ni kitabu chenu",
+          "sw": "Mzee anasema kwa John: hiki ni kitabu chenu",
           "en": "The elder says to John: this is your book",
           "ctx_sw": "(heshima / hadhi)",
           "ctx_en": "(polite / status form)"
@@ -766,7 +766,7 @@
       "phrases": [
         {
           "id": "c2_1",
-          "sw": "Hii ni kitabu cha John / ni chake",
+          "sw": "Hiki ni kitabu cha John / ni chake",
           "en": "This is John's book / it is his",
           "ctx_sw": "(kitu — kitabu)",
           "ctx_en": "(object — book)"
@@ -1133,7 +1133,7 @@
       "phrases": [
         {
           "id": "s1",
-          "sw": "John anasema kwa Anna: 'Hii ni kitabu changu!' Anna anajibu: 'Hapana, ni kitabu changu!' Grace anawaangalia na kusema: 'Ni kitabu chake — nilimwona akinunua.'",
+          "sw": "John anasema kwa Anna: 'Hiki ni kitabu changu!' Anna anajibu: 'Hapana, ni kitabu changu!' Grace anawaangalia na kusema: 'Ni kitabu chake — nilimwona akinunua.'",
           "en": "John says to Anna: 'This is my book!' Anna replies: 'No, it is my book!' Grace looks at them and says: 'It is her book — I saw her buy it.'",
           "ctx_sw": "",
           "ctx_en": ""
