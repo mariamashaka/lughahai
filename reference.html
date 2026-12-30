@@ -171,13 +171,21 @@
     function cardHtml(c, own, name) {
       const t = T[lang]
       let body = `<p>${c.about[lang]}</p>`
-      if (c.columns) {
-        body += `<table class="ref-table"><thead><tr><th></th>${c.columns.map(x => `<th>${x[lang]}</th>`).join('')}</tr></thead><tbody>` +
-          c.rows.map((r, i) => `<tr><th>${r[lang]}</th>${c.columns.map((x, j) => {
-            const v = own.cells && own.cells[i] && own.cells[i][j]
+      // Таблица из общего каркаса; либо своя таблица языка (у классов строки в каждом языке разные)
+      const grid = c.columns ? c : own.cells && own.cells.columns ? own.cells : null
+      const cells = c.columns ? own.cells : grid && grid.cells
+      if (grid) {
+        body += `<table class="ref-table"><thead><tr><th></th>${grid.columns.map(x => `<th>${x[lang]}</th>`).join('')}</tr></thead><tbody>` +
+          grid.rows.map((r, i) => `<tr><th>${r[lang]}</th>${grid.columns.map((x, j) => {
+            const v = cells && cells[i] && cells[i][j]
             return v ? `<td>${esc(v)}</td>` : '<td class="is-empty">—</td>'
           }).join('')}</tr>`).join('') + '</tbody></table>'
-        if (own.text && own.text[lang]) body += `<div class="ref-note ref-note__text">${esc(own.text[lang])}</div>`
+        if (!c.columns) body = body.replace('<table', '<div style="overflow-x:auto"><table style="min-width:42rem"') + '</div>'
+        if (own.text && own.text[lang]) {
+          // объяснение стоит над таблицей
+          const i = body.indexOf(c.columns ? '<table' : '<div style="overflow-x:auto">')
+          body = body.slice(0, i) + `<div class="ref-note ref-note__text">${esc(own.text[lang])}</div>` + body.slice(i)
+        }
       } else {
         body += `<div class="ref-note ref-note__text">${own.text && own.text[lang] ? esc(own.text[lang]) : t.pending}</div>`
       }

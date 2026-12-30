@@ -134,6 +134,8 @@
       const value = k => f.elements[k].value.trim() || null
       let cells = c.columns ? c.rows.map((r, i) => c.columns.map((x, j) => value(`cell_${i}_${j}`))) : null
       if (cells && !cells.flat().some(Boolean)) cells = null
+      // свою таблицу языка (без колонок в каркасе) форма не показывает: сохраняем как есть
+      if (!c.columns) cells = fills[code]?.cells ?? null
       const chosen = [...f.querySelectorAll('[name=mark]:checked')].map(x => x.value)
       const fail = text => { const box = f.querySelector('.error'); box.textContent = text; box.hidden = false }
       if (chosen.includes('ready') && chosen.length > 1) return fail(u('onlyReady'))

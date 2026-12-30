@@ -1084,11 +1084,11 @@
             "question": "honorific",
             "phrase_blocks": [],
             "phrases": [
-              "a29",
-              "a31",
-              "a20",
-              "a21",
-              "a22"
+              "pronouns:a29",
+              "pronouns:a31",
+              "pronouns:a20",
+              "pronouns:a21",
+              "pronouns:a22"
             ]
           }
         }
@@ -1638,12 +1638,12 @@
             "question": "vocative",
             "phrase_blocks": [],
             "phrases": [
-              "a10",
-              "a11",
-              "a29",
-              "a30",
-              "a31",
-              "a32",
+              "pronouns:a10",
+              "pronouns:a11",
+              "pronouns:a29",
+              "pronouns:a30",
+              "pronouns:a31",
+              "pronouns:a32",
               "j_dir1"
             ]
           }
@@ -1670,11 +1670,11 @@
               "instrument"
             ],
             "phrases": [
-              "e1",
-              "e2",
-              "e3",
-              "e4",
-              "e5",
+              "pronouns:e1",
+              "pronouns:e2",
+              "pronouns:e3",
+              "pronouns:e4",
+              "pronouns:e5",
               "q_ex_with_whom",
               "q_ex_how",
               "in_1",
@@ -2856,9 +2856,9 @@
               "quantifiers"
             ],
             "phrases": [
-              "a6",
-              "a7",
-              "a8",
+              "pronouns:a6",
+              "pronouns:a7",
+              "pronouns:a8",
               "r6_v25_sen",
               "qn_10"
             ]
