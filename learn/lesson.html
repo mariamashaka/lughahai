@@ -41,6 +41,7 @@
     :root { --hudrow:0px; --hud-top:48px; --hud-left:12px; }
     .topbar { position:absolute; top:12px; left:12px; right:12px; display:flex; justify-content:space-between; align-items:center; z-index:6; gap:8px; }
     .pill { white-space:nowrap; color:#fff; background:rgba(20,30,25,.55); border-radius:999px; padding:6px 14px; font-size:.85rem; text-decoration:none; font-family:var(--font-body, system-ui, sans-serif); border:none; cursor:pointer; }
+    #playerName { margin-right:auto; min-width:0; overflow:hidden; text-overflow:ellipsis; background:#FFD447; color:#18221D; font-weight:700; }
     .pill.ico { padding:5px 11px; font-size:1.05rem; line-height:1.25; min-width:38px; text-align:center; }
     .switcher { display:flex; background:rgba(20,30,25,.55); border-radius:999px; padding:3px; gap:2px; }
     .switcher button { border:none; background:transparent; color:#fff; padding:4px 12px; border-radius:999px; font-size:.8rem; cursor:pointer; font-family:inherit; }
@@ -194,6 +195,7 @@
 
   <div class="topbar">
     <a class="pill ico" id="backLink" href="../language.html"></a>
+    <span class="pill" id="playerName" hidden></span>
     <div style="display:flex; gap:6px; align-items:center;">
       <button class="pill ico" id="sounds" type="button"></button>
       <button class="pill ico" id="restart" type="button"></button>
@@ -1563,6 +1565,18 @@
     showLine()
   }
   init()
+</script>
+<script>
+  // имя того, кто сейчас играет
+  (function () {
+    function show() {
+      var el = document.getElementById('playerName'), p = null
+      try { p = JSON.parse(localStorage.getItem('lh_profile') || 'null') } catch (e) {}
+      el.textContent = (p && p.name) || ''
+      el.hidden = !el.textContent
+    }
+    show(); window.addEventListener('lh-dirty', show)
+  })()
 </script>
 </body>
 </html>
