@@ -127,7 +127,7 @@
           "source": {
             "subtopics": [],
             "features": [],
-            "question": "tone",
+            "question": "nouns:tone",
             "phrase_blocks": [
               "word_and_sentence"
             ],
@@ -161,7 +161,7 @@
           "source": {
             "subtopics": [],
             "features": [],
-            "question": "stress",
+            "question": "nouns:stress",
             "phrase_blocks": [
               "word_and_sentence"
             ],
