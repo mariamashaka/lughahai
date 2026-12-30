@@ -901,6 +901,12 @@
     if (!you && t.audio) setTimeout(() => { if (LESSON[idx] === line) play(t.audio, true) }, 350)
     try { localStorage.setItem(progressKey(), String(idx)) } catch (e) {}
     applyVisuals()
+    if (line.dish && DISH) {
+      // открывается сама, и остаётся кнопка, чтобы открыть ещё раз
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'cchip'; b.textContent = 'ⓘ ' + dishCard().title.sw
+      b.onclick = () => openCult('dish', dishCard()); $('cult').appendChild(b); $('cult').hidden = false
+      if (!forcedCult.has(idx)) { forcedCult.add(idx); setTimeout(() => { if (LESSON[idx] === line && !ended) openCult('dish', dishCard()) }, 700) }
+    }
     // справка по культуре, которую нельзя пропустить: открывается сама, один раз за прохождение (line.cultForce: ключ из data/culture/)
     if (line.cultForce && !forcedCult.has(idx)) { forcedCult.add(idx); setTimeout(() => { if (LESSON[idx] === line && !ended) openCult(line.cultForce) }, 700) }
   }
@@ -1017,12 +1023,34 @@
       if (res.ok) (await res.json()).forEach(r => ARTICLES[r.card_code] = r)
     } catch (e) {}
   }
+  // ---------- статья о традиционном блюде: запись из раздела культуры, помеченная на этот урок (culture_game_marks) ----------
+  let DISH = null
+  async function loadDish() {
+    if (!LESSON.some(l => l.dish)) return
+    try {
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 6000)
+      const res = await fetch(SB_URL + '/rest/v1/rpc/game_article', { method: 'POST', signal: ctl.signal,
+        headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_language: langId, p_lesson: LESSON_ID }) })
+      clearTimeout(timer)
+      if (res.ok) DISH = (await res.json())[0] || null
+    } catch (e) {}
+  }
+  function dishCard() {
+    const d = DISH.data || {}, both = x => ({ sw: x, en: x })
+    const ing = (d.ingredients || []).filter(g => g.sw || g.local).map(g => '• ' + [g.local, g.sw].filter(Boolean).join(' / ') + (g.qty ? ' — ' + g.qty + (g.unit && g.unit !== 'other' ? ' ' + g.unit : '') : '')).join('\n')
+    const steps = (d.steps || []).filter(x => x.text).map((x, i) => (i + 1) + '. ' + x.text).join('\n')
+    const sections = [['Historia', 'History', d.history], ['Huliwa lini', 'When it is eaten', d.occasion], ['Viungo', 'Ingredients', ing], ['Vyombo', 'Tools', d.tools], ['Namna ya kupika', 'Method', steps], ['Kuandaa mezani', 'Serving', d.serving], ['Video', 'Video', d.video_url]]
+      .filter(x => x[2]).map(x => ({ label: { sw: x[0], en: x[1] }, text: both(String(x[2])) }))
+    const name = [d.title_local, d.title_sw].filter(Boolean).join(' / ') || DISH.title
+    return { title: both(name), sections, images: typeof d.photo_url === 'string' && /^https:/.test(d.photo_url) ? [{ file: d.photo_url, caption: both('') }] : [] }
+  }
   function grammarText(line) {
     const a = ARTICLES[line.topic]
     return (a && (a['body_' + lang] || a.body_sw || a.body_en)) || ''       // без статьи этого языка карточки нет
   }
   function visible(line) {
     if (line.topic && !grammarText(line)) return false
+    if (line.dish && !DISH) return false
     if (line.gender && P && P.gender && line.gender !== P.gender) return false
     if (!line.if) return true
     return Object.entries(line.if).every(([k, v]) => (CHOICES[k] !== undefined ? CHOICES[k] : CHOICE_DEFAULT[k]) === v)
@@ -1084,11 +1112,11 @@
       } catch (e) {}
     }
   }
-  async function openCult(key) {
+  async function openCult(key, ready) {
     const L = i18n[lang], card = $('sheet-card')
-    let j = null
+    let j = ready || null
     // сначала справка именно для этого языка (data/culture/<язык>/), если её нет, общая (data/culture/)
-    for (const u of ['../data/culture/' + encodeURIComponent(langId) + '/' + encodeURIComponent(key) + '.json', '../data/culture/' + encodeURIComponent(key) + '.json']) {
+    if (!j) for (const u of ['../data/culture/' + encodeURIComponent(langId) + '/' + encodeURIComponent(key) + '.json', '../data/culture/' + encodeURIComponent(key) + '.json']) {
       try { const r = await fetch(u); if (r.ok) { j = await r.json(); break } } catch (e) {}
     }
     if (!j) { toast(L.c_miss); return }
@@ -1103,7 +1131,7 @@
     })
     ;(j.images || []).forEach(im => {
       const f = document.createElement('figure'), img = document.createElement('img')
-      img.src = '../' + im.file; img.alt = pick(im.caption); f.appendChild(img)
+      img.src = /^https:/.test(im.file) ? im.file : '../' + im.file; img.alt = pick(im.caption); f.appendChild(img)
       const cap = document.createElement('figcaption'); cap.textContent = [pick(im.caption), im.credit].filter(Boolean).join(' · '); f.appendChild(cap)
       card.appendChild(f)
     })
@@ -1573,7 +1601,7 @@
     try { if (LESSON_ID === 'village-1') for (const [o, n] of [['lh_lesson1_' + langId, progressKey()], ['lh_practice1_' + langId, practiceKey()]]) { const v = localStorage.getItem(o); if (v !== null && localStorage.getItem(n) === null) localStorage.setItem(n, v); localStorage.removeItem(o) } } catch (e) {}
     hungerCheck()
     renderStatic()                        // сразу показываем первую реплику на SW/EN, пока грузится база
-    await Promise.all([loadAll(), loadArticles()])
+    await Promise.all([loadAll(), loadArticles(), loadDish()])
     const saved = parseInt(localStorage.getItem(progressKey()) || '0', 10)
     idx = moved ? idx : REPLAY || isNaN(saved) || saved >= LESSON.length ? 0 : saved
     loadStreak()

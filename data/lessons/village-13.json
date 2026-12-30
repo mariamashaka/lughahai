@@ -26,7 +26,11 @@
     }
   ],
   "scenes": {
-    "johnroom": { "bg": "assets/scene/johnroom.png", "color": "#7a4a32", "place": "john_door" },
+    "johnroom": {
+      "bg": "assets/scene/johnroom.png",
+      "color": "#7a4a32",
+      "place": "john_door"
+    },
     "room": {
       "bg": "assets/scene/room.png",
       "color": "#6b4a35",
@@ -110,6 +114,15 @@
     {
       "who": "you",
       "id": "gm3_sawa"
+    },
+    {
+      "who": "anna",
+      "npc": "grace",
+      "dish": true,
+      "say": {
+        "sw": "Soma kuhusu chakula hiki.",
+        "en": "Read about this dish."
+      }
     },
     {
       "who": "anna",
