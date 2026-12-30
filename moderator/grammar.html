@@ -93,7 +93,7 @@ async function addDrafts(language) {
   const johns = i => 'jn_' + i.replace(/^(gm\d+|d\d+|gc)_/, '')
   const want = [...new Set([...cards.values()].flat().flatMap(i => [i, johns(i)]))]
   const rec = await supabase.from('phrase_responses').select('phrase_id, translation, submissions!inner(language_id, topic_id)')
-    .eq('submissions.language_id', language).in('submissions.topic_id', [...topics, 'game-john']).eq('is_done', true).in('phrase_id', want)
+    .eq('submissions.language_id', language).in('submissions.topic_id', [...topics, 'game-john', 'game-hero-f', 'game-hero-m']).eq('is_done', true).in('phrase_id', want)
   if (rec.error) throw rec.error
   const local = Object.fromEntries(rec.data.filter(r => r.translation).map(r => [r.phrase_id, r.translation]))
   const rows = [...cards].filter(([, ex]) => ex.every(i => (local[i] || local[johns(i)]) && texts[i])).map(([card_code, ex]) => ({
