@@ -282,7 +282,7 @@
         if (!language) throw new Error('Language not found')
         // Каркас раздела и слова языка: файла может ещё не быть
         const optional = url => json(url).catch(() => null)
-        const structure = topicId === 'pronouns' ? await optional('data/reference/pronouns.json') : null
+        const structure = ['pronouns', 'nouns'].includes(topicId) ? await optional(`data/reference/${topicId}.json`) : null
         data = { language, sections: ref.sections, statuses: ref.statuses, status: status[language.id] || {},
                  structure, content: {}, namesRu: ref.language_names_ru || {} }
       } catch (e) {

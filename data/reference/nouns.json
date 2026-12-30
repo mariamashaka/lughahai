@@ -1,0 +1,1442 @@
+{
+  "groups": [
+    {
+      "id": "classes",
+      "title": {
+        "ru": "Группы существительных",
+        "sw": "Makundi ya majina",
+        "en": "Groups of nouns"
+      },
+      "cards": [
+        {
+          "code": "noun.gender",
+          "title": {
+            "ru": "Род",
+            "sw": "Jinsia ya sarufi",
+            "en": "Grammatical gender"
+          },
+          "about": {
+            "ru": "Делятся ли слова на роды, от которых зависят другие слова.",
+            "sw": "Je, majina yana jinsia inayobadilisha maneno mengine?",
+            "en": "Whether nouns have genders that change other words."
+          },
+          "source": {
+            "subtopics": [
+              1
+            ],
+            "features": [
+              "noun.gender"
+            ],
+            "question": "gender",
+            "phrase_blocks": [
+              "gender_classes"
+            ]
+          }
+        },
+        {
+          "code": "noun.class",
+          "title": {
+            "ru": "Именные классы",
+            "sw": "Ngeli",
+            "en": "Noun classes"
+          },
+          "about": {
+            "ru": "Группы слов с общим показателем и своим согласованием.",
+            "sw": "Makundi ya majina yenye kiambishi na upatanisho wake.",
+            "en": "Groups of nouns with a shared marker and agreement."
+          },
+          "source": {
+            "subtopics": [
+              2
+            ],
+            "features": [
+              "noun.class"
+            ],
+            "question": "noun-class",
+            "phrase_blocks": [
+              "gender_classes",
+              "class_list"
+            ]
+          }
+        },
+        {
+          "code": "noun.class_pair",
+          "title": {
+            "ru": "Пары классов",
+            "sw": "Jozi za ngeli",
+            "en": "Class pairs"
+          },
+          "about": {
+            "ru": "Какая группа в единственном числе соответствует какой во множественном.",
+            "sw": "Ngeli ipi ya umoja inaenda na ipi ya wingi.",
+            "en": "Which singular class goes with which plural class."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [
+              "noun.class_pair"
+            ],
+            "question": "class-pair",
+            "phrase_blocks": [
+              "class_list"
+            ]
+          }
+        },
+        {
+          "code": "noun.class_assignment",
+          "title": {
+            "ru": "Как слово попадает в группу",
+            "sw": "Neno linaingiaje katika kundi",
+            "en": "How a noun gets its group"
+          },
+          "about": {
+            "ru": "По смыслу, по звуку, по происхождению или без правила.",
+            "sw": "Kwa maana, kwa sauti, kwa asili au bila kanuni.",
+            "en": "By meaning, sound, origin or with no rule."
+          },
+          "source": {
+            "subtopics": [
+              5
+            ],
+            "features": [],
+            "question": null,
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.animacy",
+          "title": {
+            "ru": "Живое и неживое",
+            "sw": "Viumbe hai na visivyo hai",
+            "en": "Living and non-living"
+          },
+          "about": {
+            "ru": "Различает ли язык людей, животных и вещи.",
+            "sw": "Je, lugha inatofautisha watu, wanyama na vitu?",
+            "en": "Whether the language treats people, animals and things differently."
+          },
+          "source": {
+            "subtopics": [
+              3
+            ],
+            "features": [
+              "noun.animacy"
+            ],
+            "question": "animacy",
+            "phrase_blocks": [
+              "animacy"
+            ]
+          }
+        },
+        {
+          "code": "noun.semantic_category",
+          "title": {
+            "ru": "Смысл слова и грамматика",
+            "sw": "Maana ya neno na sarufi",
+            "en": "Meaning and grammar"
+          },
+          "about": {
+            "ru": "Влияет ли значение (человек, растение, место, время) на форму.",
+            "sw": "Je, maana (mtu, mmea, mahali, wakati) inaathiri umbo?",
+            "en": "Whether meaning (person, plant, place, time) affects the form."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [
+              "noun.semantic_category"
+            ],
+            "question": "semantic-category",
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.classifier",
+          "title": {
+            "ru": "Счётные слова",
+            "sw": "Viainishi vya kuhesabu",
+            "en": "Counting words (classifiers)"
+          },
+          "about": {
+            "ru": "Нужно ли при счёте особое слово, как «три штуки».",
+            "sw": "Je, kuhesabu kunahitaji neno maalum?",
+            "en": "Whether counting needs a special word."
+          },
+          "source": {
+            "subtopics": [
+              4
+            ],
+            "features": [
+              "noun.classifier"
+            ],
+            "question": "classifier",
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.declension",
+          "title": {
+            "ru": "Типы склонения",
+            "sw": "Aina za kubadilika kwa visa",
+            "en": "Declension types"
+          },
+          "about": {
+            "ru": "Группы слов, которые меняются по-разному.",
+            "sw": "Makundi ya majina yanayobadilika kwa njia tofauti.",
+            "en": "Groups of nouns that change in different ways."
+          },
+          "source": {
+            "subtopics": [
+              12
+            ],
+            "features": [
+              "noun.declension"
+            ],
+            "question": "declension",
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.stem_type",
+          "title": {
+            "ru": "Конец слова и окончания",
+            "sw": "Mwisho wa neno na viambishi",
+            "en": "Word ending and affixes"
+          },
+          "about": {
+            "ru": "Зависит ли форма от последнего звука слова.",
+            "sw": "Je, umbo linategemea sauti ya mwisho ya neno?",
+            "en": "Whether the form depends on the last sound of the word."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [
+              "noun.stem_type"
+            ],
+            "question": "stem-type",
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.regularity",
+          "title": {
+            "ru": "Правильные и неправильные",
+            "sw": "Majina ya kawaida na yasiyo ya kawaida kisarufi",
+            "en": "Regular and irregular nouns"
+          },
+          "about": {
+            "ru": "Слова, которые меняются не по общему правилу.",
+            "sw": "Majina yasiyofuata kanuni ya kawaida.",
+            "en": "Nouns that do not follow the general rule."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [
+              "noun.regularity"
+            ],
+            "question": "regularity",
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.invariable",
+          "title": {
+            "ru": "Неизменяемые слова",
+            "sw": "Majina yasiyobadilika",
+            "en": "Words that never change"
+          },
+          "about": {
+            "ru": "Слова, которые всегда имеют одну форму.",
+            "sw": "Majina yenye umbo moja daima.",
+            "en": "Nouns that always keep one form."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [
+              "noun.invariable"
+            ],
+            "question": "invariable",
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.countability",
+          "title": {
+            "ru": "Исчисляемое и неисчисляемое",
+            "sw": "Vinavyohesabika na visivyohesabika",
+            "en": "Countable and uncountable"
+          },
+          "about": {
+            "ru": "Что можно посчитать, а что нет (вода, мука).",
+            "sw": "Kipi kinahesabika na kipi hakihesabiki (maji, unga).",
+            "en": "What can be counted and what cannot (water, flour)."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [
+              "noun.countability"
+            ],
+            "question": "countability",
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.proper",
+          "title": {
+            "ru": "Имена и названия",
+            "sw": "Majina ya pekee",
+            "en": "Proper names"
+          },
+          "about": {
+            "ru": "Отличаются ли имена людей и мест от обычных слов.",
+            "sw": "Je, majina ya watu na mahali yanatofautiana na ya kawaida?",
+            "en": "Whether names of people and places behave differently."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [
+              "noun.proper"
+            ],
+            "question": "proper-names",
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.abstract",
+          "title": {
+            "ru": "Отвлечённые слова",
+            "sw": "Majina ya dhahania",
+            "en": "Abstract nouns"
+          },
+          "about": {
+            "ru": "Слова вроде «любовь», «детство».",
+            "sw": "Majina kama «upendo», «utoto».",
+            "en": "Words like “love” or “childhood”."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [
+              "noun.abstract"
+            ],
+            "question": "abstract-nouns",
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.special_type",
+          "title": {
+            "ru": "Особые группы слов",
+            "sw": "Makundi maalum ya majina",
+            "en": "Special groups of nouns"
+          },
+          "about": {
+            "ru": "Родственники, места, время, меры со своим поведением.",
+            "sw": "Jamaa, mahali, wakati, vipimo vyenye tabia yake.",
+            "en": "Relatives, places, time and measures that behave specially."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [
+              "noun.special_type"
+            ],
+            "question": "special-types",
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.honorific",
+          "title": {
+            "ru": "Слова почтения",
+            "sw": "Maneno ya heshima",
+            "en": "Words of respect"
+          },
+          "about": {
+            "ru": "Требует ли уважение особой формы слова.",
+            "sw": "Je, heshima inahitaji umbo maalum?",
+            "en": "Whether respect needs a special form."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [
+              "noun.honorific"
+            ],
+            "question": "honorific",
+            "phrase_blocks": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "number",
+      "title": {
+        "ru": "Число и счёт",
+        "sw": "Idadi na kuhesabu",
+        "en": "Number and counting"
+      },
+      "cards": [
+        {
+          "code": "noun.number",
+          "title": {
+            "ru": "Один и много",
+            "sw": "Umoja na wingi",
+            "en": "One and many"
+          },
+          "about": {
+            "ru": "Какие формы числа есть у слова.",
+            "sw": "Jina lina maumbo gani ya idadi.",
+            "en": "Which number forms a noun has."
+          },
+          "source": {
+            "subtopics": [
+              6
+            ],
+            "features": [
+              "noun.number"
+            ],
+            "question": "number",
+            "phrase_blocks": [
+              "number"
+            ]
+          }
+        },
+        {
+          "code": "noun.number_way",
+          "title": {
+            "ru": "Как образуется множественное",
+            "sw": "Wingi huundwaje",
+            "en": "How the plural is made"
+          },
+          "about": {
+            "ru": "Приставка, окончание, другое слово или без изменения.",
+            "sw": "Kiambishi, neno jingine au bila mabadiliko.",
+            "en": "Prefix, suffix, another word or no change."
+          },
+          "source": {
+            "subtopics": [
+              6
+            ],
+            "features": [],
+            "question": "plural-way",
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.dual",
+          "title": {
+            "ru": "Ровно двое",
+            "sw": "Wawili kamili",
+            "en": "Exactly two (dual)"
+          },
+          "about": {
+            "ru": "Есть ли особая форма для двух.",
+            "sw": "Je, kuna umbo maalum la wawili?",
+            "en": "Whether there is a special form for two."
+          },
+          "source": {
+            "subtopics": [
+              7
+            ],
+            "features": [
+              "noun.number"
+            ],
+            "question": null,
+            "phrase_blocks": [
+              "dual"
+            ]
+          }
+        },
+        {
+          "code": "noun.paucal",
+          "title": {
+            "ru": "Несколько",
+            "sw": "Wachache",
+            "en": "A few (paucal)"
+          },
+          "about": {
+            "ru": "Есть ли особая форма для малого количества.",
+            "sw": "Je, kuna umbo maalum la idadi ndogo?",
+            "en": "Whether there is a special form for a few."
+          },
+          "source": {
+            "subtopics": [
+              8
+            ],
+            "features": [
+              "noun.number"
+            ],
+            "question": null,
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.inherent_number",
+          "title": {
+            "ru": "Только одно число",
+            "sw": "Majina ya umoja tu au wingi tu",
+            "en": "Only singular or only plural"
+          },
+          "about": {
+            "ru": "Слова без пары по числу и парные предметы.",
+            "sw": "Majina yasiyo na jozi ya idadi, na vitu vya jozi.",
+            "en": "Nouns with no number partner, and paired things."
+          },
+          "source": {
+            "subtopics": [
+              9
+            ],
+            "features": [
+              "noun.inherent_number"
+            ],
+            "question": "inherent-number",
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.collective",
+          "title": {
+            "ru": "Собирательные слова",
+            "sw": "Majina ya jamii",
+            "en": "Collective nouns"
+          },
+          "about": {
+            "ru": "Одно слово обозначает группу.",
+            "sw": "Neno moja kwa kundi zima.",
+            "en": "One word for a whole group."
+          },
+          "source": {
+            "subtopics": [
+              9
+            ],
+            "features": [
+              "noun.collective"
+            ],
+            "question": "collective",
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.after_numeral",
+          "title": {
+            "ru": "Слово после числа",
+            "sw": "Jina baada ya namba",
+            "en": "The noun after a number"
+          },
+          "about": {
+            "ru": "Какая форма нужна после «три», «пять», «много».",
+            "sw": "Umbo gani linafuata «tatu», «tano», «wengi».",
+            "en": "Which form follows “three”, “five”, “many”."
+          },
+          "source": {
+            "subtopics": [
+              10
+            ],
+            "features": [],
+            "question": null,
+            "phrase_blocks": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "role",
+      "title": {
+        "ru": "Роль слова в предложении",
+        "sw": "Nafasi ya jina katika sentensi",
+        "en": "The noun’s role in a sentence"
+      },
+      "cards": [
+        {
+          "code": "noun.case",
+          "title": {
+            "ru": "Падежи",
+            "sw": "Visa (kesi za majina)",
+            "en": "Case"
+          },
+          "about": {
+            "ru": "Меняется ли форма слова в зависимости от его роли.",
+            "sw": "Je, umbo la jina linabadilika kulingana na nafasi yake?",
+            "en": "Whether the noun changes form with its role."
+          },
+          "source": {
+            "subtopics": [
+              11
+            ],
+            "features": [
+              "noun.case"
+            ],
+            "question": "case",
+            "phrase_blocks": [
+              "cases"
+            ]
+          }
+        },
+        {
+          "code": "noun.agent_patient",
+          "title": {
+            "ru": "Кто делает и с кем делают",
+            "sw": "Nani anatenda na nani anatendewa",
+            "en": "Who does and who receives"
+          },
+          "about": {
+            "ru": "Как понять, кто действует: порядок слов, предлог, показатель на глаголе.",
+            "sw": "Tunajuaje mtendaji: mpangilio, kihusishi au kiambishi cha kitenzi.",
+            "en": "How we know the doer: word order, preposition or verb marker."
+          },
+          "source": {
+            "subtopics": [
+              13
+            ],
+            "features": [],
+            "question": null,
+            "phrase_blocks": [
+              "cases"
+            ]
+          }
+        },
+        {
+          "code": "noun.alignment",
+          "title": {
+            "ru": "Строй предложения",
+            "sw": "Muundo wa sentensi (mtendaji na mtendewa)",
+            "en": "Alignment"
+          },
+          "about": {
+            "ru": "Одинаково ли обозначаются действующий при разных глаголах.",
+            "sw": "Je, mtendaji anaonyeshwa kwa namna moja kwa vitenzi vyote?",
+            "en": "Whether the subject is marked the same way with all verbs."
+          },
+          "source": {
+            "subtopics": [
+              14
+            ],
+            "features": [],
+            "question": null,
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.vocative",
+          "title": {
+            "ru": "Обращение",
+            "sw": "Kuita mtu",
+            "en": "Calling someone"
+          },
+          "about": {
+            "ru": "Меняется ли слово или имя, когда зовут.",
+            "sw": "Je, jina hubadilika unapomwita mtu?",
+            "en": "Whether a word or name changes when calling."
+          },
+          "source": {
+            "subtopics": [
+              15
+            ],
+            "features": [
+              "noun.vocative"
+            ],
+            "question": "vocative",
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.instrument",
+          "title": {
+            "ru": "Чем и с кем",
+            "sw": "Kwa kitu gani na pamoja na nani",
+            "en": "With what and with whom"
+          },
+          "about": {
+            "ru": "«Ножом», «с другом».",
+            "sw": "«Kwa kisu», «pamoja na rafiki».",
+            "en": "“With a knife”, “with a friend”."
+          },
+          "source": {
+            "subtopics": [
+              16
+            ],
+            "features": [],
+            "question": null,
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.locative",
+          "title": {
+            "ru": "Где и куда",
+            "sw": "Mahali",
+            "en": "Place"
+          },
+          "about": {
+            "ru": "Внутри, на, из, к, у.",
+            "sw": "Ndani, juu, kutoka, kwenda, kwa.",
+            "en": "In, on, from, to, at."
+          },
+          "source": {
+            "subtopics": [
+              17
+            ],
+            "features": [
+              "noun.locative"
+            ],
+            "question": "locative",
+            "phrase_blocks": [
+              "locative"
+            ]
+          }
+        },
+        {
+          "code": "noun.time_when",
+          "title": {
+            "ru": "Когда",
+            "sw": "Lini",
+            "en": "When"
+          },
+          "about": {
+            "ru": "«Утром», «в субботу», «после».",
+            "sw": "«Asubuhi», «Jumamosi», «baada ya».",
+            "en": "“In the morning”, “on Saturday”, “after”."
+          },
+          "source": {
+            "subtopics": [
+              18
+            ],
+            "features": [],
+            "question": null,
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.predicative",
+          "title": {
+            "ru": "Существительное как сказуемое",
+            "sw": "Jina kama kiarifu",
+            "en": "Noun as predicate"
+          },
+          "about": {
+            "ru": "«Я врач»: нужна ли особая форма или связка.",
+            "sw": "«Mimi ni daktari»: je, kunahitajika umbo au kiunganishi maalum?",
+            "en": "“I am a doctor”: is a special form or linker needed."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [
+              "noun.predicative"
+            ],
+            "question": "predicative",
+            "phrase_blocks": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "definiteness",
+      "title": {
+        "ru": "Какой именно предмет",
+        "sw": "Jina gani hasa",
+        "en": "Which one is meant"
+      },
+      "cards": [
+        {
+          "code": "noun.definiteness",
+          "title": {
+            "ru": "Определённость",
+            "sw": "Linajulikana au la",
+            "en": "Definiteness"
+          },
+          "about": {
+            "ru": "«Дом» и «тот самый дом».",
+            "sw": "«Nyumba» na «nyumba ile ile».",
+            "en": "“A house” and “the house”."
+          },
+          "source": {
+            "subtopics": [
+              19
+            ],
+            "features": [
+              "noun.definiteness"
+            ],
+            "question": "definiteness",
+            "phrase_blocks": [
+              "definiteness"
+            ]
+          }
+        },
+        {
+          "code": "noun.specificity",
+          "title": {
+            "ru": "Конкретный или любой",
+            "sw": "Fulani au chochote",
+            "en": "Specific or any"
+          },
+          "about": {
+            "ru": "«Одна известная мне книга» и «любая книга».",
+            "sw": "«Kitabu fulani» na «kitabu chochote».",
+            "en": "“A certain book” and “any book”."
+          },
+          "source": {
+            "subtopics": [
+              20
+            ],
+            "features": [
+              "noun.specificity"
+            ],
+            "question": "specificity",
+            "phrase_blocks": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "possession",
+      "title": {
+        "ru": "Чей",
+        "sw": "Umiliki",
+        "en": "Possession"
+      },
+      "cards": [
+        {
+          "code": "noun.possession",
+          "title": {
+            "ru": "«Дом Джона»",
+            "sw": "«Nyumba ya John»",
+            "en": "“John’s house”"
+          },
+          "about": {
+            "ru": "Как соединяются хозяин и вещь.",
+            "sw": "Mmiliki na kitu vinaunganishwaje.",
+            "en": "How owner and thing are linked."
+          },
+          "source": {
+            "subtopics": [
+              21
+            ],
+            "features": [],
+            "question": null,
+            "phrase_blocks": [
+              "cases"
+            ]
+          }
+        },
+        {
+          "code": "noun.possession_type",
+          "title": {
+            "ru": "Можно отдать и нельзя",
+            "sw": "Kinachotengana na kisichotengana",
+            "en": "Alienable and inalienable"
+          },
+          "about": {
+            "ru": "Различаются ли «мой дом» и «моя рука».",
+            "sw": "Je, «nyumba yangu» na «mkono wangu» vinatofautiana?",
+            "en": "Whether “my house” and “my hand” differ."
+          },
+          "source": {
+            "subtopics": [
+              22
+            ],
+            "features": [
+              "noun.possession_type"
+            ],
+            "question": "possession-type",
+            "phrase_blocks": [
+              "alienable_inalienable"
+            ]
+          }
+        },
+        {
+          "code": "noun.kinship",
+          "title": {
+            "ru": "Родство",
+            "sw": "Majina ya ujamaa",
+            "en": "Kinship terms"
+          },
+          "about": {
+            "ru": "Особые формы вроде «мой отец».",
+            "sw": "Maumbo maalum kama «baba yangu».",
+            "en": "Special forms such as “my father”."
+          },
+          "source": {
+            "subtopics": [
+              23
+            ],
+            "features": [],
+            "question": null,
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.possession_class",
+          "title": {
+            "ru": "Разные «мой»",
+            "sw": "Aina za umiliki",
+            "en": "Possessive classes"
+          },
+          "about": {
+            "ru": "Разные слова «мой» для еды, питья, вещей.",
+            "sw": "«Changu» tofauti kwa chakula, kinywaji, vitu.",
+            "en": "Different words for “my” for food, drink, things."
+          },
+          "source": {
+            "subtopics": [
+              24
+            ],
+            "features": [
+              "noun.possession_class"
+            ],
+            "question": "possession-class",
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.possessed_form",
+          "title": {
+            "ru": "Форма с владельцем",
+            "sw": "Jina lenye mmiliki",
+            "en": "Possessed form"
+          },
+          "about": {
+            "ru": "Меняется ли само слово, когда есть хозяин.",
+            "sw": "Je, jina lenyewe hubadilika likiwa na mmiliki?",
+            "en": "Whether the noun itself changes when owned."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [
+              "noun.possessed_form"
+            ],
+            "question": "possessed-form",
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.construct_state",
+          "title": {
+            "ru": "Форма перед другим словом",
+            "sw": "Umbo la jina kabla ya jina jingine",
+            "en": "Construct state"
+          },
+          "about": {
+            "ru": "Особая форма в сочетаниях вроде «дом отца».",
+            "sw": "Umbo maalum katika «nyumba ya baba».",
+            "en": "A special form in phrases like “father’s house”."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [
+              "noun.construct_state"
+            ],
+            "question": "construct-state",
+            "phrase_blocks": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "title": {
+        "ru": "Размер и отношение",
+        "sw": "Ukubwa na hisia",
+        "en": "Size and attitude"
+      },
+      "cards": [
+        {
+          "code": "noun.diminutive",
+          "title": {
+            "ru": "Маленький",
+            "sw": "Udogo",
+            "en": "Diminutive"
+          },
+          "about": {
+            "ru": "«Домик».",
+            "sw": "«Kijumba».",
+            "en": "“A little house”."
+          },
+          "source": {
+            "subtopics": [
+              25
+            ],
+            "features": [
+              "noun.diminutive"
+            ],
+            "question": "diminutive",
+            "phrase_blocks": [
+              "diminutive_augmentative"
+            ]
+          }
+        },
+        {
+          "code": "noun.augmentative",
+          "title": {
+            "ru": "Большой",
+            "sw": "Ukubwa",
+            "en": "Augmentative"
+          },
+          "about": {
+            "ru": "«Домище».",
+            "sw": "«Jumba».",
+            "en": "“A huge house”."
+          },
+          "source": {
+            "subtopics": [
+              26
+            ],
+            "features": [
+              "noun.augmentative"
+            ],
+            "question": "augmentative",
+            "phrase_blocks": [
+              "diminutive_augmentative"
+            ]
+          }
+        },
+        {
+          "code": "noun.affective",
+          "title": {
+            "ru": "Ласка и пренебрежение",
+            "sw": "Upole na dharau",
+            "en": "Affection and contempt"
+          },
+          "about": {
+            "ru": "Формы и слова с отношением говорящего.",
+            "sw": "Maumbo yanayoonyesha hisia za msemaji.",
+            "en": "Forms that show the speaker’s attitude."
+          },
+          "source": {
+            "subtopics": [
+              27
+            ],
+            "features": [
+              "noun.affective"
+            ],
+            "question": "affective",
+            "phrase_blocks": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "formation",
+      "title": {
+        "ru": "Как образуются новые слова",
+        "sw": "Uundaji wa majina",
+        "en": "Making new nouns"
+      },
+      "cards": [
+        {
+          "code": "noun.derivation",
+          "title": {
+            "ru": "Способы образования: обзор",
+            "sw": "Njia za kuunda majina",
+            "en": "Ways of forming nouns"
+          },
+          "about": {
+            "ru": "От каких слов и как получаются существительные.",
+            "sw": "Majina yanaundwa kutoka maneno gani na vipi.",
+            "en": "Which words nouns come from, and how."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [
+              "noun.derivation"
+            ],
+            "question": "derivation",
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.agent_noun",
+          "title": {
+            "ru": "Тот, кто делает",
+            "sw": "Mtendaji",
+            "en": "The doer"
+          },
+          "about": {
+            "ru": "Из «учить» получается «учитель».",
+            "sw": "Kutoka «fundisha» → «mwalimu».",
+            "en": "From “teach” to “teacher”."
+          },
+          "source": {
+            "subtopics": [
+              28
+            ],
+            "features": [],
+            "question": null,
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.action_noun",
+          "title": {
+            "ru": "Действие и результат",
+            "sw": "Tendo na matokeo",
+            "en": "Action and result"
+          },
+          "about": {
+            "ru": "Названия действий и того, что получилось.",
+            "sw": "Majina ya matendo na matokeo yake.",
+            "en": "Names of actions and their results."
+          },
+          "source": {
+            "subtopics": [
+              29
+            ],
+            "features": [],
+            "question": null,
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.quality_noun",
+          "title": {
+            "ru": "Качество",
+            "sw": "Sifa",
+            "en": "Quality"
+          },
+          "about": {
+            "ru": "Из «добрый» получается «доброта».",
+            "sw": "Kutoka «-ema» → «wema».",
+            "en": "From “good” to “goodness”."
+          },
+          "source": {
+            "subtopics": [
+              30
+            ],
+            "features": [],
+            "question": null,
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.peoples_languages",
+          "title": {
+            "ru": "Народы, языки, страны",
+            "sw": "Watu, lugha na nchi",
+            "en": "Peoples, languages, countries"
+          },
+          "about": {
+            "ru": "Как называют человека народа, народ, язык, землю.",
+            "sw": "Jinsi ya kumtaja mtu, kabila, lugha na nchi.",
+            "en": "How a person, a people, a language and a land are named."
+          },
+          "source": {
+            "subtopics": [
+              31
+            ],
+            "features": [],
+            "question": null,
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.compound",
+          "title": {
+            "ru": "Составные слова",
+            "sw": "Maneno ambatani",
+            "en": "Compound nouns"
+          },
+          "about": {
+            "ru": "Одно слово из двух.",
+            "sw": "Neno moja kutoka maneno mawili.",
+            "en": "One noun made of two words."
+          },
+          "source": {
+            "subtopics": [
+              32
+            ],
+            "features": [],
+            "question": null,
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.reduplication",
+          "title": {
+            "ru": "Удвоение",
+            "sw": "Urudiaji",
+            "en": "Reduplication"
+          },
+          "about": {
+            "ru": "Повтор слова или части и что он значит.",
+            "sw": "Kurudia neno au sehemu yake na maana yake.",
+            "en": "Repeating a word or part, and what it means."
+          },
+          "source": {
+            "subtopics": [
+              33
+            ],
+            "features": [],
+            "question": null,
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.made_of",
+          "title": {
+            "ru": "Из чего сделано",
+            "sw": "Kimetengenezwa kwa nini",
+            "en": "What it is made of"
+          },
+          "about": {
+            "ru": "«Из глины», «из железа».",
+            "sw": "«Cha udongo», «cha chuma».",
+            "en": "“Made of clay”, “made of iron”."
+          },
+          "source": {
+            "subtopics": [
+              34
+            ],
+            "features": [],
+            "question": null,
+            "phrase_blocks": [
+              "made_of"
+            ]
+          }
+        },
+        {
+          "code": "noun.place_container",
+          "title": {
+            "ru": "Место и вместилище",
+            "sw": "Mahali na chombo",
+            "en": "Places and containers"
+          },
+          "about": {
+            "ru": "Слова вроде «школа», «кухня».",
+            "sw": "Majina kama «shule», «jiko».",
+            "en": "Words like “school” or “kitchen”."
+          },
+          "source": {
+            "subtopics": [
+              35
+            ],
+            "features": [],
+            "question": null,
+            "phrase_blocks": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "borrowing",
+      "title": {
+        "ru": "Чужие слова",
+        "sw": "Maneno ya kukopa",
+        "en": "Borrowed words"
+      },
+      "cards": [
+        {
+          "code": "noun.borrowing",
+          "title": {
+            "ru": "Как входят заимствования",
+            "sw": "Maneno ya kukopa yanaingiaje",
+            "en": "How borrowed words fit in"
+          },
+          "about": {
+            "ru": "В какую группу попадает чужое слово и какую форму получает.",
+            "sw": "Neno la kigeni linaingia kundi gani na umbo gani.",
+            "en": "Which group a borrowed word joins and what form it takes."
+          },
+          "source": {
+            "subtopics": [
+              36
+            ],
+            "features": [],
+            "question": null,
+            "phrase_blocks": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "sounds",
+      "title": {
+        "ru": "Звуки",
+        "sw": "Sauti",
+        "en": "Sounds"
+      },
+      "cards": [
+        {
+          "code": "noun.tone",
+          "title": {
+            "ru": "Тон",
+            "sw": "Toni",
+            "en": "Tone"
+          },
+          "about": {
+            "ru": "Различает ли высота голоса слова.",
+            "sw": "Je, toni inatofautisha maneno?",
+            "en": "Whether pitch tells words apart."
+          },
+          "source": {
+            "subtopics": [
+              37
+            ],
+            "features": [
+              "noun.tone_pattern"
+            ],
+            "question": "tone",
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.stress",
+          "title": {
+            "ru": "Ударение",
+            "sw": "Mkazo",
+            "en": "Stress"
+          },
+          "about": {
+            "ru": "Где ударение и сдвигается ли оно.",
+            "sw": "Mkazo uko wapi na je, unahama?",
+            "en": "Where the stress is and whether it moves."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [
+              "noun.stress_pattern"
+            ],
+            "question": "stress",
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.sound_changes",
+          "title": {
+            "ru": "Чередования звуков",
+            "sw": "Mabadiliko ya sauti",
+            "en": "Sound changes"
+          },
+          "about": {
+            "ru": "Что меняется, когда добавляется приставка или окончание.",
+            "sw": "Nini hubadilika kiambishi kinapoongezwa.",
+            "en": "What changes when a prefix or suffix is added."
+          },
+          "source": {
+            "subtopics": [
+              38
+            ],
+            "features": [],
+            "question": null,
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.initial_vowel",
+          "title": {
+            "ru": "Начальная гласная",
+            "sw": "Irabu ya mwanzo",
+            "en": "Initial vowel"
+          },
+          "about": {
+            "ru": "Есть ли гласная перед приставкой и когда она пропадает.",
+            "sw": "Je, kuna irabu kabla ya kiambishi na hutoweka lini?",
+            "en": "Whether a vowel precedes the prefix, and when it drops."
+          },
+          "source": {
+            "subtopics": [
+              39
+            ],
+            "features": [],
+            "question": null,
+            "phrase_blocks": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "phrase",
+      "title": {
+        "ru": "Слова рядом и прочее",
+        "sw": "Kikundi nomino na mengine",
+        "en": "The noun phrase and more"
+      },
+      "cards": [
+        {
+          "code": "noun.word_order",
+          "title": {
+            "ru": "Порядок слов вокруг существительного",
+            "sw": "Mpangilio wa maneno kuzunguka jina",
+            "en": "Word order around the noun"
+          },
+          "about": {
+            "ru": "Где стоят «этот», «большой», «три».",
+            "sw": "«Huyu», «-kubwa», «tatu» hukaa wapi.",
+            "en": "Where “this”, “big” and “three” go."
+          },
+          "source": {
+            "subtopics": [
+              40
+            ],
+            "features": [],
+            "question": null,
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.agreement",
+          "title": {
+            "ru": "Согласование с существительным",
+            "sw": "Upatanisho na jina",
+            "en": "Agreement with the noun"
+          },
+          "about": {
+            "ru": "Какие слова подстраиваются под существительное; подробно в разделе «Согласование».",
+            "sw": "Maneno yanayofuata jina; maelezo katika sehemu ya Upatanisho.",
+            "en": "Words that follow the noun; details in the Agreement section."
+          },
+          "source": {
+            "subtopics": [
+              41
+            ],
+            "features": [],
+            "question": null,
+            "phrase_blocks": [
+              "adjective_agreement",
+              "verb_agreement"
+            ]
+          }
+        },
+        {
+          "code": "noun.tense",
+          "title": {
+            "ru": "Бывший и будущий",
+            "sw": "Wakati kwenye jina",
+            "en": "Time on the noun"
+          },
+          "about": {
+            "ru": "«Бывший вождь», «будущая жена» на самом слове.",
+            "sw": "«Chifu wa zamani», «mke mtarajiwa».",
+            "en": "“Former chief”, “future wife” marked on the noun."
+          },
+          "source": {
+            "subtopics": [
+              42
+            ],
+            "features": [
+              "noun.tense"
+            ],
+            "question": "nominal-tense",
+            "phrase_blocks": []
+          }
+        },
+        {
+          "code": "noun.other",
+          "title": {
+            "ru": "Что-то ещё",
+            "sw": "Mengineyo",
+            "en": "Anything else"
+          },
+          "about": {
+            "ru": "То, чего нет в списке выше.",
+            "sw": "Jambo lisilo katika orodha hii.",
+            "en": "Anything not listed above."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [
+              "noun.other"
+            ],
+            "question": "other",
+            "phrase_blocks": []
+          }
+        }
+      ]
+    }
+  ]
+}
