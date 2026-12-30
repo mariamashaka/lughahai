@@ -47,6 +47,14 @@
         "en": "Questions",
         "ru": "Вопросы"
       }
+    },
+    {
+      "id": "sounds",
+      "name": {
+        "sw": "Sauti na uandishi",
+        "en": "Sounds and writing",
+        "ru": "Звуки и письмо"
+      }
     }
   ],
   "statuses": [

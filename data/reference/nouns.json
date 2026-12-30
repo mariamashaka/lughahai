@@ -30,6 +30,14 @@
             "question": "gender",
             "phrase_blocks": [
               "gender_classes"
+            ],
+            "phrases": [
+              "a1",
+              "a2",
+              "a3",
+              "b10",
+              "b11",
+              "b12"
             ]
           }
         },
@@ -56,6 +64,166 @@
             "phrase_blocks": [
               "gender_classes",
               "class_list"
+            ],
+            "phrases": [
+              "a1",
+              "a2",
+              "a3",
+              "a4",
+              "a5",
+              "a6",
+              "a7",
+              "a8",
+              "i1_sg",
+              "i1_pl",
+              "i2_sg",
+              "i2_pl",
+              "i3_sg",
+              "i3_pl",
+              "i4_sg",
+              "i4_pl",
+              "i5_sg",
+              "i5_pl",
+              "i6_sg",
+              "i6_pl",
+              "i7_sg",
+              "i7_pl",
+              "i8_sg",
+              "i8_pl",
+              "i9_sg",
+              "i9_pl",
+              "i10_sg",
+              "i10_pl",
+              "i11_sg",
+              "i11_pl",
+              "i12_sg",
+              "i12_pl",
+              "i13_sg",
+              "i13_pl",
+              "i14_sg",
+              "i14_pl",
+              "i15_sg",
+              "i15_pl",
+              "i16_sg",
+              "i16_pl",
+              "i17_sg",
+              "i17_pl",
+              "i18_sg",
+              "i18_pl",
+              "i19_sg",
+              "i19_pl",
+              "i20_sg",
+              "i20_pl",
+              "i21_sg",
+              "i21_pl",
+              "i22_sg",
+              "i22_pl",
+              "i23_sg",
+              "i23_pl",
+              "i24_sg",
+              "i24_pl",
+              "i25_sg",
+              "i25_pl",
+              "i26_sg",
+              "i26_pl",
+              "i27_sg",
+              "i27_pl",
+              "i28_sg",
+              "i28_pl",
+              "i29_sg",
+              "i29_pl",
+              "i30_sg",
+              "i30_pl",
+              "i31_sg",
+              "i31_pl",
+              "i32_sg",
+              "i32_pl",
+              "i33_sg",
+              "i33_pl",
+              "i34_sg",
+              "i34_pl",
+              "i35_sg",
+              "i35_pl",
+              "i36_sg",
+              "i36_pl",
+              "i37_sg",
+              "i37_pl",
+              "i38_sg",
+              "i38_pl",
+              "i39_sg",
+              "i39_pl",
+              "i40_sg",
+              "i40_pl",
+              "i41_sg",
+              "i41_pl",
+              "i42_sg",
+              "i42_pl",
+              "i43_sg",
+              "i43_pl",
+              "i44_sg",
+              "i44_pl",
+              "i45_sg",
+              "i45_pl",
+              "i46_sg",
+              "i46_pl",
+              "i47_sg",
+              "i47_pl",
+              "i48_sg",
+              "i48_pl",
+              "i49_sg",
+              "i49_pl",
+              "i50_sg",
+              "i50_pl",
+              "i51_sg",
+              "i51_pl",
+              "i52_sg",
+              "i52_pl",
+              "i53_sg",
+              "i53_pl",
+              "i54_sg",
+              "i54_pl",
+              "i55_sg",
+              "i55_pl",
+              "i56_sg",
+              "i56_pl",
+              "i57_sg",
+              "i57_pl",
+              "i58_sg",
+              "i58_pl",
+              "i59_sg",
+              "i59_pl",
+              "i60_sg",
+              "i60_pl",
+              "i61_sg",
+              "i61_pl",
+              "i62_sg",
+              "i62_pl",
+              "i63_sg",
+              "i63_pl",
+              "i64_sg",
+              "i64_pl",
+              "i65_sg",
+              "i65_pl",
+              "i66_sg",
+              "i66_pl",
+              "i67_sg",
+              "i67_pl",
+              "i68_sg",
+              "i68_pl",
+              "i69_sg",
+              "i69_pl",
+              "i70_sg",
+              "i70_pl",
+              "i71_sg",
+              "i71_pl",
+              "i72_sg",
+              "i72_pl",
+              "i73_sg",
+              "i73_pl",
+              "i74_sg",
+              "i74_pl",
+              "i75_sg",
+              "i75_pl"
             ]
           }
         },
@@ -79,6 +247,158 @@
             "question": "class-pair",
             "phrase_blocks": [
               "class_list"
+            ],
+            "phrases": [
+              "i1_sg",
+              "i1_pl",
+              "i2_sg",
+              "i2_pl",
+              "i3_sg",
+              "i3_pl",
+              "i4_sg",
+              "i4_pl",
+              "i5_sg",
+              "i5_pl",
+              "i6_sg",
+              "i6_pl",
+              "i7_sg",
+              "i7_pl",
+              "i8_sg",
+              "i8_pl",
+              "i9_sg",
+              "i9_pl",
+              "i10_sg",
+              "i10_pl",
+              "i11_sg",
+              "i11_pl",
+              "i12_sg",
+              "i12_pl",
+              "i13_sg",
+              "i13_pl",
+              "i14_sg",
+              "i14_pl",
+              "i15_sg",
+              "i15_pl",
+              "i16_sg",
+              "i16_pl",
+              "i17_sg",
+              "i17_pl",
+              "i18_sg",
+              "i18_pl",
+              "i19_sg",
+              "i19_pl",
+              "i20_sg",
+              "i20_pl",
+              "i21_sg",
+              "i21_pl",
+              "i22_sg",
+              "i22_pl",
+              "i23_sg",
+              "i23_pl",
+              "i24_sg",
+              "i24_pl",
+              "i25_sg",
+              "i25_pl",
+              "i26_sg",
+              "i26_pl",
+              "i27_sg",
+              "i27_pl",
+              "i28_sg",
+              "i28_pl",
+              "i29_sg",
+              "i29_pl",
+              "i30_sg",
+              "i30_pl",
+              "i31_sg",
+              "i31_pl",
+              "i32_sg",
+              "i32_pl",
+              "i33_sg",
+              "i33_pl",
+              "i34_sg",
+              "i34_pl",
+              "i35_sg",
+              "i35_pl",
+              "i36_sg",
+              "i36_pl",
+              "i37_sg",
+              "i37_pl",
+              "i38_sg",
+              "i38_pl",
+              "i39_sg",
+              "i39_pl",
+              "i40_sg",
+              "i40_pl",
+              "i41_sg",
+              "i41_pl",
+              "i42_sg",
+              "i42_pl",
+              "i43_sg",
+              "i43_pl",
+              "i44_sg",
+              "i44_pl",
+              "i45_sg",
+              "i45_pl",
+              "i46_sg",
+              "i46_pl",
+              "i47_sg",
+              "i47_pl",
+              "i48_sg",
+              "i48_pl",
+              "i49_sg",
+              "i49_pl",
+              "i50_sg",
+              "i50_pl",
+              "i51_sg",
+              "i51_pl",
+              "i52_sg",
+              "i52_pl",
+              "i53_sg",
+              "i53_pl",
+              "i54_sg",
+              "i54_pl",
+              "i55_sg",
+              "i55_pl",
+              "i56_sg",
+              "i56_pl",
+              "i57_sg",
+              "i57_pl",
+              "i58_sg",
+              "i58_pl",
+              "i59_sg",
+              "i59_pl",
+              "i60_sg",
+              "i60_pl",
+              "i61_sg",
+              "i61_pl",
+              "i62_sg",
+              "i62_pl",
+              "i63_sg",
+              "i63_pl",
+              "i64_sg",
+              "i64_pl",
+              "i65_sg",
+              "i65_pl",
+              "i66_sg",
+              "i66_pl",
+              "i67_sg",
+              "i67_pl",
+              "i68_sg",
+              "i68_pl",
+              "i69_sg",
+              "i69_pl",
+              "i70_sg",
+              "i70_pl",
+              "i71_sg",
+              "i71_pl",
+              "i72_sg",
+              "i72_pl",
+              "i73_sg",
+              "i73_pl",
+              "i74_sg",
+              "i74_pl",
+              "i75_sg",
+              "i75_pl"
             ]
           }
         },
@@ -100,7 +420,159 @@
             ],
             "features": [],
             "question": null,
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "i1_sg",
+              "i1_pl",
+              "i2_sg",
+              "i2_pl",
+              "i3_sg",
+              "i3_pl",
+              "i4_sg",
+              "i4_pl",
+              "i5_sg",
+              "i5_pl",
+              "i6_sg",
+              "i6_pl",
+              "i7_sg",
+              "i7_pl",
+              "i8_sg",
+              "i8_pl",
+              "i9_sg",
+              "i9_pl",
+              "i10_sg",
+              "i10_pl",
+              "i11_sg",
+              "i11_pl",
+              "i12_sg",
+              "i12_pl",
+              "i13_sg",
+              "i13_pl",
+              "i14_sg",
+              "i14_pl",
+              "i15_sg",
+              "i15_pl",
+              "i16_sg",
+              "i16_pl",
+              "i17_sg",
+              "i17_pl",
+              "i18_sg",
+              "i18_pl",
+              "i19_sg",
+              "i19_pl",
+              "i20_sg",
+              "i20_pl",
+              "i21_sg",
+              "i21_pl",
+              "i22_sg",
+              "i22_pl",
+              "i23_sg",
+              "i23_pl",
+              "i24_sg",
+              "i24_pl",
+              "i25_sg",
+              "i25_pl",
+              "i26_sg",
+              "i26_pl",
+              "i27_sg",
+              "i27_pl",
+              "i28_sg",
+              "i28_pl",
+              "i29_sg",
+              "i29_pl",
+              "i30_sg",
+              "i30_pl",
+              "i31_sg",
+              "i31_pl",
+              "i32_sg",
+              "i32_pl",
+              "i33_sg",
+              "i33_pl",
+              "i34_sg",
+              "i34_pl",
+              "i35_sg",
+              "i35_pl",
+              "i36_sg",
+              "i36_pl",
+              "i37_sg",
+              "i37_pl",
+              "i38_sg",
+              "i38_pl",
+              "i39_sg",
+              "i39_pl",
+              "i40_sg",
+              "i40_pl",
+              "i41_sg",
+              "i41_pl",
+              "i42_sg",
+              "i42_pl",
+              "i43_sg",
+              "i43_pl",
+              "i44_sg",
+              "i44_pl",
+              "i45_sg",
+              "i45_pl",
+              "i46_sg",
+              "i46_pl",
+              "i47_sg",
+              "i47_pl",
+              "i48_sg",
+              "i48_pl",
+              "i49_sg",
+              "i49_pl",
+              "i50_sg",
+              "i50_pl",
+              "i51_sg",
+              "i51_pl",
+              "i52_sg",
+              "i52_pl",
+              "i53_sg",
+              "i53_pl",
+              "i54_sg",
+              "i54_pl",
+              "i55_sg",
+              "i55_pl",
+              "i56_sg",
+              "i56_pl",
+              "i57_sg",
+              "i57_pl",
+              "i58_sg",
+              "i58_pl",
+              "i59_sg",
+              "i59_pl",
+              "i60_sg",
+              "i60_pl",
+              "i61_sg",
+              "i61_pl",
+              "i62_sg",
+              "i62_pl",
+              "i63_sg",
+              "i63_pl",
+              "i64_sg",
+              "i64_pl",
+              "i65_sg",
+              "i65_pl",
+              "i66_sg",
+              "i66_pl",
+              "i67_sg",
+              "i67_pl",
+              "i68_sg",
+              "i68_pl",
+              "i69_sg",
+              "i69_pl",
+              "i70_sg",
+              "i70_pl",
+              "i71_sg",
+              "i71_pl",
+              "i72_sg",
+              "i72_pl",
+              "i73_sg",
+              "i73_pl",
+              "i74_sg",
+              "i74_pl",
+              "i75_sg",
+              "i75_pl"
+            ]
           }
         },
         {
@@ -125,6 +597,24 @@
             "question": "animacy",
             "phrase_blocks": [
               "animacy"
+            ],
+            "phrases": [
+              "f1",
+              "f2",
+              "f3",
+              "f4",
+              "f5",
+              "f6",
+              "b13",
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
             ]
           }
         },
@@ -146,7 +636,159 @@
               "noun.semantic_category"
             ],
             "question": "semantic-category",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "i1_sg",
+              "i1_pl",
+              "i2_sg",
+              "i2_pl",
+              "i3_sg",
+              "i3_pl",
+              "i4_sg",
+              "i4_pl",
+              "i5_sg",
+              "i5_pl",
+              "i6_sg",
+              "i6_pl",
+              "i7_sg",
+              "i7_pl",
+              "i8_sg",
+              "i8_pl",
+              "i9_sg",
+              "i9_pl",
+              "i10_sg",
+              "i10_pl",
+              "i11_sg",
+              "i11_pl",
+              "i12_sg",
+              "i12_pl",
+              "i13_sg",
+              "i13_pl",
+              "i14_sg",
+              "i14_pl",
+              "i15_sg",
+              "i15_pl",
+              "i16_sg",
+              "i16_pl",
+              "i17_sg",
+              "i17_pl",
+              "i18_sg",
+              "i18_pl",
+              "i19_sg",
+              "i19_pl",
+              "i20_sg",
+              "i20_pl",
+              "i21_sg",
+              "i21_pl",
+              "i22_sg",
+              "i22_pl",
+              "i23_sg",
+              "i23_pl",
+              "i24_sg",
+              "i24_pl",
+              "i25_sg",
+              "i25_pl",
+              "i26_sg",
+              "i26_pl",
+              "i27_sg",
+              "i27_pl",
+              "i28_sg",
+              "i28_pl",
+              "i29_sg",
+              "i29_pl",
+              "i30_sg",
+              "i30_pl",
+              "i31_sg",
+              "i31_pl",
+              "i32_sg",
+              "i32_pl",
+              "i33_sg",
+              "i33_pl",
+              "i34_sg",
+              "i34_pl",
+              "i35_sg",
+              "i35_pl",
+              "i36_sg",
+              "i36_pl",
+              "i37_sg",
+              "i37_pl",
+              "i38_sg",
+              "i38_pl",
+              "i39_sg",
+              "i39_pl",
+              "i40_sg",
+              "i40_pl",
+              "i41_sg",
+              "i41_pl",
+              "i42_sg",
+              "i42_pl",
+              "i43_sg",
+              "i43_pl",
+              "i44_sg",
+              "i44_pl",
+              "i45_sg",
+              "i45_pl",
+              "i46_sg",
+              "i46_pl",
+              "i47_sg",
+              "i47_pl",
+              "i48_sg",
+              "i48_pl",
+              "i49_sg",
+              "i49_pl",
+              "i50_sg",
+              "i50_pl",
+              "i51_sg",
+              "i51_pl",
+              "i52_sg",
+              "i52_pl",
+              "i53_sg",
+              "i53_pl",
+              "i54_sg",
+              "i54_pl",
+              "i55_sg",
+              "i55_pl",
+              "i56_sg",
+              "i56_pl",
+              "i57_sg",
+              "i57_pl",
+              "i58_sg",
+              "i58_pl",
+              "i59_sg",
+              "i59_pl",
+              "i60_sg",
+              "i60_pl",
+              "i61_sg",
+              "i61_pl",
+              "i62_sg",
+              "i62_pl",
+              "i63_sg",
+              "i63_pl",
+              "i64_sg",
+              "i64_pl",
+              "i65_sg",
+              "i65_pl",
+              "i66_sg",
+              "i66_pl",
+              "i67_sg",
+              "i67_pl",
+              "i68_sg",
+              "i68_pl",
+              "i69_sg",
+              "i69_pl",
+              "i70_sg",
+              "i70_pl",
+              "i71_sg",
+              "i71_pl",
+              "i72_sg",
+              "i72_pl",
+              "i73_sg",
+              "i73_pl",
+              "i74_sg",
+              "i74_pl",
+              "i75_sg",
+              "i75_pl"
+            ]
           }
         },
         {
@@ -169,7 +811,15 @@
               "noun.classifier"
             ],
             "question": "classifier",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "a9",
+              "a10",
+              "d1",
+              "d2",
+              "d3",
+              "d4"
+            ]
           }
         },
         {
@@ -192,7 +842,8 @@
               "noun.declension"
             ],
             "question": "declension",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": []
           }
         },
         {
@@ -213,7 +864,8 @@
               "noun.stem_type"
             ],
             "question": "stem-type",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": []
           }
         },
         {
@@ -234,7 +886,23 @@
               "noun.regularity"
             ],
             "question": "regularity",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "c1",
+              "c2",
+              "c3",
+              "c4",
+              "c5",
+              "c6",
+              "c7",
+              "c8",
+              "c9",
+              "c10",
+              "c11",
+              "c12",
+              "c13",
+              "c14"
+            ]
           }
         },
         {
@@ -255,7 +923,15 @@
               "noun.invariable"
             ],
             "question": "invariable",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "c5",
+              "c6",
+              "c7",
+              "c8",
+              "c9",
+              "c13"
+            ]
           }
         },
         {
@@ -276,7 +952,26 @@
               "noun.countability"
             ],
             "question": "countability",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "c15",
+              "c16",
+              "c17",
+              "i40_sg",
+              "i40_pl",
+              "i41_sg",
+              "i41_pl",
+              "i42_sg",
+              "i42_pl",
+              "i43_sg",
+              "i43_pl",
+              "i44_sg",
+              "i44_pl",
+              "i45_sg",
+              "i45_pl",
+              "i46_sg",
+              "i46_pl"
+            ]
           }
         },
         {
@@ -297,7 +992,12 @@
               "noun.proper"
             ],
             "question": "proper-names",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "f1",
+              "f5",
+              "g3"
+            ]
           }
         },
         {
@@ -318,7 +1018,19 @@
               "noun.abstract"
             ],
             "question": "abstract-nouns",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "i71_sg",
+              "i71_pl",
+              "i72_sg",
+              "i72_pl",
+              "i73_sg",
+              "i73_pl",
+              "i74_sg",
+              "i74_pl",
+              "i75_sg",
+              "i75_pl"
+            ]
           }
         },
         {
@@ -339,7 +1051,17 @@
               "noun.special_type"
             ],
             "question": "special-types",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "m1",
+              "m2",
+              "m3",
+              "m4",
+              "m5",
+              "c3_10",
+              "c3_11",
+              "c3_12"
+            ]
           }
         },
         {
@@ -360,7 +1082,14 @@
               "noun.honorific"
             ],
             "question": "honorific",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "a29",
+              "a31",
+              "a20",
+              "a21",
+              "a22"
+            ]
           }
         }
       ]
@@ -395,6 +1124,22 @@
             "question": "number",
             "phrase_blocks": [
               "number"
+            ],
+            "phrases": [
+              "c1",
+              "c2",
+              "c3",
+              "c4",
+              "c5",
+              "c6",
+              "c7",
+              "c8",
+              "c9",
+              "c10",
+              "c11",
+              "c12",
+              "c13",
+              "c14"
             ]
           }
         },
@@ -416,7 +1161,173 @@
             ],
             "features": [],
             "question": "plural-way",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "c1",
+              "c2",
+              "c3",
+              "c4",
+              "c5",
+              "c6",
+              "c7",
+              "c8",
+              "c9",
+              "c10",
+              "c11",
+              "c12",
+              "c13",
+              "c14",
+              "i1_sg",
+              "i1_pl",
+              "i2_sg",
+              "i2_pl",
+              "i3_sg",
+              "i3_pl",
+              "i4_sg",
+              "i4_pl",
+              "i5_sg",
+              "i5_pl",
+              "i6_sg",
+              "i6_pl",
+              "i7_sg",
+              "i7_pl",
+              "i8_sg",
+              "i8_pl",
+              "i9_sg",
+              "i9_pl",
+              "i10_sg",
+              "i10_pl",
+              "i11_sg",
+              "i11_pl",
+              "i12_sg",
+              "i12_pl",
+              "i13_sg",
+              "i13_pl",
+              "i14_sg",
+              "i14_pl",
+              "i15_sg",
+              "i15_pl",
+              "i16_sg",
+              "i16_pl",
+              "i17_sg",
+              "i17_pl",
+              "i18_sg",
+              "i18_pl",
+              "i19_sg",
+              "i19_pl",
+              "i20_sg",
+              "i20_pl",
+              "i21_sg",
+              "i21_pl",
+              "i22_sg",
+              "i22_pl",
+              "i23_sg",
+              "i23_pl",
+              "i24_sg",
+              "i24_pl",
+              "i25_sg",
+              "i25_pl",
+              "i26_sg",
+              "i26_pl",
+              "i27_sg",
+              "i27_pl",
+              "i28_sg",
+              "i28_pl",
+              "i29_sg",
+              "i29_pl",
+              "i30_sg",
+              "i30_pl",
+              "i31_sg",
+              "i31_pl",
+              "i32_sg",
+              "i32_pl",
+              "i33_sg",
+              "i33_pl",
+              "i34_sg",
+              "i34_pl",
+              "i35_sg",
+              "i35_pl",
+              "i36_sg",
+              "i36_pl",
+              "i37_sg",
+              "i37_pl",
+              "i38_sg",
+              "i38_pl",
+              "i39_sg",
+              "i39_pl",
+              "i40_sg",
+              "i40_pl",
+              "i41_sg",
+              "i41_pl",
+              "i42_sg",
+              "i42_pl",
+              "i43_sg",
+              "i43_pl",
+              "i44_sg",
+              "i44_pl",
+              "i45_sg",
+              "i45_pl",
+              "i46_sg",
+              "i46_pl",
+              "i47_sg",
+              "i47_pl",
+              "i48_sg",
+              "i48_pl",
+              "i49_sg",
+              "i49_pl",
+              "i50_sg",
+              "i50_pl",
+              "i51_sg",
+              "i51_pl",
+              "i52_sg",
+              "i52_pl",
+              "i53_sg",
+              "i53_pl",
+              "i54_sg",
+              "i54_pl",
+              "i55_sg",
+              "i55_pl",
+              "i56_sg",
+              "i56_pl",
+              "i57_sg",
+              "i57_pl",
+              "i58_sg",
+              "i58_pl",
+              "i59_sg",
+              "i59_pl",
+              "i60_sg",
+              "i60_pl",
+              "i61_sg",
+              "i61_pl",
+              "i62_sg",
+              "i62_pl",
+              "i63_sg",
+              "i63_pl",
+              "i64_sg",
+              "i64_pl",
+              "i65_sg",
+              "i65_pl",
+              "i66_sg",
+              "i66_pl",
+              "i67_sg",
+              "i67_pl",
+              "i68_sg",
+              "i68_pl",
+              "i69_sg",
+              "i69_pl",
+              "i70_sg",
+              "i70_pl",
+              "i71_sg",
+              "i71_pl",
+              "i72_sg",
+              "i72_pl",
+              "i73_sg",
+              "i73_pl",
+              "i74_sg",
+              "i74_pl",
+              "i75_sg",
+              "i75_pl"
+            ]
           }
         },
         {
@@ -438,9 +1349,15 @@
             "features": [
               "noun.number"
             ],
-            "question": null,
+            "question": "number",
             "phrase_blocks": [
               "dual"
+            ],
+            "phrases": [
+              "d1",
+              "d2",
+              "d3",
+              "d4"
             ]
           }
         },
@@ -463,8 +1380,9 @@
             "features": [
               "noun.number"
             ],
-            "question": null,
-            "phrase_blocks": []
+            "question": "number",
+            "phrase_blocks": [],
+            "phrases": []
           }
         },
         {
@@ -487,7 +1405,16 @@
               "noun.inherent_number"
             ],
             "question": "inherent-number",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "c15",
+              "c16",
+              "c17",
+              "i41_sg",
+              "i41_pl",
+              "i42_sg",
+              "i42_pl"
+            ]
           }
         },
         {
@@ -510,7 +1437,8 @@
               "noun.collective"
             ],
             "question": "collective",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": []
           }
         },
         {
@@ -531,7 +1459,23 @@
             ],
             "features": [],
             "question": null,
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "a9",
+              "a10",
+              "d1",
+              "d2",
+              "d3",
+              "d4",
+              "ag_b1_one_man",
+              "ag_b1_one_woman",
+              "ag_b1_one_book",
+              "ag_b1_one_tree",
+              "ag_b1_one_cow",
+              "ag_b2_two_men",
+              "ag_b2_two_women",
+              "ag_b2_two_books"
+            ]
           }
         }
       ]
@@ -566,6 +1510,18 @@
             "question": "case",
             "phrase_blocks": [
               "cases"
+            ],
+            "phrases": [
+              "g1",
+              "g2",
+              "g3",
+              "g4",
+              "g5",
+              "g6",
+              "g7",
+              "g8",
+              "g9",
+              "g10"
             ]
           }
         },
@@ -586,9 +1542,15 @@
               13
             ],
             "features": [],
-            "question": null,
+            "question": "case",
             "phrase_blocks": [
               "cases"
+            ],
+            "phrases": [
+              "f1",
+              "f5",
+              "g3",
+              "g5"
             ]
           }
         },
@@ -610,7 +1572,22 @@
             ],
             "features": [],
             "question": null,
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "f1",
+              "f2",
+              "f3",
+              "f4"
+            ]
           }
         },
         {
@@ -633,7 +1610,16 @@
               "noun.vocative"
             ],
             "question": "vocative",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "a10",
+              "a11",
+              "a29",
+              "a30",
+              "a31",
+              "a32",
+              "j_dir1"
+            ]
           }
         },
         {
@@ -654,7 +1640,16 @@
             ],
             "features": [],
             "question": null,
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "q_ex_with_whom",
+              "q_ex_how"
+            ]
           }
         },
         {
@@ -679,6 +1674,15 @@
             "question": "locative",
             "phrase_blocks": [
               "locative"
+            ],
+            "phrases": [
+              "m1",
+              "m2",
+              "m3",
+              "m4",
+              "m5",
+              "g2",
+              "g6"
             ]
           }
         },
@@ -700,7 +1704,13 @@
             ],
             "features": [],
             "question": null,
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "q_s8_stmt",
+              "q_s12_stmt",
+              "q_ex_what_time",
+              "r6_v25_sen"
+            ]
           }
         },
         {
@@ -721,7 +1731,12 @@
               "noun.predicative"
             ],
             "question": "predicative",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "bh_a1_1sg_pos",
+              "bh_a1_1sg_neg",
+              "bh_a1_3sgm_pos"
+            ]
           }
         }
       ]
@@ -756,6 +1771,12 @@
             "question": "definiteness",
             "phrase_blocks": [
               "definiteness"
+            ],
+            "phrases": [
+              "h1",
+              "h2",
+              "h3",
+              "h4"
             ]
           }
         },
@@ -779,7 +1800,8 @@
               "noun.specificity"
             ],
             "question": "specificity",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": []
           }
         }
       ]
@@ -812,6 +1834,15 @@
             "question": null,
             "phrase_blocks": [
               "cases"
+            ],
+            "phrases": [
+              "g7",
+              "g8",
+              "c3_1",
+              "c3_2",
+              "c3_3",
+              "c3_4",
+              "c3_5"
             ]
           }
         },
@@ -837,6 +1868,15 @@
             "question": "possession-type",
             "phrase_blocks": [
               "alienable_inalienable"
+            ],
+            "phrases": [
+              "l1",
+              "l2",
+              "l3",
+              "l4",
+              "l5",
+              "l6",
+              "c3_6"
             ]
           }
         },
@@ -857,8 +1897,13 @@
               23
             ],
             "features": [],
-            "question": null,
-            "phrase_blocks": []
+            "question": "possession-type",
+            "phrase_blocks": [],
+            "phrases": [
+              "c3_10",
+              "c3_11",
+              "c3_12"
+            ]
           }
         },
         {
@@ -881,7 +1926,15 @@
               "noun.possession_class"
             ],
             "question": "possession-class",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "l1",
+              "l2",
+              "l3",
+              "l4",
+              "l5",
+              "l6"
+            ]
           }
         },
         {
@@ -902,7 +1955,16 @@
               "noun.possessed_form"
             ],
             "question": "possessed-form",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "l1",
+              "l2",
+              "l3",
+              "l4",
+              "l5",
+              "l6",
+              "g7"
+            ]
           }
         },
         {
@@ -923,7 +1985,11 @@
               "noun.construct_state"
             ],
             "question": "construct-state",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "g7",
+              "g8"
+            ]
           }
         }
       ]
@@ -958,6 +2024,14 @@
             "question": "diminutive",
             "phrase_blocks": [
               "diminutive_augmentative"
+            ],
+            "phrases": [
+              "k1",
+              "k2",
+              "k3",
+              "k4",
+              "k5",
+              "k6"
             ]
           }
         },
@@ -983,6 +2057,14 @@
             "question": "augmentative",
             "phrase_blocks": [
               "diminutive_augmentative"
+            ],
+            "phrases": [
+              "k1",
+              "k2",
+              "k3",
+              "k4",
+              "k5",
+              "k6"
             ]
           }
         },
@@ -1006,7 +2088,11 @@
               "noun.affective"
             ],
             "question": "affective",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "k2",
+              "k5"
+            ]
           }
         }
       ]
@@ -1037,7 +2123,8 @@
               "noun.derivation"
             ],
             "question": "derivation",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": []
           }
         },
         {
@@ -1057,8 +2144,9 @@
               28
             ],
             "features": [],
-            "question": null,
-            "phrase_blocks": []
+            "question": "derivation",
+            "phrase_blocks": [],
+            "phrases": []
           }
         },
         {
@@ -1078,8 +2166,9 @@
               29
             ],
             "features": [],
-            "question": null,
-            "phrase_blocks": []
+            "question": "derivation",
+            "phrase_blocks": [],
+            "phrases": []
           }
         },
         {
@@ -1099,8 +2188,12 @@
               30
             ],
             "features": [],
-            "question": null,
-            "phrase_blocks": []
+            "question": "derivation",
+            "phrase_blocks": [],
+            "phrases": [
+              "b5",
+              "i71_sg"
+            ]
           }
         },
         {
@@ -1121,7 +2214,8 @@
             ],
             "features": [],
             "question": null,
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": []
           }
         },
         {
@@ -1142,7 +2236,8 @@
             ],
             "features": [],
             "question": null,
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": []
           }
         },
         {
@@ -1163,7 +2258,8 @@
             ],
             "features": [],
             "question": null,
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": []
           }
         },
         {
@@ -1186,6 +2282,18 @@
             "question": null,
             "phrase_blocks": [
               "made_of"
+            ],
+            "phrases": [
+              "n_mo1",
+              "n_mo2",
+              "n_mo3",
+              "n_mo4",
+              "n_mo5",
+              "n_mo6",
+              "n_mo7",
+              "n_mo8",
+              "n_mo9",
+              "n_mo10"
             ]
           }
         },
@@ -1207,7 +2315,8 @@
             ],
             "features": [],
             "question": null,
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": []
           }
         }
       ]
@@ -1238,7 +2347,12 @@
             ],
             "features": [],
             "question": null,
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "i29_sg",
+              "i35_sg",
+              "i56_sg"
+            ]
           }
         }
       ]
@@ -1271,7 +2385,8 @@
               "noun.tone_pattern"
             ],
             "question": "tone",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": []
           }
         },
         {
@@ -1292,7 +2407,8 @@
               "noun.stress_pattern"
             ],
             "question": "stress",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": []
           }
         },
         {
@@ -1313,7 +2429,159 @@
             ],
             "features": [],
             "question": null,
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "i1_sg",
+              "i1_pl",
+              "i2_sg",
+              "i2_pl",
+              "i3_sg",
+              "i3_pl",
+              "i4_sg",
+              "i4_pl",
+              "i5_sg",
+              "i5_pl",
+              "i6_sg",
+              "i6_pl",
+              "i7_sg",
+              "i7_pl",
+              "i8_sg",
+              "i8_pl",
+              "i9_sg",
+              "i9_pl",
+              "i10_sg",
+              "i10_pl",
+              "i11_sg",
+              "i11_pl",
+              "i12_sg",
+              "i12_pl",
+              "i13_sg",
+              "i13_pl",
+              "i14_sg",
+              "i14_pl",
+              "i15_sg",
+              "i15_pl",
+              "i16_sg",
+              "i16_pl",
+              "i17_sg",
+              "i17_pl",
+              "i18_sg",
+              "i18_pl",
+              "i19_sg",
+              "i19_pl",
+              "i20_sg",
+              "i20_pl",
+              "i21_sg",
+              "i21_pl",
+              "i22_sg",
+              "i22_pl",
+              "i23_sg",
+              "i23_pl",
+              "i24_sg",
+              "i24_pl",
+              "i25_sg",
+              "i25_pl",
+              "i26_sg",
+              "i26_pl",
+              "i27_sg",
+              "i27_pl",
+              "i28_sg",
+              "i28_pl",
+              "i29_sg",
+              "i29_pl",
+              "i30_sg",
+              "i30_pl",
+              "i31_sg",
+              "i31_pl",
+              "i32_sg",
+              "i32_pl",
+              "i33_sg",
+              "i33_pl",
+              "i34_sg",
+              "i34_pl",
+              "i35_sg",
+              "i35_pl",
+              "i36_sg",
+              "i36_pl",
+              "i37_sg",
+              "i37_pl",
+              "i38_sg",
+              "i38_pl",
+              "i39_sg",
+              "i39_pl",
+              "i40_sg",
+              "i40_pl",
+              "i41_sg",
+              "i41_pl",
+              "i42_sg",
+              "i42_pl",
+              "i43_sg",
+              "i43_pl",
+              "i44_sg",
+              "i44_pl",
+              "i45_sg",
+              "i45_pl",
+              "i46_sg",
+              "i46_pl",
+              "i47_sg",
+              "i47_pl",
+              "i48_sg",
+              "i48_pl",
+              "i49_sg",
+              "i49_pl",
+              "i50_sg",
+              "i50_pl",
+              "i51_sg",
+              "i51_pl",
+              "i52_sg",
+              "i52_pl",
+              "i53_sg",
+              "i53_pl",
+              "i54_sg",
+              "i54_pl",
+              "i55_sg",
+              "i55_pl",
+              "i56_sg",
+              "i56_pl",
+              "i57_sg",
+              "i57_pl",
+              "i58_sg",
+              "i58_pl",
+              "i59_sg",
+              "i59_pl",
+              "i60_sg",
+              "i60_pl",
+              "i61_sg",
+              "i61_pl",
+              "i62_sg",
+              "i62_pl",
+              "i63_sg",
+              "i63_pl",
+              "i64_sg",
+              "i64_pl",
+              "i65_sg",
+              "i65_pl",
+              "i66_sg",
+              "i66_pl",
+              "i67_sg",
+              "i67_pl",
+              "i68_sg",
+              "i68_pl",
+              "i69_sg",
+              "i69_pl",
+              "i70_sg",
+              "i70_pl",
+              "i71_sg",
+              "i71_pl",
+              "i72_sg",
+              "i72_pl",
+              "i73_sg",
+              "i73_pl",
+              "i74_sg",
+              "i74_pl",
+              "i75_sg",
+              "i75_pl"
+            ]
           }
         },
         {
@@ -1334,7 +2602,159 @@
             ],
             "features": [],
             "question": null,
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "i1_sg",
+              "i1_pl",
+              "i2_sg",
+              "i2_pl",
+              "i3_sg",
+              "i3_pl",
+              "i4_sg",
+              "i4_pl",
+              "i5_sg",
+              "i5_pl",
+              "i6_sg",
+              "i6_pl",
+              "i7_sg",
+              "i7_pl",
+              "i8_sg",
+              "i8_pl",
+              "i9_sg",
+              "i9_pl",
+              "i10_sg",
+              "i10_pl",
+              "i11_sg",
+              "i11_pl",
+              "i12_sg",
+              "i12_pl",
+              "i13_sg",
+              "i13_pl",
+              "i14_sg",
+              "i14_pl",
+              "i15_sg",
+              "i15_pl",
+              "i16_sg",
+              "i16_pl",
+              "i17_sg",
+              "i17_pl",
+              "i18_sg",
+              "i18_pl",
+              "i19_sg",
+              "i19_pl",
+              "i20_sg",
+              "i20_pl",
+              "i21_sg",
+              "i21_pl",
+              "i22_sg",
+              "i22_pl",
+              "i23_sg",
+              "i23_pl",
+              "i24_sg",
+              "i24_pl",
+              "i25_sg",
+              "i25_pl",
+              "i26_sg",
+              "i26_pl",
+              "i27_sg",
+              "i27_pl",
+              "i28_sg",
+              "i28_pl",
+              "i29_sg",
+              "i29_pl",
+              "i30_sg",
+              "i30_pl",
+              "i31_sg",
+              "i31_pl",
+              "i32_sg",
+              "i32_pl",
+              "i33_sg",
+              "i33_pl",
+              "i34_sg",
+              "i34_pl",
+              "i35_sg",
+              "i35_pl",
+              "i36_sg",
+              "i36_pl",
+              "i37_sg",
+              "i37_pl",
+              "i38_sg",
+              "i38_pl",
+              "i39_sg",
+              "i39_pl",
+              "i40_sg",
+              "i40_pl",
+              "i41_sg",
+              "i41_pl",
+              "i42_sg",
+              "i42_pl",
+              "i43_sg",
+              "i43_pl",
+              "i44_sg",
+              "i44_pl",
+              "i45_sg",
+              "i45_pl",
+              "i46_sg",
+              "i46_pl",
+              "i47_sg",
+              "i47_pl",
+              "i48_sg",
+              "i48_pl",
+              "i49_sg",
+              "i49_pl",
+              "i50_sg",
+              "i50_pl",
+              "i51_sg",
+              "i51_pl",
+              "i52_sg",
+              "i52_pl",
+              "i53_sg",
+              "i53_pl",
+              "i54_sg",
+              "i54_pl",
+              "i55_sg",
+              "i55_pl",
+              "i56_sg",
+              "i56_pl",
+              "i57_sg",
+              "i57_pl",
+              "i58_sg",
+              "i58_pl",
+              "i59_sg",
+              "i59_pl",
+              "i60_sg",
+              "i60_pl",
+              "i61_sg",
+              "i61_pl",
+              "i62_sg",
+              "i62_pl",
+              "i63_sg",
+              "i63_pl",
+              "i64_sg",
+              "i64_pl",
+              "i65_sg",
+              "i65_pl",
+              "i66_sg",
+              "i66_pl",
+              "i67_sg",
+              "i67_pl",
+              "i68_sg",
+              "i68_pl",
+              "i69_sg",
+              "i69_pl",
+              "i70_sg",
+              "i70_pl",
+              "i71_sg",
+              "i71_pl",
+              "i72_sg",
+              "i72_pl",
+              "i73_sg",
+              "i73_pl",
+              "i74_sg",
+              "i74_pl",
+              "i75_sg",
+              "i75_pl"
+            ]
           }
         }
       ]
@@ -1365,7 +2785,39 @@
             ],
             "features": [],
             "question": null,
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": [
+              "a1",
+              "a2",
+              "a3",
+              "a4",
+              "a5",
+              "a6",
+              "a7",
+              "a8",
+              "b1",
+              "b2",
+              "b3",
+              "b4",
+              "b5",
+              "b6",
+              "b7",
+              "b8",
+              "b9",
+              "b10",
+              "b11",
+              "b12",
+              "b13",
+              "b14",
+              "ag_b1_one_man",
+              "ag_b1_one_woman",
+              "ag_b1_one_book",
+              "ag_b1_one_tree",
+              "ag_b1_one_cow",
+              "ag_b2_two_men",
+              "ag_b2_two_women",
+              "ag_b2_two_books"
+            ]
           }
         },
         {
@@ -1389,6 +2841,39 @@
             "phrase_blocks": [
               "adjective_agreement",
               "verb_agreement"
+            ],
+            "phrases": [
+              "a1",
+              "a2",
+              "a3",
+              "a4",
+              "a5",
+              "a6",
+              "a7",
+              "a8",
+              "b1",
+              "b2",
+              "b3",
+              "b4",
+              "b5",
+              "b6",
+              "b7",
+              "b8",
+              "b9",
+              "b10",
+              "b11",
+              "b12",
+              "b13",
+              "b14",
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
             ]
           }
         },
@@ -1412,7 +2897,80 @@
               "noun.tense"
             ],
             "question": "nominal-tense",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": []
+          }
+        },
+        {
+          "code": "noun.quantifiers",
+          "title": {
+            "ru": "Все, каждый, другой, немного",
+            "sw": "Wote, kila, -ingine, kidogo",
+            "en": "All, each, other, a little"
+          },
+          "about": {
+            "ru": "Слова о том, сколько и какие из них: все, каждый, другой, ещё один, некоторые, немного.",
+            "sw": "Maneno ya kiasi: wote, kila, -ingine, baadhi, kidogo.",
+            "en": "Words of quantity: all, each, other, another, some, a little."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [],
+            "question": "pronoun-features:quantifiers",
+            "phrase_blocks": [],
+            "phrases": [
+              "s2",
+              "bh_cmp5",
+              "r2_v14_sen",
+              "r4_v20_sen"
+            ]
+          }
+        },
+        {
+          "code": "noun.conjunction",
+          "title": {
+            "ru": "«И», «или»",
+            "sw": "«Na», «au»",
+            "en": "“And”, “or”"
+          },
+          "about": {
+            "ru": "Как соединяют два слова: Джон и Анна, чай или вода.",
+            "sw": "Jinsi ya kuunganisha maneno mawili: John na Anna, chai au maji.",
+            "en": "How two nouns are joined: John and Anna, tea or water."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [],
+            "question": null,
+            "phrase_blocks": [],
+            "phrases": [
+              "a6",
+              "a7",
+              "a8",
+              "r6_v25_sen"
+            ]
+          }
+        },
+        {
+          "code": "noun.measures",
+          "title": {
+            "ru": "Меры",
+            "sw": "Vipimo",
+            "en": "Measures"
+          },
+          "about": {
+            "ru": "Чашка воды, кило риса: как считают то, что отмеряют.",
+            "sw": "Kikombe cha maji, kilo ya mchele.",
+            "en": "A cup of water, a kilo of rice."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [],
+            "question": "countability",
+            "phrase_blocks": [],
+            "phrases": [
+              "r8_v32_sen"
+            ]
           }
         },
         {
@@ -1433,7 +2991,8 @@
               "noun.other"
             ],
             "question": "other",
-            "phrase_blocks": []
+            "phrase_blocks": [],
+            "phrases": []
           }
         }
       ]

@@ -1,0 +1,315 @@
+{
+  "groups": [
+    {
+      "id": "letters",
+      "title": {
+        "ru": "Письмо",
+        "sw": "Uandishi",
+        "en": "Writing"
+      },
+      "cards": [
+        {
+          "code": "sound.alphabet",
+          "title": {
+            "ru": "Алфавит и буквы",
+            "sw": "Alfabeti na herufi",
+            "en": "Alphabet and letters"
+          },
+          "about": {
+            "ru": "Какими буквами пишут и как читаются сочетания букв.",
+            "sw": "Herufi zinazotumika na jinsi ya kusoma michanganyiko yake.",
+            "en": "Which letters are used and how letter combinations are read."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [],
+            "question": null,
+            "phrase_blocks": [],
+            "phrases": []
+          }
+        },
+        {
+          "code": "sound.spelling",
+          "title": {
+            "ru": "Варианты написания и произношения",
+            "sw": "Tofauti za uandishi na matamshi",
+            "en": "Spelling and pronunciation variants"
+          },
+          "about": {
+            "ru": "Как одно слово пишут и говорят в разных говорах.",
+            "sw": "Jinsi neno moja linavyoandikwa na kutamkwa katika lahaja tofauti.",
+            "en": "How one word is written and said in different varieties."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [],
+            "question": null,
+            "phrase_blocks": [],
+            "phrases": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "sounds",
+      "title": {
+        "ru": "Звуки",
+        "sw": "Sauti",
+        "en": "Sounds"
+      },
+      "cards": [
+        {
+          "code": "sound.sounds",
+          "title": {
+            "ru": "Особые звуки",
+            "sw": "Sauti maalum",
+            "en": "Special sounds"
+          },
+          "about": {
+            "ru": "Звуки, которых нет в суахили или английском.",
+            "sw": "Sauti ambazo hazipo katika Kiswahili au Kiingereza.",
+            "en": "Sounds that Swahili or English do not have."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [],
+            "question": null,
+            "phrase_blocks": [],
+            "phrases": []
+          }
+        },
+        {
+          "code": "sound.vowel_length",
+          "title": {
+            "ru": "Долгие и краткие гласные",
+            "sw": "Irabu ndefu na fupi",
+            "en": "Long and short vowels"
+          },
+          "about": {
+            "ru": "Меняет ли долгота гласной значение слова.",
+            "sw": "Je, urefu wa irabu unabadilisha maana?",
+            "en": "Whether vowel length changes the meaning."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [],
+            "question": null,
+            "phrase_blocks": [],
+            "phrases": []
+          }
+        },
+        {
+          "code": "sound.tone",
+          "title": {
+            "ru": "Тон",
+            "sw": "Toni",
+            "en": "Tone"
+          },
+          "about": {
+            "ru": "Меняет ли высота голоса значение слова или формы.",
+            "sw": "Je, toni inabadilisha maana ya neno au umbo?",
+            "en": "Whether pitch changes the meaning of a word or form."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [],
+            "question": "tone",
+            "phrase_blocks": [],
+            "phrases": []
+          }
+        },
+        {
+          "code": "sound.stress",
+          "title": {
+            "ru": "Ударение",
+            "sw": "Mkazo",
+            "en": "Stress"
+          },
+          "about": {
+            "ru": "Где стоит ударение в слове.",
+            "sw": "Mkazo unakaa wapi katika neno.",
+            "en": "Where the stress falls in a word."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [],
+            "question": "stress",
+            "phrase_blocks": [],
+            "phrases": []
+          }
+        },
+        {
+          "code": "sound.changes",
+          "title": {
+            "ru": "Как звуки меняются на стыке",
+            "sw": "Mabadiliko ya sauti zinapokutana",
+            "en": "Sound changes where parts meet"
+          },
+          "about": {
+            "ru": "Что меняется, когда части слова или слова соединяются.",
+            "sw": "Nini hubadilika sehemu za neno au maneno yanapoungana.",
+            "en": "What changes when word parts or words join."
+          },
+          "source": {
+            "subtopics": [],
+            "features": [],
+            "question": null,
+            "phrase_blocks": [],
+            "phrases": [
+              "i1_sg",
+              "i1_pl",
+              "i2_sg",
+              "i2_pl",
+              "i3_sg",
+              "i3_pl",
+              "i4_sg",
+              "i4_pl",
+              "i5_sg",
+              "i5_pl",
+              "i6_sg",
+              "i6_pl",
+              "i7_sg",
+              "i7_pl",
+              "i8_sg",
+              "i8_pl",
+              "i9_sg",
+              "i9_pl",
+              "i10_sg",
+              "i10_pl",
+              "i11_sg",
+              "i11_pl",
+              "i12_sg",
+              "i12_pl",
+              "i13_sg",
+              "i13_pl",
+              "i14_sg",
+              "i14_pl",
+              "i15_sg",
+              "i15_pl",
+              "i16_sg",
+              "i16_pl",
+              "i17_sg",
+              "i17_pl",
+              "i18_sg",
+              "i18_pl",
+              "i19_sg",
+              "i19_pl",
+              "i20_sg",
+              "i20_pl",
+              "i21_sg",
+              "i21_pl",
+              "i22_sg",
+              "i22_pl",
+              "i23_sg",
+              "i23_pl",
+              "i24_sg",
+              "i24_pl",
+              "i25_sg",
+              "i25_pl",
+              "i26_sg",
+              "i26_pl",
+              "i27_sg",
+              "i27_pl",
+              "i28_sg",
+              "i28_pl",
+              "i29_sg",
+              "i29_pl",
+              "i30_sg",
+              "i30_pl",
+              "i31_sg",
+              "i31_pl",
+              "i32_sg",
+              "i32_pl",
+              "i33_sg",
+              "i33_pl",
+              "i34_sg",
+              "i34_pl",
+              "i35_sg",
+              "i35_pl",
+              "i36_sg",
+              "i36_pl",
+              "i37_sg",
+              "i37_pl",
+              "i38_sg",
+              "i38_pl",
+              "i39_sg",
+              "i39_pl",
+              "i40_sg",
+              "i40_pl",
+              "i41_sg",
+              "i41_pl",
+              "i42_sg",
+              "i42_pl",
+              "i43_sg",
+              "i43_pl",
+              "i44_sg",
+              "i44_pl",
+              "i45_sg",
+              "i45_pl",
+              "i46_sg",
+              "i46_pl",
+              "i47_sg",
+              "i47_pl",
+              "i48_sg",
+              "i48_pl",
+              "i49_sg",
+              "i49_pl",
+              "i50_sg",
+              "i50_pl",
+              "i51_sg",
+              "i51_pl",
+              "i52_sg",
+              "i52_pl",
+              "i53_sg",
+              "i53_pl",
+              "i54_sg",
+              "i54_pl",
+              "i55_sg",
+              "i55_pl",
+              "i56_sg",
+              "i56_pl",
+              "i57_sg",
+              "i57_pl",
+              "i58_sg",
+              "i58_pl",
+              "i59_sg",
+              "i59_pl",
+              "i60_sg",
+              "i60_pl",
+              "i61_sg",
+              "i61_pl",
+              "i62_sg",
+              "i62_pl",
+              "i63_sg",
+              "i63_pl",
+              "i64_sg",
+              "i64_pl",
+              "i65_sg",
+              "i65_pl",
+              "i66_sg",
+              "i66_pl",
+              "i67_sg",
+              "i67_pl",
+              "i68_sg",
+              "i68_pl",
+              "i69_sg",
+              "i69_pl",
+              "i70_sg",
+              "i70_pl",
+              "i71_sg",
+              "i71_pl",
+              "i72_sg",
+              "i72_pl",
+              "i73_sg",
+              "i73_pl",
+              "i74_sg",
+              "i74_pl",
+              "i75_sg",
+              "i75_pl"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
