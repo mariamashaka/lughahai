@@ -247,9 +247,7 @@ async function cultureRows(languageId, S) {
 // Two groups: grammar questions that prepare the reference, and setup of the dictionary's grammar fields.
 export const QUESTION_TOPICS = ['pronouns', 'sounds']
 export const FIELD_SETUP_TOPICS = ['nouns', 'pronoun-features']
-// Follow-up questions to one moderator, where an earlier answer differs from the speakers' phrases.
-export const GESASE_TOPICS = ['gesase']
-export const ALL_QUESTION_TOPICS = [...QUESTION_TOPICS, ...FIELD_SETUP_TOPICS, ...GESASE_TOPICS]
+export const ALL_QUESTION_TOPICS = [...QUESTION_TOPICS, ...FIELD_SETUP_TOPICS]
 
 const questionRows = languageId => rowsFor(QUESTION_TOPICS, languageId)
 const fieldSetupRows = languageId => rowsFor(FIELD_SETUP_TOPICS, languageId)
@@ -302,11 +300,7 @@ async function proverbRows(languageId, S) {
     total, waiting: Math.max(total - checked, 0), started: 0, checked: Math.min(checked, total) }]
 }
 
-// these questions are about Kikurya only
-const gesaseRows = languageId => languageId === 'kikurya' ? rowsFor(GESASE_TOPICS, languageId) : []
-
 export const EXTRA_GROUPS = [
-  { key: 'gesase',     title: { sw: 'Maswali ya Gesase', en: 'Questions for Gesase', ru: 'Вопросы Гесасе' }, load: gesaseRows },
   { key: 'proverbs',   title: { sw: 'Vitabu', en: 'Books' }, load: proverbRows },
   { key: 'questions',  title: { sw: 'Maswali ya sarufi kwa kuandaa mwongozo', en: 'Grammar questions for preparing the reference', ru: 'Грамматические вопросы для подготовки справочника' }, load: questionRows },
   { key: 'fieldsetup', title: { sw: 'Mipangilio ya sehemu za sarufi za kamusi', en: 'Setting up the dictionary’s grammar fields', ru: 'Настройка грамматических полей словаря' }, load: fieldSetupRows },
