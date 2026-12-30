@@ -1,0 +1,267 @@
+{
+ "topic": "gesase",
+ "section": "nouns",
+ "name": {
+  "sw": "Maswali ya Gesase",
+  "en": "Questions for Gesase",
+  "ru": "Вопросы Гесасе"
+ },
+ "intro": {
+  "sw": "Maswali manne ambapo jibu lako la awali linatofautiana na sentensi za mzungumzaji. Hakuna kosa: tunataka tu kuelewa vizuri.",
+  "en": "Four questions where your earlier answer differs from the speaker’s phrases. Nothing is wrong: we only want to understand correctly.",
+  "ru": "Четыре вопроса, где твой прежний ответ расходится с фразами носителя. Это не ошибка: мы хотим правильно понять."
+ },
+ "questions": [
+  {
+   "id": "animacy-check",
+   "old": null,
+   "feeds": [
+    "noun.animacy"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Mtu na vitu: je, kitenzi kinabadilika?",
+    "en": "People and things: does the verb change?",
+    "ru": "Человек и вещи: меняется ли глагол?"
+   },
+   "term": {
+    "sw": "Uhai (animacy)",
+    "en": "Animacy",
+    "ru": "Одушевлённость"
+   },
+   "intro": {
+    "sw": "Ulijibu kwamba hakuna tofauti. Lakini katika sentensi, mtu anapoonwa kitenzi kina -mo-: «aramomáha Anna». Kwa nyumba na ng'ombe haimo: «aramáha inyúmba».",
+    "en": "You answered that there is no difference. But in the phrases, when a person is seen the verb has -mo-: “aramomáha Anna”. For a house or a cow it does not: “aramáha inyúmba”.",
+    "ru": "Ты ответил, что разницы нет. Но во фразах, когда видят человека, в глаголе есть -mo-: «aramomáha Anna». Для дома и коровы его нет: «aramáha inyúmba»."
+   },
+   "ask": {
+    "sw": "Ipi ni sahihi?",
+    "en": "Which is right?",
+    "ru": "Как правильно?"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "sw": "Ndiyo, kwa mtu kuna -mo-, kwa vitu na wanyama hakuna",
+     "en": "Yes: -mo- for a person, not for things and animals",
+     "ru": "Да: для человека есть -mo-, для вещей и животных нет"
+    },
+    {
+     "id": "o2",
+     "sw": "-mo- inaweza kutumika pia kwa wanyama au vitu",
+     "en": "-mo- can also be used for animals or things",
+     "ru": "-mo- бывает и с животными или вещами",
+     "detail": {
+      "sw": "Andika maneno na mifano kwa lugha yako, pamoja na tafsiri.",
+      "en": "Write words and examples in your language, with a translation.",
+      "ru": "Напиши слова и примеры на своём языке, с переводом."
+     }
+    },
+    {
+     "id": "o3",
+     "sw": "Hakuna tofauti, maana ya -mo- ni nyingine",
+     "en": "No difference; -mo- means something else",
+     "ru": "Разницы нет, -mo- значит другое",
+     "detail": {
+      "sw": "Andika maneno na mifano kwa lugha yako, pamoja na tafsiri.",
+      "en": "Write words and examples in your language, with a translation.",
+      "ru": "Напиши слова и примеры на своём языке, с переводом."
+     }
+    }
+   ],
+   "phrases": [
+    {
+     "t": "nouns",
+     "ids": [
+      "f1",
+      "f2",
+      "f3",
+      "f4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "classifier-check",
+   "old": null,
+   "feeds": [
+    "noun.classifier"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Kuhesabu: je, kuna neno maalum?",
+    "en": "Counting: is there a special word?",
+    "ru": "Счёт: есть ли особое слово?"
+   },
+   "term": {
+    "sw": "Viainishi (classifiers)",
+    "en": "Classifiers",
+    "ru": "Счётные слова"
+   },
+   "intro": {
+    "sw": "Ulijibu «ndiyo, linabadilika na ngeli». Katika sentensi tunaona tu kwamba namba yenyewe inabadilika: emwé, kemwé, remwé.",
+    "en": "You answered “yes, it changes with the class”. In the phrases we only see the number itself changing: emwé, kemwé, remwé.",
+    "ru": "Ты ответил «да, меняется с классами». Во фразах видно только, что меняется само число: emwé, kemwé, remwé."
+   },
+   "ask": {
+    "sw": "Ukihesabu vitu, unahitaji neno jingine zaidi ya namba na jina?",
+    "en": "When counting, do you need another word besides the number and the noun?",
+    "ru": "Когда считаешь, нужно ли ещё слово, кроме числа и названия?"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "sw": "Hapana, namba tu inabadilika kufuatana na jina",
+     "en": "No, only the number changes to match the noun",
+     "ru": "Нет, просто число меняется под слово"
+    },
+    {
+     "id": "o2",
+     "sw": "Ndiyo, kuna neno maalum la kuhesabu",
+     "en": "Yes, there is a special counting word",
+     "ru": "Да, есть особое счётное слово",
+     "detail": {
+      "sw": "Andika maneno na mifano kwa lugha yako, pamoja na tafsiri.",
+      "en": "Write words and examples in your language, with a translation.",
+      "ru": "Напиши слова и примеры на своём языке, с переводом."
+     }
+    }
+   ],
+   "phrases": [
+    {
+     "t": "nouns",
+     "ids": [
+      "a9",
+      "a10",
+      "d1",
+      "d2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "countability-check",
+   "old": null,
+   "feeds": [
+    "noun.countability"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Maji, maziwa, mafuta: je, yana wingi?",
+    "en": "Water, milk, oil: do they have a plural?",
+    "ru": "Вода, молоко, масло: есть ли множественное?"
+   },
+   "term": {
+    "sw": "Vinavyohesabika na visivyohesabika",
+    "en": "Countable and uncountable",
+    "ru": "Исчисляемое и неисчисляемое"
+   },
+   "intro": {
+    "sw": "Ulijibu kwamba hakuna tofauti, kama Kiswahili. Katika sentensi, amánche, amabhére na amaghúta yana umbo moja tu.",
+    "en": "You answered that there is no distinction, as in Swahili. In the phrases amánche, amabhére and amaghúta have only one form.",
+    "ru": "Ты ответил, что различия нет, как в суахили. Во фразах у amánche, amabhére и amaghúta только одна форма."
+   },
+   "ask": {
+    "sw": "Je, unaweza kusema «maji mawili» bila kikombe au ndoo?",
+    "en": "Can you say “two waters” without a cup or a bucket?",
+    "ru": "Можно ли сказать «две воды» без чашки или ведра?"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "sw": "Hapana, lazima kusema kikombe, ndoo n.k.",
+     "en": "No, you must say cup, bucket and so on",
+     "ru": "Нет, нужно сказать чашка, ведро и т. п."
+    },
+    {
+     "id": "o2",
+     "sw": "Ndiyo, inawezekana",
+     "en": "Yes, it is possible",
+     "ru": "Да, можно",
+     "detail": {
+      "sw": "Andika maneno na mifano kwa lugha yako, pamoja na tafsiri.",
+      "en": "Write words and examples in your language, with a translation.",
+      "ru": "Напиши слова и примеры на своём языке, с переводом."
+     }
+    }
+   ],
+   "phrases": [
+    {
+     "t": "nouns",
+     "ids": [
+      "i41_sg",
+      "i42_sg",
+      "i46_sg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "many-books-check",
+   "old": null,
+   "feeds": [
+    "noun.number"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "«Vitabu vingi»: inasemwaje?",
+    "en": "“Many books”: how is it said?",
+    "ru": "«Много книг»: как это сказать?"
+   },
+   "term": {
+    "sw": "Umoja na wingi",
+    "en": "Singular and plural",
+    "ru": "Единственное и множественное"
+   },
+   "intro": {
+    "sw": "Uliandika «ighitabhu ivyaru». Mzungumzaji aliandika «ibhitábhu ibhyáru».",
+    "en": "You wrote “ighitabhu ivyaru”. The speaker wrote “ibhitábhu ibhyáru”.",
+    "ru": "Ты написал «ighitabhu ivyaru». Носитель написала «ibhitábhu ibhyáru»."
+   },
+   "ask": {
+    "sw": "Ipi ni sahihi?",
+    "en": "Which is right?",
+    "ru": "Как правильно?"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "sw": "ibhitábhu ibhyáru",
+     "en": "ibhitábhu ibhyáru",
+     "ru": "ibhitábhu ibhyáru"
+    },
+    {
+     "id": "o2",
+     "sw": "ighitabhu ivyaru",
+     "en": "ighitabhu ivyaru",
+     "ru": "ighitabhu ivyaru",
+     "detail": {
+      "sw": "Andika maneno na mifano kwa lugha yako, pamoja na tafsiri.",
+      "en": "Write words and examples in your language, with a translation.",
+      "ru": "Напиши слова и примеры на своём языке, с переводом."
+     }
+    },
+    {
+     "id": "o3",
+     "sw": "Zote mbili",
+     "en": "Both",
+     "ru": "Оба варианта",
+     "detail": {
+      "sw": "Zinatofautianaje?",
+      "en": "How do they differ?",
+      "ru": "Чем они различаются?"
+     }
+    }
+   ],
+   "phrases": [
+    {
+     "t": "nouns",
+     "ids": [
+      "d2",
+      "c10"
+     ]
+    }
+   ]
+  }
+ ]
+}

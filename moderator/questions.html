@@ -218,7 +218,7 @@ function render() {
   const t = T[lang]
   document.getElementById('back').textContent = t.back
   document.getElementById('back').href = 'index.html?lang=' + encodeURIComponent(S?.language?.id || '')
-  document.getElementById('eyebrow').textContent = ['nouns','pronoun-features'].includes(Q && Q.topic) ? t.eyebrowSetup : t.eyebrow
+  document.getElementById('eyebrow').textContent = Q && Q.topic === 'gesase' ? '' : ['nouns','pronoun-features'].includes(Q && Q.topic) ? t.eyebrowSetup : t.eyebrow
   if (failedLoad) { app.innerHTML = `<div class="box box--warn">${t.error}</div>`; return }
   if (!S || !Q) { app.innerHTML = `<p class="muted">${t.loading}</p>`; return }
   if (S.denied) { app.innerHTML = `<div class="box box--warn">${t.denied}</div>`; return }
