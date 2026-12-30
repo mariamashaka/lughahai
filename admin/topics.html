@@ -46,7 +46,7 @@
       padding:var(--space-md) var(--space-lg);
       margin-bottom:var(--space-sm);
       display:grid;
-      grid-template-columns:1fr 160px 180px 120px;
+      grid-template-columns:1fr auto;
       align-items:center;
       gap:var(--space-md);
       box-shadow:0 1px 4px var(--shadow-warm);
@@ -58,76 +58,8 @@
     .topic-name { font-weight:500;color:var(--text-dark);font-size:0.9rem; }
     .topic-name span { display:block;font-size:0.875rem;color:var(--text-muted);font-weight:400;margin-top:2px; }
 
-    /* Price input */
-    .price-wrap { position:relative; }
-    .price-input {
-      width:100%;padding:8px 40px 8px 12px;
-      border:1.5px solid var(--cream-border);
-      border-radius:var(--radius-md);
-      font-size:0.9rem;font-weight:500;color:var(--text-dark);
-      background:var(--white);outline:none;
-      transition:border-color var(--transition),box-shadow var(--transition);
-      font-family:var(--font-body);
-    }
-    .price-input:focus { border-color:var(--green-soft);box-shadow:0 0 0 3px rgba(92,140,117,0.15); }
-    .price-input.changed { border-color:var(--gold); }
-    .price-suffix {
-      position:absolute;right:10px;top:50%;transform:translateY(-50%);
-      font-size:0.875rem;color:var(--text-muted);pointer-events:none;
-    }
-
-    /* Toggle switch */
-    .toggle-wrap { display:flex;align-items:center;gap:var(--space-sm); }
-    .toggle-label { font-size:0.9rem;color:var(--text-soft); }
-    .toggle {
-      position:relative;width:44px;height:24px;flex-shrink:0;
-    }
-    .toggle input { opacity:0;width:0;height:0; }
-    .toggle-slider {
-      position:absolute;inset:0;background:var(--cream-border);
-      border-radius:99px;cursor:pointer;transition:all 0.25s;
-    }
-    .toggle-slider:before {
-      content:'';position:absolute;width:18px;height:18px;
-      left:3px;top:3px;background:var(--white);
-      border-radius:50%;transition:all 0.25s;
-      box-shadow:0 1px 4px rgba(0,0,0,0.2);
-    }
-    .toggle input:checked + .toggle-slider { background:var(--green-soft); }
-    .toggle input:checked + .toggle-slider:before { transform:translateX(20px); }
-
-    /* Save button per row */
-    .save-row-btn {
-      padding:6px 16px;border-radius:var(--radius-md);border:none;
-      background:var(--green-deep);color:var(--cream);
-      font-size:0.9rem;font-weight:500;cursor:pointer;
-      transition:all var(--transition);white-space:nowrap;
-      font-family:var(--font-body);
-    }
-    .save-row-btn:hover { background:var(--green-mid); }
-    .save-row-btn:disabled { opacity:0.4;cursor:not-allowed; }
-    .save-row-btn.saved { background:var(--green-soft); }
-
-    /* Info banner */
-    .info-banner {
-      background:var(--green-mist);border:1px solid var(--green-pale);
-      border-radius:var(--radius-md);padding:var(--space-md) var(--space-lg);
-      margin-bottom:var(--space-xl);
-      display:flex;align-items:flex-start;gap:var(--space-md);
-      font-size:0.9rem;color:var(--green-deep);
-    }
-
-    /* Toast */
-    #toast {
-      position:fixed;bottom:24px;right:24px;
-      background:var(--green-deep);color:var(--cream);
-      padding:12px 20px;border-radius:12px;
-      font-size:0.95rem;font-weight:500;
-      box-shadow:0 4px 16px rgba(0,0,0,0.18);
-      z-index:9999;opacity:0;transform:translateY(8px);
-      transition:all 0.25s ease;pointer-events:none;
-    }
-    #toast.show { opacity:1;transform:translateY(0); }
+    .topic-pay { text-align:right;font-weight:600;color:var(--green-deep);white-space:nowrap; }
+    .topic-pay span { display:block;font-weight:400;font-size:0.875rem;color:var(--text-muted); }
 
     /* Loading */
     .loading { text-align:center;padding:var(--space-2xl);color:var(--text-muted); }
@@ -135,10 +67,6 @@
     @media(max-width:900px) {
       .admin-layout { grid-template-columns:1fr; }
       .admin-sidebar { position:static;height:auto; }
-      .topic-row { grid-template-columns:1fr 1fr;grid-template-rows:auto auto; }
-    }
-    @media(max-width:600px) {
-      .topic-row { grid-template-columns:1fr; }
     }
   </style>
 </head>
@@ -165,12 +93,12 @@
 
     <div class="admin-content">
       <div class="admin-page-title" data-i18n="page_title">Темы и цены</div>
-      <div class="admin-page-sub" data-i18n="page_sub">Управление ценами и видимостью оплаты для каждой темы</div>
+      <div class="admin-page-sub" data-i18n="page_sub">Сколько стоит записать каждую тему</div>
 
       <div class="info-banner">
         <span style="font-size:1.2rem;flex-shrink:0;">💡</span>
         <div data-i18n="info_text">
-          <b>Показывать цену</b> — если выключено, носитель видит тему без информации об оплате. Включите когда будете готовы показывать. Цену можно менять в любой момент — сохраняется сразу в базу.
+          Сумма считается сама: число фраз темы × ставка за фразу. Скрытые повторы не считаются.
         </div>
       </div>
 
@@ -180,92 +108,43 @@
     </div>
   </div>
 
-  <div id="toast"></div>
-
   <script type="module">
-  import { supabase } from '../js/supabase.js';
   import { shell, lang as startLang } from '../js/admin-lang.js';
   import * as admin from '../js/admin-lang.js';
-  let RU_NAMES = {};
+  import { SPEAKER_PER_PHRASE } from '../js/speaker-pay.js';
 
     const i18n = {
-      sw: {
-        admin_label:"Msimamizi Mkuu", nav_signout:"Toka",
-        nav_topics:"Mada na Bei",
-        page_title:"Mada na Bei",
-        page_sub:"Simamia bei na uonyeshaji wa malipo kwa kila mada",
-        info_text:"<b>Onyesha bei</b> — ikiwa imezimwa, mzungumzaji anaona mada bila habari za malipo. Washa unapokuwa tayari kuonyesha. Bei inaweza kubadilishwa wakati wowote.",
-        loading:"Inapakia...",
-        section_grammar:"Sarufi",
-        section_vocab:"Msamiati",
-        show_price_label:"Onyesha bei",
-        price_label:"Bei (TZS)",
-        btn_save:"Hifadhi",
-        btn_saved:"✓ Imehifadhiwa",
-        toast_ok:"Imehifadhiwa!",
-        toast_err:"Hitilafu. Jaribu tena.",
-        bad_price:"Bei si sahihi",
-        load_err:"Imeshindwa kupakia",
-      },
-      en: {
-        admin_label:"Admin", nav_signout:"Sign out",
-        nav_topics:"Topics & Prices",
-        page_title:"Topics & Prices",
-        page_sub:"Manage payment amounts and visibility for each topic",
-        info_text:"<b>Show price</b> — if off, speakers see the topic without payment information. Turn on when ready to show. Price can be changed any time.",
-        loading:"Loading...",
-        section_grammar:"Grammar",
-        section_vocab:"Vocabulary",
-        show_price_label:"Show price",
-        price_label:"Price (TZS)",
-        btn_save:"Save",
-        btn_saved:"✓ Saved",
-        toast_ok:"Saved!",
-        toast_err:"Error. Please try again.",
-        bad_price:"Invalid price",
-        load_err:"Could not load",
-      },
-      ru: {
-        page_title:"Темы и цены",
-        page_sub:"Цены и показ оплаты для каждой темы",
-        info_text:"<b>Показывать цену</b>: если выключено, носитель видит тему без информации об оплате. Включи, когда будешь готова показывать. Цену можно менять в любое время.",
-        loading:"Загружаю...",
-        section_grammar:"Грамматика",
-        section_vocab:"Словарь",
-        show_price_label:"Показывать цену",
-        price_label:"Цена (TZS)",
-        btn_save:"Сохранить",
-        btn_saved:"✓ Сохранено",
-        toast_ok:"Сохранено!",
-        toast_err:"Ошибка. Попробуй ещё раз.",
-        bad_price:"Неверная цена",
-        load_err:"Ошибка загрузки",
-      }
+      sw: { page_title:"Mada na Bei", page_sub:"Gharama ya kurekodi kila mada", info_text:"Kiasi kinahesabiwa chenyewe: idadi ya vishazi × bei ya kishazi. Marudio yaliyofichwa hayahesabiwi.", loading:"Inapakia...", section_grammar:"Sarufi", section_vocab:"Msamiati", phrases:"vishazi", load_err:"Imeshindwa kupakia" },
+      en: { page_title:"Topics & Prices", page_sub:"What it costs to record each topic", info_text:"The amount is calculated automatically: phrases in the topic × rate per phrase. Hidden repeats are not counted.", loading:"Loading...", section_grammar:"Grammar", section_vocab:"Vocabulary", phrases:"phrases", load_err:"Could not load" },
+      ru: { page_title:"Темы и цены", page_sub:"Сколько стоит записать каждую тему", info_text:"Сумма считается сама: число фраз темы × ставка за фразу. Скрытые повторы не считаются.", loading:"Загружаю...", section_grammar:"Грамматика", section_vocab:"Словарь", phrases:"фраз", load_err:"Ошибка загрузки" }
     };
 
     let currentLang = startLang;
     let topics = [];
-    // Track unsaved changes per topic
-    const changed = {};
 
     function setLang(lang) {
       currentLang = lang;
-      const t = i18n[lang];
       document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (t[key] !== undefined) el.innerHTML = t[key];
+        const v = i18n[lang][el.getAttribute('data-i18n')];
+        if (v !== undefined) el.textContent = v;
       });
       if (topics.length) renderTopics();
     }
 
+    const json = async p => {
+      const r = await fetch('../' + p, { cache: 'no-cache' });
+      if (!r.ok) throw new Error(p);
+      return r.json();
+    };
+
     async function loadTopics() {
       try {
-        const { data, error } = await supabase
-          .from('topics')
-          .select('*')
-          .order('sort_order');
-        if (error) throw error;
-        topics = data;
+        const index = await json('data/index.json');
+        topics = await Promise.all(index.filter(e => !e.role).map(async e => {
+          const d = await json(e.path), ids = new Set();
+          (d.blocks || []).forEach(b => (b.phrases || []).forEach(p => { if (!p.covered_by) ids.add(p.id); }));
+          return { type: d.type, name: d.name, count: ids.size };
+        }));
         renderTopics();
       } catch(e) {
         document.getElementById('topicsContainer').innerHTML =
@@ -275,145 +154,22 @@
 
     function renderTopics() {
       const t = i18n[currentLang];
-      const grammar = topics.filter(tp => tp.type === 'grammar');
-      const vocab   = topics.filter(tp => tp.type === 'vocabulary');
-
-      let html = '';
-
-      html += `<div class="section-header">
-        <div class="section-header__title">📖 ${t.section_grammar}</div>
-        <div class="section-header__badge">${grammar.length}</div>
-      </div>`;
-      grammar.forEach(tp => { html += topicRowHTML(tp, t); });
-
-      html += `<div class="section-header">
-        <div class="section-header__title">💬 ${t.section_vocab}</div>
-        <div class="section-header__badge">${vocab.length}</div>
-      </div>`;
-      vocab.forEach(tp => { html += topicRowHTML(tp, t); });
-
-      document.getElementById('topicsContainer').innerHTML = html;
-
-      // Attach events via delegation (required for type="module")
-      document.getElementById('topicsContainer').addEventListener('input', e => {
-        const id = e.target.dataset.changedId;
-        if (id) markChanged(id);
-      });
-      document.getElementById('topicsContainer').addEventListener('change', e => {
-        const id = e.target.dataset.changedId;
-        if (id) markChanged(id);
-      });
-      document.getElementById('topicsContainer').addEventListener('click', e => {
-        const btn = e.target.closest('[data-save-id]');
-        if (btn) saveRow(btn.dataset.saveId);
-      });
-    }
-
-    function topicRowHTML(tp, t) {
-      const name    = currentLang === 'ru' ? RU_NAMES[tp.id] || tp.name_en : currentLang === 'sw' ? tp.name_sw : tp.name_en;
-      const altName = currentLang === 'sw' ? tp.name_en : tp.name_sw;
-      const isChanged = changed[tp.id];
-      return `
-        <div class="topic-row" id="row-${tp.id}">
-          <div class="topic-name">
-            ${name}
-            <span>${altName}</span>
-          </div>
-          <div class="price-wrap">
-            <input
-              type="number"
-              class="price-input ${isChanged?'changed':''}"
-              value="${tp.payment_tzs}"
-              min="0" step="500"
-              id="price-${tp.id}"
-              data-changed-id="${tp.id}"
-            />
-            <span class="price-suffix">TZS</span>
-          </div>
-          <div class="toggle-wrap">
-            <label class="toggle">
-              <input type="checkbox" id="toggle-${tp.id}"
-                ${tp.show_payment ? 'checked' : ''}
-                data-changed-id="${tp.id}">
-              <span class="toggle-slider"></span>
-            </label>
-            <span class="toggle-label" data-i18n="show_price_label">${t.show_price_label}</span>
-          </div>
-          <button
-            class="save-row-btn"
-            id="btn-${tp.id}"
-            data-save-id="${tp.id}">
-            ${t.btn_save}
-          </button>
-        </div>`;
-    }
-
-    function markChanged(id) {
-      changed[id] = true;
-      const inp = document.getElementById('price-' + id);
-      const btn = document.getElementById('btn-' + id);
-      if (inp) inp.classList.add('changed');
-      if (btn) { btn.textContent = i18n[currentLang].btn_save; btn.classList.remove('saved'); }
-    }
-
-    async function saveRow(id) {
-      const priceInput  = document.getElementById('price-' + id);
-      const toggleInput = document.getElementById('toggle-' + id);
-      const btn         = document.getElementById('btn-' + id);
-      const row         = document.getElementById('row-' + id);
-      if (!priceInput || !toggleInput) return;
-
-      const newPrice    = parseInt(priceInput.value, 10);
-      const newShow     = toggleInput.checked;
-
-      if (isNaN(newPrice) || newPrice < 0) {
-        showToast(i18n[currentLang].bad_price, 'error');
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = '...';
-      row.classList.add('saving');
-
-      try {
-        const { error } = await supabase
-          .from('topics')
-          .update({ payment_tzs: newPrice, show_payment: newShow, updated_at: new Date().toISOString() })
-          .eq('id', id);
-        if (error) throw error;
-
-        // Update local state
-        const tp = topics.find(t => t.id === id);
-        if (tp) { tp.payment_tzs = newPrice; tp.show_payment = newShow; }
-        delete changed[id];
-
-        priceInput.classList.remove('changed');
-        btn.classList.add('saved');
-        btn.textContent = i18n[currentLang].btn_saved;
-        showToast(i18n[currentLang].toast_ok, 'success');
-      } catch(e) {
-        showToast(i18n[currentLang].toast_err, 'error');
-        btn.textContent = i18n[currentLang].btn_save;
-      } finally {
-        btn.disabled = false;
-        row.classList.remove('saving');
-      }
-    }
-
-    function showToast(msg, type) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.style.background = type === 'error' ? 'var(--terracotta)' : 'var(--green-deep)';
-      el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2500);
+      const section = (icon, title, list) => `<div class="section-header">
+          <div class="section-header__title">${icon} ${title}</div>
+          <div class="section-header__badge">${list.length}</div>
+        </div>` + list.map(tp => `<div class="topic-row">
+          <div class="topic-name">${tp.name[currentLang] || tp.name.en}<span>${currentLang === 'sw' ? tp.name.en : tp.name.sw}</span></div>
+          <div class="topic-pay">${(tp.count * SPEAKER_PER_PHRASE).toLocaleString('en-US')} TZS<span>${tp.count} ${t.phrases} × ${SPEAKER_PER_PHRASE}</span></div>
+        </div>`).join('');
+      document.getElementById('topicsContainer').innerHTML =
+        section('📖', t.section_grammar, topics.filter(x => x.type === 'grammar')) +
+        section('💬', t.section_vocab, topics.filter(x => x.type === 'vocabulary'));
     }
 
     // Init
     shell('topics', () => setLang(admin.lang));
     setLang(startLang);
-    fetch('../data/topics.json').then(r => r.json()).then(d => {
-      RU_NAMES = Object.fromEntries(d.topics.map(x => [x.id, x.name.ru]));
-    }).finally(loadTopics);
+    loadTopics();
   </script>
 </body>
 </html>

@@ -15,7 +15,6 @@
       "type": "grammar",
       "level": "A1",
       "order": 1,
-      "payment_tzs": 10000,
       "name": {
         "sw": "Viwakilishi (nafsi, kuonyesha, umiliki)",
         "en": "Pronouns (personal, demonstrative, possessive)",
@@ -33,7 +32,6 @@
       "type": "grammar",
       "level": "A1",
       "order": 2,
-      "payment_tzs": 31000,
       "name": {
         "sw": "Nomino (jinsia, ngeli, idadi, upatanisho)",
         "en": "Nouns (gender, classes, number, agreement)",
@@ -51,7 +49,6 @@
       "type": "grammar",
       "level": "A1",
       "order": 3,
-      "payment_tzs": 60000,
       "name": {
         "sw": "Nyakati za kitenzi (sasa, kale, kesho, kukanusha)",
         "en": "Verb tenses (present, past, future, negation)",
@@ -69,7 +66,6 @@
       "type": "grammar",
       "level": "A1",
       "order": 4,
-      "payment_tzs": 7500,
       "name": {
         "sw": "Upatanisho (kitenzi, nambari, mahali)",
         "en": "Agreement (verb, numbers, locative)",
@@ -87,7 +83,6 @@
       "type": "grammar",
       "level": "A1",
       "order": 5,
-      "payment_tzs": 10000,
       "name": {
         "sw": "Kuwa na kuwa nacho (kitenzi 'kuwa', 'nina')",
         "en": "Being and having (verb 'to be', 'I have')",
@@ -105,7 +100,6 @@
       "type": "grammar",
       "level": "A1",
       "order": 6,
-      "payment_tzs": 10000,
       "name": {
         "sw": "Maswali (ndiyo/hapana, maneno ya kuuliza)",
         "en": "Questions (yes/no, question words)",
@@ -123,7 +117,6 @@
       "type": "grammar",
       "level": "A1",
       "order": 7,
-      "payment_tzs": 1300,
       "name": {
         "sw": "Fonetiki (sauti na uandishi)",
         "en": "Phonetics (sounds and writing)",
@@ -142,7 +135,6 @@
       "type": "vocabulary",
       "level": "A1",
       "order": 7,
-      "payment_tzs": 10000,
       "name": {
         "sw": "Mawasiliano, nambari na wakati",
         "en": "Communication, numbers and time",
@@ -582,7 +574,6 @@
       "type": "vocabulary",
       "level": "A1",
       "order": 8,
-      "payment_tzs": 5000,
       "name": {
         "sw": "Mtu na familia",
         "en": "Person and family"
@@ -599,7 +590,6 @@
       "type": "vocabulary",
       "level": "A1",
       "order": 9,
-      "payment_tzs": 5000,
       "name": {
         "sw": "Afya na hisia",
         "en": "Health and emotions"
@@ -616,7 +606,6 @@
       "type": "vocabulary",
       "level": "A1",
       "order": 10,
-      "payment_tzs": 5000,
       "name": {
         "sw": "Nyumba, maisha na chakula",
         "en": "Home, daily life and food"
@@ -633,7 +622,6 @@
       "type": "vocabulary",
       "level": "A1",
       "order": 11,
-      "payment_tzs": 5000,
       "name": {
         "sw": "Asili na dunia",
         "en": "Nature and the world",
@@ -651,7 +639,6 @@
       "type": "vocabulary",
       "level": "A1",
       "order": 12,
-      "payment_tzs": 5000,
       "name": {
         "sw": "Maneno (vitenzi, vivumishi, rangi)",
         "en": "Words (verbs, adjectives, colours)"

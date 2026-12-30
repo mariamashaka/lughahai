@@ -172,7 +172,7 @@ async function loadWork() {
       ;(d.blocks || []).forEach(b => (b.phrases || []).forEach(p => { if (!p.covered_by) ids.add(p.id) }))
       const meta = (topicList.topics || []).find(x => x.id === e.id)
       const name = e.name || d.name || meta?.name
-      topics[e.id] = { ids, game: !!e.role, price: d.payment_tzs || meta?.payment_tzs || 0, name }
+      topics[e.id] = { ids, game: !!e.role, name }
     } catch (err) {}
   }))
   const qfiles = {}

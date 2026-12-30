@@ -152,7 +152,7 @@ const fmtDate = ts => { if (!ts) return ''; const d = new Date(ts); return isNaN
 
 // ── STATE ─────────────────────────────────────────────────────────
 let LANGS = [];            // [{id,name,topicIds:[...], grammarIds:[...], vocabIds:[...]}]
-let TOPIC_META = {};       // id -> {name:{sw,en}, payment_tzs}
+let TOPIC_META = {};       // id -> {name:{sw,en}}
 let TOPIC_INFO = {};       // id -> {total, active:Set}   (only topics that have a content file)
 let SPEAKERS = [];         // cards
 let SUBS = [];             // submissions
