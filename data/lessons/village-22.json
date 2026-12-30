@@ -1,0 +1,107 @@
+{
+  "id": "village-22",
+  "bound": true,
+  "topic": "communication",
+  "topic_json": "data/topics/a1/vocabulary/communication.json",
+  "extra_topics": [
+    {
+      "topic": "game-anna",
+      "json": "data/topics/a1/game/anna.json"
+    },
+    {
+      "topic": "game-john",
+      "json": "data/topics/a1/game/john.json"
+    },
+    {
+      "topic": "game-mzee",
+      "json": "data/topics/a1/game/mzee.json"
+    },
+    {
+      "topic": "game-grace",
+      "json": "data/topics/a1/game/grace.json"
+    },
+    {
+      "topic": "game-hero",
+      "json": "data/topics/a1/game/hero.json"
+    },
+    {
+      "topic": "game-daniel",
+      "json": "data/topics/a1/game/daniel.json"
+    }
+  ],
+  "practice": [
+    "dn_unakaa_hapa",
+    "dn_mimi_nasaidia",
+    "jn_unaweza_kujenga",
+    "jn_tunajenga_pamoja",
+    "gc_nyumba_muhimu",
+    "d5_unahitaji_nyumba",
+    "mz_tunasaidiana"
+  ],
+  "answer_of": {
+    "hr_ninakaa_hapa": "dn_unakaa_hapa"
+  },
+  "dialogue": [
+    {
+      "who": "anna",
+      "id": "dn_unakaa_hapa",
+      "npc": "daniel",
+      "scene": "forest",
+      "props": [],
+      "pose": {
+        "anna": null
+      }
+    },
+    {
+      "who": "you",
+      "id": "hr_ninakaa_hapa"
+    },
+    {
+      "who": "anna",
+      "id": "dn_mimi_nasaidia",
+      "npc": "daniel"
+    },
+    {
+      "who": "anna",
+      "id": "jn_hapa_ardhi",
+      "npc": "john"
+    },
+    {
+      "who": "anna",
+      "id": "jn_unaweza_kujenga",
+      "npc": "john"
+    },
+    {
+      "who": "anna",
+      "id": "jn_tunajenga_pamoja",
+      "npc": "john"
+    },
+    {
+      "who": "anna",
+      "id": "gc_nyumba_muhimu",
+      "npc": "grace"
+    },
+    {
+      "who": "anna",
+      "id": "d5_unahitaji_nyumba",
+      "j": "jn_unahitaji_nyumba"
+    },
+    {
+      "who": "anna",
+      "id": "mz_tunasaidiana",
+      "npc": "mzee"
+    }
+  ],
+  "scenes": {
+    "baobab": {
+      "bg": "assets/scene/baobab.png",
+      "color": "#85b04f",
+      "place": "baobab"
+    },
+    "forest": {
+      "bg": "assets/scene/forest.png",
+      "color": "#9a5541",
+      "place": "forest"
+    }
+  }
+}

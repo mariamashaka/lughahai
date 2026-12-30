@@ -1,0 +1,105 @@
+{
+  "id": "village-21",
+  "bound": true,
+  "topic": "communication",
+  "topic_json": "data/topics/a1/vocabulary/communication.json",
+  "extra_topics": [
+    {
+      "topic": "game-anna",
+      "json": "data/topics/a1/game/anna.json"
+    },
+    {
+      "topic": "game-john",
+      "json": "data/topics/a1/game/john.json"
+    },
+    {
+      "topic": "game-mzee",
+      "json": "data/topics/a1/game/mzee.json"
+    },
+    {
+      "topic": "game-grace",
+      "json": "data/topics/a1/game/grace.json"
+    },
+    {
+      "topic": "game-hero",
+      "json": "data/topics/a1/game/hero.json"
+    },
+    {
+      "topic": "game-daniel",
+      "json": "data/topics/a1/game/daniel.json"
+    }
+  ],
+  "practice": [
+    "d5_watu_wote",
+    "mz_tuko_pamoja",
+    "d5_huyu_daniel",
+    "dn_habari_jina",
+    "jn_mimi_ni_johni",
+    "gc_karibu_mwanangu",
+    "d5_unakaa_nasi",
+    "hr_ninakaa_hapa"
+  ],
+  "answer_of": {
+    "hr_ninakaa_hapa": "d5_unakaa_nasi"
+  },
+  "dialogue": [
+    {
+      "who": "anna",
+      "id": "d5_watu_wote",
+      "j": "jn_watu_wote",
+      "scene": "baobab",
+      "props": [],
+      "pose": {
+        "anna": null
+      }
+    },
+    {
+      "who": "anna",
+      "id": "mz_tuko_pamoja",
+      "npc": "mzee"
+    },
+    {
+      "who": "anna",
+      "id": "d5_huyu_daniel",
+      "j": "jn_huyu_daniel"
+    },
+    {
+      "who": "anna",
+      "id": "dn_habari_jina",
+      "npc": "daniel",
+      "anim": "wave"
+    },
+    {
+      "who": "anna",
+      "id": "jn_mimi_ni_johni",
+      "npc": "john",
+      "gender": "f"
+    },
+    {
+      "who": "anna",
+      "id": "gc_karibu_mwanangu",
+      "npc": "grace"
+    },
+    {
+      "who": "anna",
+      "id": "d5_unakaa_nasi",
+      "j": "jn_unakaa_nasi"
+    },
+    {
+      "who": "you",
+      "id": "hr_ninakaa_hapa"
+    }
+  ],
+  "scenes": {
+    "baobab": {
+      "bg": "assets/scene/baobab.png",
+      "color": "#85b04f",
+      "place": "baobab"
+    },
+    "forest": {
+      "bg": "assets/scene/forest.png",
+      "color": "#9a5541",
+      "place": "forest"
+    }
+  }
+}

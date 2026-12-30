@@ -186,6 +186,33 @@
             "en": "The forest and the land"
           },
           "day": 4
+        },
+        {
+          "id": "village-21",
+          "ready": true,
+          "title": {
+            "sw": "Wote pamoja",
+            "en": "All together"
+          },
+          "day": 5
+        },
+        {
+          "id": "village-22",
+          "ready": true,
+          "title": {
+            "sw": "Nyumba",
+            "en": "A house"
+          },
+          "day": 5
+        },
+        {
+          "id": "village-23",
+          "ready": true,
+          "title": {
+            "sw": "Kazi",
+            "en": "Work"
+          },
+          "day": 5
         }
       ],
       "days": [

@@ -1004,6 +1004,27 @@
       },
       "phrases": [
         {
+          "id": "jn_watu_wote",
+          "sw": "Watu wote wako hapa.",
+          "en": "Everyone is here.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_huyu_daniel",
+          "sw": "Huyu ni Daniel.",
+          "en": "This is Daniel.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "jn_unakaa_nasi",
+          "sw": "Unakaa nasi?",
+          "en": "Are you staying with us?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
           "id": "jn_mimi_ni_johni",
           "sw": "Mimi ni Johni.",
           "en": "I am John.",
@@ -1019,6 +1040,13 @@
         "en": "Day 5, lesson 2: The house"
       },
       "phrases": [
+        {
+          "id": "jn_unahitaji_nyumba",
+          "sw": "Unahitaji nyumba.",
+          "en": "You need a house.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
         {
           "id": "jn_unaweza_kujenga",
           "sw": "Unaweza kujenga nyumba.",
@@ -1055,6 +1083,13 @@
           "en": "There is work at the school.",
           "ctx_sw": "",
           "ctx_en": "John is a teacher."
+        },
+        {
+          "id": "jn_sisi_sote",
+          "sw": "Sisi sote tunakusaidia.",
+          "en": "We all help you.",
+          "ctx_sw": "",
+          "ctx_en": ""
         }
       ]
     }

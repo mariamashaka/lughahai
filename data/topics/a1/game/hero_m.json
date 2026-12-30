@@ -569,6 +569,45 @@
           "ctx_en": ""
         }
       ]
+    },
+    {
+      "id": "village_19",
+      "label": {
+        "sw": "Siku ya 4: Majirani",
+        "en": "Day 4: The neighbours"
+      },
+      "phrases": [
+        {
+          "id": "hr_hii_nyumba_daniel",
+          "sw": "Hii ni nyumba ya Daniel?",
+          "en": "Is this Daniel's house?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
+    },
+    {
+      "id": "village_20",
+      "label": {
+        "sw": "Siku ya 4: Msitu na ardhi",
+        "en": "Day 4: The forest and the land"
+      },
+      "phrases": [
+        {
+          "id": "hr_naweza_kujenga",
+          "sw": "Naweza kujenga nyumba hapa?",
+          "en": "Can I build a house here?",
+          "ctx_sw": "",
+          "ctx_en": ""
+        },
+        {
+          "id": "hr_napenda_hapa",
+          "sw": "Napenda hapa.",
+          "en": "I like it here.",
+          "ctx_sw": "",
+          "ctx_en": ""
+        }
+      ]
     }
   ]
 }
