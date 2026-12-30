@@ -78,25 +78,28 @@ async function addDrafts(language) {
   const json = async u => { try { const r = await fetch(u, { cache: 'no-cache' }); return r.ok ? await r.json() : null } catch (e) { return null } }
   const [course, have] = await Promise.all([json('../data/course.json'), supabase.from('reference_notes').select('card_code').eq('language_id', language).eq('section_id', 'game')])
   if (have.error) throw have.error
-  const done = new Set(have.data.map(r => r.card_code)), cards = new Map(), files = new Set()
+  const done = new Set(have.data.map(r => r.card_code)), cards = new Map(), files = new Set(), topics = new Set()
   const ids = JSON.stringify(course).match(/village-\d+/g) || []
   for (const lesson of await Promise.all([...new Set(ids)].map(id => json('../data/lessons/' + id + '.json')))) {
     for (const l of lesson?.dialogue || []) if (l.topic && !done.has(l.topic)) cards.set(l.topic, l.ex)
+    if (lesson) for (const t of [lesson.topic, ...(lesson.extra_topics || []).map(x => x.topic)]) if (t) topics.add(t)
     if (lesson) for (const f of [lesson.topic_json, ...(lesson.extra_topics || []).map(x => x.json)]) if (f) files.add('../' + f.replace(/^(\.\.\/)+/, ''))
   }
   if (!cards.size) return
   const texts = {}
   const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') { if (o.id && o.sw) texts[o.id] ||= o; Object.values(o).forEach(walk) } }
   ;(await Promise.all([...files].map(json))).forEach(walk)
-  const want = [...new Set([...cards.values()].flat())]
-  const rec = await supabase.from('phrase_responses').select('phrase_id, translation, submissions!inner(language_id)')
-    .eq('submissions.language_id', language).eq('is_done', true).in('phrase_id', want)
+  // у Джона те же фразы записаны под своими номерами (jn_…): ведущим языка может быть Анна или Джон
+  const johns = i => 'jn_' + i.replace(/^(gm\d+|d\d+|gc)_/, '')
+  const want = [...new Set([...cards.values()].flat().flatMap(i => [i, johns(i)]))]
+  const rec = await supabase.from('phrase_responses').select('phrase_id, translation, submissions!inner(language_id, topic_id)')
+    .eq('submissions.language_id', language).in('submissions.topic_id', [...topics, 'game-john']).eq('is_done', true).in('phrase_id', want)
   if (rec.error) throw rec.error
   const local = Object.fromEntries(rec.data.filter(r => r.translation).map(r => [r.phrase_id, r.translation]))
-  const rows = [...cards].filter(([, ex]) => ex.every(i => local[i] && texts[i])).map(([card_code, ex]) => ({
+  const rows = [...cards].filter(([, ex]) => ex.every(i => (local[i] || local[johns(i)]) && texts[i])).map(([card_code, ex]) => ({
     language_id: language, section_id: 'game', card_code, hidden: true,
-    body_sw: 'Linganisha:\n' + ex.map(i => local[i] + ' : ' + texts[i].sw).join('\n'),
-    body_en: 'Compare:\n' + ex.map(i => local[i] + ' : ' + texts[i].en).join('\n') }))
+    body_sw: 'Linganisha:\n' + ex.map(i => (local[i] || local[johns(i)]) + ' : ' + texts[i].sw).join('\n'),
+    body_en: 'Compare:\n' + ex.map(i => (local[i] || local[johns(i)]) + ' : ' + texts[i].en).join('\n') }))
   if (rows.length) { const { error } = await supabase.from('reference_notes').insert(rows); if (error) throw error }
 }
 
