@@ -646,6 +646,304 @@
       ]
     },
     {
+      "id": "block_e1",
+      "label": {
+        "sw": "E1. Sifa baada ya \"ni\" — umoja na wingi",
+        "en": "E1. \"Is + quality\" — one and many"
+      },
+      "phrases": [
+        {
+          "id": "ag_e1_house_sg",
+          "sw": "Nyumba hii ni kubwa",
+          "en": "This house is big"
+        },
+        {
+          "id": "ag_e1_house_pl",
+          "sw": "Nyumba hizi ni kubwa",
+          "en": "These houses are big"
+        },
+        {
+          "id": "ag_e1_book_sg",
+          "sw": "Kitabu hiki ni kidogo",
+          "en": "This book is small"
+        },
+        {
+          "id": "ag_e1_book_pl",
+          "sw": "Vitabu hivi ni vidogo",
+          "en": "These books are small"
+        },
+        {
+          "id": "ag_e1_tree_sg",
+          "sw": "Mti huu ni mrefu",
+          "en": "This tree is tall"
+        },
+        {
+          "id": "ag_e1_tree_pl",
+          "sw": "Miti hii ni mirefu",
+          "en": "These trees are tall"
+        },
+        {
+          "id": "ag_e1_child_sg",
+          "sw": "Mtoto huyu ni mdogo",
+          "en": "This child is small"
+        },
+        {
+          "id": "ag_e1_child_pl",
+          "sw": "Watoto hawa ni wadogo",
+          "en": "These children are small"
+        }
+      ]
+    },
+    {
+      "id": "block_e2",
+      "label": {
+        "sw": "E2. \"Ninakiona\" — kitu kilichotajwa tayari",
+        "en": "E2. \"I see it\" — a thing already mentioned"
+      },
+      "phrases": [
+        {
+          "id": "ag_e2_book",
+          "sw": "Kitabu? Ninakiona",
+          "en": "The book? I see it"
+        },
+        {
+          "id": "ag_e2_books",
+          "sw": "Vitabu? Ninaviona",
+          "en": "The books? I see them"
+        },
+        {
+          "id": "ag_e2_house",
+          "sw": "Nyumba? Ninaiona",
+          "en": "The house? I see it"
+        },
+        {
+          "id": "ag_e2_tree",
+          "sw": "Mti? Ninauona",
+          "en": "The tree? I see it"
+        },
+        {
+          "id": "ag_e2_child",
+          "sw": "Mtoto? Ninamwona",
+          "en": "The child? I see him"
+        },
+        {
+          "id": "ag_e2_children",
+          "sw": "Watoto? Ninawaona",
+          "en": "The children? I see them"
+        }
+      ]
+    },
+    {
+      "id": "block_e3",
+      "label": {
+        "sw": "E3. Maneno kadhaa kwa nomino moja",
+        "en": "E3. Several words with one noun"
+      },
+      "phrases": [
+        {
+          "id": "ag_e3_books",
+          "sw": "Vitabu vyangu viwili vikubwa",
+          "en": "My two big books"
+        },
+        {
+          "id": "ag_e3_houses",
+          "sw": "Nyumba hizi tatu kubwa",
+          "en": "These three big houses"
+        },
+        {
+          "id": "ag_e3_child",
+          "sw": "Mtoto wangu mdogo mmoja",
+          "en": "My one small child"
+        },
+        {
+          "id": "ag_e3_tree",
+          "sw": "Ule mti mkubwa wa John",
+          "en": "That big tree of John's"
+        }
+      ]
+    },
+    {
+      "id": "block_e4",
+      "label": {
+        "sw": "E4. Watendaji tofauti pamoja",
+        "en": "E4. Different doers together"
+      },
+      "phrases": [
+        {
+          "id": "ag_e4_i_john",
+          "sw": "Mimi na John tunaenda nyumbani",
+          "en": "John and I are going home"
+        },
+        {
+          "id": "ag_e4_you_anna",
+          "sw": "Wewe na Anna mnaenda nyumbani",
+          "en": "You and Anna are going home"
+        },
+        {
+          "id": "ag_e4_knife_cup",
+          "sw": "Kisu na kikombe viko mezani",
+          "en": "The knife and the cup are on the table"
+        },
+        {
+          "id": "ag_e4_john_cow",
+          "sw": "John na ng'ombe wake wanatembea",
+          "en": "John and his cow are walking"
+        }
+      ]
+    },
+    {
+      "id": "block_e5",
+      "label": {
+        "sw": "E5. \"Gani? Kipi?\" na \"-enye-, amba-\"",
+        "en": "E5. \"Which?\" and \"the one who / which\""
+      },
+      "phrases": [
+        {
+          "id": "ag_e5_which_book",
+          "sw": "Unataka kitabu kipi?",
+          "en": "Which book do you want?"
+        },
+        {
+          "id": "ag_e5_which_house",
+          "sw": "Unataka nyumba ipi?",
+          "en": "Which house do you want?"
+        },
+        {
+          "id": "ag_e5_how_many",
+          "sw": "Watu wangapi wamekuja?",
+          "en": "How many people have come?"
+        },
+        {
+          "id": "ag_e5_who_sg",
+          "sw": "Mtu anayeimba ni John",
+          "en": "The person who is singing is John"
+        },
+        {
+          "id": "ag_e5_who_pl",
+          "sw": "Watu wanaoimba ni rafiki zangu",
+          "en": "The people who are singing are my friends"
+        },
+        {
+          "id": "ag_e5_which_sg",
+          "sw": "Kitabu kilichoanguka ni changu",
+          "en": "The book that fell is mine"
+        },
+        {
+          "id": "ag_e5_which_pl",
+          "sw": "Vitabu vilivyoanguka ni vyangu",
+          "en": "The books that fell are mine"
+        }
+      ]
+    },
+    {
+      "id": "block_f1",
+      "label": {
+        "sw": "F1. Mahali pa neno katika sentensi",
+        "en": "F1. Where a word goes in the sentence"
+      },
+      "phrases": [
+        {
+          "id": "ag_f1_tomorrow",
+          "sw": "Kesho John ataenda sokoni",
+          "en": "Tomorrow John will go to the market"
+        },
+        {
+          "id": "ag_f1_daily",
+          "sw": "Anna anakunywa chai kila siku",
+          "en": "Anna drinks tea every day"
+        },
+        {
+          "id": "ag_f1_well",
+          "sw": "Anna anaimba vizuri",
+          "en": "Anna sings well"
+        }
+      ]
+    },
+    {
+      "id": "block_g1",
+      "label": {
+        "sw": "G1. Kuunganisha sentensi",
+        "en": "G1. Joining sentences"
+      },
+      "phrases": [
+        {
+          "id": "ag_g1_and",
+          "sw": "Anna anapika na John anaosha vyombo",
+          "en": "Anna is cooking and John is washing the dishes"
+        },
+        {
+          "id": "ag_g1_but",
+          "sw": "Nataka kwenda, lakini nimechoka",
+          "en": "I want to go, but I am tired"
+        },
+        {
+          "id": "ag_g1_or",
+          "sw": "Utakuja au utabaki?",
+          "en": "Will you come or will you stay?"
+        },
+        {
+          "id": "ag_g1_because",
+          "sw": "Ninakunywa maji kwa sababu nina kiu",
+          "en": "I am drinking water because I am thirsty"
+        },
+        {
+          "id": "ag_g1_so",
+          "sw": "Mvua inanyesha, kwa hiyo nitabaki nyumbani",
+          "en": "It is raining, so I will stay at home"
+        },
+        {
+          "id": "ag_g1_if",
+          "sw": "Ukija, tutakula",
+          "en": "If you come, we will eat"
+        },
+        {
+          "id": "ag_g1_if_not",
+          "sw": "Mvua ikinyesha, hatutaenda",
+          "en": "If it rains, we will not go"
+        },
+        {
+          "id": "ag_g1_when",
+          "sw": "Nilipofika, John alikuwa amelala",
+          "en": "When I arrived, John was asleep"
+        },
+        {
+          "id": "ag_g1_before",
+          "sw": "Nawa mikono kabla ya kula",
+          "en": "Wash your hands before eating"
+        },
+        {
+          "id": "ag_g1_after",
+          "sw": "Baada ya kula, tutalala",
+          "en": "After eating, we will sleep"
+        },
+        {
+          "id": "ag_g1_then",
+          "sw": "Tulikula, kisha tulilala",
+          "en": "We ate, then we slept"
+        },
+        {
+          "id": "ag_g1_until",
+          "sw": "Subiri hapa mpaka nirudi",
+          "en": "Wait here until I come back"
+        },
+        {
+          "id": "ag_g1_in_order",
+          "sw": "Ninaenda kisimani ili nichote maji",
+          "en": "I am going to the well to fetch water"
+        },
+        {
+          "id": "ag_g1_that",
+          "sw": "Anna anasema kwamba anakuja",
+          "en": "Anna says that she is coming"
+        },
+        {
+          "id": "ag_g1_although",
+          "sw": "Ingawa amechoka, anafanya kazi",
+          "en": "Although he is tired, he is working"
+        }
+      ]
+    },
+    {
       "id": "stories",
       "label": {
         "sw": "D. Hadithi fupi",
