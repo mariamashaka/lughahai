@@ -1,0 +1,27 @@
+{
+ "name": "Lugha Hai",
+ "short_name": "Lugha Hai",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "browser",
+ "background_color": "#2c4a3e",
+ "theme_color": "#2c4a3e",
+ "icons": [
+  {
+   "src": "assets/app/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/app/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/app/icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
