@@ -273,6 +273,26 @@
       "phrase_blocks": [],
       "phrases": []
      }
+    },
+    {
+     "code": "verb.experiencer",
+     "title": {
+      "ru": "«У меня болит», «мне нравится»",
+      "sw": "«Kinaniuma», «inanipendeza»",
+      "en": "“It hurts me”, “it pleases me”"
+     },
+     "about": {
+      "ru": "Когда тот, кто чувствует, стоит в глаголе не на месте деятеля, а на месте «кого».",
+      "sw": "Anayehisi anapotajwa kama mtendewa, si mtendaji.",
+      "en": "When the one who feels is marked as the object, not the doer."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
     }
    ]
   },
@@ -284,6 +304,90 @@
     "en": "Tense"
    },
    "cards": [
+    {
+     "code": "verb.tense_table",
+     "title": {
+      "ru": "Все времена в одной таблице",
+      "sw": "Nyakati zote katika jedwali moja",
+      "en": "All tenses in one table"
+     },
+     "about": {
+      "ru": "Какие времена есть в языке, каких нет и как образуется каждое из тех, что есть.",
+      "sw": "Lugha ina nyakati zipi, haina zipi, na kila mojawapo huundwaje.",
+      "en": "Which tenses the language has, which it lacks, and how each existing one is formed."
+     },
+     "columns": [
+      {
+       "ru": "Есть?",
+       "sw": "Ipo?",
+       "en": "Exists?"
+      },
+      {
+       "ru": "Форма",
+       "sw": "Umbo",
+       "en": "Form"
+      },
+      {
+       "ru": "Пример",
+       "sw": "Mfano",
+       "en": "Example"
+      }
+     ],
+     "rows": [
+      {
+       "ru": "настоящее: обычно",
+       "sw": "wakati uliopo: kwa kawaida",
+       "en": "present: usually"
+      },
+      {
+       "ru": "настоящее: идёт сейчас",
+       "sw": "wakati uliopo: sasa hivi",
+       "en": "present: right now"
+      },
+      {
+       "ru": "перфект: уже сделал, состояние («устал»)",
+       "sw": "timilifu: tayari, hali («nimechoka»)",
+       "en": "perfect: already done, a state (“I am tired”)"
+      },
+      {
+       "ru": "прошедшее: сегодня",
+       "sw": "uliopita: leo",
+       "en": "past: today"
+      },
+      {
+       "ru": "прошедшее: вчера, недавно",
+       "sw": "uliopita: jana, hivi karibuni",
+       "en": "past: yesterday, recently"
+      },
+      {
+       "ru": "прошедшее: давно",
+       "sw": "uliopita: zamani",
+       "en": "past: long ago"
+      },
+      {
+       "ru": "прошедшее до другого прошедшего",
+       "sw": "uliopita kabla ya mwingine",
+       "en": "past before another past"
+      },
+      {
+       "ru": "будущее: скоро",
+       "sw": "ujao: karibuni",
+       "en": "future: soon"
+      },
+      {
+       "ru": "будущее: потом, нескоро",
+       "sw": "ujao: baadaye sana",
+       "en": "future: later on"
+      }
+     ],
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
     {
      "code": "verb.has_tense",
      "title": {
@@ -488,6 +592,26 @@
       "phrase_blocks": [
        "group1_kwenda"
       ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.state",
+     "title": {
+      "ru": "Состояние через глагол",
+      "sw": "Hali kwa kitenzi",
+      "en": "States expressed by verbs"
+     },
+     "about": {
+      "ru": "«Я устал», «я сыт», «я рад»: какой формой глагола говорят о состоянии.",
+      "sw": "«Nimechoka», «nimeshiba», «nimefurahi»: hali hutajwa kwa umbo gani.",
+      "en": "“I am tired”, “I am full”, “I am glad”: which verb form expresses a state."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
       "phrases": []
      }
     },
