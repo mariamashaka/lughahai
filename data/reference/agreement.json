@@ -1,0 +1,1088 @@
+{
+ "groups": [
+  {
+   "id": "order",
+   "title": {
+    "ru": "Порядок слов",
+    "sw": "Mpangilio wa maneno",
+    "en": "Word order"
+   },
+   "cards": [
+    {
+     "code": "syn.basic_order",
+     "title": {
+      "ru": "Основной порядок: кто, действие, что",
+      "sw": "Mpangilio wa kawaida: nani, tendo, nini",
+      "en": "Basic order: who, action, what"
+     },
+     "about": {
+      "ru": "В каком порядке обычно стоят слова в простом предложении.",
+      "sw": "Maneno hukaa kwa mpangilio gani katika sentensi rahisi.",
+      "en": "The usual order of words in a simple sentence."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "block_a2"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "syn.order_change",
+     "title": {
+      "ru": "Можно ли переставить слова",
+      "sw": "Je, maneno yanaweza kuhamishwa?",
+      "en": "Can the words be moved?"
+     },
+     "about": {
+      "ru": "Что меняется в смысле, когда слова меняют местами.",
+      "sw": "Maana hubadilikaje maneno yakihamishwa.",
+      "en": "How the meaning changes when words change places."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "nouns",
+       "card": "noun.focus"
+      }
+     ]
+    },
+    {
+     "code": "syn.omission",
+     "title": {
+      "ru": "Можно ли не называть «кто» и «что»",
+      "sw": "Je, «nani» au «nini» kinaweza kuachwa?",
+      "en": "Can “who” or “what” be left out?"
+     },
+     "about": {
+      "ru": "Понятно ли, о ком речь, без отдельного слова.",
+      "sw": "Inaeleweka bila neno la pekee?",
+      "en": "Whether it is clear without a separate word."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "pronouns",
+       "card": "pron.subject"
+      }
+     ]
+    },
+    {
+     "code": "syn.two_objects",
+     "title": {
+      "ru": "Два дополнения: «даю Анне книгу»",
+      "sw": "Yambwa mbili: «nampa Anna kitabu»",
+      "en": "Two objects: “I give Anna a book”"
+     },
+     "about": {
+      "ru": "Что стоит раньше: кому или что.",
+      "sw": "Kipi kinatangulia: nani au nini.",
+      "en": "Which comes first: to whom or what."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "verb-tenses",
+       "card": "verb.two_objects"
+      }
+     ]
+    },
+    {
+     "code": "syn.adverb_place",
+     "title": {
+      "ru": "Где стоят «завтра», «дома», «хорошо»",
+      "sw": "Mahali pa «kesho», «nyumbani», «vizuri»",
+      "en": "Where “tomorrow”, “at home”, “well” go"
+     },
+     "about": {
+      "ru": "Место слов о времени, месте и образе действия.",
+      "sw": "Nafasi ya maneno ya wakati, mahali na namna.",
+      "en": "Position of words for time, place and manner."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "block_f1"
+      ],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "descriptions"
+      }
+     ]
+    },
+    {
+     "code": "syn.particles",
+     "title": {
+      "ru": "«Тоже», «только», «даже»",
+      "sw": "«Pia», «tu», «hata»",
+      "en": "“Also”, “only”, “even”"
+     },
+     "about": {
+      "ru": "Где стоят эти маленькие слова и к чему относятся.",
+      "sw": "Maneno haya madogo hukaa wapi na yanahusu nini.",
+      "en": "Where these small words go and what they refer to."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "syn.noun_order",
+     "title": {
+      "ru": "Порядок слов при существительном",
+      "sw": "Mpangilio wa maneno pamoja na nomino",
+      "en": "Order of words around a noun"
+     },
+     "about": {
+      "ru": "«Мои две большие книги».",
+      "sw": "«Vitabu vyangu viwili vikubwa».",
+      "en": "“My two big books”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "block_e3",
+       "block_b4"
+      ],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "nouns",
+       "card": "noun.word_order"
+      }
+     ],
+     "link_only": true
+    },
+    {
+     "code": "syn.copula",
+     "title": {
+      "ru": "«Это…», «есть…», «у меня есть»",
+      "sw": "«Hii ni…», «kuna…», «nina…»",
+      "en": "“This is…”, “there is…”, “I have…”"
+     },
+     "about": {
+      "ru": "Предложения без действия.",
+      "sw": "Sentensi zisizo na tendo.",
+      "en": "Sentences without an action."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "being-having"
+      }
+     ],
+     "link_only": true
+    }
+   ]
+  },
+  {
+   "id": "agreement",
+   "title": {
+    "ru": "Согласование",
+    "sw": "Upatanisho",
+    "en": "Agreement"
+   },
+   "cards": [
+    {
+     "code": "syn.agreement_table",
+     "title": {
+      "ru": "Что с чем согласуется",
+      "sw": "Nini kinapatana na nini",
+      "en": "What agrees with what"
+     },
+     "about": {
+      "ru": "Все случаи в одной таблице: какое слово подстраивается и под что.",
+      "sw": "Hali zote katika jedwali moja.",
+      "en": "All cases in one table: which word adjusts to what."
+     },
+     "columns": [
+      {
+       "ru": "Согласуется?",
+       "sw": "Kinapatana?",
+       "en": "Agrees?"
+      },
+      {
+       "ru": "По какому признаку",
+       "sw": "Kwa sifa gani",
+       "en": "By what feature"
+      },
+      {
+       "ru": "Пример",
+       "sw": "Mfano",
+       "en": "Example"
+      }
+     ],
+     "rows": [
+      {
+       "ru": "глагол с тем, кто делает",
+       "sw": "kitenzi na mtendaji",
+       "en": "verb with the doer"
+      },
+      {
+       "ru": "глагол с тем, на кого действие",
+       "sw": "kitenzi na mtendewa",
+       "en": "verb with the object"
+      },
+      {
+       "ru": "«какой» при существительном",
+       "sw": "kivumishi na nomino",
+       "en": "adjective with noun"
+      },
+      {
+       "ru": "«какой» после «есть»",
+       "sw": "kivumishi baada ya «ni»",
+       "en": "adjective after “is”"
+      },
+      {
+       "ru": "«мой», «твой»",
+       "sw": "«-angu», «-ako»",
+       "en": "“my”, “your”"
+      },
+      {
+       "ru": "«этот», «тот»",
+       "sw": "«huyu», «yule»",
+       "en": "“this”, “that”"
+      },
+      {
+       "ru": "числа",
+       "sw": "namba",
+       "en": "numbers"
+      },
+      {
+       "ru": "«какой?», «сколько?»",
+       "sw": "«gani?», «-ngapi?»",
+       "en": "“which?”, “how many?”"
+      },
+      {
+       "ru": "«тот, который»",
+       "sw": "«amba-», «-enye»",
+       "en": "the one which"
+      }
+     ],
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "syn.verb_subject",
+     "title": {
+      "ru": "Глагол с тем, кто делает",
+      "sw": "Kitenzi na mtendaji",
+      "en": "Verb with the doer"
+     },
+     "about": {
+      "ru": "Меняется ли глагол по тому, кто делает.",
+      "sw": "Je, kitenzi hubadilika kulingana na mtendaji?",
+      "en": "Whether the verb changes with the doer."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "block_a1",
+       "block_a3"
+      ],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "verb-tenses",
+       "card": "verb.subject"
+      }
+     ],
+     "link_only": true
+    },
+    {
+     "code": "syn.verb_object",
+     "title": {
+      "ru": "Глагол с тем, на кого действие",
+      "sw": "Kitenzi na mtendewa",
+      "en": "Verb with the object"
+     },
+     "about": {
+      "ru": "«Книга? Я её вижу».",
+      "sw": "«Kitabu? Ninakiona».",
+      "en": "“The book? I see it”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "block_e2"
+      ],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "verb-tenses",
+       "card": "verb.object"
+      },
+      {
+       "section": "pronouns",
+       "card": "pron.object"
+      }
+     ]
+    },
+    {
+     "code": "syn.noun_words",
+     "title": {
+      "ru": "Слова при существительном",
+      "sw": "Maneno yanayoandamana na nomino",
+      "en": "Words that go with a noun"
+     },
+     "about": {
+      "ru": "«Большой», «мой», «этот» рядом с существительным.",
+      "sw": "«-kubwa», «-angu», «huyu» pamoja na nomino.",
+      "en": "“Big”, “my”, “this” next to a noun."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "block_e3"
+      ],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "nouns",
+       "card": "noun.agreement"
+      }
+     ],
+     "link_only": true
+    },
+    {
+     "code": "syn.predicate",
+     "title": {
+      "ru": "«Дом большой»",
+      "sw": "«Nyumba ni kubwa»",
+      "en": "“The house is big”"
+     },
+     "about": {
+      "ru": "Меняется ли качество после «есть».",
+      "sw": "Je, sifa baada ya «ni» hubadilika?",
+      "en": "Whether the quality word changes after “is”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "block_e1"
+      ],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "descriptions"
+      }
+     ]
+    },
+    {
+     "code": "syn.numerals",
+     "title": {
+      "ru": "Числа",
+      "sw": "Namba",
+      "en": "Numbers"
+     },
+     "about": {
+      "ru": "Какие числа подстраиваются под слово и что происходит с самим словом.",
+      "sw": "Namba zipi hubadilika na nomino hufanya nini.",
+      "en": "Which numbers adjust and what happens to the noun."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "block_b1",
+       "block_b2",
+       "block_b3"
+      ],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "nouns",
+       "card": "noun.after_numeral"
+      }
+     ]
+    },
+    {
+     "code": "syn.compound_subject",
+     "title": {
+      "ru": "Несколько разных вместе",
+      "sw": "Watendaji au vitu tofauti pamoja",
+      "en": "Different ones together"
+     },
+     "about": {
+      "ru": "«Я и Джон», «нож и чашка»: в какой форме глагол.",
+      "sw": "«Mimi na John», «kisu na kikombe»: kitenzi huwaje.",
+      "en": "“John and I”, “the knife and the cup”: which verb form."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "block_a4",
+       "block_e4"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "syn.semantic",
+     "title": {
+      "ru": "По смыслу или по форме",
+      "sw": "Kwa maana au kwa umbo",
+      "en": "By meaning or by form"
+     },
+     "about": {
+      "ru": "Что побеждает, когда смысл слова (человек, животное) и его группа расходятся.",
+      "sw": "Nini kinashinda maana na ngeli zinapotofautiana.",
+      "en": "What wins when meaning and word group differ."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "nouns",
+       "card": "noun.animacy"
+      }
+     ]
+    },
+    {
+     "code": "syn.no_controller",
+     "title": {
+      "ru": "Когда согласоваться не с чем",
+      "sw": "Pasipo cha kupatana nacho",
+      "en": "Nothing to agree with"
+     },
+     "about": {
+      "ru": "«Идёт дождь», «холодно».",
+      "sw": "«Mvua inanyesha», «kuna baridi».",
+      "en": "“It is raining”, “it is cold”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "verb-tenses",
+       "card": "verb.no_subject"
+      }
+     ]
+    },
+    {
+     "code": "syn.locative",
+     "title": {
+      "ru": "Место в роли «кто»",
+      "sw": "Mahali kama mtendaji",
+      "en": "A place as the doer"
+     },
+     "about": {
+      "ru": "«На столе стоит стакан», «в доме живёт Джон».",
+      "sw": "«Juu ya meza kuna glasi».",
+      "en": "“On the table there is a glass”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "block_c4"
+      ],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "nouns",
+       "card": "noun.locative"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sentence",
+   "title": {
+    "ru": "Предложение целиком",
+    "sw": "Sentensi nzima",
+    "en": "The whole sentence"
+   },
+   "cards": [
+    {
+     "code": "syn.question",
+     "title": {
+      "ru": "Вопрос",
+      "sw": "Swali",
+      "en": "Question"
+     },
+     "about": {
+      "ru": "Что меняется в порядке слов и интонации.",
+      "sw": "Nini hubadilika katika mpangilio na kiimbo.",
+      "en": "What changes in order and intonation."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "questions"
+      },
+      {
+       "section": "sounds",
+       "card": "sound.intonation"
+      }
+     ],
+     "link_only": true
+    },
+    {
+     "code": "syn.command",
+     "title": {
+      "ru": "Приказ и просьба",
+      "sw": "Amri na ombi",
+      "en": "Commands and requests"
+     },
+     "about": {
+      "ru": "«Иди», «дай, пожалуйста».",
+      "sw": "«Nenda», «tafadhali nipe».",
+      "en": "“Go”, “please give me”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "verb-tenses",
+       "card": "verb.imperative"
+      },
+      {
+       "section": "verb-tenses",
+       "card": "verb.polite_request"
+      }
+     ],
+     "link_only": true
+    },
+    {
+     "code": "syn.exclamation",
+     "title": {
+      "ru": "Восклицание",
+      "sw": "Mshangao",
+      "en": "Exclamations"
+     },
+     "about": {
+      "ru": "Как строится «какой большой!».",
+      "sw": "«Ni kubwa kweli!»",
+      "en": "How “how big!” is built."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "syn.negation",
+     "title": {
+      "ru": "Отрицание",
+      "sw": "Ukanushaji",
+      "en": "Negation"
+     },
+     "about": {
+      "ru": "Где в предложении стоит «не».",
+      "sw": "«Si» au «ha-» hukaa wapi.",
+      "en": "Where “not” goes."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "verb-tenses",
+       "card": "verb.negation"
+      }
+     ],
+     "link_only": true
+    },
+    {
+     "code": "syn.negative_words",
+     "title": {
+      "ru": "«Никто», «ничего», «никогда»",
+      "sw": "«Hakuna mtu», «hakuna kitu», «kamwe»",
+      "en": "“Nobody”, “nothing”, “never”"
+     },
+     "about": {
+      "ru": "Как они сочетаются с отрицанием.",
+      "sw": "Hutumikaje pamoja na ukanushaji.",
+      "en": "How they combine with negation."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "syn.reported",
+     "title": {
+      "ru": "Прямая и чужая речь",
+      "sw": "Usemi halisi na usemi wa taarifa",
+      "en": "Direct and reported speech"
+     },
+     "about": {
+      "ru": "Как передают чужие слова.",
+      "sw": "Jinsi ya kueleza maneno ya mtu mwingine.",
+      "en": "How someone else’s words are passed on."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "block_g1"
+      ],
+      "phrases": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "joining",
+   "title": {
+    "ru": "Соединение равных частей",
+    "sw": "Kuunganisha sehemu sawa",
+    "en": "Joining equal parts"
+   },
+   "cards": [
+    {
+     "code": "syn.and_or",
+     "title": {
+      "ru": "«И», «или»",
+      "sw": "«Na», «au»",
+      "en": "“And”, “or”"
+     },
+     "about": {
+      "ru": "Как соединяют два предложения; так же ли, как два слова.",
+      "sw": "Sentensi mbili huunganishwaje.",
+      "en": "How two sentences are joined, and whether as two words are."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "block_g1"
+      ],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "nouns",
+       "card": "noun.conjunction"
+      }
+     ]
+    },
+    {
+     "code": "syn.but",
+     "title": {
+      "ru": "«Но», «а»",
+      "sw": "«Lakini», «bali»",
+      "en": "“But”"
+     },
+     "about": {
+      "ru": "Противопоставление.",
+      "sw": "Kupinganisha.",
+      "en": "Contrast."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "block_g1"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "syn.neither",
+     "title": {
+      "ru": "«Ни… ни»",
+      "sw": "«Wala… wala»",
+      "en": "“Neither… nor”"
+     },
+     "about": {
+      "ru": "Двойное отрицание равных частей.",
+      "sw": "Kukanusha mambo mawili.",
+      "en": "Denying two things."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "syn.sequence",
+     "title": {
+      "ru": "«Сделал и потом»",
+      "sw": "«Kisha», «aka-»",
+      "en": "“And then”"
+     },
+     "about": {
+      "ru": "Действия по порядку.",
+      "sw": "Matendo kwa mfuatano.",
+      "en": "Actions in order."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "block_g1"
+      ],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "verb-tenses",
+       "card": "verb.narrative"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subordinate",
+   "title": {
+    "ru": "Зависимые части",
+    "sw": "Vishazi tegemezi",
+    "en": "Dependent parts"
+   },
+   "cards": [
+    {
+     "code": "syn.that",
+     "title": {
+      "ru": "«Что»: «говорит, что придёт»",
+      "sw": "«Kwamba»",
+      "en": "“That”: “says that she will come”"
+     },
+     "about": {
+      "ru": "Часть после «говорит», «знаю», «думаю».",
+      "sw": "Baada ya «anasema», «najua».",
+      "en": "After “says”, “know”, “think”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "block_g1"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "syn.purpose",
+     "title": {
+      "ru": "«Чтобы»",
+      "sw": "«Ili»",
+      "en": "“In order to”"
+     },
+     "about": {
+      "ru": "Цель действия.",
+      "sw": "Lengo la tendo.",
+      "en": "Purpose."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "block_g1"
+      ],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "verb-tenses",
+       "card": "verb.subjunctive"
+      }
+     ]
+    },
+    {
+     "code": "syn.reason",
+     "title": {
+      "ru": "«Потому что», «поэтому»",
+      "sw": "«Kwa sababu», «kwa hiyo»",
+      "en": "“Because”, “so”"
+     },
+     "about": {
+      "ru": "Причина и следствие.",
+      "sw": "Sababu na matokeo.",
+      "en": "Cause and result."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "block_g1"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "syn.condition",
+     "title": {
+      "ru": "«Если»",
+      "sw": "«Kama», «-ki-»",
+      "en": "“If”"
+     },
+     "about": {
+      "ru": "Условие: возможное и несбывшееся.",
+      "sw": "Sharti: linalowezekana na lisilotimia.",
+      "en": "Conditions, real and unreal."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "block_g1"
+      ],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "verb-tenses",
+       "card": "verb.conditional"
+      }
+     ]
+    },
+    {
+     "code": "syn.concession",
+     "title": {
+      "ru": "«Хотя»",
+      "sw": "«Ingawa»",
+      "en": "“Although”"
+     },
+     "about": {
+      "ru": "Вопреки ожидаемому.",
+      "sw": "Kinyume cha matarajio.",
+      "en": "Against expectation."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "block_g1"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "syn.time",
+     "title": {
+      "ru": "«Когда», «пока», «до», «после»",
+      "sw": "«-po-», «kabla», «baada», «mpaka»",
+      "en": "“When”, “while”, “before”, “after”"
+     },
+     "about": {
+      "ru": "Связь двух действий по времени.",
+      "sw": "Uhusiano wa wakati kati ya matendo.",
+      "en": "How two actions relate in time."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "block_g1"
+      ],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "verb-tenses",
+       "card": "verb.when_while"
+      }
+     ]
+    },
+    {
+     "code": "syn.relative",
+     "title": {
+      "ru": "«Тот, который»",
+      "sw": "«Amba-», «-enye»",
+      "en": "The one who / which"
+     },
+     "about": {
+      "ru": "«Книга, которая упала».",
+      "sw": "«Kitabu kilichoanguka».",
+      "en": "“The book that fell”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "block_e5"
+      ],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "verb-tenses",
+       "card": "verb.relative"
+      }
+     ]
+    },
+    {
+     "code": "syn.as_if",
+     "title": {
+      "ru": "«Как», «как будто»",
+      "sw": "«Kama», «kana kwamba»",
+      "en": "“As”, “as if”"
+     },
+     "about": {
+      "ru": "Сравнение действий и мнимое.",
+      "sw": "Kufananisha na kudhania.",
+      "en": "Comparing actions and pretending."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "descriptions"
+      }
+     ]
+    },
+    {
+     "code": "syn.embedded_question",
+     "title": {
+      "ru": "Вопрос внутри: «не знаю, где он»",
+      "sw": "Swali ndani ya sentensi: «sijui yuko wapi»",
+      "en": "A question inside: “I don’t know where he is”"
+     },
+     "about": {
+      "ru": "Меняется ли порядок слов.",
+      "sw": "Je, mpangilio hubadilika?",
+      "en": "Whether the order changes."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     },
+     "links": [
+      {
+       "section": "questions"
+      }
+     ]
+    },
+    {
+     "code": "syn.clause_order",
+     "title": {
+      "ru": "Какая часть идёт первой",
+      "sw": "Sehemu ipi hutangulia",
+      "en": "Which part comes first"
+     },
+     "about": {
+      "ru": "Можно ли поменять части местами: «если придёшь, поедим».",
+      "sw": "Je, sehemu zinaweza kubadilishana nafasi?",
+      "en": "Whether the parts can swap places."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    }
+   ]
+  }
+ ]
+}

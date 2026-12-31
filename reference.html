@@ -119,6 +119,7 @@
     let markNames = []   // метки карточек: что ещё не готово
     let marksLoaded = false
     let player = null
+    let jumped = false // переход по ссылке на карточку — один раз
 
     const el = id => document.getElementById(id)
 
@@ -155,6 +156,8 @@
             ownHtml()
         }
         for (const id of open) { const d = el(id); if (d) d.open = true }
+        const target = !jumped && location.hash && el(location.hash.slice(1))
+        if (target) { jumped = true; target.open = true; target.scrollIntoView() }
         return
       }
       el('title').textContent = `${t.ref}: ${name}`
@@ -186,20 +189,29 @@
           const i = body.indexOf(c.columns ? '<table' : '<div style="overflow-x:auto">')
           body = body.slice(0, i) + `<div class="ref-note ref-note__text">${esc(own.text[lang])}</div>` + body.slice(i)
         }
-      } else {
+      } else if (!c.link_only || (own.text && own.text[lang])) {
         body += `<div class="ref-note ref-note__text">${own.text && own.text[lang] ? esc(own.text[lang]) : t.pending}</div>`
       }
+      body += linksHtml(c)
       body += examplesHtml(c.code)
       for (const n of notes.filter(n => n.card_code === c.code)) body += noteHtml(n)
-      return `<details class="ref-card" id="${c.code}"><summary>${c.title[lang].replace('{lang}', name)}${marksHtml(own)}</summary><div class="ref-card__body">${body}</div></details>`
+      return `<details class="ref-card" id="${c.code}"><summary>${c.title[lang].replace('{lang}', name)}${marksHtml(own, c)}</summary><div class="ref-card__body">${body}</div></details>`
     }
 
+    // Ссылки на карточки других разделов
+    function linksHtml(c) {
+      return (c.links || []).map(l => {
+        const s = data.sections.find(x => x.id === l.section)
+        const href = 'reference.html?id=' + encodeURIComponent(data.language.id) + '&topic=' + l.section + (l.card ? '#' + l.card : '')
+        return s ? `<p><a class="ref-back" style="margin:0" href="${href}">→ ${s.name[lang]}</a></p>` : ''
+      }).join('')
+    }
     // Метки ставятся в админке. Пустая карточка без метки честно помечается «не заполнено»
-    function marksHtml(own) {
+    function marksHtml(own, c) {
       if (!marksLoaded) return ''
       let ids = own.marks || []
       const filled = own.cells || (own.text && (own.text.ru || own.text.sw || own.text.en))
-      if (!ids.length && !filled) ids = ['empty']
+      if (!ids.length && !filled && !c.link_only) ids = ['empty']
       const chips = markNames.filter(m => ids.includes(m.id)).map(m => `<span class="ref-mark ref-mark--${m.id}">${m[lang]}</span>`).join('')
       return chips ? `<span class="ref-marks">${chips}</span>` : ''
     }
@@ -290,7 +302,7 @@
         if (!language) throw new Error('Language not found')
         // Каркас раздела и слова языка: файла может ещё не быть
         const optional = url => json(url).catch(() => null)
-        const structure = ['pronouns', 'nouns', 'verb-tenses', 'sounds'].includes(topicId) ? await optional(`data/reference/${topicId}.json`) : null
+        const structure = ['pronouns', 'nouns', 'verb-tenses', 'agreement', 'sounds'].includes(topicId) ? await optional(`data/reference/${topicId}.json`) : null
         data = { language, sections: ref.sections, statuses: ref.statuses, status: status[language.id] || {},
                  structure, content: {}, namesRu: ref.language_names_ru || {} }
       } catch (e) {
