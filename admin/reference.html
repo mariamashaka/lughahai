@@ -184,7 +184,7 @@
       editing = null
       el('view').href = `../reference.html?id=${code}&topic=${section}`
       el('main').textContent = u('loading')
-      structure = ['pronouns', 'nouns', 'sounds'].includes(section) ? await (await fetch(`../data/reference/${section}.json`, { cache: 'no-cache' })).json() : null
+      structure = ['pronouns', 'nouns', 'verb-tenses', 'sounds'].includes(section) ? await (await fetch(`../data/reference/${section}.json`, { cache: 'no-cache' })).json() : null
       await reload()
     }
     async function reload() {

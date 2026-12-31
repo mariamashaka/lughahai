@@ -1,0 +1,1361 @@
+{
+ "groups": [
+  {
+   "id": "form",
+   "title": {
+    "ru": "Из чего состоит глагол",
+    "sw": "Umbo la kitenzi",
+    "en": "The shape of the verb"
+   },
+   "cards": [
+    {
+     "code": "verb.structure",
+     "title": {
+      "ru": "Части глагола",
+      "sw": "Sehemu za kitenzi",
+      "en": "Parts of the verb"
+     },
+     "about": {
+      "ru": "Из каких кусочков складывается слово-глагол и в каком порядке.",
+      "sw": "Kitenzi kimeundwa na vipande gani na kwa mpangilio gani.",
+      "en": "Which pieces make up a verb and in what order."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.infinitive",
+     "title": {
+      "ru": "Словарная форма (инфинитив)",
+      "sw": "Kitenzi-jina (ku-)",
+      "en": "Dictionary form (infinitive)"
+     },
+     "about": {
+      "ru": "Как называют действие само по себе: «идти», «есть».",
+      "sw": "Jinsi ya kutaja tendo lenyewe: «kwenda», «kula».",
+      "en": "How the action itself is named: “to go”, “to eat”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group4_r14"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.conjugation_classes",
+     "title": {
+      "ru": "Группы спряжения",
+      "sw": "Makundi ya vitenzi",
+      "en": "Conjugation classes"
+     },
+     "about": {
+      "ru": "Все ли глаголы меняются одинаково или есть разные группы.",
+      "sw": "Je, vitenzi vyote hubadilika vilevile au kuna makundi?",
+      "en": "Whether all verbs change the same way or fall into groups."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group1_kwenda",
+       "group1_kuona",
+       "group1_kuoga"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.irregular",
+     "title": {
+      "ru": "Неправильные глаголы",
+      "sw": "Vitenzi visivyofuata kanuni",
+      "en": "Irregular verbs"
+     },
+     "about": {
+      "ru": "Глаголы, которые меняются не по общему правилу.",
+      "sw": "Vitenzi ambavyo havifuati kanuni ya kawaida.",
+      "en": "Verbs that do not follow the usual pattern."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group2_kuwa",
+       "group2_kuwa_nacho"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.focus",
+     "title": {
+      "ru": "Выделение действия",
+      "sw": "Kusisitiza tendo",
+      "en": "Focus on the action"
+     },
+     "about": {
+      "ru": "Как показать: «он именно сделал», «это он сделал».",
+      "sw": "Jinsi ya kusisitiza: «kweli amefanya», «ndiye aliyefanya».",
+      "en": "How to stress it: “he DID do it”, “it was HE who did it”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.stacking",
+     "title": {
+      "ru": "Несколько изменений сразу",
+      "sw": "Mabadiliko kadhaa kwa pamoja",
+      "en": "Several changes at once"
+     },
+     "about": {
+      "ru": "«Заставить приготовить для кого-то»: что соединяется в одном слове и в каком порядке.",
+      "sw": "«Kumfanya mtu ampikie mwingine»: nini huungana katika neno moja na kwa mpangilio gani.",
+      "en": "“Make someone cook for someone”: what combines in one word and in what order."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.incorporation",
+     "title": {
+      "ru": "Существительное внутри глагола",
+      "sw": "Jina ndani ya kitenzi",
+      "en": "Noun inside the verb"
+     },
+     "about": {
+      "ru": "Может ли название предмета стать частью слова-глагола.",
+      "sw": "Je, jina la kitu linaweza kuwa sehemu ya kitenzi?",
+      "en": "Whether the name of a thing can become part of the verb."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "participants",
+   "title": {
+    "ru": "Кто делает и с кем",
+    "sw": "Nani anatenda na anatendewa",
+    "en": "Who does it and to whom"
+   },
+   "cards": [
+    {
+     "code": "verb.subject",
+     "title": {
+      "ru": "Кто делает",
+      "sw": "Anayetenda",
+      "en": "Who does it"
+     },
+     "about": {
+      "ru": "Как по глаголу видно, кто действует.",
+      "sw": "Kitenzi kinaonyeshaje anayetenda?",
+      "en": "How the verb shows who is acting."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group1_kwenda"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.object",
+     "title": {
+      "ru": "Кого, что",
+      "sw": "Anayetendewa",
+      "en": "Whom or what"
+     },
+     "about": {
+      "ru": "Показывает ли глагол, на кого направлено действие.",
+      "sw": "Je, kitenzi kinaonyesha anayetendewa?",
+      "en": "Whether the verb shows who or what receives the action."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group1_kuona"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.two_objects",
+     "title": {
+      "ru": "Два дополнения",
+      "sw": "Watendewa wawili",
+      "en": "Two objects"
+     },
+     "about": {
+      "ru": "«Даю Анне книгу»: как глагол обходится с двумя участниками.",
+      "sw": "«Nampa Anna kitabu»: kitenzi kinashughulikaje na wawili?",
+      "en": "“I give Anna a book”: how the verb handles both."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group4_r7",
+       "applicative"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.no_subject",
+     "title": {
+      "ru": "Глагол без деятеля",
+      "sw": "Kitenzi kisicho na mtendaji",
+      "en": "Verbs without a doer"
+     },
+     "about": {
+      "ru": "«Идёт дождь», «смеркается».",
+      "sw": "«Mvua inanyesha», «kunakucha».",
+      "en": "“It is raining”, “it is getting dark”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.verbal_number",
+     "title": {
+      "ru": "Много участников или много раз",
+      "sw": "Wengi au mara nyingi",
+      "en": "Many participants or many times"
+     },
+     "about": {
+      "ru": "Бывает ли другой глагол или форма, когда действуют многие или многое.",
+      "sw": "Je, kuna kitenzi au umbo tofauti wengi wanapohusika?",
+      "en": "Whether a different verb or form is used when many are involved."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "tense",
+   "title": {
+    "ru": "Время",
+    "sw": "Wakati",
+    "en": "Tense"
+   },
+   "cards": [
+    {
+     "code": "verb.has_tense",
+     "title": {
+      "ru": "Есть ли в языке времена",
+      "sw": "Je, lugha ina nyakati?",
+      "en": "Does the language have tenses?"
+     },
+     "about": {
+      "ru": "Показывает ли сам глагол, когда это было, или это делают другие слова.",
+      "sw": "Je, kitenzi chenyewe kinaonyesha wakati, au maneno mengine?",
+      "en": "Whether the verb itself shows time or other words do."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.present",
+     "title": {
+      "ru": "Настоящее",
+      "sw": "Wakati uliopo",
+      "en": "Present"
+     },
+     "about": {
+      "ru": "Что происходит сейчас или вообще.",
+      "sw": "Yanayotokea sasa au kwa kawaida.",
+      "en": "What happens now or in general."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group4_r1",
+       "group4_r2"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.past",
+     "title": {
+      "ru": "Прошедшее",
+      "sw": "Wakati uliopita",
+      "en": "Past"
+     },
+     "about": {
+      "ru": "Что уже было.",
+      "sw": "Yaliyotokea.",
+      "en": "What happened before."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group4_r3",
+       "group4_r4"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.future",
+     "title": {
+      "ru": "Будущее",
+      "sw": "Wakati ujao",
+      "en": "Future"
+     },
+     "about": {
+      "ru": "Что будет.",
+      "sw": "Yatakayotokea.",
+      "en": "What will happen."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group4_r5",
+       "group4_r6"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.past_distance",
+     "title": {
+      "ru": "Давность прошлого",
+      "sw": "Umbali wa wakati uliopita",
+      "en": "Degrees of past"
+     },
+     "about": {
+      "ru": "Меняется ли форма: сегодня, вчера, давным-давно.",
+      "sw": "Je, umbo hubadilika: leo, jana, zamani?",
+      "en": "Whether the form differs: today, yesterday, long ago."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "temporal_distance"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.future_distance",
+     "title": {
+      "ru": "Дальность будущего",
+      "sw": "Umbali wa wakati ujao",
+      "en": "Degrees of future"
+     },
+     "about": {
+      "ru": "Меняется ли форма: скоро, завтра, когда-нибудь.",
+      "sw": "Je, umbo hubadilika: punde, kesho, siku moja?",
+      "en": "Whether the form differs: soon, tomorrow, some day."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "aspect",
+   "title": {
+    "ru": "Как идёт действие",
+    "sw": "Jinsi tendo linavyoendelea",
+    "en": "How the action unfolds"
+   },
+   "cards": [
+    {
+     "code": "verb.habitual",
+     "title": {
+      "ru": "Обычно, повторяется",
+      "sw": "Kwa kawaida",
+      "en": "Habitual"
+     },
+     "about": {
+      "ru": "«Каждый день хожу».",
+      "sw": "«Kila siku naenda».",
+      "en": "“I go every day”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group1_kwenda"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.progressive",
+     "title": {
+      "ru": "Идёт прямо сейчас",
+      "sw": "Linaendelea sasa",
+      "en": "Going on right now"
+     },
+     "about": {
+      "ru": "«Сейчас иду».",
+      "sw": "«Sasa hivi ninaenda».",
+      "en": "“I am going now”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group1_kwenda"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.perfect",
+     "title": {
+      "ru": "Уже и ещё не",
+      "sw": "Tayari na bado",
+      "en": "Already and not yet"
+     },
+     "about": {
+      "ru": "«Уже пришёл», «ещё не пришёл».",
+      "sw": "«Tayari amefika», «bado hajafika».",
+      "en": "“Has arrived”, “has not arrived yet”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group1_kwenda"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.recent",
+     "title": {
+      "ru": "Только что",
+      "sw": "Sasa hivi tu",
+      "en": "Just now"
+     },
+     "about": {
+      "ru": "Действие, которое совершилось только что.",
+      "sw": "Tendo lililotokea muda mfupi uliopita.",
+      "en": "Something that happened a moment ago."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.before_past",
+     "title": {
+      "ru": "Сделал до другого события",
+      "sw": "Kabla ya jingine",
+      "en": "Before another event"
+     },
+     "about": {
+      "ru": "«Когда ты пришёл, я уже поел».",
+      "sw": "«Ulipofika nilikuwa nimeshakula».",
+      "en": "“When you came, I had already eaten”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.persistive",
+     "title": {
+      "ru": "Всё ещё",
+      "sw": "Bado linaendelea",
+      "en": "Still"
+     },
+     "about": {
+      "ru": "«Он ещё спит».",
+      "sw": "«Bado amelala».",
+      "en": "“He is still sleeping”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.perfective",
+     "title": {
+      "ru": "Процесс или результат",
+      "sw": "Mchakato au matokeo",
+      "en": "Process or result"
+     },
+     "about": {
+      "ru": "Различаются ли «делал» и «сделал».",
+      "sw": "Je, «nilikuwa nafanya» na «nimekamilisha» hutofautiana?",
+      "en": "Whether “was doing” and “got done” differ."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.phase",
+     "title": {
+      "ru": "Начать и закончить",
+      "sw": "Kuanza na kumaliza",
+      "en": "Starting and finishing"
+     },
+     "about": {
+      "ru": "Как сказать, что действие начинается или заканчивается.",
+      "sw": "Jinsi ya kusema tendo linaanza au linaisha.",
+      "en": "How to say an action begins or ends."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group4_r14"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.intensive",
+     "title": {
+      "ru": "Усиление и повторность",
+      "sw": "Kwa nguvu au mara kwa mara",
+      "en": "Intensity and repetition"
+     },
+     "about": {
+      "ru": "«Бить сильно, много раз».",
+      "sw": "«Kupiga sana, mara nyingi».",
+      "en": "“To beat hard, again and again”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "mood",
+   "title": {
+    "ru": "Приказ, просьба, намерение, условие",
+    "sw": "Amri, ombi, nia, sharti",
+    "en": "Commands, requests, intentions, conditions"
+   },
+   "cards": [
+    {
+     "code": "verb.imperative",
+     "title": {
+      "ru": "Приказ",
+      "sw": "Amri",
+      "en": "Command"
+     },
+     "about": {
+      "ru": "«Открой!», «идите!»",
+      "sw": "«Fungua!», «nendeni!»",
+      "en": "“Open!”, “go!”"
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group4_r13"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.prohibitive",
+     "title": {
+      "ru": "Запрет",
+      "sw": "Katazo",
+      "en": "Prohibition"
+     },
+     "about": {
+      "ru": "«Не ходи!»",
+      "sw": "«Usiende!»",
+      "en": "“Don’t go!”"
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group4_r13"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.hortative",
+     "title": {
+      "ru": "«Давай»",
+      "sw": "Mwaliko: «twende»",
+      "en": "“Let’s”"
+     },
+     "about": {
+      "ru": "Приглашение сделать вместе.",
+      "sw": "Kualika kufanya pamoja.",
+      "en": "Inviting others to do it together."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "invitation"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.subjunctive",
+     "title": {
+      "ru": "«Пусть», «чтобы», пожелание",
+      "sw": "Dhamira tegemezi na matakwa",
+      "en": "Let, so that, wishes"
+     },
+     "about": {
+      "ru": "«Пусть идёт», «чтобы ты был здоров».",
+      "sw": "«Acha aende», «uwe na afya».",
+      "en": "“Let him go”, “may you be well”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group4_r13"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.conditional",
+     "title": {
+      "ru": "«Если»",
+      "sw": "Sharti: «kama»",
+      "en": "“If”"
+     },
+     "about": {
+      "ru": "Условие: возможное и несбыточное.",
+      "sw": "Sharti linalowezekana na lisilowezekana.",
+      "en": "Conditions, real and unreal."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.polite_request",
+     "title": {
+      "ru": "Вежливая просьба",
+      "sw": "Ombi la heshima",
+      "en": "Polite request"
+     },
+     "about": {
+      "ru": "Как просить уважительно.",
+      "sw": "Jinsi ya kuomba kwa heshima.",
+      "en": "How to ask respectfully."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group4_r14"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.politeness",
+     "title": {
+      "ru": "Вежливая форма вообще",
+      "sw": "Umbo la heshima",
+      "en": "Respectful verb forms"
+     },
+     "about": {
+      "ru": "Меняется ли глагол, когда говорят со старшим или о нём.",
+      "sw": "Je, kitenzi hubadilika unapoongea na mkubwa au kumhusu?",
+      "en": "Whether the verb changes when speaking to or about an elder."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.intention",
+     "title": {
+      "ru": "«Собираюсь»",
+      "sw": "Nia: «nakusudia»",
+      "en": "Intention"
+     },
+     "about": {
+      "ru": "Намерение что-то сделать.",
+      "sw": "Kukusudia kufanya jambo.",
+      "en": "Meaning to do something."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.warning",
+     "title": {
+      "ru": "Предостережение",
+      "sw": "Tahadhari",
+      "en": "Warning"
+     },
+     "about": {
+      "ru": "«Смотри не упади».",
+      "sw": "«Angalia usianguke».",
+      "en": "“Careful, don’t fall”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "modality",
+   "title": {
+    "ru": "Могу, хочу, должен, откуда знаю",
+    "sw": "Uwezo, hamu, wajibu, chanzo cha habari",
+    "en": "Can, want, must, how I know"
+   },
+   "cards": [
+    {
+     "code": "verb.can",
+     "title": {
+      "ru": "Могу",
+      "sw": "Kuweza",
+      "en": "Can"
+     },
+     "about": {
+      "ru": "Умение, возможность, разрешение.",
+      "sw": "Uwezo, uwezekano na ruhusa.",
+      "en": "Ability, possibility and permission."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group3_modal"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.want",
+     "title": {
+      "ru": "Хочу",
+      "sw": "Kutaka",
+      "en": "Want"
+     },
+     "about": {
+      "ru": "Желание.",
+      "sw": "Hamu.",
+      "en": "Wishing to do something."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group3_modal"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.must",
+     "title": {
+      "ru": "Должен",
+      "sw": "Lazima",
+      "en": "Must"
+     },
+     "about": {
+      "ru": "Обязанность и необходимость.",
+      "sw": "Wajibu na ulazima.",
+      "en": "Duty and necessity."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group3_modal"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.probability",
+     "title": {
+      "ru": "Наверное",
+      "sw": "Huenda",
+      "en": "Probably"
+     },
+     "about": {
+      "ru": "Насколько говорящий уверен.",
+      "sw": "Msemaji ana uhakika kiasi gani.",
+      "en": "How sure the speaker is."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.evidential",
+     "title": {
+      "ru": "Видел сам или говорят",
+      "sw": "Nimeona au nimesikia",
+      "en": "Seen or heard"
+     },
+     "about": {
+      "ru": "Показывает ли глагол, откуда говорящий это знает.",
+      "sw": "Je, kitenzi kinaonyesha msemaji amejuaje?",
+      "en": "Whether the verb shows how the speaker knows."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "negation",
+   "title": {
+    "ru": "Отрицание",
+    "sw": "Ukanushi",
+    "en": "Negation"
+   },
+   "cards": [
+    {
+     "code": "verb.negation",
+     "title": {
+      "ru": "Отрицание по временам",
+      "sw": "Ukanushi katika nyakati",
+      "en": "Negation across tenses"
+     },
+     "about": {
+      "ru": "Как сказать «не» в каждом времени.",
+      "sw": "Jinsi ya kukanusha katika kila wakati.",
+      "en": "How to say “not” in each tense."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group1_kwenda"
+      ],
+      "phrases": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "voice",
+   "title": {
+    "ru": "Кто участвует: залоги",
+    "sw": "Kauli za kitenzi",
+    "en": "Voices"
+   },
+   "cards": [
+    {
+     "code": "verb.reflexive",
+     "title": {
+      "ru": "Себя",
+      "sw": "Kujitendea",
+      "en": "Reflexive"
+     },
+     "about": {
+      "ru": "«Моюсь», «одеваюсь».",
+      "sw": "«Najiosha», «ninajivika».",
+      "en": "“I wash myself”, “I dress myself”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group1_kuoga"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.reciprocal",
+     "title": {
+      "ru": "Друг друга",
+      "sw": "Kauli ya kutendana",
+      "en": "Reciprocal"
+     },
+     "about": {
+      "ru": "«Мы видим друг друга».",
+      "sw": "«Tunaonana».",
+      "en": "“We see each other”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.passive",
+     "title": {
+      "ru": "Пассив",
+      "sw": "Kauli ya kutendwa",
+      "en": "Passive"
+     },
+     "about": {
+      "ru": "«Меня позвали»: важно, что сделали, а не кто.",
+      "sw": "«Niliitwa»: muhimu ni tendo, si mtendaji.",
+      "en": "“I was called”: what was done matters, not who did it."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group4_r10"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.causative",
+     "title": {
+      "ru": "Заставить",
+      "sw": "Kauli ya kutendesha",
+      "en": "Causative"
+     },
+     "about": {
+      "ru": "«Заставил Анну пойти».",
+      "sw": "«Alimfanya Anna aende».",
+      "en": "“He made Anna go”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "causative"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.applicative",
+     "title": {
+      "ru": "Сделать для кого-то",
+      "sw": "Kauli ya kutendea",
+      "en": "Doing for someone"
+     },
+     "about": {
+      "ru": "«Приготовил для Анны».",
+      "sw": "«Alimpikia Anna».",
+      "en": "“He cooked for Anna”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "applicative"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.stative",
+     "title": {
+      "ru": "Получается, ломается",
+      "sw": "Kauli ya kutendeka",
+      "en": "Stative"
+     },
+     "about": {
+      "ru": "«Сломалось», «дорога проходима».",
+      "sw": "«Kimevunjika», «njia inapitika».",
+      "en": "“It is broken”, “the road is passable”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.positional",
+     "title": {
+      "ru": "Положение: сесть и сидеть",
+      "sw": "Mkao: kuketi na kukaa chini",
+      "en": "Positions"
+     },
+     "about": {
+      "ru": "Различаются ли «сесть» и «сидеть», «повесить» и «висеть».",
+      "sw": "Je, «kuketi» na «kuwa umeketi», «kutundika» na «kuning'inia» hutofautiana?",
+      "en": "Whether “sit down” and “be sitting”, “hang up” and “be hanging” differ."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "derivation",
+   "title": {
+    "ru": "Новые глаголы",
+    "sw": "Vitenzi vipya",
+    "en": "New verbs"
+   },
+   "cards": [
+    {
+     "code": "verb.reversive",
+     "title": {
+      "ru": "Обратное действие",
+      "sw": "Tendo la kinyume",
+      "en": "Reversing an action"
+     },
+     "about": {
+      "ru": "«Открыть и закрыть», «завязать и развязать».",
+      "sw": "«Kufunga na kufungua».",
+      "en": "“Tie and untie”, “close and open”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.denominal",
+     "title": {
+      "ru": "Глагол из другого слова",
+      "sw": "Kitenzi kutoka neno jingine",
+      "en": "Verbs from other words"
+     },
+     "about": {
+      "ru": "«Большой» и «стать большим».",
+      "sw": "«-kubwa» na «kukua».",
+      "en": "“Big” and “to become big”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.reduplication",
+     "title": {
+      "ru": "Удвоение",
+      "sw": "Kurudia kitenzi",
+      "en": "Reduplication"
+     },
+     "about": {
+      "ru": "Что меняется, если глагол повторить: «ходить туда-сюда».",
+      "sw": "Kitenzi kikirudiwa maana hubadilikaje: «kutembeatembea».",
+      "en": "What repeating a verb does: “walk about”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.loanwords",
+     "title": {
+      "ru": "Заимствованные глаголы",
+      "sw": "Vitenzi vya kukopa",
+      "en": "Borrowed verbs"
+     },
+     "about": {
+      "ru": "Как чужой глагол входит в язык.",
+      "sw": "Kitenzi cha kigeni kinaingiaje katika lugha?",
+      "en": "How a foreign verb enters the language."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "direction",
+   "title": {
+    "ru": "Направление",
+    "sw": "Mwelekeo",
+    "en": "Direction"
+   },
+   "cards": [
+    {
+     "code": "verb.direction",
+     "title": {
+      "ru": "Сюда или туда",
+      "sw": "Kuja au kwenda",
+      "en": "Towards or away"
+     },
+     "about": {
+      "ru": "Направление действия, в том числе «пойти и сделать».",
+      "sw": "Mwelekeo wa tendo, pamoja na «kwenda kufanya».",
+      "en": "Direction of the action, including “go and do”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "directional"
+      ],
+      "phrases": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "chaining",
+   "title": {
+    "ru": "Глагол с глаголом",
+    "sw": "Kitenzi na kitenzi",
+    "en": "Verb with verb"
+   },
+   "cards": [
+    {
+     "code": "verb.serial",
+     "title": {
+      "ru": "Два глагола подряд",
+      "sw": "Vitenzi viwili mfululizo",
+      "en": "Two verbs in a row"
+     },
+     "about": {
+      "ru": "«Иду покупать».",
+      "sw": "«Naenda kununua».",
+      "en": "“I am going to buy”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group3_modal"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.narrative",
+     "title": {
+      "ru": "Рассказ по порядку",
+      "sw": "Masimulizi: «akaenda, akanunua»",
+      "en": "Telling events in order"
+     },
+     "about": {
+      "ru": "«Пошёл и купил»: особая форма для следующего события.",
+      "sw": "Umbo la tendo linalofuata jingine.",
+      "en": "A special form for the next event."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.when_while",
+     "title": {
+      "ru": "«Пока», «когда»",
+      "sw": "«Wakati», «-po-», «-ki-»",
+      "en": "While and when"
+     },
+     "about": {
+      "ru": "Два действия, связанные по времени.",
+      "sw": "Matendo mawili yanayohusiana kwa wakati.",
+      "en": "Two actions linked in time."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [
+       "group4_r5"
+      ],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.relative",
+     "title": {
+      "ru": "«Тот, который»",
+      "sw": "«Anaye-», «ambaye»",
+      "en": "The one who"
+     },
+     "about": {
+      "ru": "«Человек, который бежит».",
+      "sw": "«Mtu anayekimbia».",
+      "en": "“The person who is running”."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    },
+    {
+     "code": "verb.switch_reference",
+     "title": {
+      "ru": "Тот же деятель или другой",
+      "sw": "Mtendaji yuleyule au mwingine",
+      "en": "Same or different doer"
+     },
+     "about": {
+      "ru": "Показывает ли глагол, что во второй части действует другой.",
+      "sw": "Je, kitenzi kinaonyesha kama mtendaji amebadilika?",
+      "en": "Whether the verb shows that the doer has changed."
+     },
+     "source": {
+      "subtopics": [],
+      "features": [],
+      "question": null,
+      "phrase_blocks": [],
+      "phrases": []
+     }
+    }
+   ]
+  }
+ ]
+}
