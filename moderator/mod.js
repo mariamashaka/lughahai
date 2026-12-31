@@ -245,7 +245,7 @@ async function cultureRows(languageId, S) {
 
 // Grammar questions: one row per topic that has a file in data/moderator-questions/
 // Two groups: grammar questions that prepare the reference, and setup of the dictionary's grammar fields.
-export const QUESTION_TOPICS = ['pronouns', 'sounds']
+export const QUESTION_TOPICS = ['pronouns', 'verb-tenses', 'sounds']
 export const FIELD_SETUP_TOPICS = ['nouns', 'pronoun-features']
 export const ALL_QUESTION_TOPICS = [...QUESTION_TOPICS, ...FIELD_SETUP_TOPICS]
 

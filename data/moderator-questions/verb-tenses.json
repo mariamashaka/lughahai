@@ -1,0 +1,4687 @@
+{
+ "topic": "verb-tenses",
+ "section": "verb-tenses",
+ "name": {
+  "sw": "Vitenzi (kwenda, kula, kusoma…)",
+  "en": "Verbs (go, eat, read…)",
+  "ru": "Глаголы (идти, есть, читать…)"
+ },
+ "intro": {
+  "sw": "Ili kuelewa vizuri sarufi ya lugha yako, hapa chini kuna maswali kuhusu vitenzi, yaani maneno ya vitendo na hali.",
+  "en": "To better understand the grammar of your language, below are questions about verbs: words for actions and states.",
+  "ru": "Чтобы лучше понять грамматику твоего языка, ниже вопросы о глаголах, то есть о словах действий и состояний."
+ },
+ "questions": [
+  {
+   "id": "structure",
+   "old": null,
+   "feeds": [
+    "verb.structure",
+    "verb.stacking",
+    "verb.incorporation"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Sehemu za kitenzi: neno limejengwaje?",
+    "en": "Parts of the verb: how is the word built?",
+    "ru": "Части глагола: как устроено слово?"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: mofolojia ya kitenzi (verb morphology).",
+    "en": "Linguists call this: verb morphology.",
+    "ru": "На языке лингвистов: строение глагола (морфология)."
+   },
+   "intro": {
+    "sw": "Kwa Kiswahili neno moja «ni-na-soma» lina vipande: ni (mimi), na (sasa), soma (kitendo).",
+    "en": "In Swahili one word, “ni-na-soma”, has pieces: ni (I), na (now), soma (the action).",
+    "ru": "В суахили одно слово «ni-na-soma» состоит из кусочков: ni (я), na (сейчас), soma (само действие)."
+   },
+   "phrases": [],
+   "ask": {
+    "sw": "Gawanya kitenzi katika lugha yako vipande kama hivi.",
+    "en": "Split a verb of your language into pieces like this.",
+    "ru": "Раздели глагол своего языка на такие кусочки."
+   },
+   "options": [
+    {
+     "sw": "Kitenzi kina vipande kadhaa",
+     "en": "The verb has several pieces",
+     "ru": "Глагол состоит из нескольких кусочков",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Ninasoma»: vipande kwa mistari (-) na maana ya kila kipande",
+        "en": "“I am reading”: pieces separated by (-) and the meaning of each",
+        "ru": "«Я читаю»: кусочки через дефис и значение каждого"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Tulikupikia» (sisi, zamani, wewe, kwa ajili ya): vipande na maana",
+        "en": "“We cooked for you”: pieces and meanings",
+        "ru": "«Мы приготовили тебе»: кусочки и значения"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "Je, jina la kitu (mfano «maji») linaweza kuwa ndani ya kitenzi? Mfano au «hakuna»",
+        "en": "Can the name of a thing (e.g. “water”) be inside the verb? Example or “none”",
+        "ru": "Может ли название предмета («вода») быть внутри глагола? Пример или «нет»"
+       }
+      }
+     ],
+     "id": "o1"
+    },
+    {
+     "sw": "Kitenzi hakibadiliki; maana huongezwa kwa maneno tofauti",
+     "en": "The verb does not change; separate words add the meaning",
+     "ru": "Глагол не меняется, смысл добавляют отдельные слова",
+     "detail": {
+      "sw": "Andika jinsi unavyosema badala yake: sentensi moja yenye tafsiri.",
+      "en": "Write how you say it instead: one sentence with a translation.",
+      "ru": "Напиши, как говорят вместо этого: одна фраза с переводом."
+     },
+     "id": "o2"
+    }
+   ],
+   "examples": [
+    {
+     "language": {
+      "sw": "Kiswahili",
+      "en": "Swahili",
+      "ru": "суахили"
+     },
+     "note": {
+      "sw": "Kila kipande kina maana yake.",
+      "en": "Each piece has its own meaning.",
+      "ru": "У каждого кусочка своё значение."
+     },
+     "items": [
+      {
+       "situation": {
+        "sw": "Sasa hivi",
+        "en": "Right now",
+        "ru": "Прямо сейчас"
+       },
+       "words": [
+        {
+         "w": "ni",
+         "g": {
+          "sw": "mimi",
+          "en": "I",
+          "ru": "я"
+         },
+         "mark": false
+        },
+        {
+         "w": "na",
+         "g": {
+          "sw": "sasa",
+          "en": "now",
+          "ru": "сейчас"
+         },
+         "mark": true
+        },
+        {
+         "w": "soma",
+         "g": {
+          "sw": "soma",
+          "en": "read",
+          "ru": "читать"
+         },
+         "mark": false
+        }
+       ],
+       "free": {
+        "sw": "Ninasoma",
+        "en": "I am reading",
+        "ru": "Я читаю"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "infinitive",
+   "old": null,
+   "feeds": [
+    "verb.infinitive"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Jina la kitendo: «kwenda», «kula»",
+    "en": "The dictionary form: “to go”, “to eat”",
+    "ru": "Словарная форма: «идти», «есть»"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: kitenzi-jina (infinitive).",
+    "en": "Linguists call this: the infinitive.",
+    "ru": "На языке лингвистов: инфинитив."
+   },
+   "intro": {
+    "sw": "Kwa Kiswahili tunataja kitendo kwa ku-: kwenda, kula, kusoma.",
+    "en": "Swahili names an action with ku-: kwenda, kula, kusoma.",
+    "ru": "В суахили действие называют с ku-: kwenda, kula, kusoma."
+   },
+   "phrases": [],
+   "ask": {
+    "sw": "Katika lugha yako kuna umbo la kutaja kitendo tu, bila mtu wala wakati?",
+    "en": "Does your language have a form that just names the action, with no person or time?",
+    "ru": "Есть ли в твоём языке форма, которая просто называет действие, без лица и времени?"
+   },
+   "options": [
+    {
+     "sw": "Ndiyo",
+     "en": "Yes",
+     "ru": "Да",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«kwenda, kula, kusoma»",
+        "en": "“to go, to eat, to read”",
+        "ru": "«идти, есть, читать»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Napenda kusoma»",
+        "en": "“I like reading”",
+        "ru": "«Я люблю читать»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "Kipande gani kinaonyesha umbo hili?",
+        "en": "Which piece marks this form?",
+        "ru": "Какой кусочек показывает эту форму?"
+       }
+      }
+     ],
+     "id": "o1"
+    },
+    {
+     "sw": "Hapana",
+     "en": "No",
+     "ru": "Нет",
+     "detail": {
+      "sw": "Andika jinsi unavyosema badala yake: sentensi moja yenye tafsiri.",
+      "en": "Write how you say it instead: one sentence with a translation.",
+      "ru": "Напиши, как говорят вместо этого: одна фраза с переводом."
+     },
+     "id": "o2"
+    }
+   ]
+  },
+  {
+   "id": "classes",
+   "old": "mq1",
+   "feeds": [
+    "verb.conjugation_classes",
+    "verb.irregular"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Vitenzi vyote vinabadilika sawa?",
+    "en": "Do all verbs change the same way?",
+    "ru": "Все ли глаголы меняются одинаково?"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: makundi ya unyambulishaji na vitenzi visivyo vya kawaida.",
+    "en": "Linguists call this: conjugation classes and irregular verbs.",
+    "ru": "На языке лингвистов: группы спряжения и неправильные глаголы."
+   },
+   "intro": {
+    "sw": "Kihispania kina makundi matatu (hablar, comer, vivir). Kiswahili kina mfumo mmoja, lakini vitenzi vichache kama «kula», «kuja» vina tabia yake.",
+    "en": "Spanish has three groups (hablar, comer, vivir). Swahili has one pattern, but a few verbs such as “kula” and “kuja” behave their own way.",
+    "ru": "В испанском три группы (hablar, comer, vivir). В суахили одна система, но несколько глаголов («kula», «kuja») ведут себя по-своему."
+   },
+   "phrases": [],
+   "ask": {
+    "sw": "Ni vipi katika lugha yako?",
+    "en": "How is it in your language?",
+    "ru": "Как в твоём языке?"
+   },
+   "options": [
+    {
+     "sw": "Vyote vinabadilika sawa",
+     "en": "All change the same way",
+     "ru": "Все меняются одинаково",
+     "detail": {
+      "sw": "Andika «nilikula», «nilikuja», «nilisoma» katika lugha yako kuthibitisha.",
+      "en": "Write “I ate”, “I came”, “I read” in your language to check.",
+      "ru": "Для проверки напиши «я поел», «я пришёл», «я читал» на своём языке."
+     },
+     "id": "o1"
+    },
+    {
+     "sw": "Kuna vitenzi vichache tofauti",
+     "en": "A few verbs differ",
+     "ru": "Несколько глаголов отличаются",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "Kitenzi cha kwanza tofauti: sasa, jana, kesho",
+        "en": "First odd verb: now, yesterday, tomorrow",
+        "ru": "Первый особый глагол: сейчас, вчера, завтра"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "Kitenzi cha pili tofauti: sasa, jana, kesho",
+        "en": "Second odd verb: now, yesterday, tomorrow",
+        "ru": "Второй особый глагол: сейчас, вчера, завтра"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "Vitenzi vingine tofauti unavyokumbuka",
+        "en": "Other odd verbs you remember",
+        "ru": "Другие особые глаголы, которые помнишь"
+       }
+      }
+     ],
+     "id": "o2"
+    },
+    {
+     "sw": "Kuna makundi ya vitenzi",
+     "en": "There are groups of verbs",
+     "ru": "Есть группы глаголов",
+     "detail": {
+      "sw": "Makundi mangapi? Unajuaje kitenzi ni cha kundi gani? Toa kitenzi kimoja cha kila kundi.",
+      "en": "How many groups? How do you tell which group a verb is in? Give one verb of each.",
+      "ru": "Сколько групп? Как узнать, в какой группе глагол? Дай по глаголу из каждой."
+     },
+     "id": "o3"
+    }
+   ]
+  },
+  {
+   "id": "subject",
+   "old": null,
+   "feeds": [
+    "verb.subject"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Kitenzi kinaonyesha nani anafanya?",
+    "en": "Does the verb show who is acting?",
+    "ru": "Показывает ли глагол, кто действует?"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: upatanisho na kiima (subject agreement).",
+    "en": "Linguists call this: subject agreement.",
+    "ru": "На языке лингвистов: согласование с подлежащим."
+   },
+   "intro": {
+    "sw": "Angalia sentensi za wasemaji. Kwa Kiswahili mwanzo wa kitenzi unabadilika: ni-, u-, a-, tu-, m-, wa-.",
+    "en": "Look at the speakers’ sentences. In Swahili the start of the verb changes: ni-, u-, a-, tu-, m-, wa-.",
+    "ru": "Посмотри фразы спикеров. В суахили меняется начало глагола: ni-, u-, a-, tu-, m-, wa-."
+   },
+   "phrases": [
+    {
+     "t": "verb-tenses",
+     "ids": [
+      "g1v1_ps_1sg",
+      "g1v1_ps_2sg",
+      "g1v1_ps_3sgm",
+      "g1v1_ps_1pl",
+      "g1v1_ps_2pl",
+      "g1v1_ps_3pl"
+     ]
+    }
+   ],
+   "ask": {
+    "sw": "Katika lugha yako, umbo la kitenzi linabadilika kulingana na mtu?",
+    "en": "In your language, does the verb change with the person?",
+    "ru": "Меняется ли в твоём языке глагол в зависимости от лица?"
+   },
+   "options": [
+    {
+     "sw": "Ndiyo",
+     "en": "Yes",
+     "ru": "Да",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "Kipande cha: mimi, wewe, yeye",
+        "en": "The piece for: I, you, he/she",
+        "ru": "Кусочек для: я, ты, он/она"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "Kipande cha: sisi, ninyi, wao",
+        "en": "The piece for: we, you (plural), they",
+        "ru": "Кусочек для: мы, вы, они"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Mbuzi anakula»: kipande ni sawa na cha mtu?",
+        "en": "“The goat is eating”: same piece as for a person?",
+        "ru": "«Коза ест»: кусочек тот же, что у человека?"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Gari linakwenda»: kipande ni sawa?",
+        "en": "“The car is going”: same piece?",
+        "ru": "«Машина едет»: кусочек тот же?"
+       }
+      }
+     ],
+     "id": "o1"
+    },
+    {
+     "sw": "Hapana, kitenzi ni sawa kwa wote",
+     "en": "No, the verb is the same for everyone",
+     "ru": "Нет, глагол одинаков для всех",
+     "detail": {
+      "sw": "Andika jinsi unavyosema badala yake: sentensi moja yenye tafsiri.",
+      "en": "Write how you say it instead: one sentence with a translation.",
+      "ru": "Напиши, как говорят вместо этого: одна фраза с переводом."
+     },
+     "id": "o2"
+    },
+    {
+     "sw": "Inategemea kitenzi au hali",
+     "en": "It depends on the verb or the situation",
+     "ru": "Зависит от глагола или ситуации",
+     "detail": {
+      "sw": "Eleza: katika hali gani, na jinsi gani. Toa sentensi mbili zenye tafsiri.",
+      "en": "Explain: in which cases, and how. Give two sentences with translations.",
+      "ru": "Объясни: в каких случаях и как. Дай две фразы с переводом."
+     },
+     "id": "o3"
+    }
+   ]
+  },
+  {
+   "id": "object",
+   "old": null,
+   "feeds": [
+    "verb.object",
+    "verb.two_objects"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Kitenzi kinaonyesha anayefanyiwa?",
+    "en": "Does the verb show who it is done to?",
+    "ru": "Показывает ли глагол, на кого направлено действие?"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: yambwa ndani ya kitenzi (object marking).",
+    "en": "Linguists call this: object marking.",
+    "ru": "На языке лингвистов: показатель дополнения в глаголе."
+   },
+   "intro": {
+    "sw": "Kwa Kiswahili «ni-na-ku-ona» ina «ku» = wewe.",
+    "en": "In Swahili “ni-na-ku-ona” contains “ku” = you.",
+    "ru": "В суахили в слове «ni-na-ku-ona» есть «ku» = тебя."
+   },
+   "phrases": [
+    {
+     "t": "verb-tenses",
+     "ids": [
+      "g1v2_pas_1sg",
+      "r7_v27_1sg"
+     ]
+    }
+   ],
+   "ask": {
+    "sw": "Katika lugha yako «ninakuona» ni neno moja au kadhaa?",
+    "en": "In your language, is “I see you” one word or several?",
+    "ru": "В твоём языке «я тебя вижу» это одно слово или несколько?"
+   },
+   "options": [
+    {
+     "sw": "Anayefanyiwa yumo ndani ya kitenzi",
+     "en": "The one affected is inside the verb",
+     "ru": "Тот, на кого направлено, внутри глагола",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Ananiona. Anakuona. Anamwona.»",
+        "en": "“He sees me. He sees you. He sees her.”",
+        "ru": "«Он видит меня. Он видит тебя. Он видит её.»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Anatuona. Anawaona.»",
+        "en": "“He sees us. He sees them.”",
+        "ru": "«Он видит нас. Он видит их.»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Ninaona nyumba. Ninamwona Anna.»",
+        "en": "“I see a house. I see Anna.”",
+        "ru": "«Я вижу дом. Я вижу Анну.»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Ninampa Anna kitabu.»",
+        "en": "“I give Anna a book.”",
+        "ru": "«Я даю Анне книгу.»"
+       }
+      }
+     ],
+     "id": "o1"
+    },
+    {
+     "sw": "Ni neno tofauti nje ya kitenzi",
+     "en": "It is a separate word outside the verb",
+     "ru": "Это отдельное слово вне глагола",
+     "detail": {
+      "sw": "Andika jinsi unavyosema badala yake: sentensi moja yenye tafsiri.",
+      "en": "Write how you say it instead: one sentence with a translation.",
+      "ru": "Напиши, как говорят вместо этого: одна фраза с переводом."
+     },
+     "id": "o2"
+    },
+    {
+     "sw": "Inategemea kitenzi au hali",
+     "en": "It depends on the verb or the situation",
+     "ru": "Зависит от глагола или ситуации",
+     "detail": {
+      "sw": "Eleza: katika hali gani, na jinsi gani. Toa sentensi mbili zenye tafsiri.",
+      "en": "Explain: in which cases, and how. Give two sentences with translations.",
+      "ru": "Объясни: в каких случаях и как. Дай две фразы с переводом."
+     },
+     "id": "o3"
+    }
+   ]
+  },
+  {
+   "id": "no_subject",
+   "old": null,
+   "feeds": [
+    "verb.no_subject"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Hakuna anayefanya: «mvua inanyesha»",
+    "en": "Nobody acting: “it is raining”",
+    "ru": "Нет деятеля: «идёт дождь»"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: vitenzi visivyo na mtenda (impersonal verbs).",
+    "en": "Linguists call this: impersonal verbs.",
+    "ru": "На языке лингвистов: безличные глаголы."
+   },
+   "intro": {
+    "sw": "Kwa Kiingereza husema “it rains”, ingawa hakuna mtu anayefanya.",
+    "en": "English says “it rains”, though no one is doing anything.",
+    "ru": "В английском говорят “it rains”, хотя никто ничего не делает."
+   },
+   "phrases": [],
+   "ask": {
+    "sw": "Unasemaje haya katika lugha yako?",
+    "en": "How do you say these?",
+    "ru": "Как это сказать на твоём языке?"
+   },
+   "options": [
+    {
+     "sw": "Andika sentensi",
+     "en": "Write the sentences",
+     "ru": "Напишу фразы",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Mvua inanyesha»",
+        "en": "“It is raining”",
+        "ru": "«Идёт дождь»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Kunakucha»",
+        "en": "“Day is breaking”",
+        "ru": "«Светает»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Kuna baridi»",
+        "en": "“It is cold”",
+        "ru": "«Холодно»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "Katika sentensi hizi, nani au nini anafanya?",
+        "en": "In these sentences, who or what is acting?",
+        "ru": "Кто или что действует в этих фразах?"
+       }
+      }
+     ],
+     "id": "o1"
+    }
+   ]
+  },
+  {
+   "id": "experiencer",
+   "old": null,
+   "feeds": [
+    "verb.experiencer"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "«Kichwa kinaniuma», «inanipendeza»",
+    "en": "“My head hurts”, “I like it”",
+    "ru": "«У меня болит», «мне нравится»"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: vitenzi vya hisia (experiencer verbs).",
+    "en": "Linguists call this: experiencer verbs.",
+    "ru": "На языке лингвистов: глаголы с испытывающим лицом."
+   },
+   "intro": {
+    "sw": "Kwa Kiswahili «inanipendeza»: kitu ndicho mtenda, na mimi ni «ni» ndani ya kitenzi.",
+    "en": "In Swahili “inanipendeza”: the thing is the doer, and I am the “ni” inside the verb.",
+    "ru": "В суахили «inanipendeza»: действует вещь, а «я» стоит внутри глагола как «меня»."
+   },
+   "phrases": [],
+   "ask": {
+    "sw": "Unasemaje katika lugha yako?",
+    "en": "How do you say it in your language?",
+    "ru": "Как это на твоём языке?"
+   },
+   "options": [
+    {
+     "sw": "Andika sentensi",
+     "en": "Write the sentences",
+     "ru": "Напишу фразы",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Kichwa kinaniuma»",
+        "en": "“My head hurts”",
+        "ru": "«У меня болит голова»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Ninapenda chai»",
+        "en": "“I like tea”",
+        "ru": "«Мне нравится чай»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Ninaona baridi»",
+        "en": "“I feel cold”",
+        "ru": "«Мне холодно»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "Ni sentensi zipi ambazo «mimi» sio mtenda?",
+        "en": "In which of them is “I” not the doer?",
+        "ru": "В каких из них «я» не действующее лицо?"
+       }
+      }
+     ],
+     "id": "o1"
+    }
+   ]
+  },
+  {
+   "id": "verbal_number",
+   "old": null,
+   "feeds": [
+    "verb.verbal_number"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Kitenzi kingine kwa wengi au mara nyingi?",
+    "en": "A different verb for many, or many times?",
+    "ru": "Другой глагол, когда многих или много раз?"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: idadi ya kitendo (verbal number).",
+    "en": "Linguists call this: verbal number.",
+    "ru": "На языке лингвистов: глагольное число."
+   },
+   "intro": {
+    "sw": "Katika lugha nyingine «kuua mmoja» na «kuua wengi» ni vitenzi tofauti.",
+    "en": "Some languages use one verb for killing one and another for killing many.",
+    "ru": "В некоторых языках «убить одного» и «убить многих» это разные глаголы."
+   },
+   "phrases": [],
+   "ask": {
+    "sw": "Je, lugha yako ina vitenzi kama hivi?",
+    "en": "Does your language have verbs like that?",
+    "ru": "Есть ли в твоём языке такие глаголы?"
+   },
+   "options": [
+    {
+     "sw": "Hapana",
+     "en": "No",
+     "ru": "Нет",
+     "detail": {
+      "sw": "Andika «anguka» kwa jani moja na kwa majani mengi.",
+      "en": "Write “fall” for one leaf and for many leaves.",
+      "ru": "Напиши «упал» для одного листа и для многих."
+     },
+     "id": "o1"
+    },
+    {
+     "sw": "Ndiyo",
+     "en": "Yes",
+     "ru": "Да",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "Kitenzi kwa mmoja / mara moja",
+        "en": "Verb for one / once",
+        "ru": "Глагол для одного / один раз"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "Kitenzi kwa wengi / mara nyingi",
+        "en": "Verb for many / many times",
+        "ru": "Глагол для многих / много раз"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "Mfano mwingine au «hakuna»",
+        "en": "Another example or “none”",
+        "ru": "Ещё пример или «нет»"
+       }
+      }
+     ],
+     "id": "o2"
+    }
+   ]
+  },
+  {
+   "id": "habitual",
+   "old": null,
+   "feeds": [
+    "verb.present",
+    "verb.habitual",
+    "verb.progressive"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "«Kila siku naenda» na «sasa hivi naenda»",
+    "en": "“I go every day” and “I am going now”",
+    "ru": "«Каждый день хожу» и «сейчас иду»"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: hali ya mazoea na hali ya kuendelea (habitual, progressive).",
+    "en": "Linguists call this: habitual and progressive.",
+    "ru": "На языке лингвистов: обычное и длящееся действие."
+   },
+   "intro": {
+    "sw": "Angalia sentensi za wasemaji. Kiingereza kinatofautisha: “I walk” na “I am walking”.",
+    "en": "Look at the speakers’ sentences. English separates “I walk” from “I am walking”.",
+    "ru": "Посмотри фразы спикеров. Английский различает “I walk” и “I am walking”."
+   },
+   "phrases": [
+    {
+     "t": "verb-tenses",
+     "ids": [
+      "g1v1_ps_1sg",
+      "g1v1_pc_1sg"
+     ]
+    }
+   ],
+   "ask": {
+    "sw": "Katika lugha yako kitenzi ni sawa katika hali hizi mbili?",
+    "en": "Is the verb the same in the two cases?",
+    "ru": "Одинаковый ли глагол в этих двух случаях?"
+   },
+   "options": [
+    {
+     "sw": "Sawa; tofauti inaonyeshwa na maneno ya wakati tu",
+     "en": "The same; only time words show the difference",
+     "ru": "Одинаковый, различают только слова времени",
+     "detail": {
+      "sw": "Andika «naenda kila siku» na «naenda sasa hivi».",
+      "en": "Write “I go every day” and “I am going right now”.",
+      "ru": "Напиши «хожу каждый день» и «иду прямо сейчас»."
+     },
+     "id": "o1"
+    },
+    {
+     "sw": "Tofauti",
+     "en": "Different",
+     "ru": "Разный",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Naenda kila siku»",
+        "en": "“I go every day”",
+        "ru": "«Я хожу каждый день»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Naenda sasa hivi»",
+        "en": "“I am going right now”",
+        "ru": "«Я иду прямо сейчас»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Anapika kila siku. Anapika sasa.»",
+        "en": "“She cooks daily. She is cooking now.”",
+        "ru": "«Она готовит каждый день. Она готовит сейчас.»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "Kipande au neno gani linaleta tofauti?",
+        "en": "Which piece or word makes the difference?",
+        "ru": "Какой кусочек или слово даёт разницу?"
+       }
+      }
+     ],
+     "id": "o2"
+    },
+    {
+     "sw": "Inategemea kitenzi au hali",
+     "en": "It depends on the verb or the situation",
+     "ru": "Зависит от глагола или ситуации",
+     "detail": {
+      "sw": "Eleza: katika hali gani, na jinsi gani. Toa sentensi mbili zenye tafsiri.",
+      "en": "Explain: in which cases, and how. Give two sentences with translations.",
+      "ru": "Объясни: в каких случаях и как. Дай две фразы с переводом."
+     },
+     "id": "o3"
+    }
+   ],
+   "examples": [
+    {
+     "language": {
+      "sw": "Kihispania",
+      "en": "Spanish",
+      "ru": "испанском"
+     },
+     "note": {
+      "sw": "Kitenzi chenyewe kinabadilika.",
+      "en": "The verb itself changes.",
+      "ru": "Меняется сам глагол."
+     },
+     "items": [
+      {
+       "situation": {
+        "sw": "Mazoea",
+        "en": "A habit",
+        "ru": "Привычка"
+       },
+       "words": [
+        {
+         "w": "camino",
+         "g": {
+          "sw": "natembea",
+          "en": "I walk",
+          "ru": "хожу"
+         },
+         "mark": true
+        }
+       ],
+       "free": {
+        "sw": "Huwa natembea",
+        "en": "I walk",
+        "ru": "Я хожу пешком"
+       }
+      },
+      {
+       "situation": {
+        "sw": "Sasa hivi",
+        "en": "Right now",
+        "ru": "Сейчас"
+       },
+       "words": [
+        {
+         "w": "estoy",
+         "g": {
+          "sw": "niko",
+          "en": "I am",
+          "ru": "я"
+         },
+         "mark": true
+        },
+        {
+         "w": "caminando",
+         "g": {
+          "sw": "natembea",
+          "en": "walking",
+          "ru": "иду"
+         },
+         "mark": true
+        }
+       ],
+       "free": {
+        "sw": "Ninatembea sasa",
+        "en": "I am walking",
+        "ru": "Я сейчас иду"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tense_table",
+   "old": "mq2, mq_prelim",
+   "feeds": [
+    "verb.has_tense",
+    "verb.tense_table"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Nyakati zipi zipo? Jaza jedwali",
+    "en": "Which tenses exist? Fill the table",
+    "ru": "Какие времена есть? Заполни таблицу"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: mfumo wa nyakati (tense system).",
+    "en": "Linguists call this: the tense system.",
+    "ru": "На языке лингвистов: система времён."
+   },
+   "intro": {
+    "sw": "Lugha nyingine zina nyakati nyingi, nyingine hazibadilishi kitenzi kabisa (Kichina).",
+    "en": "Some languages have many tenses; some never change the verb (Chinese).",
+    "ru": "В одних языках много времён, в других (китайский) глагол не меняется совсем."
+   },
+   "phrases": [],
+   "ask": {
+    "sw": "Andika «kula» (mimi) katika kila hali. Ikiwa umbo ni sawa na jingine, liandike tena.",
+    "en": "Write “eat” (I) for each case. If a form is the same as another, write it again.",
+    "ru": "Напиши «есть» от «я» для каждого случая. Если форма совпадает с другой, напиши её ещё раз."
+   },
+   "options": [
+    {
+     "sw": "Kitenzi kinabadilika kulingana na wakati",
+     "en": "The verb changes with time",
+     "ru": "Глагол меняется по временам",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Mimi hula kila siku»",
+        "en": "“I eat every day”",
+        "ru": "«Я ем каждый день»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Ninakula sasa»",
+        "en": "“I am eating now”",
+        "ru": "«Я ем сейчас»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nimekwisha kula»",
+        "en": "“I have eaten”",
+        "ru": "«Я уже поел»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nilikula leo asubuhi»",
+        "en": "“I ate this morning”",
+        "ru": "«Я ел сегодня утром»"
+       }
+      },
+      {
+       "id": "s5",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nilikula jana»",
+        "en": "“I ate yesterday”",
+        "ru": "«Я ел вчера»"
+       }
+      },
+      {
+       "id": "s6",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nilikula zamani sana»",
+        "en": "“I ate long ago”",
+        "ru": "«Я ел давным-давно»"
+       }
+      },
+      {
+       "id": "s7",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nilikuwa nimekwisha kula»",
+        "en": "“I had already eaten”",
+        "ru": "«К тому времени я уже поел»"
+       }
+      },
+      {
+       "id": "s8",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nitakula leo jioni»",
+        "en": "“I will eat tonight”",
+        "ru": "«Я поем сегодня вечером»"
+       }
+      },
+      {
+       "id": "s9",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nitakula siku moja»",
+        "en": "“I will eat some day”",
+        "ru": "«Я когда-нибудь поем»"
+       }
+      }
+     ],
+     "id": "o1"
+    },
+    {
+     "sw": "Kitenzi hakibadiliki; maneno ya wakati yanatosha",
+     "en": "The verb does not change; time words are enough",
+     "ru": "Глагол не меняется, хватает слов времени",
+     "detail": {
+      "sw": "Andika «nilikula jana», «ninakula sasa», «nitakula kesho».",
+      "en": "Write “I ate yesterday”, “I am eating now”, “I will eat tomorrow”.",
+      "ru": "Напиши «я ел вчера», «я ем сейчас», «я поем завтра»."
+     },
+     "id": "o2"
+    }
+   ]
+  },
+  {
+   "id": "past_distance",
+   "old": "mq6",
+   "feeds": [
+    "verb.past",
+    "verb.past_distance"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Wakati uliopita: leo, jana, zamani",
+    "en": "The past: today, yesterday, long ago",
+    "ru": "Прошедшее: сегодня, вчера, давно"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: umbali wa wakati uliopita (remoteness).",
+    "en": "Linguists call this: degrees of remoteness.",
+    "ru": "На языке лингвистов: степени удалённости прошлого."
+   },
+   "intro": {
+    "sw": "Kwa Kiswahili kitenzi ni sawa. Katika lugha nyingine za Kiafrika kitenzi kinabadilika kulingana na umbali.",
+    "en": "In Swahili the verb is the same. In some African languages it changes with distance in time.",
+    "ru": "В суахили глагол одинаковый. В некоторых африканских языках он меняется по давности."
+   },
+   "phrases": [
+    {
+     "t": "verb-tenses",
+     "ids": [
+      "i_td1",
+      "i_td2",
+      "i_td3"
+     ]
+    }
+   ],
+   "ask": {
+    "sw": "Angalia majibu. Je, kitenzi chako kinabadilika?",
+    "en": "Look at the answers. Does your verb change?",
+    "ru": "Посмотри ответы. Меняется ли глагол?"
+   },
+   "options": [
+    {
+     "sw": "Hakibadiliki",
+     "en": "It does not change",
+     "ru": "Не меняется",
+     "detail": {
+      "sw": "Andika «nilikuja leo», «nilikuja jana», «nilikuja mwaka jana».",
+      "en": "Write “I came today”, “I came yesterday”, “I came last year”.",
+      "ru": "Напиши «я пришёл сегодня», «вчера», «в прошлом году»."
+     },
+     "id": "o1"
+    },
+    {
+     "sw": "Kinabadilika",
+     "en": "It changes",
+     "ru": "Меняется",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nilikuja leo asubuhi»",
+        "en": "“I came this morning”",
+        "ru": "«Я пришёл сегодня утром»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nilikuja jana»",
+        "en": "“I came yesterday”",
+        "ru": "«Я пришёл вчера»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nilikuja mwaka jana»",
+        "en": "“I came last year”",
+        "ru": "«Я пришёл в прошлом году»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Babu zetu walikuja»",
+        "en": "“Our ancestors came”",
+        "ru": "«Наши предки пришли»"
+       }
+      },
+      {
+       "id": "s5",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "Umbo gani linaanza lini? Eleza mipaka",
+        "en": "Where does one form end and the next begin?",
+        "ru": "Где граница между формами?"
+       }
+      }
+     ],
+     "id": "o2"
+    },
+    {
+     "sw": "Inategemea kitenzi au hali",
+     "en": "It depends on the verb or the situation",
+     "ru": "Зависит от глагола или ситуации",
+     "detail": {
+      "sw": "Eleza: katika hali gani, na jinsi gani. Toa sentensi mbili zenye tafsiri.",
+      "en": "Explain: in which cases, and how. Give two sentences with translations.",
+      "ru": "Объясни: в каких случаях и как. Дай две фразы с переводом."
+     },
+     "id": "o3"
+    }
+   ]
+  },
+  {
+   "id": "future",
+   "old": null,
+   "feeds": [
+    "verb.future",
+    "verb.future_distance"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Wakati ujao: sasa hivi, kesho, siku moja",
+    "en": "The future: soon, tomorrow, some day",
+    "ru": "Будущее: скоро, завтра, когда-нибудь"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: wakati ujao na umbali wake.",
+    "en": "Linguists call this: future tense and its degrees.",
+    "ru": "На языке лингвистов: будущее время и его степени."
+   },
+   "intro": {
+    "sw": "Kwa Kiswahili -ta- inatumika kwa wakati wowote ujao.",
+    "en": "Swahili uses -ta- for any future time.",
+    "ru": "В суахили -ta- годится для любого будущего."
+   },
+   "phrases": [],
+   "ask": {
+    "sw": "Katika lugha yako umbo linabadilika kulingana na ni lini?",
+    "en": "Does the form change with how far ahead it is?",
+    "ru": "Меняется ли форма в зависимости от того, когда это будет?"
+   },
+   "options": [
+    {
+     "sw": "Umbo moja kwa wakati wote ujao",
+     "en": "One form for all future",
+     "ru": "Одна форма для любого будущего",
+     "detail": {
+      "sw": "Andika «nitakuja baadaye» na «nitakuja mwaka ujao».",
+      "en": "Write “I will come later” and “I will come next year”.",
+      "ru": "Напиши «приду позже» и «приду в следующем году»."
+     },
+     "id": "o1"
+    },
+    {
+     "sw": "Maumbo tofauti",
+     "en": "Different forms",
+     "ru": "Разные формы",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nitakuja sasa hivi»",
+        "en": "“I am about to come”",
+        "ru": "«Я сейчас приду»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nitakuja kesho»",
+        "en": "“I will come tomorrow”",
+        "ru": "«Я приду завтра»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nitakuja siku moja»",
+        "en": "“I will come some day”",
+        "ru": "«Я когда-нибудь приду»"
+       }
+      }
+     ],
+     "id": "o2"
+    },
+    {
+     "sw": "Hakuna umbo la wakati ujao; husema kwa njia nyingine",
+     "en": "No future form; it is said another way",
+     "ru": "Формы будущего нет, говорят иначе",
+     "detail": {
+      "sw": "Andika jinsi unavyosema badala yake: sentensi moja yenye tafsiri.",
+      "en": "Write how you say it instead: one sentence with a translation.",
+      "ru": "Напиши, как говорят вместо этого: одна фраза с переводом."
+     },
+     "id": "o3"
+    }
+   ]
+  },
+  {
+   "id": "perfect",
+   "old": null,
+   "feeds": [
+    "verb.perfect",
+    "verb.state"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "«Nimefika», «bado sijafika», «nimechoka»",
+    "en": "“I have arrived”, “not yet”, “I am tired”",
+    "ru": "«Я пришёл», «ещё не пришёл», «я устал»"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: hali timilifu na hali ya matokeo (perfect, stative).",
+    "en": "Linguists call this: the perfect and resultative states.",
+    "ru": "На языке лингвистов: перфект и состояние-результат."
+   },
+   "intro": {
+    "sw": "Kiswahili kinatumia -me- kwa lililokwisha kutokea, na pia kwa hali: nimechoka, nimeshiba.",
+    "en": "Swahili uses -me- for what has happened, and also for states: nimechoka, nimeshiba.",
+    "ru": "Суахили использует -me- для уже случившегося и для состояний: nimechoka, nimeshiba."
+   },
+   "phrases": [
+    {
+     "t": "verb-tenses",
+     "ids": [
+      "g1v1_pp_1sg",
+      "g1v1_pp_neg_1sg",
+      "g1v1_pas_1sg"
+     ]
+    }
+   ],
+   "ask": {
+    "sw": "Unasemaje katika lugha yako?",
+    "en": "How do you say these?",
+    "ru": "Как это на твоём языке?"
+   },
+   "options": [
+    {
+     "sw": "Andika sentensi",
+     "en": "Write the sentences",
+     "ru": "Напишу фразы",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nimefika (tayari)»",
+        "en": "“I have (already) arrived”",
+        "ru": "«Я (уже) пришёл»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nilifika jana»",
+        "en": "“I arrived yesterday”",
+        "ru": "«Я пришёл вчера»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Bado sijafika»",
+        "en": "“I have not arrived yet”",
+        "ru": "«Я ещё не пришёл»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nimechoka. Nimeshiba. Nimefurahi.»",
+        "en": "“I am tired. I am full. I am glad.”",
+        "ru": "«Я устал. Я сыт. Я рад.»"
+       }
+      },
+      {
+       "id": "s5",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "Ni kipande gani kile kile katika sentensi hizi?",
+        "en": "Which piece is shared by these sentences?",
+        "ru": "Какой кусочек общий в этих фразах?"
+       }
+      }
+     ],
+     "id": "o1"
+    }
+   ]
+  },
+  {
+   "id": "recent_before",
+   "old": null,
+   "feeds": [
+    "verb.recent",
+    "verb.before_past"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "«Ndiyo kwanza nifike», «nilikuwa nimekwisha kula»",
+    "en": "“I have just arrived”, “I had already eaten”",
+    "ru": "«Только что пришёл», «к тому времени уже поел»"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: wakati wa karibu sana na uliotangulia (recent past, pluperfect).",
+    "en": "Linguists call this: recent past and pluperfect.",
+    "ru": "На языке лингвистов: только что и предпрошедшее."
+   },
+   "intro": {
+    "sw": "Kifaransa kina namna maalum ya kusema jambo lililotokea sasa hivi; Kiingereza husema “I had eaten” kwa jambo lililotangulia.",
+    "en": "French has a special way to say something just happened; English says “I had eaten” for an earlier past.",
+    "ru": "Во французском есть особый способ сказать «только что», в английском “I had eaten” для более раннего прошлого."
+   },
+   "phrases": [],
+   "ask": {
+    "sw": "Lugha yako inasemaje?",
+    "en": "How does your language say it?",
+    "ru": "Как это на твоём языке?"
+   },
+   "options": [
+    {
+     "sw": "Andika sentensi",
+     "en": "Write the sentences",
+     "ru": "Напишу фразы",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Ndiyo kwanza nimefika»",
+        "en": "“I have just arrived”",
+        "ru": "«Я только что пришёл»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Ulipofika, nilikuwa nimekwisha kula»",
+        "en": "“When you came, I had already eaten”",
+        "ru": "«Когда ты пришёл, я уже поел»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Ulipofika, nilikula»",
+        "en": "“When you came, I ate”",
+        "ru": "«Когда ты пришёл, я поел»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "Je, kuna kipande maalum? Kipi?",
+        "en": "Is there a special piece? Which?",
+        "ru": "Есть особый кусочек? Какой?"
+       }
+      }
+     ],
+     "id": "o1"
+    }
+   ]
+  },
+  {
+   "id": "persistive",
+   "old": null,
+   "feeds": [
+    "verb.persistive"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "«Bado analala»: bado",
+    "en": "“He is still sleeping”",
+    "ru": "«Он всё ещё спит»"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: hali ya kudumu (persistive).",
+    "en": "Linguists call this: the persistive.",
+    "ru": "На языке лингвистов: продолжающееся действие («всё ещё»)."
+   },
+   "intro": {
+    "sw": "Kwa Kiswahili tunaongeza neno «bado». Lugha nyingine zina kipande ndani ya kitenzi.",
+    "en": "Swahili adds the word “bado”. Some languages have a piece inside the verb.",
+    "ru": "Суахили добавляет слово «bado». В некоторых языках есть кусочек внутри глагола."
+   },
+   "phrases": [],
+   "ask": {
+    "sw": "Lugha yako inasemaje?",
+    "en": "How does yours say it?",
+    "ru": "Как это в твоём?"
+   },
+   "options": [
+    {
+     "sw": "Kwa neno tofauti",
+     "en": "With a separate word",
+     "ru": "Отдельным словом",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Analala»",
+        "en": "“He is sleeping”",
+        "ru": "«Он спит»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Bado analala»",
+        "en": "“He is still sleeping”",
+        "ru": "«Он всё ещё спит»"
+       }
+      }
+     ],
+     "id": "o1"
+    },
+    {
+     "sw": "Kwa kipande ndani ya kitenzi au umbo maalum",
+     "en": "With a piece in the verb or a special form",
+     "ru": "Кусочком в глаголе или особой формой",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Analala»",
+        "en": "“He is sleeping”",
+        "ru": "«Он спит»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Bado analala»",
+        "en": "“He is still sleeping”",
+        "ru": "«Он всё ещё спит»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Bado ninafanya kazi»",
+        "en": "“I am still working”",
+        "ru": "«Я всё ещё работаю»"
+       }
+      }
+     ],
+     "id": "o2"
+    }
+   ]
+  },
+  {
+   "id": "perfective",
+   "old": "mq3",
+   "feeds": [
+    "verb.perfective"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Mchakato au matokeo: «kusoma» na «kumaliza kusoma»",
+    "en": "Process or result: “was reading” and “read it through”",
+    "ru": "Процесс или результат: «читал» и «прочитал»"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: mwonekano wa kitenzi (aspect).",
+    "en": "Linguists call this: verbal aspect.",
+    "ru": "На языке лингвистов: вид глагола."
+   },
+   "intro": {
+    "sw": "Kirusi kinatofautisha kwa kitenzi chenyewe kama kazi ilikamilika.",
+    "en": "Russian shows in the verb itself whether the job was completed.",
+    "ru": "В русском сам глагол показывает, доведено ли дело до конца."
+   },
+   "phrases": [],
+   "ask": {
+    "sw": "Je, lugha yako inatofautisha hivi?",
+    "en": "Does your language do this?",
+    "ru": "Различает ли это твой язык?"
+   },
+   "options": [
+    {
+     "sw": "Hapana",
+     "en": "No",
+     "ru": "Нет",
+     "detail": {
+      "sw": "Andika «nilikuwa nasoma barua» na «nilimaliza kusoma barua».",
+      "en": "Write “I was reading the letter” and “I finished reading it”.",
+      "ru": "Напиши «я читал письмо» и «я дочитал письмо»."
+     },
+     "id": "o1"
+    },
+    {
+     "sw": "Ndiyo",
+     "en": "Yes",
+     "ru": "Да",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nilikuwa nasoma barua»",
+        "en": "“I was reading the letter”",
+        "ru": "«Я читал письмо»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nimesoma barua yote»",
+        "en": "“I read the whole letter”",
+        "ru": "«Я прочитал письмо»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Alikuwa anajenga / alijenga nyumba»",
+        "en": "“He was building / he built a house”",
+        "ru": "«Он строил / построил дом»"
+       }
+      }
+     ],
+     "id": "o2"
+    },
+    {
+     "sw": "Inategemea kitenzi au hali",
+     "en": "It depends on the verb or the situation",
+     "ru": "Зависит от глагола или ситуации",
+     "detail": {
+      "sw": "Eleza: katika hali gani, na jinsi gani. Toa sentensi mbili zenye tafsiri.",
+      "en": "Explain: in which cases, and how. Give two sentences with translations.",
+      "ru": "Объясни: в каких случаях и как. Дай две фразы с переводом."
+     },
+     "id": "o3"
+    }
+   ],
+   "examples": [
+    {
+     "language": {
+      "sw": "Kirusi",
+      "en": "Russian",
+      "ru": "русском"
+     },
+     "note": {
+      "sw": "Maumbo mawili ya kitenzi kimoja.",
+      "en": "Two forms of one verb.",
+      "ru": "Две формы одного глагола."
+     },
+     "items": [
+      {
+       "situation": {
+        "sw": "Mchakato",
+        "en": "Process",
+        "ru": "Процесс"
+       },
+       "words": [
+        {
+         "w": "читал (chital)",
+         "g": {
+          "sw": "nilikuwa nasoma",
+          "en": "was reading",
+          "ru": "читал"
+         },
+         "mark": true
+        }
+       ],
+       "free": {
+        "sw": "Nilikuwa nasoma",
+        "en": "I was reading",
+        "ru": "Я читал"
+       }
+      },
+      {
+       "situation": {
+        "sw": "Matokeo",
+        "en": "Result",
+        "ru": "Результат"
+       },
+       "words": [
+        {
+         "w": "прочитал (prochital)",
+         "g": {
+          "sw": "nilisoma yote",
+          "en": "read it through",
+          "ru": "прочитал"
+         },
+         "mark": true
+        }
+       ],
+       "free": {
+        "sw": "Nilisoma yote",
+        "en": "I read it all",
+        "ru": "Я прочитал"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phase",
+   "old": null,
+   "feeds": [
+    "verb.phase"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Kuanza na kumaliza",
+    "en": "Starting and finishing",
+    "ru": "Начать и закончить"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: awamu za kitendo (phase).",
+    "en": "Linguists call this: phase of the action.",
+    "ru": "На языке лингвистов: фазы действия."
+   },
+   "intro": {
+    "sw": "Kwa Kiswahili: «naanza kusoma», «namaliza kusoma», «naacha kusoma».",
+    "en": "Swahili: “naanza kusoma”, “namaliza kusoma”, “naacha kusoma”.",
+    "ru": "В суахили: «naanza kusoma», «namaliza kusoma», «naacha kusoma»."
+   },
+   "phrases": [
+    {
+     "t": "verb-tenses",
+     "ids": [
+      "g1v1_inf_start",
+      "r14_v47_inf_want",
+      "r14_v48_inf_want"
+     ]
+    }
+   ],
+   "ask": {
+    "sw": "Lugha yako inasemaje?",
+    "en": "How does yours say it?",
+    "ru": "Как это в твоём?"
+   },
+   "options": [
+    {
+     "sw": "Andika sentensi",
+     "en": "Write the sentences",
+     "ru": "Напишу фразы",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Naanza kusoma»",
+        "en": "“I start reading”",
+        "ru": "«Я начинаю читать»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Namaliza kusoma»",
+        "en": "“I finish reading”",
+        "ru": "«Я заканчиваю читать»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Naacha kusoma»",
+        "en": "“I stop reading”",
+        "ru": "«Я перестаю читать»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Naendelea kusoma»",
+        "en": "“I go on reading”",
+        "ru": "«Я продолжаю читать»"
+       }
+      }
+     ],
+     "id": "o1"
+    }
+   ]
+  },
+  {
+   "id": "intensive",
+   "old": null,
+   "feeds": [
+    "verb.intensive",
+    "verb.reduplication"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Kurudia kitenzi: «piga-piga», «tembea-tembea»",
+    "en": "Doubling the verb: “piga-piga”",
+    "ru": "Удвоение глагола: «piga-piga»"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: uradidi na msisitizo (reduplication, intensive).",
+    "en": "Linguists call this: reduplication and intensive.",
+    "ru": "На языке лингвистов: удвоение и усиление."
+   },
+   "intro": {
+    "sw": "Kwa Kiswahili «tembea-tembea» ni kutembea ovyo au mara nyingi.",
+    "en": "In Swahili “tembea-tembea” means strolling about or doing it repeatedly.",
+    "ru": "В суахили «tembea-tembea» значит прогуливаться, ходить туда-сюда."
+   },
+   "phrases": [],
+   "ask": {
+    "sw": "Je, lugha yako inarudia kitenzi au ina umbo la msisitizo?",
+    "en": "Does your language double the verb or have an intensive form?",
+    "ru": "Удваивают ли глагол или есть форма усиления?"
+   },
+   "options": [
+    {
+     "sw": "Ndiyo",
+     "en": "Yes",
+     "ru": "Да",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "Kitenzi kilichorudiwa na maana yake (1)",
+        "en": "A doubled verb and its meaning (1)",
+        "ru": "Удвоенный глагол и значение (1)"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "Kitenzi kilichorudiwa na maana yake (2)",
+        "en": "A doubled verb and its meaning (2)",
+        "ru": "Удвоенный глагол и значение (2)"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Alimpiga sana / mara nyingi»",
+        "en": "“He beat him hard / many times”",
+        "ru": "«Он бил сильно / много раз»"
+       }
+      }
+     ],
+     "id": "o1"
+    },
+    {
+     "sw": "Hapana",
+     "en": "No",
+     "ru": "Нет",
+     "detail": {
+      "sw": "Andika jinsi unavyosema badala yake: sentensi moja yenye tafsiri.",
+      "en": "Write how you say it instead: one sentence with a translation.",
+      "ru": "Напиши, как говорят вместо этого: одна фраза с переводом."
+     },
+     "id": "o2"
+    }
+   ]
+  },
+  {
+   "id": "negation",
+   "old": "mq4",
+   "feeds": [
+    "verb.negation"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Kukanusha: «siendi», «sikuenda», «sitaenda»",
+    "en": "Saying “not”: now, past, future",
+    "ru": "Отрицание по временам"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: ukanushi (negation).",
+    "en": "Linguists call this: negation.",
+    "ru": "На языке лингвистов: отрицание."
+   },
+   "intro": {
+    "sw": "Angalia sentensi za wasemaji. Kiswahili kinabadilisha kipande kulingana na wakati: si-, siku-, sita-.",
+    "en": "Look at the speakers’ sentences. Swahili changes the piece with time: si-, siku-, sita-.",
+    "ru": "Посмотри фразы спикеров. Суахили меняет кусочек по временам: si-, siku-, sita-."
+   },
+   "phrases": [
+    {
+     "t": "verb-tenses",
+     "ids": [
+      "g1v1_ps_neg_1sg",
+      "g1v1_pas_neg_1sg",
+      "g1v1_fs_neg_1sg"
+     ]
+    }
+   ],
+   "ask": {
+    "sw": "Lugha yako inasemaje «hapana» ndani ya sentensi?",
+    "en": "How does your language make a sentence negative?",
+    "ru": "Как в твоём языке делают отрицание?"
+   },
+   "options": [
+    {
+     "sw": "Kwa neno tofauti, sawa katika nyakati zote",
+     "en": "A separate word, the same in all tenses",
+     "ru": "Отдельное слово, одно для всех времён",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Siendi»",
+        "en": "“I am not going”",
+        "ru": "«Я не иду»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Sikuenda»",
+        "en": "“I did not go”",
+        "ru": "«Я не ходил»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Sitaenda»",
+        "en": "“I will not go”",
+        "ru": "«Я не пойду»"
+       }
+      }
+     ],
+     "id": "o1"
+    },
+    {
+     "sw": "Kitenzi kinabadilika, na tofauti kwa kila wakati",
+     "en": "The verb changes, differently in each tense",
+     "ru": "Меняется глагол, по-разному в разных временах",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Siendi»",
+        "en": "“I am not going”",
+        "ru": "«Я не иду»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Sikuenda»",
+        "en": "“I did not go”",
+        "ru": "«Я не ходил»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Sitaenda»",
+        "en": "“I will not go”",
+        "ru": "«Я не пойду»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Bado sijaenda»",
+        "en": "“I have not gone yet”",
+        "ru": "«Я ещё не ходил»"
+       }
+      },
+      {
+       "id": "s5",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "Mabadiliko gani? (kipande, mwisho, sauti)",
+        "en": "What changes? (piece, ending, tone)",
+        "ru": "Что меняется? (кусочек, окончание, тон)"
+       }
+      }
+     ],
+     "id": "o2"
+    },
+    {
+     "sw": "Maneno mawili ya kukanusha pamoja",
+     "en": "Two negative words together",
+     "ru": "Два отрицания вместе",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Sijawahi kwenda»",
+        "en": "“I have never gone”",
+        "ru": "«Я никогда не ходил»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Hakuna aliyekuja»",
+        "en": "“Nobody came”",
+        "ru": "«Никто не пришёл»"
+       }
+      }
+     ],
+     "id": "o3"
+    },
+    {
+     "sw": "Inategemea kitenzi au hali",
+     "en": "It depends on the verb or the situation",
+     "ru": "Зависит от глагола или ситуации",
+     "detail": {
+      "sw": "Eleza: katika hali gani, na jinsi gani. Toa sentensi mbili zenye tafsiri.",
+      "en": "Explain: in which cases, and how. Give two sentences with translations.",
+      "ru": "Объясни: в каких случаях и как. Дай две фразы с переводом."
+     },
+     "id": "o4"
+    }
+   ]
+  },
+  {
+   "id": "imperative",
+   "old": null,
+   "feeds": [
+    "verb.imperative",
+    "verb.prohibitive"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Amri na kukataza: «fungua!», «usifungue!»",
+    "en": "Commands: “open!”, “do not open!”",
+    "ru": "Приказ и запрет: «открой!», «не открывай!»"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: hali ya amri na ya kukataza (imperative, prohibitive).",
+    "en": "Linguists call this: imperative and prohibitive.",
+    "ru": "На языке лингвистов: повелительное и запрет."
+   },
+   "intro": {
+    "sw": "Kiswahili kina «fungua», «fungueni», «usifungue», «msifungue».",
+    "en": "Swahili has “fungua”, “fungueni”, “usifungue”, “msifungue”.",
+    "ru": "В суахили: «fungua», «fungueni», «usifungue», «msifungue»."
+   },
+   "phrases": [
+    {
+     "t": "verb-tenses",
+     "ids": [
+      "r13_v45_2sg",
+      "r13_v45_2pl",
+      "r13_v45_neg_2sg",
+      "r13_v45_neg_2pl"
+     ]
+    }
+   ],
+   "ask": {
+    "sw": "Angalia majibu. Maumbo yako ni yapi?",
+    "en": "Look at the answers. What are your forms?",
+    "ru": "Посмотри ответы. Какие у тебя формы?"
+   },
+   "options": [
+    {
+     "sw": "Andika sentensi",
+     "en": "Write the sentences",
+     "ru": "Напишу фразы",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Fungua! (mmoja)»",
+        "en": "“Open! (one person)”",
+        "ru": "«Открой! (один)»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Fungueni! (wengi)»",
+        "en": "“Open! (several)”",
+        "ru": "«Откройте! (многие)»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Usifungue!»",
+        "en": "“Do not open! (one)”",
+        "ru": "«Не открывай!»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Msifungue!»",
+        "en": "“Do not open! (several)”",
+        "ru": "«Не открывайте!»"
+       }
+      },
+      {
+       "id": "s5",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "Amri kwa mtu mzee au mkubwa: ni tofauti? Mfano",
+        "en": "To an elder: is it different? Example",
+        "ru": "Старшему: отличается? Пример"
+       }
+      }
+     ],
+     "id": "o1"
+    }
+   ]
+  },
+  {
+   "id": "hortative",
+   "old": "mq9",
+   "feeds": [
+    "verb.hortative"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Mwaliko: «twende!», «tule!»",
+    "en": "Invitation: “let’s go!”",
+    "ru": "Приглашение: «пойдём!», «давай поедим!»"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: hali ya kualika (hortative).",
+    "en": "Linguists call this: the hortative.",
+    "ru": "На языке лингвистов: побудительная форма «давай»."
+   },
+   "intro": {
+    "sw": "Kwa Kiswahili «twende!» ni kitenzi kimoja chenye tu- (sisi).",
+    "en": "Swahili “twende!” is one verb with tu- (we).",
+    "ru": "В суахили «twende!» это один глагол с tu- (мы)."
+   },
+   "phrases": [
+    {
+     "t": "verb-tenses",
+     "ids": [
+      "k_inv1",
+      "k_inv2",
+      "k_inv7"
+     ]
+    }
+   ],
+   "ask": {
+    "sw": "Unasemaje katika lugha yako?",
+    "en": "How do you say it?",
+    "ru": "Как это на твоём языке?"
+   },
+   "options": [
+    {
+     "sw": "Umbo maalum la kitenzi",
+     "en": "A special verb form",
+     "ru": "Особая форма глагола",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Twende!»",
+        "en": "“Let’s go!”",
+        "ru": "«Пойдём!»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Tule!»",
+        "en": "“Let’s eat!”",
+        "ru": "«Давай поедим!»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Tusiende»",
+        "en": "“Let’s not go”",
+        "ru": "«Давай не пойдём»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Twende (mimi na wewe tu) / twendeni (wengi)»",
+        "en": "“Let’s go (two of us / all of us)”",
+        "ru": "«Пойдём (вдвоём / все вместе)»"
+       }
+      }
+     ],
+     "id": "o1"
+    },
+    {
+     "sw": "Kwa maneno ya ziada",
+     "en": "With extra words",
+     "ru": "Дополнительными словами",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Twende!»",
+        "en": "“Let’s go!”",
+        "ru": "«Пойдём!»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Tule!»",
+        "en": "“Let’s eat!”",
+        "ru": "«Давай поедим!»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Tusiende»",
+        "en": "“Let’s not go”",
+        "ru": "«Давай не пойдём»"
+       }
+      }
+     ],
+     "id": "o2"
+    }
+   ]
+  },
+  {
+   "id": "subjunctive",
+   "old": null,
+   "feeds": [
+    "verb.subjunctive"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "«Acha aende», «ili upate», «uwe salama»",
+    "en": "“Let him go”, “so that”, wishes",
+    "ru": "«Пусть идёт», «чтобы», пожелания"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: hali ya matakwa (subjunctive).",
+    "en": "Linguists call this: the subjunctive.",
+    "ru": "На языке лингвистов: сослагательное и пожелание."
+   },
+   "intro": {
+    "sw": "Kwa Kiswahili kitenzi kinaishia -e: aende, upone.",
+    "en": "Swahili ends the verb in -e: aende, upone.",
+    "ru": "В суахили глагол кончается на -e: aende, upone."
+   },
+   "phrases": [
+    {
+     "t": "verb-tenses",
+     "ids": [
+      "g1v1_imp_3sgm"
+     ]
+    }
+   ],
+   "ask": {
+    "sw": "Unasemaje haya?",
+    "en": "How do you say these?",
+    "ru": "Как это на твоём языке?"
+   },
+   "options": [
+    {
+     "sw": "Andika sentensi",
+     "en": "Write the sentences",
+     "ru": "Напишу фразы",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Acha aende»",
+        "en": "“Let him go”",
+        "ru": "«Пусть идёт»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Upone haraka»",
+        "en": "“Get well soon”",
+        "ru": "«Выздоравливай скорее»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nimekuja ili nikuone»",
+        "en": "“I came so that I could see you”",
+        "ru": "«Я пришёл, чтобы увидеть тебя»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nataka uje»",
+        "en": "“I want you to come”",
+        "ru": "«Я хочу, чтобы ты пришёл»"
+       }
+      }
+     ],
+     "id": "o1"
+    }
+   ]
+  },
+  {
+   "id": "conditional",
+   "old": null,
+   "feeds": [
+    "verb.conditional"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "«Ukija», «ungekuja», «ungalikuja»",
+    "en": "“If you come”, “if you came”, “if you had come”",
+    "ru": "«Если придёшь», «если бы пришёл»"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: hali ya masharti (conditional).",
+    "en": "Linguists call this: conditionals.",
+    "ru": "На языке лингвистов: условное наклонение."
+   },
+   "intro": {
+    "sw": "Kiswahili kinatofautisha sharti linalowezekana na lisilowezekana tena.",
+    "en": "Swahili separates a possible condition from one that can no longer happen.",
+    "ru": "Суахили различает возможное условие и уже несбыточное."
+   },
+   "phrases": [],
+   "ask": {
+    "sw": "Lugha yako inasemaje?",
+    "en": "How does yours say it?",
+    "ru": "Как это в твоём?"
+   },
+   "options": [
+    {
+     "sw": "Andika sentensi",
+     "en": "Write the sentences",
+     "ru": "Напишу фразы",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Ukija, tutakula»",
+        "en": "“If you come, we will eat”",
+        "ru": "«Если придёшь, поедим»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Ungekuja leo, tungekula»",
+        "en": "“If you came today, we would eat”",
+        "ru": "«Если бы ты пришёл сегодня, мы бы поели»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Ungalikuja jana, tungalikula»",
+        "en": "“If you had come yesterday, we would have eaten”",
+        "ru": "«Если бы ты пришёл вчера, мы бы поели»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Usipokuja»",
+        "en": "“If you do not come”",
+        "ru": "«Если не придёшь»"
+       }
+      }
+     ],
+     "id": "o1"
+    }
+   ]
+  },
+  {
+   "id": "politeness",
+   "old": null,
+   "feeds": [
+    "verb.polite_request",
+    "verb.politeness"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Heshima: kuomba na kuongea na mkubwa",
+    "en": "Politeness: asking, and speaking to elders",
+    "ru": "Вежливость: просьба и речь со старшими"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: adabu katika kitenzi (politeness forms).",
+    "en": "Linguists call this: politeness forms.",
+    "ru": "На языке лингвистов: формы вежливости."
+   },
+   "intro": {
+    "sw": "Kirusi kinatumia umbo la wingi kwa mtu mmoja mkubwa. Kiswahili hakifanyi hivyo.",
+    "en": "Russian uses the plural form for one respected person. Swahili does not.",
+    "ru": "В русском к одному уважаемому человеку обращаются формой «вы». В суахили так не делают."
+   },
+   "phrases": [
+    {
+     "t": "verb-tenses",
+     "ids": [
+      "g1v1_imp_pol",
+      "g1v1_imp_pol_neg"
+     ]
+    }
+   ],
+   "ask": {
+    "sw": "Katika lugha yako kitenzi kinabadilika kwa heshima?",
+    "en": "Does your verb change out of respect?",
+    "ru": "Меняется ли глагол из уважения?"
+   },
+   "options": [
+    {
+     "sw": "Ndiyo",
+     "en": "Yes",
+     "ru": "Да",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Unaenda (kwa rafiki)»",
+        "en": "“You are going (to a friend)”",
+        "ru": "«Ты идёшь (другу)»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Unaenda (kwa mzee)»",
+        "en": "“You are going (to an elder)”",
+        "ru": "«Вы идёте (старшему)»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Mzee anakuja»",
+        "en": "“The elder is coming”",
+        "ru": "«Старейшина идёт»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Tafadhali nipe maji (kwa mzee)»",
+        "en": "“Please give me water (to an elder)”",
+        "ru": "«Дайте, пожалуйста, воды (старшему)»"
+       }
+      }
+     ],
+     "id": "o1"
+    },
+    {
+     "sw": "Hapana; heshima ni kwa maneno mengine tu",
+     "en": "No; respect is only in other words",
+     "ru": "Нет, уважение только в других словах",
+     "detail": {
+      "sw": "Maneno gani? Toa mfano wa kuomba maji kwa mzee.",
+      "en": "Which words? Give the example of asking an elder for water.",
+      "ru": "Какие слова? Пример: попросить воды у старшего."
+     },
+     "id": "o2"
+    }
+   ]
+  },
+  {
+   "id": "intention",
+   "old": null,
+   "feeds": [
+    "verb.intention",
+    "verb.warning"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "«Nataka kwenda hivi karibuni», «angalia usianguke»",
+    "en": "“I am going to…”, “careful, don’t fall”",
+    "ru": "«Я собираюсь», «смотри не упади»"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: nia na tahadhari (intentional, apprehensive).",
+    "en": "Linguists call this: intention and apprehension.",
+    "ru": "На языке лингвистов: намерение и предостережение."
+   },
+   "intro": {
+    "sw": "Kiingereza husema “I am going to eat”. Lugha nyingine zina umbo maalum la tahadhari.",
+    "en": "English says “I am going to eat”. Some languages have a special warning form.",
+    "ru": "В английском говорят “I am going to eat”. В некоторых языках есть особая форма для предостережения."
+   },
+   "phrases": [],
+   "ask": {
+    "sw": "Unasemaje katika lugha yako?",
+    "en": "How do you say these?",
+    "ru": "Как это на твоём языке?"
+   },
+   "options": [
+    {
+     "sw": "Andika sentensi",
+     "en": "Write the sentences",
+     "ru": "Напишу фразы",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Ninakusudia kwenda sokoni»",
+        "en": "“I am going to go to the market”",
+        "ru": "«Я собираюсь на рынок»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nilikuwa nataka kuanguka»",
+        "en": "“I nearly fell”",
+        "ru": "«Я чуть не упал»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Angalia usianguke»",
+        "en": "“Careful, don’t fall”",
+        "ru": "«Смотри не упади»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Asije akachelewa»",
+        "en": "“I hope he is not late (worry)”",
+        "ru": "«Как бы он не опоздал»"
+       }
+      }
+     ],
+     "id": "o1"
+    }
+   ]
+  },
+  {
+   "id": "modals",
+   "old": null,
+   "feeds": [
+    "verb.can",
+    "verb.want",
+    "verb.must"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Naweza, nataka, lazima",
+    "en": "Can, want, must",
+    "ru": "Могу, хочу, должен"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: vitenzi vya uwezo, nia na lazima (modals).",
+    "en": "Linguists call this: modals.",
+    "ru": "На языке лингвистов: модальные глаголы."
+   },
+   "intro": {
+    "sw": "Angalia sentensi za wasemaji. Katika lugha nyingine «naweza» ni kitenzi, katika nyingine ni kipande.",
+    "en": "Look at the speakers’ sentences. In some languages “can” is a verb, in others a piece of the word.",
+    "ru": "Посмотри фразы спикеров. В одних языках «могу» это глагол, в других кусочек слова."
+   },
+   "phrases": [
+    {
+     "t": "verb-tenses",
+     "ids": [
+      "g3_can_ps_1sg",
+      "g3_want_ps_1sg",
+      "g3_must_ps_1sg"
+     ]
+    }
+   ],
+   "ask": {
+    "sw": "Ni vipi katika lugha yako?",
+    "en": "How is it in yours?",
+    "ru": "Как в твоём?"
+   },
+   "options": [
+    {
+     "sw": "Andika sentensi",
+     "en": "Write the sentences",
+     "ru": "Напишу фразы",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Najua kuogelea (nina ujuzi)»",
+        "en": "“I know how to swim”",
+        "ru": "«Я умею плавать»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Naweza kwenda leo (inawezekana)»",
+        "en": "“I am able to go today”",
+        "ru": "«Я могу сегодня пойти»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Unaweza kuingia (ruhusa)»",
+        "en": "“You may come in”",
+        "ru": "«Тебе можно войти»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Lazima niende / sihitaji kwenda»",
+        "en": "“I must go / I need not go”",
+        "ru": "«Я должен идти / мне не нужно идти»"
+       }
+      },
+      {
+       "id": "s5",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Huruhusiwi»",
+        "en": "“You must not”",
+        "ru": "«Нельзя»"
+       }
+      }
+     ],
+     "id": "o1"
+    }
+   ]
+  },
+  {
+   "id": "certainty",
+   "old": null,
+   "feeds": [
+    "verb.probability",
+    "verb.evidential"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "«Labda», «nimesikia», «nimeona mwenyewe»",
+    "en": "“Maybe”, “they say”, “I saw it”",
+    "ru": "«Наверное», «говорят», «сам видел»"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: uhakika na chanzo cha habari (epistemic, evidential).",
+    "en": "Linguists call this: certainty and evidentiality.",
+    "ru": "На языке лингвистов: уверенность и источник сведений."
+   },
+   "intro": {
+    "sw": "Kituruki kina umbo tofauti la kitenzi ukisimulia jambo ambalo hukuliona.",
+    "en": "Turkish uses a different verb form for something you did not witness.",
+    "ru": "В турецком другая форма глагола, если ты сам этого не видел."
+   },
+   "phrases": [],
+   "ask": {
+    "sw": "Je, kitenzi chako kinabadilika hivi?",
+    "en": "Does your verb change like this?",
+    "ru": "Меняется ли так твой глагол?"
+   },
+   "options": [
+    {
+     "sw": "Hapana, tunaongeza maneno tu",
+     "en": "No, we only add words",
+     "ru": "Нет, только добавляем слова",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Labda atakuja»",
+        "en": "“Maybe he will come”",
+        "ru": "«Наверное, придёт»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Lazima atakuwa amefika»",
+        "en": "“He must have arrived”",
+        "ru": "«Должно быть, уже пришёл»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nasikia alikuja»",
+        "en": "“I hear he came”",
+        "ru": "«Говорят, он пришёл»"
+       }
+      }
+     ],
+     "id": "o1"
+    },
+    {
+     "sw": "Ndiyo, kitenzi kinabadilika",
+     "en": "Yes, the verb changes",
+     "ru": "Да, меняется глагол",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Alikuja (nilimwona)»",
+        "en": "“He came (I saw him)”",
+        "ru": "«Он пришёл (я видел)»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Alikuja (nimeambiwa)»",
+        "en": "“He came (I was told)”",
+        "ru": "«Он пришёл (мне сказали)»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Alikuja (naona dalili)»",
+        "en": "“He came (I see traces)”",
+        "ru": "«Он приходил (вижу следы)»"
+       }
+      }
+     ],
+     "id": "o2"
+    }
+   ],
+   "examples": [
+    {
+     "language": {
+      "sw": "Kituruki",
+      "en": "Turkish",
+      "ru": "турецком"
+     },
+     "note": {
+      "sw": "Mwisho wa kitenzi unaonyesha chanzo.",
+      "en": "The ending shows the source.",
+      "ru": "Окончание показывает источник."
+     },
+     "items": [
+      {
+       "situation": {
+        "sw": "Nimeona",
+        "en": "I saw it",
+        "ru": "Видел сам"
+       },
+       "words": [
+        {
+         "w": "gel",
+         "g": {
+          "sw": "ja",
+          "en": "come",
+          "ru": "приходить"
+         },
+         "mark": false
+        },
+        {
+         "w": "di",
+         "g": {
+          "sw": "(niliona)",
+          "en": "(witnessed)",
+          "ru": "(видел)"
+         },
+         "mark": true
+        }
+       ],
+       "free": {
+        "sw": "Alikuja",
+        "en": "He came",
+        "ru": "Он пришёл"
+       }
+      },
+      {
+       "situation": {
+        "sw": "Nimeambiwa",
+        "en": "I was told",
+        "ru": "Мне сказали"
+       },
+       "words": [
+        {
+         "w": "gel",
+         "g": {
+          "sw": "ja",
+          "en": "come",
+          "ru": "приходить"
+         },
+         "mark": false
+        },
+        {
+         "w": "miş",
+         "g": {
+          "sw": "(inasemekana)",
+          "en": "(reportedly)",
+          "ru": "(говорят)"
+         },
+         "mark": true
+        }
+       ],
+       "free": {
+        "sw": "Inasemekana alikuja",
+        "en": "Apparently he came",
+        "ru": "Говорят, он пришёл"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reflexive",
+   "old": null,
+   "feeds": [
+    "verb.reflexive",
+    "verb.reciprocal"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "«Najiona», «tunaonana»",
+    "en": "“I see myself”, “we see each other”",
+    "ru": "«Себя» и «друг друга»"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: kitendo cha kujitendea na cha kutendeana (reflexive, reciprocal).",
+    "en": "Linguists call this: reflexive and reciprocal.",
+    "ru": "На языке лингвистов: возвратная и взаимная формы."
+   },
+   "intro": {
+    "sw": "Kiswahili: ji- (najiosha) na -ana (tunaonana).",
+    "en": "Swahili: ji- (najiosha) and -ana (tunaonana).",
+    "ru": "В суахили: ji- (najiosha) и -ana (tunaonana)."
+   },
+   "phrases": [],
+   "ask": {
+    "sw": "Lugha yako inasemaje?",
+    "en": "How does yours say it?",
+    "ru": "Как это в твоём?"
+   },
+   "options": [
+    {
+     "sw": "Andika sentensi",
+     "en": "Write the sentences",
+     "ru": "Напишу фразы",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Namwona mtoto»",
+        "en": "“I see the child”",
+        "ru": "«Я вижу ребёнка»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Najiona»",
+        "en": "“I see myself”",
+        "ru": "«Я вижу себя»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Wanaonana»",
+        "en": "“They see each other”",
+        "ru": "«Они видят друг друга»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Wanapendana. Wanasaidiana.»",
+        "en": "“They love each other. They help each other.”",
+        "ru": "«Они любят друг друга. Они помогают друг другу.»"
+       }
+      }
+     ],
+     "id": "o1"
+    }
+   ]
+  },
+  {
+   "id": "passive",
+   "old": null,
+   "feeds": [
+    "verb.passive",
+    "verb.stative"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "«Aliitwa», «kikombe kimevunjika»",
+    "en": "“He was called”, “the cup is broken”",
+    "ru": "«Его позвали», «чашка разбилась»"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: kauli ya kutendwa na ya kutendeka (passive, anticausative).",
+    "en": "Linguists call this: passive and anticausative.",
+    "ru": "На языке лингвистов: пассив и «само получилось»."
+   },
+   "intro": {
+    "sw": "Kiswahili: -wa (aliitwa), -ika (kimevunjika).",
+    "en": "Swahili: -wa (aliitwa), -ika (kimevunjika).",
+    "ru": "В суахили: -wa (aliitwa), -ika (kimevunjika)."
+   },
+   "phrases": [],
+   "ask": {
+    "sw": "Lugha yako inasemaje?",
+    "en": "How does yours say it?",
+    "ru": "Как это в твоём?"
+   },
+   "options": [
+    {
+     "sw": "Andika sentensi",
+     "en": "Write the sentences",
+     "ru": "Напишу фразы",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«John alimwita Anna»",
+        "en": "“John called Anna”",
+        "ru": "«Джон позвал Анну»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Anna aliitwa (na John)»",
+        "en": "“Anna was called (by John)”",
+        "ru": "«Анну позвали (Джон)»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nilivunja kikombe»",
+        "en": "“I broke the cup”",
+        "ru": "«Я разбил чашку»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Kikombe kimevunjika»",
+        "en": "“The cup got broken”",
+        "ru": "«Чашка разбилась»"
+       }
+      },
+      {
+       "id": "s5",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Mlima unapandika»",
+        "en": "“The hill can be climbed”",
+        "ru": "«На гору можно забраться»"
+       }
+      }
+     ],
+     "id": "o1"
+    }
+   ]
+  },
+  {
+   "id": "causative",
+   "old": "mq5",
+   "feeds": [
+    "verb.causative",
+    "verb.applicative"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Kusababisha na kufanya kwa ajili ya mtu",
+    "en": "Making someone do, doing for someone",
+    "ru": "Заставить и сделать для кого-то"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: kauli ya kutendesha na ya kutendea (causative, applicative).",
+    "en": "Linguists call this: causative and applicative.",
+    "ru": "На языке лингвистов: каузатив и аппликатив."
+   },
+   "intro": {
+    "sw": "Kiswahili: -isha/-za (kulisha), -ia (kumpikia).",
+    "en": "Swahili: -isha/-za (kulisha), -ia (kumpikia).",
+    "ru": "В суахили: -isha/-za (kulisha), -ia (kumpikia)."
+   },
+   "phrases": [
+    {
+     "t": "verb-tenses",
+     "ids": [
+      "g_caus1",
+      "g_caus2",
+      "h_appl1",
+      "h_appl2"
+     ]
+    }
+   ],
+   "ask": {
+    "sw": "Angalia majibu. Lugha yako inafanyaje?",
+    "en": "Look at the answers. How does yours do it?",
+    "ru": "Посмотри ответы. Как это в твоём?"
+   },
+   "options": [
+    {
+     "sw": "Kitenzi chenyewe kinabadilika",
+     "en": "The verb itself changes",
+     "ru": "Меняется сам глагол",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Anakula / anamlisha mtoto»",
+        "en": "“She eats / she feeds the child”",
+        "ru": "«Она ест / кормит ребёнка»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Analala / anamlaza mtoto»",
+        "en": "“He sleeps / she puts the child to sleep”",
+        "ru": "«Он спит / укладывает ребёнка»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Anapika / anampikia John»",
+        "en": "“She cooks / cooks for John”",
+        "ru": "«Она готовит / готовит для Джона»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Anakata kwa kisu (kata > katia)»",
+        "en": "“He cuts with a knife”",
+        "ru": "«Он режет ножом»"
+       }
+      }
+     ],
+     "id": "o1"
+    },
+    {
+     "sw": "Tunatumia maneno tofauti",
+     "en": "We use separate words",
+     "ru": "Используем отдельные слова",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«John alimfanya Anna aende»",
+        "en": "“John made Anna go”",
+        "ru": "«Джон заставил Анну пойти»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Alipika kwa ajili ya Anna»",
+        "en": "“He cooked for Anna”",
+        "ru": "«Он приготовил для Анны»"
+       }
+      }
+     ],
+     "id": "o2"
+    },
+    {
+     "sw": "Inategemea kitenzi au hali",
+     "en": "It depends on the verb or the situation",
+     "ru": "Зависит от глагола или ситуации",
+     "detail": {
+      "sw": "Eleza: katika hali gani, na jinsi gani. Toa sentensi mbili zenye tafsiri.",
+      "en": "Explain: in which cases, and how. Give two sentences with translations.",
+      "ru": "Объясни: в каких случаях и как. Дай две фразы с переводом."
+     },
+     "id": "o3"
+    }
+   ]
+  },
+  {
+   "id": "position",
+   "old": null,
+   "feeds": [
+    "verb.positional",
+    "verb.reversive"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "«Kaa» na «keti», «funga» na «fungua»",
+    "en": "Sit down / be sitting; close / open",
+    "ru": "Сесть и сидеть; закрыть и открыть"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: vitenzi vya mkao na kauli ya kutendua (positional, reversive).",
+    "en": "Linguists call this: positional and reversive verbs.",
+    "ru": "На языке лингвистов: глаголы положения и обратного действия."
+   },
+   "intro": {
+    "sw": "Kiswahili: funga > fungua, vaa > vua.",
+    "en": "Swahili: funga > fungua, vaa > vua.",
+    "ru": "В суахили: funga > fungua, vaa > vua."
+   },
+   "phrases": [],
+   "ask": {
+    "sw": "Lugha yako inasemaje?",
+    "en": "How does yours say it?",
+    "ru": "Как это в твоём?"
+   },
+   "options": [
+    {
+     "sw": "Andika sentensi",
+     "en": "Write the sentences",
+     "ru": "Напишу фразы",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Kaa chini! / Amekaa»",
+        "en": "“Sit down! / He is sitting”",
+        "ru": "«Сядь! / Он сидит»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Simama! / Amesimama»",
+        "en": "“Stand up! / He is standing”",
+        "ru": "«Встань! / Он стоит»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Funga / fungua mlango»",
+        "en": "“Close / open the door”",
+        "ru": "«Закрой / открой дверь»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Vaa / vua shati»",
+        "en": "“Put on / take off the shirt”",
+        "ru": "«Надень / сними рубашку»"
+       }
+      },
+      {
+       "id": "s5",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "Je, maneno ya kinyume yanatoka shina moja?",
+        "en": "Do the opposites share one root?",
+        "ru": "У противоположных слов общий корень?"
+       }
+      }
+     ],
+     "id": "o1"
+    }
+   ]
+  },
+  {
+   "id": "new_verbs",
+   "old": null,
+   "feeds": [
+    "verb.denominal",
+    "verb.loanwords"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Vitenzi vipya: kutoka jina au lugha nyingine",
+    "en": "New verbs: from a noun or another language",
+    "ru": "Новые глаголы: из слова или из другого языка"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: uundaji wa vitenzi na mikopo (denominal verbs, loan verbs).",
+    "en": "Linguists call this: denominal and loan verbs.",
+    "ru": "На языке лингвистов: образование и заимствование глаголов."
+   },
+   "intro": {
+    "sw": "Kiswahili: «safi» > «safisha»; «ku-print» kutoka Kiingereza.",
+    "en": "Swahili: “safi” > “safisha”; “ku-print” from English.",
+    "ru": "В суахили: «safi» > «safisha», «ku-print» из английского."
+   },
+   "phrases": [],
+   "ask": {
+    "sw": "Toa mifano kutoka lugha yako.",
+    "en": "Give examples from your language.",
+    "ru": "Дай примеры из своего языка."
+   },
+   "options": [
+    {
+     "sw": "Andika mifano",
+     "en": "Write examples",
+     "ru": "Напишу примеры",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "Kitenzi kilichotoka katika jina au sifa (1)",
+        "en": "A verb made from a noun or adjective (1)",
+        "ru": "Глагол из существительного или прилагательного (1)"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "Mfano wa pili au «hakuna»",
+        "en": "A second one or “none”",
+        "ru": "Второй пример или «нет»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Napiga simu. Na-print. Na-chaji simu.»",
+        "en": "“I phone. I print. I charge the phone.”",
+        "ru": "«Я звоню. Я печатаю на принтере. Я заряжаю телефон.»"
+       }
+      }
+     ],
+     "id": "o1"
+    }
+   ]
+  },
+  {
+   "id": "direction",
+   "old": "mq7",
+   "feeds": [
+    "verb.direction"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Mwelekeo: kuja hapa, kwenda huko",
+    "en": "Direction: towards me, away from me",
+    "ru": "Направление: сюда или туда"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: mwelekeo wa kitendo (directionals).",
+    "en": "Linguists call this: directionals.",
+    "ru": "На языке лингвистов: направительные показатели."
+   },
+   "intro": {
+    "sw": "Kijerumani kinaweka neno dogo: her = huku, hin = huko.",
+    "en": "German adds a small word: her = this way, hin = that way.",
+    "ru": "В немецком добавляют частицу: her = сюда, hin = туда."
+   },
+   "phrases": [
+    {
+     "t": "verb-tenses",
+     "ids": [
+      "j_dir1",
+      "j_dir2"
+     ]
+    }
+   ],
+   "ask": {
+    "sw": "Katika lugha yako mwelekeo unaonyeshwaje?",
+    "en": "How does your language show direction?",
+    "ru": "Как в твоём языке показывают направление?"
+   },
+   "options": [
+    {
+     "sw": "Vitenzi tofauti kabisa",
+     "en": "Completely different verbs",
+     "ru": "Совсем разные глаголы",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Njoo hapa»",
+        "en": "“Come here”",
+        "ru": "«Иди сюда»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nenda huko»",
+        "en": "“Go there”",
+        "ru": "«Иди туда»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Leta / peleka»",
+        "en": "“Bring / take away”",
+        "ru": "«Принеси / отнеси»"
+       }
+      }
+     ],
+     "id": "o1"
+    },
+    {
+     "sw": "Kipande au neno dogo kwenye kitenzi",
+     "en": "A piece or small word on the verb",
+     "ru": "Кусочек или частица при глаголе",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Njoo hapa / nenda huko»",
+        "en": "“Come here / go there”",
+        "ru": "«Иди сюда / туда»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Leta / peleka»",
+        "en": "“Bring / take away”",
+        "ru": "«Принеси / отнеси»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Kimbia (huku) / kimbia (kule)»",
+        "en": "“Run here / run away”",
+        "ru": "«Беги сюда / беги туда»"
+       }
+      }
+     ],
+     "id": "o2"
+    }
+   ],
+   "examples": [
+    {
+     "language": {
+      "sw": "Kijerumani",
+      "en": "German",
+      "ru": "немецком"
+     },
+     "note": {
+      "sw": "Neno dogo linaonyesha upande.",
+      "en": "The small word shows the side.",
+      "ru": "Частица показывает сторону."
+     },
+     "items": [
+      {
+       "situation": {
+        "sw": "Kwangu",
+        "en": "To me",
+        "ru": "Ко мне"
+       },
+       "words": [
+        {
+         "w": "komm",
+         "g": {
+          "sw": "njoo",
+          "en": "come",
+          "ru": "иди"
+         },
+         "mark": false
+        },
+        {
+         "w": "her",
+         "g": {
+          "sw": "huku",
+          "en": "this way",
+          "ru": "сюда"
+         },
+         "mark": true
+        }
+       ],
+       "free": {
+        "sw": "Njoo huku",
+        "en": "Come here",
+        "ru": "Иди сюда"
+       }
+      },
+      {
+       "situation": {
+        "sw": "Mbali nami",
+        "en": "Away from me",
+        "ru": "От меня"
+       },
+       "words": [
+        {
+         "w": "geh",
+         "g": {
+          "sw": "nenda",
+          "en": "go",
+          "ru": "иди"
+         },
+         "mark": false
+        },
+        {
+         "w": "hin",
+         "g": {
+          "sw": "huko",
+          "en": "that way",
+          "ru": "туда"
+         },
+         "mark": true
+        }
+       ],
+       "free": {
+        "sw": "Nenda huko",
+        "en": "Go there",
+        "ru": "Иди туда"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two_verbs",
+   "old": null,
+   "feeds": [
+    "verb.serial",
+    "verb.narrative"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Vitenzi vinavyofuatana",
+    "en": "Verbs one after another",
+    "ru": "Глаголы подряд"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: mfuatano wa vitenzi na usimulizi (serial, narrative).",
+    "en": "Linguists call this: serial and narrative forms.",
+    "ru": "На языке лингвистов: цепочки глаголов и повествовательная форма."
+   },
+   "intro": {
+    "sw": "Kiswahili husimulia kwa -ka-: «alikwenda akanunua akarudi».",
+    "en": "Swahili tells a story with -ka-: “alikwenda akanunua akarudi”.",
+    "ru": "Суахили рассказывает по порядку с -ka-: «alikwenda akanunua akarudi»."
+   },
+   "phrases": [],
+   "ask": {
+    "sw": "Lugha yako inaunganishaje vitenzi?",
+    "en": "How does yours join verbs?",
+    "ru": "Как твой язык соединяет глаголы?"
+   },
+   "options": [
+    {
+     "sw": "Andika sentensi",
+     "en": "Write the sentences",
+     "ru": "Напишу фразы",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Naenda kununua mkate»",
+        "en": "“I am going to buy bread”",
+        "ru": "«Я иду купить хлеб»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Chukua ulete»",
+        "en": "“Take it and bring it”",
+        "ru": "«Возьми и принеси»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Alikwenda sokoni, akanunua samaki, akarudi»",
+        "en": "“He went, bought fish and returned”",
+        "ru": "«Он пошёл на рынок, купил рыбу и вернулся»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "Kitenzi cha pili na cha tatu vina umbo tofauti na cha kwanza?",
+        "en": "Do the 2nd and 3rd verbs differ in form from the 1st?",
+        "ru": "Отличаются ли по форме второй и третий глагол от первого?"
+       }
+      }
+     ],
+     "id": "o1"
+    }
+   ]
+  },
+  {
+   "id": "when",
+   "old": null,
+   "feeds": [
+    "verb.when_while",
+    "verb.switch_reference"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "«Nilipofika», «akiwa analala»",
+    "en": "“When I arrived”, “while he slept”",
+    "ru": "«Когда я пришёл», «пока он спал»"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: vishazi vya wakati na mabadiliko ya mtenda (temporal clauses, switch-reference).",
+    "en": "Linguists call this: temporal clauses and switch-reference.",
+    "ru": "На языке лингвистов: придаточные времени и смена деятеля."
+   },
+   "intro": {
+    "sw": "Lugha nyingine zina umbo tofauti ikiwa mtenda wa kitendo cha pili ni mtu mwingine.",
+    "en": "Some languages use a different form when the second action has a different doer.",
+    "ru": "В некоторых языках форма меняется, если второе действие делает другой человек."
+   },
+   "phrases": [],
+   "ask": {
+    "sw": "Unasemaje haya?",
+    "en": "How do you say these?",
+    "ru": "Как это на твоём языке?"
+   },
+   "options": [
+    {
+     "sw": "Andika sentensi",
+     "en": "Write the sentences",
+     "ru": "Напишу фразы",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nilipofika, nilikula»",
+        "en": "“When I arrived, I ate”",
+        "ru": "«Когда я пришёл, я поел»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nilipofika, yeye alikula»",
+        "en": "“When I arrived, he ate”",
+        "ru": "«Когда я пришёл, он поел»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Nikisoma, nasikiliza redio»",
+        "en": "“While I read, I listen to the radio”",
+        "ru": "«Пока читаю, слушаю радио»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Ukisoma, nitapika»",
+        "en": "“While you read, I will cook”",
+        "ru": "«Пока ты читаешь, я приготовлю»"
+       }
+      }
+     ],
+     "id": "o1"
+    }
+   ]
+  },
+  {
+   "id": "relative",
+   "old": null,
+   "feeds": [
+    "verb.relative"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "«Mtu anayekimbia»",
+    "en": "“The person who is running”",
+    "ru": "«Человек, который бежит»"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: kishazi rejeshi (relative clause).",
+    "en": "Linguists call this: relative clauses.",
+    "ru": "На языке лингвистов: относительные формы."
+   },
+   "intro": {
+    "sw": "Kiswahili kinaweka kipande ndani ya kitenzi: a-na-ye-kimbia.",
+    "en": "Swahili puts a piece inside the verb: a-na-ye-kimbia.",
+    "ru": "Суахили вставляет кусочек в глагол: a-na-ye-kimbia."
+   },
+   "phrases": [],
+   "ask": {
+    "sw": "Lugha yako inasemaje «ambaye»?",
+    "en": "How does yours say “who / which”?",
+    "ru": "Как в твоём языке передают «который»?"
+   },
+   "options": [
+    {
+     "sw": "Andika sentensi",
+     "en": "Write the sentences",
+     "ru": "Напишу фразы",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Mtu anayekimbia»",
+        "en": "“The person who is running”",
+        "ru": "«Человек, который бежит»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Mtu aliyekuja jana»",
+        "en": "“The person who came yesterday”",
+        "ru": "«Человек, который пришёл вчера»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Kitabu nilichosoma»",
+        "en": "“The book that I read”",
+        "ru": "«Книга, которую я читал»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Mtu asiyefanya kazi»",
+        "en": "“A person who does not work”",
+        "ru": "«Человек, который не работает»"
+       }
+      }
+     ],
+     "id": "o1"
+    }
+   ]
+  },
+  {
+   "id": "focus",
+   "old": null,
+   "feeds": [
+    "verb.focus"
+   ],
+   "pay_tzs": 250,
+   "title": {
+    "sw": "Kusisitiza: «ni yeye aliyefanya», «alikuja kweli»",
+    "en": "Emphasis: “it was he who did it”",
+    "ru": "Выделение: «это он сделал», «он таки пришёл»"
+   },
+   "term": {
+    "sw": "Wanaisimu huita hii: mkazo (focus).",
+    "en": "Linguists call this: focus.",
+    "ru": "На языке лингвистов: фокус, выделение."
+   },
+   "intro": {
+    "sw": "Kiingereza husema “He did come” kusisitiza kwamba kweli alikuja.",
+    "en": "English says “He did come” to stress that it really happened.",
+    "ru": "В английском “He did come” подчёркивает, что он действительно пришёл."
+   },
+   "phrases": [],
+   "ask": {
+    "sw": "Je, kitenzi chako kinabadilika ukisisitiza?",
+    "en": "Does your verb change when you stress something?",
+    "ru": "Меняется ли глагол, когда что-то выделяют?"
+   },
+   "options": [
+    {
+     "sw": "Hapana, sauti au maneno tu",
+     "en": "No, only the voice or extra words",
+     "ru": "Нет, только интонация или слова",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Ni yeye aliyepika»",
+        "en": "“It was she who cooked”",
+        "ru": "«Это она приготовила»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Alikuja kweli»",
+        "en": "“He did come”",
+        "ru": "«Он всё-таки пришёл»"
+       }
+      }
+     ],
+     "id": "o1"
+    },
+    {
+     "sw": "Ndiyo, kitenzi kinabadilika",
+     "en": "Yes, the verb changes",
+     "ru": "Да, меняется глагол",
+     "detail": {
+      "sw": "Jaza mistari yote: sentensi katika lugha yako na tafsiri kwa Kiswahili au Kiingereza. Ikiwa umbo kama hilo halipo, andika «hakuna».",
+      "en": "Fill in every line: a sentence in your language and a translation into Swahili or English. If there is no such form, write “none”.",
+      "ru": "Заполни все строки: фраза на твоём языке и перевод на суахили или английский. Если такой формы нет, напиши «нет»."
+     },
+     "fields": [
+      {
+       "id": "s1",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Alipika wali»",
+        "en": "“She cooked rice”",
+        "ru": "«Она приготовила рис»"
+       }
+      },
+      {
+       "id": "s2",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Ni yeye aliyepika wali»",
+        "en": "“It was she who cooked the rice”",
+        "ru": "«Это она приготовила рис»"
+       }
+      },
+      {
+       "id": "s3",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Alipika WALI (sio ugali)»",
+        "en": "“She cooked RICE (not ugali)”",
+        "ru": "«Она приготовила РИС (не угали)»"
+       }
+      },
+      {
+       "id": "s4",
+       "group": {
+        "sw": "",
+        "en": "",
+        "ru": ""
+       },
+       "label": {
+        "sw": "«Alikuja kweli»",
+        "en": "“He did come”",
+        "ru": "«Он всё-таки пришёл»"
+       }
+      }
+     ],
+     "id": "o2"
+    }
+   ]
+  }
+ ]
+}
