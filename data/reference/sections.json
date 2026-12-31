@@ -27,9 +27,9 @@
     {
       "id": "agreement",
       "name": {
-        "sw": "Upatanisho",
-        "en": "Agreement",
-        "ru": "Согласование"
+        "sw": "Upatanisho na muundo wa sentensi",
+        "en": "Agreement and sentence structure",
+        "ru": "Согласование и строй предложения"
       }
     },
     {
@@ -49,59 +49,19 @@
       }
     },
     {
+      "id": "descriptions",
+      "name": {
+        "sw": "Maelezo: gani, ngapi, vipi, wapi",
+        "en": "Describing: what kind, how many, how, where",
+        "ru": "Описания: какой, сколько, как, где"
+      }
+    },
+    {
       "id": "sounds",
       "name": {
         "sw": "Fonetiki",
         "en": "Phonetics",
         "ru": "Фонетика"
-      }
-    },
-    {
-      "id": "adjectives",
-      "name": {
-        "sw": "Vivumishi",
-        "en": "Adjectives",
-        "ru": "Прилагательные"
-      }
-    },
-    {
-      "id": "numerals",
-      "name": {
-        "sw": "Namba",
-        "en": "Numerals",
-        "ru": "Числительные"
-      }
-    },
-    {
-      "id": "adpositions",
-      "name": {
-        "sw": "Vihusishi na maneno ya mahali",
-        "en": "Prepositions and place words",
-        "ru": "Предлоги и слова места"
-      }
-    },
-    {
-      "id": "adverbs",
-      "name": {
-        "sw": "Vielezi",
-        "en": "Adverbs",
-        "ru": "Наречия"
-      }
-    },
-    {
-      "id": "conjunctions",
-      "name": {
-        "sw": "Viunganishi",
-        "en": "Conjunctions",
-        "ru": "Союзы"
-      }
-    },
-    {
-      "id": "word-order",
-      "name": {
-        "sw": "Mpangilio wa maneno",
-        "en": "Word order",
-        "ru": "Порядок слов"
       }
     }
   ],
