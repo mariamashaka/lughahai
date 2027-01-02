@@ -1,5 +1,6 @@
 // Turns a culture article into the blocks a moderator says yes or no to, and lists its phrases for word-by-word.
-import { T, KINDS, sgFilled } from './culture-schema.js'
+import { T, KINDS } from './culture-schema.js'
+import { greetingArticle, languageName } from './culture-article.js'
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]))
 const has = v => Array.isArray(v) ? v.some(has) : v && typeof v === 'object' ? Object.values(v).some(has) : !!String(v ?? '').trim()
@@ -54,9 +55,9 @@ export function blocksOf(entry, lang) {
   if (d.kind === 'game_note') out = (d.sections || []).map((x, i) => ['sections.' + i, x.label[lang] || x.label.sw, text(x.text[lang] || x.text.sw)])   // справка из игры: каждая часть отдельно
   else if (!d.kind) out = foodBlocks(d, lang)
   else if (d.kind === 'greetings') {
-    const list = KINDS.greetings.cards[1].fields[0]
-    out = [['about', t('sg1'), has(d.about) ? text(d.about) : ''],
-      ...(d.items || []).filter(sgFilled).map((r, i) => ['items.' + i, `${t('kind_greetings')} ${i + 1}`, listRow(list, r, lang)])]
+    // the moderator checks exactly the text that the game shows, one paragraph at a time
+    const a = greetingArticle(d, d.first_names, languageName(entry.language_id))
+    out = (a?.sections || []).map(x => [x.id, x.label[lang], text(x.text[lang])])
   } else {
     const cards = (KINDS[d.kind]?.cards || []).filter(c => c.fields.some(f => fieldRows(f, d, lang)))
     // a short article has one card: then each of its fields is judged on its own
@@ -75,7 +76,7 @@ export const sectionName = (section, lang) => T[lang]['sec_' + section] || secti
 export function phrasesOf(entry) {
   const d = entry.data || {}
   const list = ['proverb', 'idiom', 'riddle', 'blessing', 'taboo'].includes(d.kind) ? [d.name_local]
-    : d.kind === 'greetings' ? (d.items || []).flatMap(r => [r.greet, r.reply]) : []
+    : d.kind === 'greetings' ? [d.mother, d.father, d.grandma, d.grandpa, ...(d.items || []).flatMap(r => [r.greet, r.reply])] : []
   return [...new Set(list.map(s => String(s || '').trim()).filter(Boolean))]
 }
 

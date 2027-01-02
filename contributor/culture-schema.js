@@ -721,27 +721,87 @@ const KINDS = {
     { n:'hm', col:'gold', fields:[ { k:'media', type:'media' } ] },
     { n:'bs', col:'gold', fields:[ { k:'restricted', type:'select', l:'f_restricted', opts:[['open','rs_open'],['restricted','rs_restricted']] } ] } ] },
   custom: { label:'kind_custom', cards: [
+    { n:'m0', col:'terra', fields:[
+      { k:'first_has', type:'select', l:'f_first_has', h:'h_first_has', rerender:true, opts:[['yes','yes'],['no','no']] },
+      { k:'first_boys', type:'text', l:'f_first_boys', h:'h_first_boys', showIf:d => d.first_has === 'yes' },
+      { k:'first_girls', type:'text', l:'f_first_girls', h:'h_first_girls', showIf:d => d.first_has === 'yes' } ] },
     { n:'m1', col:'green', fields:[
-      { k:'who', type:'area', req:true, l:'f_who', m:'mg_who' },
+      { k:'who', type:'area', l:'f_who' },
       { k:'ceremony', type:'area', l:'f_ceremony' } ] },
     { n:'m2', col:'terra', fields:[
-      { k:'order', type:'list', req:true, l:'f_order', m:'mg_order', rowMsg:'mg_order_row', cols:[{k:'pos',l:'f_order_pos',req:true},{k:'names',l:'f_order_names',req:true},{k:'note',l:'f_order_note'}] } ] },
+      { k:'order', type:'list', l:'f_order', rowMsg:'mg_order_row', cols:[{k:'pos',l:'f_order_pos',req:true},{k:'names',l:'f_order_names',req:true},{k:'note',l:'f_order_note'}] } ] },
     { n:'m3', col:'gold', fields:[
       { k:'event_names', type:'area', l:'f_event_names' },
       { k:'change', type:'area', l:'f_change' },
-      { k:'knowledge', type:'select', req:true, l:'f_knowledge', m:'mg_know', opts:[['self','k_self'],['heard','k_heard']] } ] } ] }
+      { k:'knowledge', type:'select', l:'f_knowledge', opts:[['self','k_self'],['heard','k_heard']] } ] } ] }
 }
 const sgOpts = a => a.map(x => [x, 'sg_' + x])
 const SG_WHO = sgOpts(['m','f','any','guest','host'])
+const GR = (k, extra) => ({ k, type:'text', l:'f_' + k, h:'h_' + k, ...extra })
 KINDS.greetings = { label:'kind_greetings', cards: [
-  { n:'sg1', col:'green', fields:[ { k:'about', type:'area', l:'f_sg_about' } ] },
-  { n:'sg2', col:'terra', fields:[ { k:'items', type:'list', cols:[
+  { n:'gr1', col:'green', fields:[
+    { k:'named', type:'select', l:'f_named', h:'h_named', rerender:true, opts:[['yes','yes'],['no','no'],['other','gr_other']] },
+    { k:'named_text', type:'area', l:'f_named_text', showIf:d => d.named === 'other' },
+    { k:'first_names', type:'first_names', l:'f_first_names', h:'h_first_names', showIf:d => d.named === 'yes' },
+    { k:'since', type:'select', l:'f_since', h:'h_since', rerender:true, opts:[['birth','since_birth'],['marriage','since_marriage'],['age','since_age'],['other','gr_other']] },
+    GR('since_text', { showIf:d => d.since === 'age' || d.since === 'other' }) ] },
+  { n:'gr2', col:'terra', fields:[ GR('mother'), GR('father'), GR('unknown') ] },
+  { n:'gr3', col:'gold', fields:[ GR('grandma'), GR('grandpa') ],
+    check:d => ['named','since','mother','father','unknown','grandma','grandpa','about'].some(k => (d[k] || '').trim()) || (d.items || []).some(sgFilled) ? null : 'mg_any' },
+  { n:'gr4', col:'green', fields:[ { k:'items', type:'list', cols:[
     {k:'from',l:'f_sg_from',opts:SG_WHO},{k:'to',l:'f_sg_to',opts:SG_WHO},{k:'age',l:'f_sg_age',opts:sgOpts(['peer','up','down','any'])},{k:'when',l:'f_sg_when',opts:sgOpts(['morning','day','evening','always'])},
-    {k:'greet',l:'f_sg_greet'},{k:'greet_meaning',l:'f_sg_gm'},{k:'reply',l:'f_sg_reply'},{k:'reply_meaning',l:'f_sg_rm'},
-    {k:'style',l:'f_sg_style',opts:sgOpts(['respect','usual','familiar'])},{k:'note',l:'f_sg_note'} ] } ],
-    check:d => (d.items || []).some(sgFilled) ? null : 'mg_greet' } ] }
+    {k:'greet',l:'f_sg_greet'},{k:'greet_meaning',l:'f_sg_gm'},{k:'reply',l:'f_sg_reply'},{k:'reply_meaning',l:'f_sg_rm'},{k:'note',l:'f_sg_note'} ] },
+    GR('about', { type:'area' }) ] } ] }
 const sgFilled = r => ['greet','reply','greet_meaning','reply_meaning','note'].some(k => (r[k] || '').trim())
-const sgSeed = () => [ {from:'m',to:'m'}, {from:'m',to:'f'}, {from:'f',to:'m'}, {from:'f',to:'f'}, {age:'up'}, {age:'down'} ]
+const sgSeed = () => [ {} ]
 const SECTION_KINDS = { lifestyle:['greetings'], clans:['clan'], names:['custom','name'], songs:['song'], dances:['dance'], housing:['house_overview','house'], tales:['ngano','legend','proverb','idiom','riddle','blessing','other'], beliefs:['belief_overview','patron','spirit','sacred','taboo','healer'], rituals:['rite_overview','rite'] }
 
+Object.assign(T.sw, {
+  intro_lifestyle:'Jibu maswali machache kuhusu salamu za kabila lako. Usiandike makala: tovuti itaiandika yenyewe kutokana na majibu yako. Usichokijua acha wazi.',
+  gr1:'Wazazi wanaitwaje', gr1h:'Maswali kuhusu jinsi mzazi anavyoitwa katika kabila lako.',
+  gr2:'Mama na baba', gr2h:'Andika maneno yenyewe kwa lugha ya kabila lako.',
+  gr3:'Bibi na babu', gr3h:'Usipojua, acha wazi.',
+  gr4:'Salamu nyingine', gr4h:'Si lazima. Kila mstari: nani anamsalimia nani, anasema nini na anajibiwa nini.',
+  gr_other:'Vingine',
+  f_named:'Je, kwa heshima mzazi huitwa kwa jina la mtoto wake wa kwanza?', h_named:'(mfano: «mama fulani», «baba fulani», kwa jina la mtoto)',
+  f_named_text:'Basi huitwaje? Eleza',
+  f_first_names:'Majina ya kawaida ya mtoto wa kwanza', h_first_names:'(majina haya yanatoka katika makala ya Majina)',
+  f_since:'Anaanza kuitwa hivyo tangu lini?', h_since:'(chagua kimoja)', since_birth:'Mtoto anapozaliwa', since_marriage:'Anapofunga ndoa', since_age:'Kuanzia umri fulani',
+  f_since_text:'Andika: umri gani au lini', h_since_text:'',
+  f_mother:'Maneno ya kumwita mama', h_mother:'(andika maneno yanayotangulia jina la mtoto tu, bila jina lenyewe)',
+  f_father:'Maneno ya kumwita baba', h_father:'(andika maneno yanayotangulia jina la mtoto tu; usipojua, acha wazi)',
+  f_unknown:'Usipojua jina la mtoto, unataja jina gani?', h_unknown:'(jina moja, ambalo watu hulitumia hivyo kwa desturi)',
+  f_grandma:'Unamwitaje au unamsalimiaje bibi?', h_grandma:'(maneno yenyewe tu)',
+  f_grandpa:'Unamwitaje au unamsalimiaje babu?', h_grandpa:'(maneno yenyewe tu)',
+  f_about:'Kitu kingine kuhusu salamu', h_about:'(si lazima; kitaingia kwenye makala kama ulivyoandika)',
+  preview_t:'Makala itasomeka hivi', names_none:'Majina bado hayajaandikwa.', names_go:'Jaza katika makala ya Majina →',
+  m0:'Mtoto wa kwanza', m0h:'Majina ya mtoto wa kwanza yanayotolewa kwa desturi.',
+  f_first_has:'Je, kuna majina maalum anayopewa mtoto wa kwanza?', h_first_has:'(si jina la mtu unayemjua; ni majina ambayo kwa desturi hupewa wazaliwa wa kwanza. Kama hakuna, chagua «Hapana»)',
+  f_first_boys:'Majina ya mvulana wa kwanza', h_first_boys:'(tenganisha kwa koma)',
+  f_first_girls:'Majina ya msichana wa kwanza', h_first_girls:'(tenganisha kwa koma)'
+})
+Object.assign(T.en, {
+  intro_lifestyle:'Answer a few questions about greetings in your tribe. Do not write an article: the site writes it from your answers. Leave empty what you do not know.',
+  gr1:'How parents are addressed', gr1h:'Questions about how a parent is called in your tribe.',
+  gr2:'Mother and father', gr2h:'Write the words themselves in your tribal language.',
+  gr3:'Grandmother and grandfather', gr3h:'Leave empty if you do not know.',
+  gr4:'Other greetings', gr4h:'Optional. Each row: who greets whom, what they say and what is answered.',
+  gr_other:'Something else',
+  f_named:'Out of respect, is a parent called by the name of their first child?', h_named:'(like "mother of so-and-so", with the child’s name)',
+  f_named_text:'Then how are they called? Explain',
+  f_first_names:'Typical names of a first child', h_first_names:'(these come from the Names article)',
+  f_since:'From when is a person called this?', h_since:'(choose one)', since_birth:'When the child is born', since_marriage:'When they marry', since_age:'From a certain age',
+  f_since_text:'Write: what age or when', h_since_text:'',
+  f_mother:'Words used to address a mother', h_mother:'(only the words that come before the child’s name, without the name)',
+  f_father:'Words used to address a father', h_father:'(only the words before the child’s name; leave empty if you do not know)',
+  f_unknown:'If you do not know the child’s name, which name do you say?', h_unknown:'(one name that people customarily use this way)',
+  f_grandma:'How do you address or greet a grandmother?', h_grandma:'(only the words)',
+  f_grandpa:'How do you address or greet a grandfather?', h_grandpa:'(only the words)',
+  f_about:'Anything else about greetings', h_about:'(optional; goes into the article as you write it)',
+  preview_t:'The article will read like this', names_none:'The names are not written yet.', names_go:'Fill them in the Names article →',
+  m0:'The first child', m0h:'Names customarily given to a first child.',
+  f_first_has:'Are there special names given to a first child?', h_first_has:'(not the name of someone you know, but the names customarily given to first-borns. If there are none, choose "No")',
+  f_first_boys:'Names for a first boy', h_first_boys:'(separate with commas)',
+  f_first_girls:'Names for a first girl', h_first_girls:'(separate with commas)'
+})
 export { T, TX, OCC_SONG, OCC_DANCE, WHEN_OPTS, KINDS, sgOpts, SG_WHO, sgFilled, sgSeed, SECTION_KINDS }

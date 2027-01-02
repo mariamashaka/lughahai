@@ -921,7 +921,7 @@
       if (!forcedCult.has(idx)) { forcedCult.add(idx); setTimeout(() => { if (LESSON[idx] === line && !ended) openCult('dish', dishCard()) }, 700) }
     }
     // справка по культуре, которую нельзя пропустить: открывается сама, один раз за прохождение (line.cultForce: ключ из data/culture/)
-    if (line.cultForce && !forcedCult.has(idx)) { forcedCult.add(idx); setTimeout(() => { if (LESSON[idx] === line && !ended) openCult(line.cultForce) }, 700) }
+    if (line.cultForce && !forcedCult.has(idx) && (line.cultForce !== 'greetings' || GREET)) { forcedCult.add(idx); setTimeout(() => { if (LESSON[idx] === line && !ended) openCult(line.cultForce, line.cultForce === 'greetings' ? GREET : null) }, 700) }
   }
   const forcedCult = new Set()
 
@@ -1036,6 +1036,19 @@
       const res = await fetch(SB_URL + '/rest/v1/reference_notes?section_id=eq.game&hidden=eq.false&language_id=eq.' + encodeURIComponent(langId) + '&select=card_code,body_sw,body_en,body_ru', { signal: ctl.signal, headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY } })
       clearTimeout(timer)
       if (res.ok) (await res.json()).forEach(r => ARTICLES[r.card_code] = r)
+    } catch (e) {}
+  }
+  // ---------- статья о приветствиях: собирается из ответов формы культуры (rpc game_greetings); нет записи языка, нет и плашки ----------
+  let GREET = null
+  async function loadGreetings() {
+    if (!LESSON.some(l => l.cultForce === 'greetings')) return
+    try {
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 6000)
+      const res = await fetch(SB_URL + '/rest/v1/rpc/game_greetings', { method: 'POST', signal: ctl.signal,
+        headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_language: langId }) })
+      clearTimeout(timer)
+      const row = res.ok && (await res.json())[0]
+      if (row) { const m = await import('../contributor/culture-article.js'); GREET = m.greetingArticle(row.data, row.names, m.languageName(langId)) }
     } catch (e) {}
   }
   // ---------- статья о традиционном блюде: запись из раздела культуры, помеченная на этот урок (culture_game_marks) ----------
@@ -1617,7 +1630,7 @@
     try { if (LESSON_ID === 'village-1') for (const [o, n] of [['lh_lesson1_' + langId, progressKey()], ['lh_practice1_' + langId, practiceKey()]]) { const v = localStorage.getItem(o); if (v !== null && localStorage.getItem(n) === null) localStorage.setItem(n, v); localStorage.removeItem(o) } } catch (e) {}
     hungerCheck()
     renderStatic()                        // сразу показываем первую реплику на SW/EN, пока грузится база
-    await Promise.all([loadAll(), loadArticles(), loadDish()])
+    await Promise.all([loadAll(), loadArticles(), loadDish(), loadGreetings()])
     const saved = parseInt(localStorage.getItem(progressKey()) || '0', 10)
     idx = moved ? idx : REPLAY || isNaN(saved) || saved >= LESSON.length ? 0 : saved
     loadStreak()

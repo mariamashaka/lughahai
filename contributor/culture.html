@@ -137,6 +137,7 @@
   import { mountAccount } from '../js/account.js'
   import { mountGloss } from './culture-gloss.js'
   import { T, KINDS, sgFilled, sgSeed, SECTION_KINDS } from './culture-schema.js'
+  import { greetingArticle, languageName } from './culture-article.js'
   mountAccount(document.getElementById('account'))
 
   const CLOUD = 'diwfef3hg', PRESET = 'lughahai_audio'
@@ -146,6 +147,7 @@
   let lang = localStorage.getItem('lh_lang') === 'en' ? 'en' : 'sw'
   let user = null, speakers = [], entries = [], E = null   // E = entry being edited
   let showMissing = false, dirty = false
+  let firstNames = null   // typical first-child names, from the Names article
   let rec = null, recChunks = [], recording = false, localAudio = null
 
   const GEN = SECTION !== 'food'
@@ -154,6 +156,7 @@
     const d = { kind, extra:'', refs:[ {} ] }
     for (const f of kindFields(kind)) {
       if (f.type === 'list') d[f.k] = [ {} ]
+      else if (f.type === 'first_names') d[f.k] = null
       else if (f.type === 'media') { d.photo_url = ''; d.photo_consent = false; d.video_url = '' }
       else d[f.k] = ''
     }
@@ -205,6 +208,11 @@
     const { data: sp } = await supabase.from('speakers').select('id, full_name, language_ids').eq('assistant_user_id', user.id)
     speakers = (sp || []).filter(s => { let l = s.language_ids; if (typeof l === 'string') { try { l = JSON.parse(l) } catch (e) { l = [l] } } return Array.isArray(l) && l.includes(languageId) })
     await loadEntries()
+    if (SECTION === 'lifestyle') {
+      const { data: n } = await supabase.from('culture_entries').select('data').eq('language_id', languageId).eq('section', 'names').eq('user_id', user.id).order('updated_at', { ascending: false })
+      const f = (n || []).find(x => x.data?.kind === 'custom' && x.data.first_has === 'yes')
+      firstNames = f ? { boys: f.data.first_boys || '', girls: f.data.first_girls || '' } : null
+    }
     const id = params.get('id')
     if (id && entries.find(e => e.id === id)) openEntry(id); else render()
   }
@@ -408,10 +416,11 @@
     const isBad = reqOn && showMissing && blank(d[f.k])
     const bc = isBad ? ' bad' : ''
     if (f.showIf && !f.showIf(d)) return ''
-    const lab = f.l ? `<label class="c-label">${t(f.l)}${star}</label>` : ''
+    const lab = (f.l ? `<label class="c-label">${t(f.l)}${star}</label>` : '') + (f.h && t(f.h) ? `<div class="c-card__hint" style="margin:0 0 6px">${t(f.h)}</div>` : '')
+    if (f.type === 'first_names') return `${lab}<div class="c-note" style="margin-bottom:var(--space-sm)">${firstNames ? esc([firstNames.boys, firstNames.girls].filter(Boolean).join(' · ')) : t('names_none')}<br><a href="culture.html?section=names&lang=${encodeURIComponent(languageId)}">${t('names_go')}</a></div>`
     if (f.type === 'text') return `${lab}<input class="c-in${bc}" value="${esc(d[f.k])}" oninput="setF('${f.k}',this.value)">`
     if (f.type === 'area') return `${lab}<textarea class="c-ta${bc}" ${f.big ? 'style="min-height:170px"' : ''} ${f.ph ? `placeholder="${esc(t(f.ph))}"` : ''} oninput="setF('${f.k}',this.value)">${esc(d[f.k])}</textarea>`
-    if (f.type === 'select') return `${lab}<select class="c-sel${bc}" onchange="setF('${f.k}',this.value);${f.k === 'lang_diff' ? 'renderEditor()' : ''}"><option value="">${t('sel_pick')}</option>${f.opts.map(o => `<option value="${o[0]}" ${d[f.k] === o[0] ? 'selected' : ''}>${t(o[1])}</option>`).join('')}</select>`
+    if (f.type === 'select') return `${lab}<select class="c-sel${bc}" onchange="setF('${f.k}',this.value);${f.k === 'lang_diff' || f.rerender ? 'renderEditor()' : ''}"><option value="">${t('sel_pick')}</option>${f.opts.map(o => `<option value="${o[0]}" ${d[f.k] === o[0] ? 'selected' : ''}>${t(o[1])}</option>`).join('')}</select>`
     if (f.type === 'audio') {
       const audioSt = recording ? t('rec_on') : (d.audio_url ? t('rec_ok') : t('rec_tip'))
       const bad = f.req && showMissing && blank(d.audio_url)
@@ -449,18 +458,25 @@
         <select class="c-sel" ${dis} ${E.id ? 'disabled' : ''} onchange="setSpeaker(this.value)"><option value="">${t('myself')}</option>
         ${speakers.map(s => `<option value="${s.id}" ${E.speaker_id === s.id ? 'selected' : ''}>${esc(s.full_name)}</option>`).join('')}</select></div>` : ''}
       <fieldset ${dis} style="border:0;padding:0;margin:0;min-width:0">${cards}</fieldset>
+      ${d.kind === 'greetings' ? '<div id="preview"></div>' : ''}
       <div id="gloss"></div>
       ${L ? '' : `<div class="c-bar"><button class="btn btn--secondary" onclick="saveEntry(false)">${t('save')}</button><button class="btn btn--primary" onclick="saveEntry(true)">${t('submit')}</button></div>`}`
+    drawPreview()
     mountGloss(document.getElementById('gloss'), E, lang)
+  }
+  function drawPreview() {
+    const box = document.getElementById('preview'); if (!box) return
+    const a = greetingArticle(E.data, firstNames, languageName(languageId))
+    box.innerHTML = a ? `<div class="c-card c-card--gold"><div class="c-card__title">${t('preview_t')}</div><h3>${esc(a.title[lang])}</h3>${a.sections.map(s => `<h4 style="margin:12px 0 4px">${esc(s.label[lang])}</h4><p style="white-space:pre-line;margin:0">${esc(s.text[lang])}</p>`).join('')}</div>` : ''
   }
   window.renderEditor = renderEditor
   window.addRow = k => { E.data[k].push({}); mark(); renderEditor() }
   window.delRow = (k, i) => { E.data[k].splice(i, 1); mark(); renderEditor() }
-  window.setRow = (k, i, ck, v) => { E.data[k][i][ck] = v; mark() }
+  window.setRow = (k, i, ck, v) => { E.data[k][i][ck] = v; mark(); drawPreview() }
 
   // ── STATE SETTERS (no re-render while typing) ──────────
   const mark = () => { dirty = true }
-  window.setF = (k, v) => { E.data[k] = v; mark() }
+  window.setF = (k, v) => { E.data[k] = v; mark(); if (GEN) drawPreview() }
   window.setSpeaker = v => { E.speaker_id = v || null; mark() }
   window.setIng = (i, k, v) => { E.data.ingredients[i][k] = v; mark() }
   window.setStep = (i, k, v) => { E.data.steps[i][k] = v; mark() }
@@ -483,7 +499,7 @@
       if (m.length || !isYT(E.data.video_url)) { renderEditor(); window.scrollTo(0, 0); return }
     }
     if (GEN) for (const f of kindFields(E.data.kind)) if (f.type === 'list') E.data[f.k] = E.data[f.k].filter(r => Object.values(r).some(v => !blank(v)))
-    if (E.data.kind === 'greetings') E.data.items = E.data.items.filter(sgFilled)
+    if (E.data.kind === 'greetings') { E.data.items = E.data.items.filter(sgFilled); E.data.first_names = E.data.named === 'yes' ? firstNames : null }
     E.data.refs = (E.data.refs || []).filter(r => Object.values(r).some(v => !blank(v)))
     const row = {
       language_id: languageId, section: SECTION, speaker_id: E.speaker_id || null,
