@@ -275,7 +275,7 @@
   let EXTRA = []                // дополнительные фразы темы: варианты-обманки
   let LESSON = [], PRACTICE = [], ANSWER_OF = {}, FIT_GROUPS = []
   let DISTRACTORS = '', EXTRA_TOPICS = [], topicOf = {}, CHOICES = {}, CHOICE_DEFAULT = {}
-  let SCENES = {}, SCENE_BG = null, curScene = null, curProps = '', posed = {}, poseTimer = {}, poseTok = {}
+  let SIDES = 1, SCENES = {}, SCENE_BG = null, curScene = null, curProps = '', posed = {}, poseTimer = {}, poseTok = {}
   let LESSON_ID = ''
   const SPR = { w: 72, h: 96 }, SKY_H = 170, GROUND_H = 27, FEET_IN_GROUND = 8
 
@@ -407,6 +407,8 @@
     s = Math.max(1, Math.min(4, Math.floor(innerHeight * 0.42 / SPR.h), Math.floor(innerWidth / 180)))
     const far = $('far'), gr = $('ground'), sc = !!SCENE_BG
     far.style.height = (sc ? SKY_H + GROUND_H : SKY_H) * s + 'px'; far.style.bottom = (sc ? 0 : GROUND_H * s) + 'px'; far.style.backgroundSize = 'auto 100%'
+    // bgx сцены сдвигает фон (в единицах сцены), чтобы мебель встала под героев
+    if (sc) far.style.backgroundPosition = `calc(50% + ${(SCENE_BG.bgx || 0) * s}px) bottom`
     gr.style.display = sc ? 'none' : ''
     gr.style.height = GROUND_H * s + 'px'; gr.style.backgroundSize = 'auto 100%'
     document.querySelectorAll('.prop').forEach(placeProp)
@@ -414,7 +416,7 @@
     for (const [id, dx] of [['anna', -50], ['hero', 50]]) {
       const el = $(id)
       el.style.width = SPR.w * s + 'px'; el.style.height = SPR.h * s + 'px'
-      el.style.bottom = bottom + 'px'; el.style.left = `calc(50% + ${dx * s}px - ${SPR.w * s / 2}px)`
+      el.style.bottom = bottom + 'px'; el.style.left = `calc(50% + ${dx * SIDES * s}px - ${SPR.w * s / 2}px)`
     }
     const pw = innerHeight < 460 ? 54 : 72
     $('portrait').style.width = $('portrait').style.height = (innerHeight >= 600 ? 96 : pw) + 'px'
@@ -554,6 +556,9 @@
     syncNpc()
     setScene(nearest('scene') || null)
     setProps(nearest('props') || [])
+    // sides: 'swap' — ведущий встаёт справа, герой слева (например, героиня легла на кровать)
+    SIDES = nearest('sides') === 'swap' ? -1 : 1
+    layout()
     setPose('anna', nearest('pose', 'anna')); setPose('hero', nearest('pose', 'hero'))
   }
 

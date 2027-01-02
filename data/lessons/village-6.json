@@ -24,6 +24,7 @@
     "johnroom": {
       "bg": "assets/scene/johnroom.png",
       "color": "#7a4a32",
+      "bgx": 40,
       "place": "john_door"
     }
   },
@@ -73,6 +74,7 @@
       "id": "fw6"
     },
     {
+      "sides": "swap",
       "who": "anna",
       "id": "fw7",
       "pose": {
@@ -80,8 +82,17 @@
       },
       "props": [
         {
+          "gender": "f",
           "img": "assets/props/sleep_f.png",
-          "x": 34,
+          "x": -35,
+          "y": 50,
+          "w": 110,
+          "back": true
+        },
+        {
+          "gender": "m",
+          "img": "assets/props/sleep_m.png",
+          "x": -35,
           "y": 50,
           "w": 110,
           "back": true
