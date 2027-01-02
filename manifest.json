@@ -3,7 +3,7 @@
  "short_name": "Lugha Hai",
  "start_url": "./index.html",
  "scope": "./",
- "display": "browser",
+ "display": "standalone",
  "background_color": "#2c4a3e",
  "theme_color": "#2c4a3e",
  "icons": [
