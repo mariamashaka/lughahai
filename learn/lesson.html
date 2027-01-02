@@ -266,6 +266,7 @@
 </div>
 
 <script src="hud.js"></script>
+<script src="loud.js"></script>
 <script>
   // ---------- настройки ----------
   const SB_URL = 'https://geogbanccumdcaymhkdb.supabase.co'
@@ -732,13 +733,17 @@
   function setHeroFace(name = 'smile') { $('portrait').src = heroBase() + 'face/' + name + '.png' }
   const setSpeakerFace = name => $('bubble').classList.contains('you') ? setHeroFace(name) : setFace(name)
   setInterval(() => { if (!talkTimer && $('bubble').classList.contains('you')) { setHeroFace('blink'); setTimeout(() => { if (!talkTimer && $('bubble').classList.contains('you')) setHeroFace() }, 140) } }, 3200)
-  function stopAudio() { if (audio) { audio.pause(); audio = null } clearInterval(talkTimer); talkTimer = null; $('b-audio').classList.remove('playing'); setSpeakerFace('smile') }
-  function play(url, talking) {
+  function stopAudio() { playTok++; if (audio) { audio.pause(); audio = null } clearInterval(talkTimer); talkTimer = null; $('b-audio').classList.remove('playing'); setSpeakerFace('smile') }
+  let playTok = 0
+  async function play(url, talking) {
     stopAudio()
     if (!url) return
+    const tok = playTok
+    $('b-audio').classList.add('playing')
+    const src = await LHLoud(url)                     // громкость всех записей выравнивается
+    if (tok !== playTok) return                       // пока готовили, перешли дальше или нажали ещё раз
     try {
-      audio = new Audio(url)
-      $('b-audio').classList.add('playing')
+      audio = new Audio(src)
       if (talking) { let k = 0; talkTimer = setInterval(() => setSpeakerFace(k++ % 2 ? 'talk1' : 'talk2'), 140) }
       const done = () => stopAudio()
       audio.onended = done; audio.onerror = done

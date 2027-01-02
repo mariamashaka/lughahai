@@ -69,6 +69,7 @@
     @media (max-height:420px) { .plate p { margin-bottom:.8em; line-height:1.45; } .screen { padding-top:48px; } }
   </style>
 <script src="sync-hook.js"></script>
+<script src="loud.js"></script>
 <script type="module" src="sync.js"></script>
 <script>
   // при каждом новом входе в игру сначала спрашиваем, кто играет
@@ -204,11 +205,15 @@
     } catch (e) { return [] } finally { clearTimeout(timer) }
   }
   let currentAudio = null
-  function playAudio(url, btn) {
+  let playTok = 0
+  async function playAudio(url, btn) {
     if (!url) return
+    const tok = ++playTok
+    if (currentAudio) currentAudio.pause()
+    const src = await LHLoud(url)            // громкость всех записей выравнивается
+    if (tok !== playTok) return
     try {
-      if (currentAudio) currentAudio.pause()
-      currentAudio = new Audio(url)
+      currentAudio = new Audio(src)
       if (btn) { btn.classList.add('playing'); currentAudio.onended = currentAudio.onerror = () => btn.classList.remove('playing') }
       currentAudio.play().catch(() => btn && btn.classList.remove('playing'))
     } catch (e) {}
