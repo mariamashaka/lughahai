@@ -211,7 +211,7 @@
   async function loadEntries() {
     const { data, error } = await supabase.from('culture_entries').select('*').eq('user_id', user.id).eq('language_id', languageId).eq('section', SECTION).order('updated_at', { ascending: false })
     if (error) { console.warn(error); toast(t('save_err'), true) }
-    entries = data || []
+    entries = (data || []).filter(e => e.data?.kind !== 'game_note')   // справки из игры не редактируются этой формой
   }
 
   // ── LIST ──────────────────────────────────────────────

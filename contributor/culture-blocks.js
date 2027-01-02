@@ -51,7 +51,8 @@ function foodBlocks(d, lang) {
 export function blocksOf(entry, lang) {
   const d = entry.data || {}, t = k => T[lang][k] ?? k
   let out = []
-  if (!d.kind) out = foodBlocks(d, lang)
+  if (d.kind === 'game_note') out = (d.sections || []).map((x, i) => ['sections.' + i, x.label[lang] || x.label.sw, text(x.text[lang] || x.text.sw)])   // справка из игры: каждая часть отдельно
+  else if (!d.kind) out = foodBlocks(d, lang)
   else if (d.kind === 'greetings') {
     const list = KINDS.greetings.cards[1].fields[0]
     out = [['about', t('sg1'), has(d.about) ? text(d.about) : ''],
@@ -67,7 +68,7 @@ export function blocksOf(entry, lang) {
   return out.filter(b => b[2]).map(([id, title, html]) => ({ id, title, html }))
 }
 
-export const kindName = (entry, lang) => entry.data?.kind ? (T[lang][KINDS[entry.data.kind]?.label] || entry.data.kind) : ''
+export const kindName = (entry, lang) => entry.data?.kind === 'game_note' ? (lang === 'sw' ? 'Maelezo ya mchezo' : 'Game note') : entry.data?.kind ? (T[lang][KINDS[entry.data.kind]?.label] || entry.data.kind) : ''
 export const sectionName = (section, lang) => T[lang]['sec_' + section] || section
 
 // phrases in the tribal language that get a word-by-word breakdown: proverbs, sayings, greetings
