@@ -22,7 +22,7 @@ const open = new Set(), drafts = new Map(), warn = new Set()
 
 async function load() {
   const entries = await fetchAll(() => {
-    let q = supabase.from('culture_entries').select('id, section, title, data, user_id').eq('language_id', S.language.id).neq('status', 'draft')
+    let q = supabase.from('culture_entries').select('id, section, title, data, user_id, language_id').eq('language_id', S.language.id).neq('status', 'draft')
     if (section) q = q.eq('section', section)
     return q.order('created_at').order('id')
   })

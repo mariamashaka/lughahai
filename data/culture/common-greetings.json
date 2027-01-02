@@ -1,0 +1,21 @@
+{
+  "_note": "Paragraphs added to the greetings article for every language of a country (data/languages.json: country). after: id of the paragraph it follows ('end' = last). if: shown only when the form answer matches.",
+  "Tanzania": [
+    {
+      "id": "families", "after": "named", "if": { "named": "yes" },
+      "label": { "sw": "Familia", "en": "Families" },
+      "text": {
+        "sw": "Familia ni kubwa, watoto sita, saba au nane ni jambo la kawaida. Mara chache sana wazazi huitwa kwa jina la mtoto mwingine, kwa mfano mtoto anayependwa sana, mdogo, au pekee aliyebaki nyumbani.",
+        "en": "Families are big: six, seven or eight children are normal. Only rarely is a parent called by another child's name, for example a much-loved child, the youngest, or the only one still at home."
+      }
+    },
+    {
+      "id": "shikamoo", "after": "end",
+      "label": { "sw": "Kote Tanzania", "en": "Elsewhere in Tanzania" },
+      "text": {
+        "sw": "Kwa Kiswahili, salamu ya heshima kwa mzee ni «Shikamoo», na jibu ni «Marahaba».",
+        "en": "In Swahili, the respectful greeting to an elder is «Shikamoo», and the reply is «Marahaba»."
+      }
+    }
+  ]
+}

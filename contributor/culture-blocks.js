@@ -1,6 +1,6 @@
 // Turns a culture article into the blocks a moderator says yes or no to, and lists its phrases for word-by-word.
 import { T, KINDS } from './culture-schema.js'
-import { greetingArticle, languageName } from './culture-article.js'
+import { greetingArticle } from './culture-article.js'
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]))
 const has = v => Array.isArray(v) ? v.some(has) : v && typeof v === 'object' ? Object.values(v).some(has) : !!String(v ?? '').trim()
@@ -56,7 +56,7 @@ export function blocksOf(entry, lang) {
   else if (!d.kind) out = foodBlocks(d, lang)
   else if (d.kind === 'greetings') {
     // the moderator checks exactly the text that the game shows, one paragraph at a time
-    const a = greetingArticle(d, d.first_names, languageName(entry.language_id))
+    const a = greetingArticle(d, d.first_names, entry.language_id)
     out = (a?.sections || []).map(x => [x.id, x.label[lang], text(x.text[lang])])
   } else {
     const cards = (KINDS[d.kind]?.cards || []).filter(c => c.fields.some(f => fieldRows(f, d, lang)))

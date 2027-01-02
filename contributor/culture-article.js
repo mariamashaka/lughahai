@@ -1,5 +1,10 @@
 // Builds a readable article (Swahili and English) from the answers of a culture form.
 // Used by the game, the form preview and the moderator pages. An empty answer means no paragraph.
+// languages (for the country) and the paragraphs shared by all languages of a country
+const load = p => fetch(new URL(p, import.meta.url)).then(r => r.json()).catch(() => ({}))
+const [LANGS, COMMON] = await Promise.all([load('../data/languages.json'), load('../data/culture/common-greetings.json')])
+const langInfo = id => (LANGS.languages || []).find(l => l.id === id)
+
 const v = x => String(x ?? '').trim()
 const dot = s => /[.!?…]$/.test(s) ? s : s + '.'
 
@@ -56,10 +61,15 @@ function sections(d, names, l) {
 }
 
 // null when nothing was filled in
-export function greetingArticle(data, names, languageName) {
+export function greetingArticle(data, names, languageId) {
   const sw = sections(data || {}, names, 'sw'), en = sections(data || {}, names, 'en')
   if (!sw.length) return null
-  return { title: { sw: P.sw.title(languageName), en: P.en.title(languageName) }, images: [],
-    sections: sw.map((s, i) => ({ id: s.id, label: { sw: s.label, en: en[i].label }, text: { sw: s.text, en: en[i].text } })) }
+  const name = langInfo(languageId)?.name || (languageId ? languageId.charAt(0).toUpperCase() + languageId.slice(1) : '')
+  const out = sw.map((s, i) => ({ id: s.id, label: { sw: s.label, en: en[i].label }, text: { sw: s.text, en: en[i].text } }))
+  for (const c of COMMON[langInfo(languageId)?.country] || []) {
+    if (c.if && !Object.entries(c.if).every(([k, x]) => v(data[k]) === x)) continue
+    const at = out.findIndex(s => s.id === c.after)
+    out.splice(at < 0 ? out.length : at + 1, 0, { id: c.id, label: c.label, text: c.text })
+  }
+  return { title: { sw: P.sw.title(name), en: P.en.title(name) }, images: [], sections: out }
 }
-export const languageName = id => id ? id.charAt(0).toUpperCase() + id.slice(1) : ''

@@ -1048,7 +1048,7 @@
         headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_language: langId }) })
       clearTimeout(timer)
       const row = res.ok && (await res.json())[0]
-      if (row) { const m = await import('../contributor/culture-article.js'); GREET = m.greetingArticle(row.data, row.names, m.languageName(langId)) }
+      if (row) { const m = await import('../contributor/culture-article.js'); GREET = m.greetingArticle(row.data, row.names, langId) }
     } catch (e) {}
   }
   // ---------- статья о традиционном блюде: запись из раздела культуры, помеченная на этот урок (culture_game_marks) ----------
