@@ -73,3 +73,71 @@ export function greetingArticle(data, names, languageId) {
   }
   return { title: { sw: P.sw.title(name), en: P.en.title(name) }, images: [], sections: out }
 }
+
+const N = {
+  sw: {
+    title: L => 'Majina ya ' + L,
+    who:'Nani anatoa jina', ceremony:'Sherehe ya kutoa jina', events:'Majina ya hali ya kuzaliwa', ancestor:'Majina ya wazee', change:'Siku hizi',
+    eventYes:'Hapa majina hutolewa pia kutokana na hali ya kuzaliwa.', eventNo:'Hapa majina hayatolewi kutokana na hali ya kuzaliwa.',
+    ancYes:'Mtoto anaweza kupewa jina la babu, bibi au mzee wa ukoo.', ancNo:'Hapa mtoto hapewi jina la babu, bibi au mzee wa ukoo.',
+    firstNames:'Majina ya mtoto wa kwanza', otherNames:'Majina mengine ya watoto',
+    gender:{ boy:'Jina la mvulana.', girl:'Jina la msichana.', both:'Jina la mvulana au msichana.' },
+    meaning: x => dot('Maana: ' + x), first:'Mara nyingi hupewa mtoto wa kwanza.', sick:'Hupewa mtoto anayeumwa.', special: x => dot('Hupewa mtoto wa pekee: ' + x),
+    when: x => dot('Hutolewa: ' + x), nameCer: x => dot('Desturi: ' + x), variants: x => dot('Pia huandikwa: ' + x), clan: x => dot('Ukoo au eneo: ' + x),
+    use:{ common:'Linatumika sana leo.', some:'Wachache tu wanalitumia leo.', old:'Ni jina la zamani.' }
+  },
+  en: {
+    title: L => L + ' names',
+    who:'Who gives the name', ceremony:'The naming ceremony', events:'Names from the circumstances of birth', ancestor:'Names of ancestors', change:'Nowadays',
+    eventYes:'Names are also given here after the circumstances of birth.', eventNo:'Names are not given after the circumstances of birth here.',
+    ancYes:'A child may be named after a grandparent or an elder of the clan.', ancNo:'A child is not named after a grandparent or an elder of the clan here.',
+    firstNames:'Names of a first child', otherNames:'Other names of children',
+    gender:{ boy:'A boy’s name.', girl:'A girl’s name.', both:'A name for a boy or a girl.' },
+    meaning: x => dot('Meaning: ' + x), first:'Often given to a first child.', sick:'Given to a sickly child.', special: x => dot('Given to a special child: ' + x),
+    when: x => dot('Given: ' + x), nameCer: x => dot('Custom: ' + x), variants: x => dot('Also written: ' + x), clan: x => dot('Clan or area: ' + x),
+    use:{ common:'Widely used today.', some:'Only a few people use it today.', old:'An old name.' }
+  }
+}
+
+// the names of first children, taken from the cards of single names
+export function firstNamesOf(list) {
+  const pick = g => (list || []).filter(n => n.first === 'yes' && (n.gender === g || n.gender === 'both')).map(n => v(n.name_local)).filter(Boolean).join(', ')
+  const boys = pick('boy'), girls = pick('girl')
+  return boys || girls ? { boys, girls } : null
+}
+
+function nameSections(g, list, l) {
+  const t = N[l], out = [], add = (id, label, lines, audio, group) => { const s = lines.filter(Boolean).join('\n'); if (s) out.push({ id, label, text: s, audio, group }) }
+  add('who', t.who, [v(g.who)])
+  add('ceremony', t.ceremony, [v(g.ceremony)])
+  add('events', t.events, [g.by_event === 'yes' ? t.eventYes : g.by_event === 'no' ? t.eventNo : '', g.by_event !== 'no' && v(g.event_names)])
+  add('ancestor', t.ancestor, [g.by_ancestor === 'yes' ? t.ancYes : g.by_ancestor === 'no' ? t.ancNo : '', g.by_ancestor !== 'no' && v(g.ancestor_text)])
+  add('change', t.change, [v(g.change)])
+  // first children first, then the rest; each group has its own heading
+  const grouped = [...list.filter(n => n.first === 'yes'), ...list.filter(n => n.first !== 'yes')]
+  grouped.forEach((n, i) => {
+    if (!v(n.name_local)) return
+    add('name' + i, v(n.name_local), [
+      t.gender[n.gender],
+      v(n.meaning) && t.meaning(v(n.meaning)),
+      v(n.meaning_more) && dot(v(n.meaning_more)),
+      n.first === 'yes' && list.length === 1 && t.first,
+      n.special === 'sick' ? t.sick : n.special === 'other' && v(n.special_text) ? t.special(v(n.special_text)) : '',
+      v(n.when_text) && t.when(v(n.when_text)),
+      v(n.ceremony) && t.nameCer(v(n.ceremony)),
+      v(n.variants) && t.variants(v(n.variants)),
+      v(n.clan_of) && t.clan(v(n.clan_of)),
+      t.use[n.use_now]
+    ], v(n.audio_url), n.first === 'yes' ? 'firstNames' : 'otherNames')
+  })
+  return out
+}
+
+// general: answers of the "how names are given" form; list: one object per name
+export function namesArticle(general, list, languageId) {
+  const sw = nameSections(general || {}, list || [], 'sw'), en = nameSections(general || {}, list || [], 'en')
+  if (!sw.length) return null
+  const name = langInfo(languageId)?.name || (languageId ? languageId.charAt(0).toUpperCase() + languageId.slice(1) : '')
+  return { title: { sw: N.sw.title(name), en: N.en.title(name) }, images: [],
+    sections: sw.map((s, i) => ({ id: s.id, audio: s.audio, group: s.group && { sw: N.sw[s.group], en: N.en[s.group] }, label: { sw: s.label, en: en[i].label }, text: { sw: s.text, en: en[i].text } })) }
+}

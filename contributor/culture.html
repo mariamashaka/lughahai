@@ -137,7 +137,7 @@
   import { mountAccount } from '../js/account.js'
   import { mountGloss } from './culture-gloss.js'
   import { T, KINDS, sgFilled, sgSeed, SECTION_KINDS } from './culture-schema.js'
-  import { greetingArticle } from './culture-article.js'
+  import { greetingArticle, namesArticle, firstNamesOf } from './culture-article.js'
   mountAccount(document.getElementById('account'))
 
   const CLOUD = 'diwfef3hg', PRESET = 'lughahai_audio'
@@ -209,9 +209,8 @@
     speakers = (sp || []).filter(s => { let l = s.language_ids; if (typeof l === 'string') { try { l = JSON.parse(l) } catch (e) { l = [l] } } return Array.isArray(l) && l.includes(languageId) })
     await loadEntries()
     if (SECTION === 'lifestyle') {
-      const { data: n } = await supabase.from('culture_entries').select('data').eq('language_id', languageId).eq('section', 'names').eq('user_id', user.id).order('updated_at', { ascending: false })
-      const f = (n || []).find(x => x.data?.kind === 'custom' && x.data.first_has === 'yes')
-      firstNames = f ? { boys: f.data.first_boys || '', girls: f.data.first_girls || '' } : null
+      const { data: n } = await supabase.from('culture_entries').select('data').eq('language_id', languageId).eq('section', 'names').neq('status', 'rejected').order('created_at')
+      firstNames = firstNamesOf((n || []).map(x => x.data).filter(x => x?.kind === 'name'))
     }
     const id = params.get('id')
     if (id && entries.find(e => e.id === id)) openEntry(id); else render()
@@ -225,14 +224,15 @@
   // ── LIST ──────────────────────────────────────────────
   function render() { E ? renderEditor() : renderList() }
   function renderList() {
-    const rows = entries.map(e => {
+    const row = e => {
       const sp = speakers.find(s => s.id === e.speaker_id)
       return `<div class="c-list-item" onclick="openEntry('${e.id}')">
         <div class="c-list-item__name">${esc(e.title || e.data?.title_local || e.data?.name_local || (GEN && e.data?.kind ? t(KINDS[e.data.kind].label) : t('untitled')))}
           <div class="c-list-item__sub">${esc(GEN ? (SECTION_KINDS[SECTION].length > 1 && e.data?.kind ? t(KINDS[e.data.kind].label) : '') : (e.data?.title_sw || ''))}${sp ? ' · ' + esc(sp.full_name) : ''}</div></div>
         <span class="c-st c-st--${e.status}">${t('st_' + e.status)}</span><span>›</span></div>`
-    }).join('')
-    const mine = `${rows || `<p class="c-card__hint">${GEN ? t('none_yet_g') : t('none_yet')}</p>`}
+    }
+    const rows = entries.map(row).join('')
+    const mine = SECTION === 'names' ? namesBlocks(row) : `${rows || `<p class="c-card__hint">${GEN ? t('none_yet_g') : t('none_yet')}</p>`}
         ${GEN ? SECTION_KINDS[SECTION].map(k => `<button class="btn btn--terracotta" style="margin:var(--space-md) var(--space-sm) 0 0" onclick="newEntry('${k}')">${t('add_' + k)}</button>`).join('')
               : `<button class="btn btn--terracotta" style="margin-top:var(--space-md)" onclick="newEntry()">${t('add_dish')}</button>`}`
     document.getElementById('main').innerHTML = `
@@ -240,6 +240,16 @@
       ${SECTION === 'tales' ? fold('add', 'green', t('tl_add_title') + (entries.length ? ' (' + entries.length + ')' : ''), mine) : `<div class="c-card c-card--green"><div class="c-card__title">${GEN ? t('your_items_' + SECTION) : t('your_dishes')}</div>${mine}</div>`}<div id="books"></div>`
     showBooks()
   }
+  // names: the general questions, then first-child names, then the other children's names
+  function namesBlocks(row) {
+    const block = (title, list, add) => `<div style="margin-bottom:var(--space-lg)"><h3 style="margin:0 0 var(--space-sm);color:var(--green-deep)">${t(title)}</h3>${list.map(row).join('')}${add}</div>`
+    const btn = (label, call) => `<button class="btn btn--terracotta" style="margin-top:var(--space-xs)" onclick="${call}">${t(label)}</button>`
+    const general = entries.filter(e => e.data?.kind === 'custom'), names = entries.filter(e => e.data?.kind === 'name')
+    return block('nb_general', general, general.length ? '' : btn('nb_add_general', "newEntry('custom')")) +
+      block('nb_first', names.filter(e => e.data.first === 'yes'), btn('add_name', "newEntry('name',{first:'yes'})")) +
+      block('nb_other', names.filter(e => e.data.first !== 'yes'), btn('add_name', "newEntry('name',{first:'no'})"))
+  }
+
   // a card that stays closed until its title is tapped; remembers being open while the page is redrawn
   const opened = new Set()
   function fold(id, color, title, body) {
@@ -260,8 +270,8 @@
         <img src="../assets/icons/${SECTION}.png" class="ico ico--lg" alt="">
         <div class="c-list-item__name">${esc(b.title)}<div class="c-list-item__sub">${esc(b['subtitle_' + lang])}<br>${[b['countries_' + lang], b.year].filter(Boolean).map(esc).join(' · ')}</div></div><span>›</span></a>`).join('')}</div>`
   }
-  window.newEntry = function(kind) {
-    E = { id: null, speaker_id: speakers.length === 1 ? speakers[0].id : null, status: 'draft', review_note: '', data: emptyData(kind) }
+  window.newEntry = function(kind, preset) {
+    E = { id: null, speaker_id: speakers.length === 1 ? speakers[0].id : null, status: 'draft', review_note: '', data: { ...emptyData(kind), ...preset } }
     dirty = false; showMissing = false; localAudio = null; render(); window.scrollTo(0, 0)
   }
   window.openEntry = function(id) {
@@ -278,7 +288,9 @@
   }
 
   // ── EDITOR ────────────────────────────────────────────
-  const locked = () => E && ['submitted', 'in_review', 'accepted', 'published', 'rejected'].includes(E.status)
+  // articles built from answers stay editable until a moderator takes them, so missing parts can be added later
+  const stillOpen = () => E?.status === 'submitted' && ['greetings', 'custom', 'name'].includes(E.data.kind)
+  const locked = () => E && !stillOpen() && ['submitted', 'in_review', 'accepted', 'published', 'rejected'].includes(E.status)
   const blank = v => v == null || String(v).trim() === ''
   function genMissing() {
     const d = E.data, m = [], kind = d.kind
@@ -458,15 +470,16 @@
         <select class="c-sel" ${dis} ${E.id ? 'disabled' : ''} onchange="setSpeaker(this.value)"><option value="">${t('myself')}</option>
         ${speakers.map(s => `<option value="${s.id}" ${E.speaker_id === s.id ? 'selected' : ''}>${esc(s.full_name)}</option>`).join('')}</select></div>` : ''}
       <fieldset ${dis} style="border:0;padding:0;margin:0;min-width:0">${cards}</fieldset>
-      ${d.kind === 'greetings' ? '<div id="preview"></div>' : ''}
+      ${['greetings', 'custom', 'name'].includes(d.kind) ? '<div id="preview"></div>' : ''}
       <div id="gloss"></div>
-      ${L ? '' : `<div class="c-bar"><button class="btn btn--secondary" onclick="saveEntry(false)">${t('save')}</button><button class="btn btn--primary" onclick="saveEntry(true)">${t('submit')}</button></div>`}`
+      ${L ? '' : `<div class="c-bar">${stillOpen() ? '' : `<button class="btn btn--secondary" onclick="saveEntry(false)">${t('save')}</button>`}<button class="btn btn--primary" onclick="saveEntry(true)">${t('submit')}</button></div>`}`
     drawPreview()
     mountGloss(document.getElementById('gloss'), E, lang)
   }
   function drawPreview() {
     const box = document.getElementById('preview'); if (!box) return
-    const a = greetingArticle(E.data, firstNames, languageId)
+    const k = E.data.kind
+    const a = k === 'greetings' ? greetingArticle(E.data, firstNames, languageId) : namesArticle(k === 'custom' ? E.data : null, k === 'name' ? [E.data] : [], languageId)
     box.innerHTML = a ? `<div class="c-card c-card--gold"><div class="c-card__title">${t('preview_t')}</div><h3>${esc(a.title[lang])}</h3>${a.sections.map(s => `<h4 style="margin:12px 0 4px">${esc(s.label[lang])}</h4><p style="white-space:pre-line;margin:0">${esc(s.text[lang])}</p>`).join('')}</div>` : ''
   }
   window.renderEditor = renderEditor
@@ -493,6 +506,7 @@
 
   // ── SAVE / SUBMIT ─────────────────────────────────────
   window.saveEntry = async function(submit) {
+    if (stillOpen()) submit = true   // an article already sent must not fall back to a draft
     if (submit) {
       showMissing = true
       const m = missing()

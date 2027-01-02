@@ -58,7 +58,7 @@
     document.getElementById('main').innerHTML = `
       <a class="btn btn--ghost btn--sm" href="../language.html?id=${encodeURIComponent(langId)}">${t.back}</a>
       <h1 style="margin-top:var(--space-md)">${esc(T[lang]['sec_' + section])}</h1>
-      ${list === null ? `<p>${t.err}</p>` : list.length ? list.map(a => `<article class="a-card"><h2>${esc(a.title[lang])}</h2>${a.sections.map(s => `<h3>${esc(s.label[lang])}</h3><p>${esc(s.text[lang])}</p>`).join('')}</article>`).join('') : `<p>${t.none}</p>`}
+      ${list === null ? `<p>${t.err}</p>` : list.length ? list.map(a => `<article class="a-card"><h2>${esc(a.title[lang])}</h2>${a.sections.map((s, i) => `${s.group && s.group.sw !== a.sections[i - 1]?.group?.sw ? `<h2 style="margin-top:var(--space-lg)">${esc(s.group[lang])}</h2>` : ''}<h3>${esc(s.label[lang])}</h3><p>${esc(s.text[lang])}</p>${/^https:\/\//.test(s.audio || '') ? `<audio controls preload="none" src="${esc(s.audio)}" style="width:100%;margin-top:6px"></audio>` : ''}`).join('')}</article>`).join('') : `<p>${t.none}</p>`}
       <a class="btn btn--terracotta" href="../contributor/culture.html?section=${section}&lang=${encodeURIComponent(langId)}">${t.add}</a>`
   }
   for (const l of ['sw', 'en']) document.getElementById('btn-' + l).onclick = () => { lang = l; localStorage.setItem('lh_lang', l); render() }

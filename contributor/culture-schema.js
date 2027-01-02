@@ -804,4 +804,62 @@ Object.assign(T.en, {
   f_first_boys:'Names for a first boy', h_first_boys:'(separate with commas)',
   f_first_girls:'Names for a first girl', h_first_girls:'(separate with commas)'
 })
+// Names: a few general questions once, then one short card per name. Only the name and who it is for are required.
+const YN = [['yes','yes'],['no','no']]
+KINDS.custom = { label:'kind_custom', cards: [
+  { n:'m1', col:'green', fields:[ { k:'who', type:'area', l:'f_who' }, { k:'ceremony', type:'area', l:'f_ceremony' } ] },
+  { n:'m4', col:'terra', fields:[
+    { k:'by_event', type:'select', l:'f_by_event', rerender:true, opts:YN },
+    { k:'event_names', type:'area', l:'f_by_event_text', h:'h_by_event_text', showIf:d => d.by_event === 'yes' },
+    { k:'by_ancestor', type:'select', l:'f_by_ancestor', rerender:true, opts:YN },
+    { k:'ancestor_text', type:'area', l:'f_by_ancestor_text', showIf:d => d.by_ancestor === 'yes' } ] },
+  { n:'m3', col:'gold', fields:[
+    { k:'change', type:'area', l:'f_change' },
+    { k:'knowledge', type:'select', l:'f_knowledge', opts:[['self','k_self'],['heard','k_heard']] } ] } ] }
+KINDS.name = { label:'kind_name', cards: [
+  { n:'n1', col:'green', fields:[
+    { k:'name_local', type:'text', req:true, l:'f_nm_name', m:'mg_name' },
+    { k:'audio_url', type:'audio' },
+    { k:'gender', type:'select', req:true, l:'f_gender', m:'mg_gender', opts:[['boy','g_boy'],['girl','g_girl'],['both','g_both']] },
+    { k:'variants', type:'text', l:'f_variants' } ] },
+  { n:'n2', col:'terra', fields:[
+    { k:'meaning', type:'area', l:'f_nm_meaning', h:'h_nm_meaning' },
+    { k:'meaning_more', type:'area', l:'f_nm_story', h:'h_nm_story' } ] },
+  { n:'n3', col:'green', fields:[
+    { k:'first', type:'select', l:'f_nm_first', opts:YN },
+    { k:'special', type:'select', l:'f_nm_special', h:'h_nm_special', rerender:true, opts:[['no','no'],['sick','sp_sick'],['other','sp_other']] },
+    { k:'special_text', type:'area', l:'f_nm_special_text', showIf:d => d.special === 'other' },
+    { k:'when_text', type:'area', l:'f_nm_when', h:'h_nm_when' },
+    { k:'ceremony', type:'area', l:'f_nm_ceremony', h:'h_nm_ceremony' } ] },
+  { n:'n4', col:'gold', fields:[
+    { k:'clan_of', type:'text', l:'f_clan_of' },
+    { k:'use_now', type:'select', l:'f_use_now', opts:[['common','u_common'],['some','u_some'],['old','u_old']] },
+    { k:'knowledge', type:'select', l:'f_knowledge', opts:[['self','k_self'],['heard','k_heard']] } ] } ] }
+Object.assign(T.sw, {
+  nb_general:'Maswali ya jumla', nb_add_general:'Jibu maswali', nb_first:'Majina ya mtoto wa kwanza', nb_other:'Majina mengine ya watoto',
+  intro_names:'Kwanza jibu maswali machache kuhusu utoaji wa majina, kisha andika kila jina peke yake. Usiandike makala: tovuti inaiandika kutokana na majibu yako. Usichokijua, acha wazi.',
+  m1:'Utoaji wa jina', m1h:'Jinsi majina yanavyotolewa kwa kabila lako.',
+  m4:'Majina hutoka wapi', m4h:'Hali ya kuzaliwa na wazee.',
+  f_who:'Nani anampa mtoto jina, na lini?', f_ceremony:'Je, kuna sherehe au desturi ya kumpa mtoto jina? Eleza',
+  f_by_event:'Je, majina hutolewa kutokana na hali ya kuzaliwa (mvua, usiku, safari)?', f_by_event_text:'Eleza', h_by_event_text:'(mfano wa jina moja na maana yake)',
+  f_by_ancestor:'Je, mtoto hupewa jina la babu, bibi au mzee wa ukoo?', f_by_ancestor_text:'Eleza',
+  n1:'Jina', n1h:'Jina moja tu. Andika linavyotamkwa na urekodi sauti yako.',
+  n2:'Maana na historia', n2h:'Si lazima.', f_nm_meaning:'Jina hili linamaanisha nini?', h_nm_meaning:'(kwa Kiswahili)', f_nm_story:'Je, jina hili lina historia au hadithi?', h_nm_story:'(ilitoka wapi)',
+  n3:'Mtoto gani hupewa', n3h:'Si lazima.', f_nm_first:'Je, jina hili mara nyingi hupewa mtoto wa kwanza?', f_nm_special:'Je, ni jina la mtoto wa pekee kwa sababu fulani?', h_nm_special:'(mfano: mtoto anayeumwa mara kwa mara)', sp_sick:'Ndiyo, mtoto anayeumwa', sp_other:'Ndiyo, sababu nyingine', f_nm_special_text:'Mtoto gani? Eleza', f_nm_when:'Hutolewa katika hali gani?', h_nm_when:'(mfano: mtoto aliyezaliwa wakati wa mvua)', f_nm_ceremony:'Je, jina hili lina sherehe au desturi yake?', h_nm_ceremony:'(acha wazi kama hakuna)',
+  n4:'Zaidi', n4h:'Si lazima.'
+})
+Object.assign(T.en, {
+  nb_general:'General questions', nb_add_general:'Answer the questions', nb_first:'Names of a first child', nb_other:'Other names of children',
+  intro_names:'First answer a few questions about how names are given, then add each name on its own. Do not write an article: the site writes it from your answers. Leave empty what you do not know.',
+  m1:'Giving a name', m1h:'How names are given in your tribe.',
+  m4:'Where names come from', m4h:'Circumstances of birth and ancestors.',
+  f_who:'Who gives the child a name, and when?', f_ceremony:'Is there a naming ceremony or custom? Describe it',
+  f_by_event:'Are names given after the circumstances of birth (rain, night, a journey)?', f_by_event_text:'Explain', h_by_event_text:'(one example of a name and its meaning)',
+  f_by_ancestor:'Is a child named after a grandparent or an elder of the clan?', f_by_ancestor_text:'Explain',
+  n1:'Name', n1h:'One name only. Write it as it is pronounced and record your voice.',
+  n2:'Meaning and story', n2h:'Optional.', f_nm_meaning:'What does this name mean?', h_nm_meaning:'(in Swahili)', f_nm_story:'Does this name have a history or a story?', h_nm_story:'(where it came from)',
+  n3:'Which child gets it', n3h:'Optional.', f_nm_first:'Is this name often given to a first child?', f_nm_special:'Is it the name for a child who is special for some reason?', h_nm_special:'(for example, a child who is often ill)', sp_sick:'Yes, a sickly child', sp_other:'Yes, another reason', f_nm_special_text:'Which child? Explain', f_nm_when:'In what circumstances is it given?', h_nm_when:'(for example: a child born during rain)', f_nm_ceremony:'Does this name have its own ceremony or custom?', h_nm_ceremony:'(leave empty if not)',
+  n4:'More', n4h:'Optional.'
+})
+
 export { T, TX, OCC_SONG, OCC_DANCE, WHEN_OPTS, KINDS, sgOpts, SG_WHO, sgFilled, sgSeed, SECTION_KINDS }
