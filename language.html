@@ -633,7 +633,7 @@
       document.getElementById('cultureCards').innerHTML = Object.entries(items).map(([key, item]) => {
         const href = forms[key]
         const sub  = href ? `${t.culture_empty} · <span style="color:var(--terracotta);font-weight:500;">${t.culture_add}</span>` : t.culture_empty
-        return `<a href="${href || '#'}" class="culture-card"${href ? '' : ' onclick="return false;"'}>
+        return `<a href="${href || '#'}" class="culture-card" data-sec="${key}"${href ? '' : ' onclick="return false;"'}>
           <div class="culture-card__icon"><img src="assets/icons/${key}.png" class="ico ico--lg" alt=""></div>
           <div>
             <div class="culture-card__name">${item.name}</div>
@@ -642,6 +642,24 @@
           <span style="color:var(--text-muted);font-size:0.9rem;">›</span>
         </a>`
       }).join('')
+      showArticles(lid)
+    }
+
+    // sections that already have an article: the card opens it for reading and says how many there are
+    let articles = null, articlesFor = null
+    async function showArticles(lid) {
+      try {
+        if (articlesFor !== lid) {
+          articlesFor = lid
+          articles = import('./culture/articles.js').then(async m => Promise.all(Object.entries(m.SECTIONS).map(async ([sec, get]) => [sec, (await get(lid)).length])))
+        }
+        for (const [sec, n] of await articles) {
+          const card = document.querySelector(`#cultureCards [data-sec="${sec}"]`)
+          if (!card || !n) continue
+          card.href = `culture/index.html?section=${sec}&lang=${encodeURIComponent(lid)}`
+          card.querySelector('.culture-card__count').textContent = (currentLang === 'en' ? 'Articles: ' : 'Makala: ') + n
+        }
+      } catch (e) { console.warn(e) }
     }
 
     window.selectLevel = function(lvl) {

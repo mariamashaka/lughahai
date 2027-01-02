@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lugha Hai — Utamaduni</title>
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/png" href="../assets/app/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/app/icon-192.png">
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .lang-switcher{display:flex;align-items:center;background:var(--cream-dark);border-radius:var(--radius-xl);padding:3px;gap:2px;}
+    .lang-switcher__btn{padding:4px 12px;border-radius:var(--radius-xl);border:none;background:transparent;font-size:0.9rem;font-weight:500;color:var(--text-soft);cursor:pointer;}
+    .lang-switcher__btn.active{background:var(--white);color:var(--green-deep);}
+    .a-wrap{max-width:720px;margin:0 auto;padding:var(--space-lg) 0 var(--space-2xl);}
+    .a-card{background:var(--white);border:1px solid var(--cream-border);border-left:5px solid var(--terracotta);border-radius:var(--radius-md);padding:var(--space-lg);margin:var(--space-md) 0;}
+    .a-card h2{color:var(--green-deep);margin-bottom:var(--space-sm);}
+    .a-card h3{color:var(--green-deep);font-size:1.05rem;margin:var(--space-md) 0 4px;}
+    .a-card p{white-space:pre-line;line-height:1.65;margin:0;}
+  </style>
+</head>
+<body class="site">
+  <nav class="nav">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="../index.html" class="nav__logo">Lugha <span>Hai</span></a>
+        <div class="nav__actions">
+          <div class="lang-switcher">
+            <button class="lang-switcher__btn" id="btn-sw">SW</button>
+            <button class="lang-switcher__btn" id="btn-en">EN</button>
+          </div>
+          <span id="account"><a href="../auth/login.html" class="btn btn--ghost btn--sm">Ingia</a></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="container"><div class="a-wrap" id="main"><img src="../assets/icons/loading.png" class="ico ico--wait" alt=""></div></div>
+
+  <script type="module">
+  import { mountAccount } from '../js/account.js'
+  import { T } from '../contributor/culture-schema.js'
+  import { SECTIONS } from './articles.js'
+  mountAccount(document.getElementById('account'))
+
+  const q = new URLSearchParams(location.search)
+  const langId = q.get('lang') || 'kikurya', section = SECTIONS[q.get('section')] ? q.get('section') : 'lifestyle'
+  const UI = {
+    sw: { back:'← Rudi kwenye lugha', add:'Ongeza au hariri', none:'Bado hakuna makala.', err:'Imeshindikana kupakia. Jaribu tena.' },
+    en: { back:'← Back to the language', add:'Add or edit', none:'No article yet.', err:'Could not load. Try again.' }
+  }
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+  let lang = localStorage.getItem('lh_lang') === 'en' ? 'en' : 'sw', list = null
+
+  function render() {
+    const t = UI[lang]
+    document.documentElement.lang = lang
+    for (const l of ['sw', 'en']) document.getElementById('btn-' + l).classList.toggle('active', l === lang)
+    document.getElementById('main').innerHTML = `
+      <a class="btn btn--ghost btn--sm" href="../language.html?id=${encodeURIComponent(langId)}">${t.back}</a>
+      <h1 style="margin-top:var(--space-md)">${esc(T[lang]['sec_' + section])}</h1>
+      ${list === null ? `<p>${t.err}</p>` : list.length ? list.map(a => `<article class="a-card"><h2>${esc(a.title[lang])}</h2>${a.sections.map(s => `<h3>${esc(s.label[lang])}</h3><p>${esc(s.text[lang])}</p>`).join('')}</article>`).join('') : `<p>${t.none}</p>`}
+      <a class="btn btn--terracotta" href="../contributor/culture.html?section=${section}&lang=${encodeURIComponent(langId)}">${t.add}</a>`
+  }
+  for (const l of ['sw', 'en']) document.getElementById('btn-' + l).onclick = () => { lang = l; localStorage.setItem('lh_lang', l); render() }
+  try { list = await SECTIONS[section](langId) } catch (e) { console.warn(e) }
+  render()
+  </script>
+</body>
+</html>
