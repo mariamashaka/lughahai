@@ -7,6 +7,15 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="assets/app/icon-192.png">
 <link rel="apple-touch-icon" href="assets/app/icon-192.png">
+  <script>
+    // someone who has already played on this device is first asked: keep playing, or the website
+    try {
+      if (!location.search && !location.hash && !sessionStorage.getItem('lh_asked') &&
+          document.referrer.indexOf(location.origin + location.pathname.replace(/[^\/]*$/, '')) !== 0 &&
+          Object.keys(localStorage).some(k => /^(lh_played$|(lh_p\.[a-z0-9]+\.)?lh_(profile$|done_|progress_))/.test(k)))
+        location.replace('learn/play.html')
+    } catch (e) {}
+  </script>
   <script src="js/guard.js"></script>
   <link rel="stylesheet" href="css/style.css?v=20261222" />
   <style>

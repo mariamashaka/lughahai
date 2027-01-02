@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lugha Hai — Cheza</title>
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/png" href="../assets/app/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/app/icon-192.png">
+  <link rel="stylesheet" href="../css/style.css?v=20261222" />
+  <style>
+    html, body { margin:0; min-height:100%; background:#FFCE4F; }
+    body { color:#1F3D31; font-family:var(--font-body, system-ui, sans-serif); }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px; min-height:44px; }
+    .back { background:#1F3D31; color:#fff; border-radius:999px; padding:8px 18px; text-decoration:none; font-weight:700; }
+    .switcher { margin-left:auto; display:flex; background:#fff; border:3px solid #1F3D31; border-radius:999px; padding:3px; gap:2px; }
+    .switcher button { border:0; background:transparent; color:#1F3D31; padding:5px 13px; border-radius:999px; font-weight:700; cursor:pointer; font-family:inherit; }
+    .switcher button.active { background:#1F3D31; color:#fff; }
+    main { max-width:560px; margin:0 auto; padding:0 16px 32px; text-align:center; }
+    section[hidden], .back[hidden] { display:none; }
+    h1 { color:#1F3D31; margin:8px 0 18px; font-size:1.9rem; }
+    .stage { background:#7FD1F5; border:4px solid #1F3D31; border-radius:24px; overflow:hidden; display:flex; flex-direction:column; align-items:center; }
+    .stage img { width:180px; height:240px; image-rendering:pixelated; display:block; position:relative; z-index:1; }
+    .ground { align-self:stretch; height:34px; background:#5DB54B; border-top:6px solid #3F8F35; margin-top:-22px; }
+    .big { display:block; width:100%; box-sizing:border-box; margin-top:14px; padding:18px; border-radius:18px; border:4px solid #1F3D31; font:800 1.3rem var(--font-body, system-ui, sans-serif); text-decoration:none; cursor:pointer; }
+    .go { background:#D9472B; color:#fff; }
+    .site { background:#fff; color:#1F3D31; }
+    .cards { display:grid; gap:14px; text-align:left; }
+    .cards .lang-card { border:4px solid #1F3D31; }
+    .add { background:#2F8F5B; color:#fff; }
+  </style>
+<script src="sync-hook.js"></script>
+<script type="module" src="sync.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <a class="back" id="backLink" href="#" hidden>←</a>
+  <div class="switcher"><button id="btn-sw" type="button">SW</button><button id="btn-en" type="button">EN</button><button id="btn-ru" type="button">RU</button></div>
+</div>
+<main>
+  <section id="start">
+    <h1>Lugha Hai</h1>
+    <div class="stage"><img id="hero" alt=""><div class="ground"></div></div>
+    <a class="big go" id="playBtn" href="#mine"></a>
+    <a class="big site" id="siteBtn" href="../index.html"></a>
+  </section>
+  <section id="mine" hidden>
+    <h1 id="mineTitle"></h1>
+    <div class="cards" id="mineCards"></div>
+    <a class="big add" id="addBtn" href="#add"></a>
+  </section>
+  <section id="add" hidden>
+    <h1 id="addTitle"></h1>
+    <div class="cards" id="addCards"></div>
+  </section>
+</main>
+<script>
+  try { sessionStorage.setItem('lh_asked', '1') } catch (e) {}
+  const I = {
+    sw: { play: 'Endelea kucheza', site: 'Nenda kwenye tovuti', mine: 'Tucheze lugha gani?', add: '+ Ongeza lugha', choose: 'Chagua lugha', speakers: 'Wazungumzaji' },
+    en: { play: 'Keep playing', site: 'Go to the website', mine: 'Which language?', add: '+ Add a language', choose: 'Choose a language', speakers: 'Speakers' },
+    ru: { play: 'Продолжить играть', site: 'На сайт', mine: 'Во что играем?', add: '+ Добавить язык', choose: 'Выбери язык', speakers: 'Носителей' }
+  }
+  const $ = id => document.getElementById(id)
+  const get = k => { try { return localStorage.getItem(k) } catch (e) { return null } }
+  let lang = get('lh_ui_ru') === '1' ? 'ru' : (get('lh_lang') === 'en' ? 'en' : 'sw')
+  let all = []
+
+  function played() {
+    const set = new Set()
+    try { JSON.parse(get('lh_played') || '[]').forEach(x => set.add(x)) } catch (e) {}
+    const raw = window.__lhSync.raw.get
+    Object.keys(localStorage).forEach(k => {
+      const m = /^(?:lh_p\.[a-z0-9]+\.)?lh_(?:done|progress|practice|review)_.+_([a-z]+)$/.exec(k)
+      if (m && raw.call(localStorage, k) !== '__del__') set.add(m[1])
+    })
+    return set
+  }
+  function tile(l) {
+    const c = l.card || {}, L = I[lang]
+    const a = document.createElement('a'); a.className = 'lang-card'; a.href = 'players.html?from=play&id=' + encodeURIComponent(l.id)
+    const layer = (src, cls) => src ? '<img src="../' + src + '" class="' + cls + '" alt="">' : ''
+    const hero = c.hero && c.hero_frames > 1
+      ? '<div class="lang-card__hero lang-card__hero--anim" aria-hidden="true" style="background-image:url(../' + c.hero + ');--w:' + c.hero_size[0] + ';--h:' + c.hero_size[1] + ';--ms:' + (c.hero_ms || 1200) + 'ms"></div>'
+      : layer(c.hero, 'lang-card__hero')
+    a.innerHTML = '<div class="lang-card__scene">' + layer(c.scene, 'lang-card__bg') + hero + layer(c.map, 'lang-card__minimap') + '</div>' +
+      '<div class="lang-card__body"><div class="lang-card__name"></div><div class="lang-card__meta"></div></div>'
+    a.querySelector('.lang-card__name').textContent = l.name
+    a.querySelector('.lang-card__meta').textContent = L.speakers + ': ' + l.speakers + ' · ' + l.subregion
+    return a
+  }
+  function render() {
+    const L = I[lang], mine = played(), known = all.filter(l => mine.has(l.id))
+    let view = location.hash.slice(1)
+    if (view !== 'mine' && view !== 'add') view = ''
+    document.documentElement.lang = lang
+    ;['sw', 'en', 'ru'].forEach(x => $('btn-' + x).classList.toggle('active', x === lang))
+    $('start').hidden = view !== ''; $('mine').hidden = view !== 'mine'; $('add').hidden = view !== 'add'
+    $('backLink').hidden = view === ''; $('backLink').href = view === 'add' && known.length ? '#mine' : '#'
+    $('playBtn').textContent = L.play; $('siteBtn').textContent = L.site; $('mineTitle').textContent = L.mine
+    $('addBtn').textContent = L.add; $('addTitle').textContent = L.choose
+    let me = null; try { me = JSON.parse(get('lh_profile') || 'null') } catch (e) {}
+    const look = ['dark', 'blond', 'black'][(me && me.look) || 0] || 'dark'
+    $('hero').src = 'assets/hero_' + (me && me.gender === 'm' ? 'm' : 'f') + '_' + look + '/idle0.png'
+    $('mineCards').replaceChildren(...known.map(tile))
+    $('addCards').replaceChildren(...all.filter(l => !l.hidden && !mine.has(l.id)).map(tile))
+    if (view === 'mine' && all.length && !known.length) location.replace('#add')
+  }
+  ;['sw', 'en', 'ru'].forEach(x => $('btn-' + x).onclick = () => {
+    lang = x
+    try { localStorage.setItem('lh_ui_ru', x === 'ru' ? '1' : '0'); if (x !== 'ru') localStorage.setItem('lh_lang', x) } catch (e) {}
+    render()
+  })
+  addEventListener('hashchange', render)
+  addEventListener('pageshow', render)
+  fetch('../data/languages.json').then(r => r.json()).then(d => { all = d.languages; render() }).catch(() => { location.href = '../index.html' })
+  render()
+</script>
+</body>
+</html>

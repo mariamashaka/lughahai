@@ -4,7 +4,7 @@
 // 2) Records when each game value (lh_*) was last changed on this device,
 //    so learn/sync.js can keep it in step with the player's account. Device-only settings are skipped.
 (function () {
-  var SKIP = { lh_lang: 1, lh_sfx: 1, lh_sync_ts: 1, lh_sync_last: 1, lh_player: 1 }
+  var SKIP = { lh_lang: 1, lh_sfx: 1, lh_sync_ts: 1, lh_sync_last: 1, lh_player: 1, lh_ui_ru: 1 }
   // values that belong to one player (everything else is shared by the device)
   var OWN = /^lh_(profile$|done_|progress_|hud_|choices_|practice|errs_|review_|hudcmd_|hungerseen_|mapat$|lesson)/
   var S = Storage.prototype, rawSet = S.setItem, rawRem = S.removeItem, rawGet = S.getItem
@@ -30,6 +30,12 @@
     pick: function (id) {
       try { if (id) rawSet.call(localStorage, 'lh_player', id); else rawRem.call(localStorage, 'lh_player') } catch (e) {}
       try { sessionStorage.setItem('lh_picked', '1') } catch (e) {}
+    },
+    // a guest's values become '__del__', which learn/sync.js passes on to the account and other devices
+    remove: function (id) {
+      if (!id) return
+      names().forEach(function (k) { if (k.indexOf(prefix(id)) === 0) localStorage.setItem(k, '__del__') })
+      try { if (guest() === id) rawRem.call(localStorage, 'lh_player') } catch (e) {}
     },
     picked: function () { try { return sessionStorage.getItem('lh_picked') === '1' } catch (e) { return true } },
     // plain names of the current player's values

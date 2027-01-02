@@ -28,6 +28,17 @@
     .card small { font-size:.95rem; color:#FFD54A; }
     main p { color:#F7F3EC; font-size:1.05rem; line-height:1.5; margin:18px 0 0; }
     p[hidden] { display:none; }
+    .slot { position:relative; display:flex; flex-direction:column; }
+    .slot .card { flex:1; }
+    .del { position:absolute; top:-6px; right:-6px; width:44px; height:44px; border-radius:50%; border:3px solid #F7F3EC; background:#D9472B; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
+    .del svg { width:22px; height:22px; fill:none; stroke:#fff; stroke-width:2; }
+    .ask { position:fixed; inset:0; background:rgba(0,0,0,.6); display:flex; align-items:center; justify-content:center; padding:24px; z-index:10; }
+    .ask[hidden] { display:none; }
+    .box { background:#FFF8EA; color:#1F3D31; border-radius:20px; padding:20px; max-width:320px; width:100%; }
+    .box h2 { margin:0 0 8px; font-size:1.3rem; color:#1F3D31; }
+    .box p { color:#1F3D31; margin:0 0 16px; }
+    .box button { display:block; width:100%; margin-top:10px; padding:14px; border-radius:14px; border:3px solid #1F3D31; font-weight:700; font-size:1.05rem; font-family:inherit; cursor:pointer; background:#fff; color:#1F3D31; }
+    .box .yes { background:#D9472B; color:#fff; }
   </style>
 <script src="sync-hook.js"></script>
 <script type="module" src="sync.js"></script>
@@ -35,7 +46,7 @@
 <body>
 <div class="topbar">
   <a class="back" id="backLink" href="../language.html">←</a>
-  <div class="switcher"><button id="btn-sw" type="button">SW</button><button id="btn-en" type="button">EN</button></div>
+  <div class="switcher"><button id="btn-sw" type="button">SW</button><button id="btn-en" type="button">EN</button><button id="btn-ru" type="button">RU</button></div>
 </div>
 <main>
   <h1 id="title"></h1>
@@ -43,19 +54,38 @@
   <p id="about"></p>
   <p id="signin" hidden></p>
 </main>
+<div class="ask" id="ask" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="askTitle">
+    <h2 id="askTitle"></h2><p id="askText"></p>
+    <button type="button" id="askNo"></button>
+    <button type="button" class="yes" id="askYes"></button>
+  </div>
+</div>
 <script>
   const I = {
     sw: { title: 'Nani anacheza?', you: 'Wewe', guest: 'Mgeni', add: 'Mgeni mpya', about: 'Mgeni ni mtu anayecheza kwenye akaunti yako. Hahitaji barua pepe.',
+          del: 'Futa', delq: 'Futa mchezaji', warn: 'Maendeleo yake yote yatapotea. Hayawezi kurudishwa.', no: 'Ghairi', yes: 'Ndiyo, futa',
           signin: 'Hujaingia kwenye akaunti: maendeleo yanabaki kwenye kifaa hiki tu.' },
     en: { title: 'Who is playing?', you: 'You', guest: 'Guest', add: 'New guest', about: 'A guest plays on your account. No email needed.',
-          signin: 'You are not signed in: progress stays on this device only.' }
+          del: 'Delete', delq: 'Delete player', warn: 'All their progress will be lost. It cannot be brought back.', no: 'Cancel', yes: 'Yes, delete',
+          signin: 'You are not signed in: progress stays on this device only.' },
+    ru: { title: 'Кто играет?', you: 'Ты', guest: 'Гость', add: 'Новый гость', about: 'Гость играет в твоём аккаунте. Почта не нужна.',
+          del: 'Удалить', delq: 'Удалить игрока', warn: 'Весь его прогресс пропадёт. Вернуть будет нельзя.', no: 'Отмена', yes: 'Да, удалить',
+          signin: 'Вход не выполнен: прогресс остаётся только на этом устройстве.' }
   }
   const $ = id => document.getElementById(id)
   const langId = new URLSearchParams(location.search).get('id') || 'kikurya'
-  let lang = localStorage.getItem('lh_lang') || 'sw'; if (!I[lang]) lang = 'sw'
+  let lang = localStorage.getItem('lh_ui_ru') === '1' ? 'ru' : (localStorage.getItem('lh_lang') || 'sw'); if (!I[lang]) lang = 'sw'
   const HERO = ['dark', 'blond', 'black']
 
-  function go(id) { LHPlayers.pick(id); location.href = 'index.html?id=' + encodeURIComponent(langId) }
+  const fromPlay = new URLSearchParams(location.search).get('from') === 'play'
+  function go(id) {
+    LHPlayers.pick(id)
+    try {
+      const list = JSON.parse(localStorage.getItem('lh_played') || '[]')
+      if (!list.includes(langId)) localStorage.setItem('lh_played', JSON.stringify(list.concat(langId)))
+    } catch (e) {}
+    location.href = 'index.html?id=' + encodeURIComponent(langId) }
   function card(name, sub, profile, on, click) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'card' + (on ? ' on' : '')
     const pic = document.createElement('span')
@@ -73,16 +103,33 @@
   function render() {
     const L = I[lang], g = $('grid'), me = LHPlayers.owner(), cur = LHPlayers.current()
     document.documentElement.lang = lang
-    $('btn-sw').classList.toggle('active', lang === 'sw'); $('btn-en').classList.toggle('active', lang === 'en')
+    ;['sw', 'en', 'ru'].forEach(x => $('btn-' + x).classList.toggle('active', x === lang))
     $('title').textContent = L.title; $('about').textContent = L.about; $('signin').textContent = L.signin
     g.innerHTML = ''
     g.appendChild(card(me ? me.name : L.you, L.you, me, cur === '', () => go('')))
-    LHPlayers.guests().forEach(x => g.appendChild(card(x.profile.name, L.guest, x.profile, cur === x.id, () => go(x.id))))
+    LHPlayers.guests().forEach(x => {
+      const slot = document.createElement('div'); slot.className = 'slot'
+      const del = document.createElement('button'); del.type = 'button'; del.className = 'del'
+      del.setAttribute('aria-label', L.del + ': ' + x.profile.name)
+      del.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>'
+      del.onclick = () => ask(x)
+      slot.append(card(x.profile.name, L.guest, x.profile, cur === x.id, () => go(x.id)), del)
+      g.appendChild(slot)
+    })
     g.appendChild(card(L.add, '', null, false, () => go(LHPlayers.newId())))
   }
-  function setLang(l) { lang = l; try { localStorage.setItem('lh_lang', l) } catch (e) {} render() }
-  $('btn-sw').onclick = () => setLang('sw'); $('btn-en').onclick = () => setLang('en')
-  $('backLink').href = '../language.html?id=' + encodeURIComponent(langId)
+  let doomed = null
+  function ask(x) {
+    const L = I[lang]; doomed = x.id
+    $('askTitle').textContent = L.delq + ' «' + x.profile.name + '»?'; $('askText').textContent = L.warn
+    $('askNo').textContent = L.no; $('askYes').textContent = L.yes
+    $('ask').hidden = false; $('askNo').focus()
+  }
+  $('askNo').onclick = () => { $('ask').hidden = true }
+  $('askYes').onclick = () => { LHPlayers.remove(doomed); $('ask').hidden = true; render() }
+  function setLang(l) { lang = l; try { localStorage.setItem('lh_ui_ru', l === 'ru' ? '1' : '0'); if (l !== 'ru') localStorage.setItem('lh_lang', l) } catch (e) {} render() }
+  $('btn-sw').onclick = () => setLang('sw'); $('btn-en').onclick = () => setLang('en'); $('btn-ru').onclick = () => setLang('ru')
+  $('backLink').href = fromPlay ? 'play.html#mine' : '../language.html?id=' + encodeURIComponent(langId)
   render()
   addEventListener('pageshow', render)
 </script>
