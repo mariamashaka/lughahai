@@ -1,26 +1,30 @@
 // Needs attention: notes attached to book entries, one list per kind, with a "done" mark.
 import { start, supabase, esc, lang } from '../js/admin-live.js'
 import { fetchAll } from '../moderator/mod.js'
+import { loadRedo, renderRedo } from './redo.js'
 
-const KINDS = ['ask', 'check', 'record', 'grammar']
+const KINDS = ['redo', 'ask', 'check', 'record', 'grammar']
 let kind = new URLSearchParams(location.search).get('kind')
-if (!KINDS.includes(kind)) kind = 'ask'
+if (!KINDS.includes(kind)) kind = 'redo'
 let showDone = false
 
 const T = {
-  sw: { title:'Inahitaji kushughulikiwa', ask:'Uliza mzungumzaji', check:'Kagua maandishi', record:'Rekodi Mogabiri', gesase:'Maswali ya Gesase', answer:'Jibu lake', grammar:'Sarufi ya mchezo: haijakaguliwa na msimamizi', save:'Hifadhi', saved:'Imehifadhiwa', done:'Imekamilika', undo:'Rudisha', show:'Onyesha zilizokamilika', empty:'Hakuna kitu.' },
-  en: { title:'Needs attention', ask:'Ask a speaker', check:'Check the spelling', record:'Record in Mogabiri', gesase:'Questions for Gesase', answer:'His answer', grammar:'Game grammar: not checked by a moderator', save:'Save', saved:'Saved', done:'Done', undo:'Undo', show:'Show finished', empty:'Nothing here.' },
-  ru: { title:'Требует внимания', ask:'Спросить носителя', check:'Проверить написание', record:'Записать в Могабири', gesase:'Вопросы Гесасе', answer:'Его ответ', grammar:'Грамматика игры: модератор не проверил', save:'Сохранить', saved:'Сохранено', done:'Сделано', undo:'Вернуть', show:'Показать сделанное', empty:'Здесь пусто.' }
+  sw: { title:'Inahitaji kushughulikiwa', redo:'Rekodi sauti upya', ask:'Uliza mzungumzaji', check:'Kagua maandishi', record:'Rekodi Mogabiri', gesase:'Maswali ya Gesase', answer:'Jibu lake', grammar:'Sarufi ya mchezo: haijakaguliwa na msimamizi', save:'Hifadhi', saved:'Imehifadhiwa', done:'Imekamilika', undo:'Rudisha', show:'Onyesha zilizokamilika', empty:'Hakuna kitu.' },
+  en: { title:'Needs attention', redo:'Re-record audio', ask:'Ask a speaker', check:'Check the spelling', record:'Record in Mogabiri', gesase:'Questions for Gesase', answer:'His answer', grammar:'Game grammar: not checked by a moderator', save:'Save', saved:'Saved', done:'Done', undo:'Undo', show:'Show finished', empty:'Nothing here.' },
+  ru: { title:'Требует внимания', redo:'Перезаписать аудио', ask:'Спросить носителя', check:'Проверить написание', record:'Записать в Могабири', gesase:'Вопросы Гесасе', answer:'Его ответ', grammar:'Грамматика игры: модератор не проверил', save:'Сохранить', saved:'Сохранено', done:'Сделано', undo:'Вернуть', show:'Показать сделанное', empty:'Здесь пусто.' }
 }
 
 const load = async () => {
-  const [flags, notes, asks] = await Promise.all([
+  const [flags, notes, asks, redo] = await Promise.all([
     fetchAll(() => supabase.from('proverb_flags').select('id, kind, note, done, proverbs(id, book_id, chapter, num, page, text_local)').order('id')),
     fetchAll(() => supabase.from('reference_notes').select('id, language_id, card_code, body_sw, body_en, body_ru, checked').eq('section_id', 'game').order('id')),
     // mismatches between a moderator's answer and the speakers' phrases, to be settled by the admin (unpaid)
-    fetchAll(() => supabase.from('reference_notes').select('id, language_id, card_code, title_sw, title_en, title_ru, body_sw, body_en, body_ru, answer, checked').eq('section_id', 'gesase').order('created_at').order('id'))
+    fetchAll(() => supabase.from('reference_notes').select('id, language_id, card_code, title_sw, title_en, title_ru, body_sw, body_en, body_ru, answer, checked').eq('section_id', 'gesase').order('created_at').order('id')),
+    loadRedo()
   ])
-  return [...flags, ...notes.map(n => ({ ...n, kind: 'grammar', done: n.checked })), ...asks.map(n => ({ ...n, kind: 'gesase', done: n.checked }))]
+  const all = [...flags, ...notes.map(n => ({ ...n, kind: 'grammar', done: n.checked })), ...asks.map(n => ({ ...n, kind: 'gesase', done: n.checked })), ...redo.tasks.map(x => ({ id: 'redo' + x.id, kind: 'redo', done: x.done }))]
+  all.redo = redo
+  return all
 }
 
 start('attention', load, (flags, app) => {
@@ -38,7 +42,7 @@ start('attention', load, (flags, app) => {
   const gesase = flags.filter(f => f.kind === 'gesase' && (showDone || !f.done))
   app.innerHTML = `${gesase.length ? `<h2 class="sec">${t.gesase}</h2>${gesase.map(gesaseBox).join('')}` : ''}<div class="live-cards">${KINDS.map(k => `<a class="live-card${flags.some(f => f.kind === k && !f.done) ? ' todo' : ''}" href="?kind=${k}" style="${k === kind ? 'border:2px solid var(--terracotta)' : ''}"><b>${flags.filter(f => f.kind === k && !f.done).length}</b>${t[k]}</a>`).join('')}</div>
     <p style="margin:var(--space-md) 0"><label><input type="checkbox" id="showDone" ${showDone ? 'checked' : ''}> ${t.show}</label></p>
-    ${list.map(f => { if (f.kind === 'grammar') return `<div class="live-box" data-note="${f.id}" style="${f.done ? 'opacity:.6' : ''}">
+    ${kind === 'redo' ? '<div id="redoBox"></div>' : list.map(f => { if (f.kind === 'grammar') return `<div class="live-box" data-note="${f.id}" style="${f.done ? 'opacity:.6' : ''}">
       <p><b>${esc(f.language_id)}</b> <span class="live-soft">${esc(f.card_code)}</span></p>
       ${['sw', 'en', 'ru'].map(l => `<p style="margin:8px 0"><span class="live-soft">${l.toUpperCase()}</span><textarea data-l="${l}" rows="3" style="width:100%">${esc(f['body_' + l] || '')}</textarea></p>`).join('')}
       <button type="button" class="btn btn--secondary btn--sm" data-save="${f.id}">${t.save}</button>
@@ -48,6 +52,7 @@ start('attention', load, (flags, app) => {
       <span class="live-soft">${p.chapter}.${p.num} · ${esc(p.page)}</span></p>
       <p style="margin:8px 0">${esc(f.note)}</p>
       <button type="button" class="btn btn--secondary btn--sm" data-id="${f.id}">${f.done ? t.undo : t.done}</button></div>` }).join('') || `<div class="live-empty">${t.empty}</div>`}`
+  if (kind === 'redo') renderRedo(flags.redo, document.getElementById('redoBox'), showDone, app.reload)
   document.getElementById('showDone').onchange = e => { showDone = e.target.checked; app.reload() }
   const saveNote = async (b, id, values) => {
     b.disabled = true
