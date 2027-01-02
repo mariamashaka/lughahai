@@ -745,7 +745,7 @@ KINDS.greetings = { label:'kind_greetings', cards: [
     { k:'first_names', type:'first_names', l:'f_first_names', h:'h_first_names', showIf:d => d.named === 'yes' },
     { k:'since', type:'select', l:'f_since', h:'h_since', rerender:true, opts:[['birth','since_birth'],['marriage','since_marriage'],['age','since_age'],['other','gr_other']] },
     GR('since_text', { showIf:d => d.since === 'age' || d.since === 'other' }) ] },
-  { n:'gr2', col:'terra', fields:[ GR('mother'), GR('father'), GR('unknown') ] },
+  { n:'gr2', col:'terra', fields:[ GR('mother'), GR('mother_ex', { showIf:d => d.named === 'yes' }), GR('father'), GR('father_ex', { showIf:d => d.named === 'yes' }), GR('unknown') ] },
   { n:'gr3', col:'gold', fields:[ GR('grandma'), GR('grandpa') ],
     check:d => ['named','since','mother','father','unknown','grandma','grandpa','about'].some(k => (d[k] || '').trim()) || (d.items || []).some(sgFilled) ? null : 'mg_any' },
   { n:'gr4', col:'green', fields:[ { k:'items', type:'list', cols:[
@@ -836,6 +836,8 @@ KINDS.name = { label:'kind_name', cards: [
     { k:'use_now', type:'select', l:'f_use_now', opts:[['common','u_common'],['some','u_some'],['old','u_old']] },
     { k:'knowledge', type:'select', l:'f_knowledge', opts:[['self','k_self'],['heard','k_heard']] } ] } ] }
 Object.assign(T.sw, {
+  f_mother_ex:'Jina la mtoto la kuonyesha katika mfano wa mama', h_mother_ex:'(si lazima; ukiacha wazi, linatumika jina la kwanza katika majina ya mtoto wa kwanza)',
+  f_father_ex:'Jina la mtoto la kuonyesha katika mfano wa baba', h_father_ex:'(si lazima; vivyo hivyo)',
   nb_general:'Maswali ya jumla', nb_add_general:'Jibu maswali', nb_first:'Majina ya mtoto wa kwanza', nb_other:'Majina mengine ya watoto',
   intro_names:'Kwanza jibu maswali machache kuhusu utoaji wa majina, kisha andika kila jina peke yake. Usiandike makala: tovuti inaiandika kutokana na majibu yako. Usichokijua, acha wazi.',
   m1:'Utoaji wa jina', m1h:'Jinsi majina yanavyotolewa kwa kabila lako.',
@@ -849,6 +851,8 @@ Object.assign(T.sw, {
   n4:'Zaidi', n4h:'Si lazima.'
 })
 Object.assign(T.en, {
+  f_mother_ex:'Child’s name to show in the example for a mother', h_mother_ex:'(optional; if empty, the first of the first-child names is used)',
+  f_father_ex:'Child’s name to show in the example for a father', h_father_ex:'(optional; the same way)',
   nb_general:'General questions', nb_add_general:'Answer the questions', nb_first:'Names of a first child', nb_other:'Other names of children',
   intro_names:'First answer a few questions about how names are given, then add each name on its own. Do not write an article: the site writes it from your answers. Leave empty what you do not know.',
   m1:'Giving a name', m1h:'How names are given in your tribe.',

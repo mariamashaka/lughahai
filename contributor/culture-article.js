@@ -15,7 +15,7 @@ const WHO = {
 
 const P = {
   sw: {
-    title: L => 'Salamu za ' + L,
+    title: L => 'Salamu za ' + L + ' kwa watu wazima kwa heshima',
     named:'Jinsi wazazi wanavyoitwa', namedYes:'Hapa mzazi huitwa kwa jina la mtoto wake wa kwanza.', namedNo:'Hapa mzazi haitwi kwa jina la mtoto wake wa kwanza.',
     since:{ birth:'Anaitwa hivi tangu mtoto anapozaliwa.', marriage:'Anaitwa hivi tangu anapofunga ndoa.' }, sinceText: t => dot('Anaanza kuitwa hivi: ' + t),
     mother:'Kwa mama', father:'Kwa baba', say: w => 'Unasema: ' + w, thenHer:', kisha jina la mtoto wake wa kwanza.', thenHis:', kisha jina la mtoto wake wa kwanza.',
@@ -25,7 +25,7 @@ const P = {
     other:'Salamu nyingine', reply:'Jibu', about:'Zaidi'
   },
   en: {
-    title: L => L + ' greetings',
+    title: L => L + ' greetings of respect for adults',
     named:'How parents are addressed', namedYes:'Here a parent is called by the name of their first child.', namedNo:'A parent is not called by the name of their first child here.',
     since:{ birth:'They are called this from the moment the child is born.', marriage:'They are called this from the moment they marry.' }, sinceText: t => dot('They start being called this: ' + t),
     mother:'To a mother', father:'To a father', say: w => 'You say: ' + w, thenHer:', then the name of her first child.', thenHis:', then the name of his first child.',
@@ -37,17 +37,20 @@ const P = {
 }
 
 function sections(d, names, l) {
+  // the child's name shown in an example: the one written in the form, or the first of the first-child names
+  const exName = (own, list) => v(own) || v(list).split(',')[0].trim()
   const t = P[l], out = [], add = (id, label, lines) => { const s = lines.filter(Boolean).join('\n'); if (s) out.push({ id, label, text: s }) }
   const named = v(d.named), since = v(d.since), first = named === 'yes'
   add('named', t.named, [
     first ? t.namedYes : named === 'no' ? t.namedNo : v(d.named_text),
     t.since[since] || (v(d.since_text) ? t.sinceText(v(d.since_text)) : '')
   ])
-  if (v(d.mother)) add('mother', t.mother, [t.say(v(d.mother)) + (first ? t.thenHer : '.')])
-  if (v(d.father)) add('father', t.father, [t.say(v(d.father)) + (first ? t.thenHis : '.')])
+  const herEx = first && exName(d.mother_ex, names?.girls), hisEx = first && exName(d.father_ex, names?.boys)
+  if (v(d.mother)) add('mother', t.mother, [t.say(v(d.mother)) + (first ? t.thenHer : '.'), herEx && t.example(v(d.mother) + ' ' + herEx)])
+  if (v(d.father)) add('father', t.father, [t.say(v(d.father)) + (first ? t.thenHis : '.'), hisEx && t.example(v(d.father) + ' ' + hisEx)])
   if (first) add('names', t.firstNames, [v(names?.boys) && t.boys(v(names.boys)), v(names?.girls) && t.girls(v(names.girls))])
   const u = v(d.unknown)
-  if (u) add('unknown', t.unknown, [t.unknownSay(u), v(d.mother) && t.example(v(d.mother) + ' ' + u)])
+  if (u) add('unknown', t.unknown, [t.unknownSay(u), (v(d.mother) || v(d.father)) && t.example([v(d.mother), v(d.father)].filter(Boolean).map(w => w + ' ' + u).join(', '))])
   if (v(d.grandma)) add('grandma', t.grandma, [t.grandmaSay(v(d.grandma))])
   if (v(d.grandpa)) add('grandpa', t.grandpa, [t.grandpaSay(v(d.grandpa))])
   add('other', t.other, (d.items || []).filter(r => v(r.greet)).map(r => {
@@ -68,6 +71,8 @@ export function greetingArticle(data, names, languageId) {
   const out = sw.map((s, i) => ({ id: s.id, label: { sw: s.label, en: en[i].label }, text: { sw: s.text, en: en[i].text } }))
   for (const c of COMMON[langInfo(languageId)?.country] || []) {
     if (c.if && !Object.entries(c.if).every(([k, x]) => v(data[k]) === x)) continue
+    // "append": a line added inside an existing paragraph; otherwise a paragraph of its own
+    if (c.append) { const s = out.find(x => x.id === c.append); if (s) s.text = { sw: s.text.sw + '\n' + c.text.sw, en: s.text.en + '\n' + c.text.en }; continue }
     const at = out.findIndex(s => s.id === c.after)
     out.splice(at < 0 ? out.length : at + 1, 0, { id: c.id, label: c.label, text: c.text })
   }
